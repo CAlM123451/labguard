@@ -1,0 +1,99 @@
+{
+  "source": "NHANES 2011-2018 (4 cycles, 26673 rows)",
+  "B": 10000,
+  "seed": 20261226,
+  "result": {
+    "potassium": {
+      "n": 24681,
+      "inside_pct": 95.077,
+      "ci95": [
+        94.802,
+        95.341
+      ],
+      "ci95_halfwidth": 0.269,
+      "p2_5": 3.39,
+      "p97_5": 4.8
+    },
+    "sodium": {
+      "n": 24688,
+      "inside_pct": 90.834,
+      "ci95": [
+        90.477,
+        91.194
+      ],
+      "ci95_halfwidth": 0.358,
+      "p2_5": 135.0,
+      "p97_5": 144.0
+    },
+    "creatinine": {
+      "n": 24687,
+      "inside_pct": 67.246,
+      "ci95": [
+        66.675,
+        67.825
+      ],
+      "ci95_halfwidth": 0.575,
+      "p2_5": 42.432,
+      "p97_5": 130.699
+    },
+    "calcium": {
+      "n": 24643,
+      "inside_pct": 97.224,
+      "ci95": [
+        97.021,
+        97.427
+      ],
+      "ci95_halfwidth": 0.203,
+      "p2_5": 2.171,
+      "p97_5": 2.52
+    },
+    "total_bilirubin": {
+      "n": 24675,
+      "inside_pct": 96.904,
+      "ci95": [
+        96.681,
+        97.119
+      ],
+      "ci95_halfwidth": 0.219,
+      "p2_5": 3.42,
+      "p97_5": 22.23
+    }
+  },
+  "comparison_vs_1000": [
+    {
+      "analyte": "potassium",
+      "n_boot": 10000,
+      "ci_width_1000": 0.53,
+      "ci_width_10000": 0.539,
+      "narrower_pct": -1.7
+    },
+    {
+      "analyte": "sodium",
+      "n_boot": 10000,
+      "ci_width_1000": 0.72,
+      "ci_width_10000": 0.717,
+      "narrower_pct": 0.4
+    },
+    {
+      "analyte": "creatinine",
+      "n_boot": 10000,
+      "ci_width_1000": 1.14,
+      "ci_width_10000": 1.15,
+      "narrower_pct": -0.9
+    },
+    {
+      "analyte": "calcium",
+      "n_boot": 10000,
+      "ci_width_1000": 0.41,
+      "ci_width_10000": 0.406,
+      "narrower_pct": 1.0
+    },
+    {
+      "analyte": "total_bilirubin",
+      "n_boot": 10000,
+      "ci_width_1000": 0.41,
+      "ci_width_10000": 0.438,
+      "narrower_pct": -6.8
+    }
+  ]
+}

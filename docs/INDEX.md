@@ -27,6 +27,8 @@
 | `docs/ARCHITECTURE.md` | 架构与扩展点 |
 | `docs/USE_CASES.md` | 5 个真实使用场景（可复制命令 + 真实输出） |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
+| `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
+| `docs/RCV_HEATMAP.md` | 50×50 RCV 热图（抽样表） |
 | `docs/DESIGN.md` | 设计取舍（为什么这样写） |
 | `docs/CLINICAL.md` | 临床出处：WS/T 404/780、危急值共识、公式与争议 |
 | `docs/ECOSYSTEM_REVIEW.md` | 生态查重 + 价值论证 |

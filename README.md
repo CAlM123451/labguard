@@ -374,6 +374,13 @@ python scripts/nhanes_analysis.py
 4 周期 26,673 行；bootstrap 1000 次 95% CI：血钾 95.08% [94.81,95.34]、总钙 97.22%、胆红素 96.90%、肌酐 67.25%。
 下载 `scripts/download_nhanes.py`，分析 `scripts/nhanes_multi_cycle.py`，结果 `examples/nhanes_multi_cycle_summary.json`。
 
+## 大规模计算（A/B/C）
+
+- **A 敏感性热图**：CVa 0.5–5% × CVi 1–20% 的 50×50 网格，假阳性 4.84–6.10%（对 CVi 不敏感）；
+- **B bootstrap**：NHANES 26,673 行 × 10,000 次，CI 宽度与 1000 次几乎相同（由 n 决定）；
+- **C 真实人群筛查**：148,061 条 NHANES 检验 → 危急值 131 条（0.088%）、需核实 0。
+详见 [docs/SCREENING.md](docs/SCREENING.md)。
+
 ## 蒙特卡洛验证（MONTE_CARLO）
 
 用 numpy 合成数据验证 RCV 公式的假阳性率：Z=1.96 → 约 5%、Z=1.65 → 约 10%（20 万次模拟 × 4 项），见 [docs/MONTE_CARLO.md](docs/MONTE_CARLO.md)。

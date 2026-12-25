@@ -19,7 +19,19 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-API_KEY = os.environ.get("NCBI_API_KEY", "")
+def _load_key():
+    """优先级：环境变量 NCBI_API_KEY > ~/.labguard_ncbi_key（仓库外，不入 git）"""
+    k = os.environ.get("NCBI_API_KEY", "").strip()
+    if k:
+        return k
+    try:
+        with open(os.path.expanduser("~/.labguard_ncbi_key"), encoding="utf-8") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+API_KEY = _load_key()
 UA = {"User-Agent": "labguard research (mailto:labguard@example.invalid)"}
 
 # 与危急值/参考区间直接相关的主题（中文名 → 英文检索词）

@@ -1,0 +1,48 @@
+{
+  "source": "NHANES 2011-2018 (26,673 rows)",
+  "n_rows": 26673,
+  "n_items": 148061,
+  "n_critical": 131,
+  "n_verify": 0,
+  "critical_rate_pct": 0.088,
+  "verify_rate_pct": 0.0,
+  "per_analyte": [
+    {
+      "analyte": "血清钾",
+      "n": 24681,
+      "critical": 42,
+      "rate_pct": 0.17
+    },
+    {
+      "analyte": "血清钠",
+      "n": 24688,
+      "critical": 3,
+      "rate_pct": 0.012
+    },
+    {
+      "analyte": "肌酐",
+      "n": 24687,
+      "critical": 15,
+      "rate_pct": 0.061
+    },
+    {
+      "analyte": "总钙",
+      "n": 24643,
+      "critical": 1,
+      "rate_pct": 0.004
+    },
+    {
+      "analyte": "总胆红素",
+      "n": 24675,
+      "critical": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "analyte": "血糖",
+      "n": 24687,
+      "critical": 70,
+      "rate_pct": 0.284
+    }
+  ],
+  "note": "NHANES 为全年龄全人群（含病人）数据；此比例为真实人群暴露率，非严格误报率"
+}
