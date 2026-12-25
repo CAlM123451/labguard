@@ -61,6 +61,10 @@
 | **库包合计** | **920/957 = 96.1%** |
 （CLI main.mbt 不计入库包覆盖率）
 
+## 对拍（CROSSCHECK）
+
+`python scripts/cross_check.py 1000` → 总用例 1000、level 差异 0、危急值差异 0（独立 Python 参考实现 vs CLI JSON）。详见 `docs/CROSSCHECK.md`。
+
 ## 性能（moon bench 实测）
 
 native release：`judge_value` 41.5 ns/次、`parse_range` 2.57 µs/次、`assess_critical` 2.95 µs/次、`lookup_interval` 309 ns/次、`ckd_epi_2021` 216 ns/次；详见 `docs/BENCH.md`。
