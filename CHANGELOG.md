@@ -27,6 +27,7 @@
 - 库包行覆盖率 97.0% → **100%**（1153/1153）：清理 7 处不可达防御分支（非凑测试）+ 补 3 个 mixed 行测试；测试 175 → 189。
 - 危急值规则 25 → **30 条**：新增谷丙转氨酶(≥1000)、谷草转氨酶(≥1000)、降钙素原(≥10)、NT-proBNP(≥1000)、无机磷(≤0.3/≥2.58)，出处《2023 检验科危急值速查表》。
 - 测试 163 → 175；库包覆盖率 96.2% → 97.5%。
+- 新增 `docs/USE_CASES.md`（5 个真实使用场景）；README 加 8 个可运行库 API 示例。
 - 新增 `docs/CLOSED_LOOP.md`（建→验→用 参考区间闭环）与 `scripts/bench_regression.py`（bench 回归阈值，CI ubuntu 改用）。
 - `validate` 支持 `--file samples.csv`（从 CSV 读样本值）。
 - 新增 **真实公开数据验证**：CDC/NCHS NHANES 2017-2018（公共领域）5896 行生化数据 vs WS/T 404 区间（`scripts/nhanes_analysis.py`、`docs/NHANES_REAL_DATA.md`、`examples/nhanes_2017_2018_lab.csv`）；钾 96.7% / 钙 97.6% / 胆红素 98.0%，肌酐 77.2% 印证「需 ID-MS 溯源 + 本地化」。
