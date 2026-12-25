@@ -40,7 +40,7 @@ moon add CAlM123451/labguard
 
 ```
 labguard check <file> [--json|--md] [--age N] [--sex M|F] [--ref]   判定报告
-labguard rules                     列出内置危急值规则（21 条）
+labguard rules                     列出内置危急值规则（25 条）
 labguard rules-src                 列出规则 + 出处（每条 rule 的 source）
 labguard calc egfr <肌酐 μmol/L> <年龄> <M|F>                       eGFR（CKD-EPI 2021）
 labguard calc corrected_calcium <总钙 mmol/L> <白蛋白 g/L>          校正钙（Payne）
@@ -220,6 +220,10 @@ test "快速上手" {
 单位无法识别 → **不判危急值**，返回「单位「X」与项目不匹配，请核实后判定危急值」；
 肌钙蛋白I 缺可解析的参考上限 → 返回「需核实」而不是误报。
 
+## 验证过程发现的真实问题
+
+见 [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)：6 个真实缺陷（含「血清钾 6.3 不进危急值」、CLI JSON 手工拼接、全角等号）+ 对拍脚本自身 2 个 bug + 文档过期 3 处，全部已修并有回归测试。
+
 ## 对拍验证（CROSSCHECK）
 
 独立 Python 参考实现 vs CLI 逐条比对，随机 1000 组 0 差异（level 0 / 危急值 0），见 [docs/CROSSCHECK.md](docs/CROSSCHECK.md)。
@@ -242,7 +246,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **152** 个测试，库包行覆盖率 **96.1%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **152** 个测试，库包行覆盖率 **96.2%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）
@@ -264,7 +268,7 @@ labguard/
 │   ├── range.mbt        # 参考范围与数值解析、格式化
 │   ├── judge.mbt        # 判定
 │   ├── units.mbt        # 单位归一化与换算
-│   ├── critical.mbt     # 危急值规则表（21 条，带 source）与评估；名称匹配含「血清X」国标用词
+│   ├── critical.mbt     # 危急值规则表（25 条，带 source）与评估；名称匹配含「血清X」国标用词
 │   ├── calc.mbt         # 临床计算：CKD-EPI 2021 eGFR / 校正钙 / 阴离子间隙 / 渗透压
 │   ├── interval.mbt     # 中国参考区间表（WS/T 404 / 780-2021）
 │   ├── derived.mbt      # 派生指标自动识别（eGFR / 校正钙 / AG / 渗透压）

@@ -60,3 +60,8 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           python3 scripts/cross_check.py 200
+
+      - name: bench smoke (ubuntu only)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          moon bench --target native -p CAlM123451/labguard/labguard

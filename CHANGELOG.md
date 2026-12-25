@@ -9,7 +9,7 @@
 - `calc.mbt`：CKD-EPI 2021 eGFR（含 KDIGO 分期）、Payne 校正钙、阴离子间隙（含白蛋白校正）、血浆/有效渗透压与渗透压差。
 - `interval.mbt`：中国参考区间表（WS/T 404.3/404.5/404.6/404.7/404.9-2026 + WS/T 780-2021），按年龄/性别查询，每条带标准号。
 - `derived.mbt`：从检验条目自动派生 eGFR / 校正钙 / AG / 渗透压（缺项标「未计算：缺 X」）。
-- 危急值规则 12 → 21 条（新增乳酸、血氨、总胆红素、肌酸激酶、淀粉酶、D-二聚体、纤维蛋白原、白细胞、APTT）；每条规则带 `source` 出处（`list_critical_rule_sources` / `labguard rules-src`）。
+- 危急值规则 12 → 21 条（后扩充到 25 条，见下）（新增乳酸、血氨、总胆红素、肌酸激酶、淀粉酶、D-二聚体、纤维蛋白原、白细胞、APTT）；每条规则带 `source` 出处（`list_critical_rule_sources` / `labguard rules-src`）。
 - `report.fill_ranges_from_standard`：按国标区间补全空参考范围。
 - CLI：`calc` / `interval` / `rules-src` 子命令；`check` 支持 `--age` / `--sex` / `--ref`。
 - 文档：`docs/CLINICAL.md`、`docs/ECOSYSTEM_REVIEW.md`、`docs/AI_USAGE.md`、`docs/ACCEPTANCE.md`。
@@ -19,10 +19,11 @@
 - 参考区间扩到 **26 个分析物 / 63 条**：新增血气（pH/PaCO2/PaO2/HCO3/BE）、血糖/HbA1c、凝血（INR/APTT/PT/纤维蛋白原）。
 - 新增 `hco3_from_ph_paco2`（Henderson-Hasselbalch）与 `standard_base_excess`（Siggaard-Andersen SBE）；`derive_notes` 自动派生 HCO3⁻ 与 SBE。
 - CLI：`calc hco3` / `calc sbe`。
-- 测试 101 → 108 → **137**（4 后端全绿）；库包行覆盖率 **96.1%**（920/957，`moon coverage` 实测）。
+- 测试 101 → 108 → **137**（4 后端全绿）；库包行覆盖率 **96.2%**（977/1016，`moon coverage` 实测）。
 - 新增 `labguard/bench_test.mbt`（@bench.T）+ `docs/BENCH.md`：native release 实测 41.5 ns（judge_value）~ 3.86 µs/条（analyze）。
 - 新增 `derived_to_json` / `derived_to_text` / `derived_to_markdown` 与 `report_to_json_with_derived`；CLI 不再手工拼接 JSON（引号/反斜杠会正确转义）。
 - 危急值规则 21 → **25 条**：新增离子钙（≤0.75/≥1.65）、碳酸氢盐 HCO3⁻（≤10/≥35）、血氯（≤80/≥120）、血镁（≤0.4/≥3.0）；每条带 source。
+- 新增 `docs/BUGS_FOUND.md`（验证发现的真实问题清单：6 个功能缺陷 + 2 个对拍脚本 bug + 3 处文档过期）；CI 加 `moon bench` smoke（ubuntu）。
 - 新增 `scripts/cross_check.py`（独立 Python 参考实现对拍）与 `docs/CROSSCHECK.md`：随机 1000 组 0 差异；CI（ubuntu）跑 200 组。
 - 修复：危急值名称匹配补充国标用词「血清钾 / 血清钠 / 血清钙 / 血清氨 / 钾离子 / 钠离子」（此前「血清钾 6.3」不会命中危急值）。
 - 新增 `docs/ARCHITECTURE.md` 与 `examples/case_demo.txt`（62 岁男综合病例）。

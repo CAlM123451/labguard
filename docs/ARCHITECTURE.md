@@ -20,7 +20,7 @@
          │                 │                  │
          ▼                 ▼                  ▼
   ┌─────────────┐   ┌────────────────────────────────────┐
-  │ interval.mbt│   │ critical.mbt（21 条规则 + source）  │
+  │ interval.mbt│   │ critical.mbt（25 条规则 + source）  │
   │ 国标区间表   │   │ assess_critical → hit / verify      │
   │ WS/T 404/780│   └──────────────┬─────────────────────┘
   │ + WS/T 402  │                  │
@@ -78,8 +78,8 @@
 | `types.mbt` | `RangeForm` `Level` `LabItem` `Judgement` `CriticalHit` `CriticalAssessment` | 纯数据模型，`#derive(Debug, Eq)` |
 | `range.mbt` | `parse_range` `parse_number`（pub）`range_to_text` `format_number` | 全角/符号归一化、负数区间、千分位 |
 | `judge.mbt` | `judge_value` `judge_item` `level_text` `level_arrow` | 开闭边界严格区分 |
-| `units.mbt` | `convert_to_standard` | 21 条规则 × 单位键；不识别返回 `None` |
-| `critical.mbt` | `assess_critical` `list_critical_rules` `list_critical_rule_sources` | 21 条规则 + 每条 `source` |
+| `units.mbt` | `convert_to_standard` | 25 条规则 × 单位键；不识别返回 `None` |
+| `critical.mbt` | `assess_critical` `list_critical_rules` `list_critical_rule_sources` | 25 条规则 + 每条 `source` |
 | `calc.mbt` | `ckd_epi_2021` `egfr_stage` `corrected_calcium` `anion_gap` `plasma_osmolarity` `aa_gradient` `pf_ratio` `hco3_from_ph_paco2` `standard_base_excess` | 全部带非法输入保护（`None`） |
 | `interval.mbt` | `lookup_interval` `validate_interval` `validate_interval_by_name` `analyte_key` | WS/T 404/780 表 + WS/T 402 验证 |
 | `derived.mbt` | `derive_notes` `derived_to_json` `derived_to_text` `derived_to_markdown` | 缺项标「未计算：缺 X」 |
@@ -97,8 +97,8 @@
 
 | 项 | 现状 |
 |---|---|
-| 测试 | 146 个，4 后端（wasm / wasm-gc / js / native） |
-| 覆盖率 | 库包行覆盖 96.1%（`moon coverage`） |
+| 测试 | 152 个，4 后端（wasm / wasm-gc / js / native） |
+| 覆盖率 | 库包行覆盖 96.2%（`moon coverage`） |
 | 基准 | `moon bench --target native -p CAlM123451/labguard/labguard`，6 条路径，见 `docs/BENCH.md` |
 | CI | `.github/workflows/stable_check.yml`：fmt diff、check --deny-warn、test --deny-warn（debug+release）、`moon info` 接口基线、覆盖率 summary（ubuntu） |
 | 依赖 | 仅 `moonbitlang/core`（json/string/math）+ `@bench`(test) |
