@@ -23,6 +23,8 @@
 - 新增 `labguard/bench_test.mbt`（@bench.T）+ `docs/BENCH.md`：native release 实测 41.5 ns（judge_value）~ 3.86 µs/条（analyze）。
 - 新增 `derived_to_json` / `derived_to_text` / `derived_to_markdown` 与 `report_to_json_with_derived`；CLI 不再手工拼接 JSON（引号/反斜杠会正确转义）。
 - 危急值规则 21 → **25 条**：新增离子钙（≤0.75/≥1.65）、碳酸氢盐 HCO3⁻（≤10/≥35）、血氯（≤80/≥120）、血镁（≤0.4/≥3.0）；每条带 source。
+- 参考区间扩到 34 分析物 / 70 条（新增 WS/T 404.6 血清铁、404.9-2026 前白蛋白/转铁蛋白/β2-微球蛋白）。
+- 新增 `docs/COMPARISON.md`（vs LIS/Python 对照）与 `docs/INDEX.md`（评审阅读路径）。
 - 新增 `docs/BUGS_FOUND.md`（验证发现的真实问题清单：6 个功能缺陷 + 2 个对拍脚本 bug + 3 处文档过期）；CI 加 `moon bench` smoke（ubuntu）。
 - 新增 `scripts/cross_check.py`（独立 Python 参考实现对拍）与 `docs/CROSSCHECK.md`：随机 1000 组 0 差异；CI（ubuntu）跑 200 组。
 - 修复：危急值名称匹配补充国标用词「血清钾 / 血清钠 / 血清钙 / 血清氨 / 钾离子 / 钠离子」（此前「血清钾 6.3」不会命中危急值）。

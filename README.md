@@ -14,6 +14,12 @@
 
 ---
 
+## 文档导航
+
+- 第一次看？→ [docs/INDEX.md](docs/INDEX.md)（按评审维度 01–04 的阅读路径 + 全部文档索引）
+- 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
+
 ## 30 秒快速开始
 
 ```bash
@@ -268,7 +274,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **152** 个测试，库包行覆盖率 **96.2%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **154** 个测试，库包行覆盖率 **96.2%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

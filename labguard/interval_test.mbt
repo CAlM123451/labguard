@@ -250,3 +250,21 @@ test "WS/T 402 验证：按项目查区间后验证（血清钾 30 岁男）" {
     is None,
   )
 }
+
+///|
+test "WS/T 404.6：血清铁按性别" {
+  assert_eq(iv("血清铁", 30.0, @labguard.Male), Some((10.6, 36.7)))
+  assert_eq(iv("血清铁", 30.0, @labguard.Female), Some((7.8, 32.2)))
+  assert_eq(@labguard.analyte_key("Fe"), "iron")
+}
+
+///|
+test "WS/T 404.9-2026：前白蛋白 / 转铁蛋白 / β2-微球蛋白" {
+  assert_eq(iv("前白蛋白", 30.0, @labguard.Male), Some((200.0, 430.0)))
+  assert_eq(iv("前白蛋白", 30.0, @labguard.Female), Some((180.0, 350.0)))
+  assert_eq(iv("转铁蛋白", 30.0, @labguard.Male), Some((2.0, 3.6)))
+  assert_eq(iv("β2-微球蛋白", 30.0, @labguard.Male), Some((1.0, 2.3)))
+  assert_eq(iv("β2-微球蛋白", 70.0, @labguard.Male), Some((1.3, 3.0)))
+  assert_eq(@labguard.analyte_key("β2-微球蛋白"), "beta2_microglobulin")
+  assert_eq(@labguard.analyte_key("β2微球蛋白"), "beta2_microglobulin")
+}

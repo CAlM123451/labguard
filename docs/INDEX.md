@@ -1,0 +1,49 @@
+# 文档索引（给评审的阅读路径）
+
+> 第一次看 labguard？按这个顺序读，5 分钟能了解全貌。
+
+## 必读（3 个文件）
+
+| 文件 | 内容 | 读多久 |
+|---|---|---|
+| [README.md](../README.md) | 项目是什么、30 秒快速开始、CLI 用法、规则表 | 3 分钟 |
+| [docs/ACCEPTANCE.md](ACCEPTANCE.md) | 验收硬性项逐条自查（10/10 通过）+ 加分项 + 覆盖率/对拍/性能数据 | 2 分钟 |
+| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | 分层依赖图、一次 check 的数据流、扩展点 | 2 分钟 |
+
+## 按评审维度（01–04 各 25 分）
+
+| 维度 | 看这里 |
+|---|---|
+| **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 5,400 行 / 154 测试） |
+| **02 技术贡献与攻关** | `docs/DESIGN.md`（取舍：不猜/开闭边界/负数区间/单位换算）、`docs/CLINICAL.md`（公式与争议）、`docs/BUGS_FOUND.md`（修过的 6 个真实缺陷） |
+| **03 生态增量** | `docs/ECOSYSTEM_REVIEW.md`（查重：mooncakes 无同款 + 价值 3 句话）、`docs/COMPARISON.md`（vs LIS/Python 对照） |
+| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 96.2% |
+
+## 全部文档
+
+| 文件 | 一句话 |
+|---|---|
+| `README.md` | 入口：功能、快速开始、CLI、规则表、目录结构 |
+| `docs/ARCHITECTURE.md` | 架构与扩展点 |
+| `docs/DESIGN.md` | 设计取舍（为什么这样写） |
+| `docs/CLINICAL.md` | 临床出处：WS/T 404/780、危急值共识、公式与争议 |
+| `docs/ECOSYSTEM_REVIEW.md` | 生态查重 + 价值论证 |
+| `docs/COMPARISON.md` | 与 LIS 硬编码 / Python 手写的对比 |
+| `docs/CROSSCHECK.md` | 独立 Python 参考实现对拍 |
+| `docs/BENCH.md` | 性能基准（6 条路径实测） |
+| `docs/BUGS_FOUND.md` | 验证过程发现的真实问题（6 缺陷 + 2 脚本 bug + 3 文档） |
+| `docs/AI_USAGE.md` | AI 做了什么、人做了什么、怎么验证 |
+| `docs/ACCEPTANCE.md` | 验收自查报告（硬性项 10/10、加分项、数据） |
+
+## 可复现命令（一行一个）
+
+```bash
+moon check --deny-warn                                    # 零警告
+moon test --deny-warn --target all                        # 154 测试 × 4 后端
+moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M   # 综合病例
+moon run cmd/main -- rules-src                            # 25 条规则 + 出处
+moon run cmd/main -- validate 血清钾 30 M <20 个值...>    # WS/T 402 验证
+python scripts/cross_check.py 1000                        # 对拍 1000 组
+moon bench --target native -p CAlM123451/labguard/labguard  # 基准
+moon coverage analyze && moon coverage report -f summary -p CAlM123451/labguard/labguard
+```

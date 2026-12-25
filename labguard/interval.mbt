@@ -541,6 +541,85 @@ fn interval_table() -> Array[IntervalRow] {
       sex: "any",
       source: "常用凝血参考（各院试剂略有差异）",
     },
+    // ===== 血清铁 WS/T 404.6-2015（按性别）=====
+    {
+      analyte: "iron",
+      label: "血清铁",
+      unit: "μmol/L",
+      low: 10.6,
+      high: 36.7,
+      age_min: 20.0,
+      age_max: 80.0,
+      sex: "M",
+      source: "WS/T 404.6-2015",
+    },
+    {
+      analyte: "iron",
+      label: "血清铁",
+      unit: "μmol/L",
+      low: 7.8,
+      high: 32.2,
+      age_min: 20.0,
+      age_max: 80.0,
+      sex: "F",
+      source: "WS/T 404.6-2015",
+    },
+    // ===== WS/T 404.9-2026 新增项目（前白蛋白 / 转铁蛋白 / β2-微球蛋白）=====
+    {
+      analyte: "prealbumin",
+      label: "前白蛋白",
+      unit: "mg/L",
+      low: 200.0,
+      high: 430.0,
+      age_min: 18.0,
+      age_max: 79.0,
+      sex: "M",
+      source: "WS/T 404.9-2026",
+    },
+    {
+      analyte: "prealbumin",
+      label: "前白蛋白",
+      unit: "mg/L",
+      low: 180.0,
+      high: 350.0,
+      age_min: 18.0,
+      age_max: 79.0,
+      sex: "F",
+      source: "WS/T 404.9-2026",
+    },
+    {
+      analyte: "transferrin",
+      label: "转铁蛋白",
+      unit: "g/L",
+      low: 2.0,
+      high: 3.6,
+      age_min: 18.0,
+      age_max: 79.0,
+      sex: "any",
+      source: "WS/T 404.9-2026",
+    },
+    {
+      analyte: "beta2_microglobulin",
+      label: "β2-微球蛋白",
+      unit: "mg/L",
+      low: 1.0,
+      high: 2.3,
+      age_min: 18.0,
+      age_max: 60.0,
+      sex: "any",
+      source: "WS/T 404.9-2026",
+    },
+    {
+      analyte: "beta2_microglobulin",
+      label: "β2-微球蛋白",
+      unit: "mg/L",
+      low: 1.3,
+      high: 3.0,
+      age_min: 60.0,
+      age_max: 79.0,
+      sex: "any",
+      source: "WS/T 404.9-2026",
+    },
     // ===== 肝功能 WS/T 404.1-2012（成人，按性别；ALP 女还按 50 岁分界）=====
     {
       analyte: "alt",
@@ -781,6 +860,15 @@ pub fn analyte_key(raw : String) -> String {
     "血清总胆红素" | "总胆红素" | "tbil" | "bil" | "tbili" =>
       "total_bilirubin"
     "血清淀粉酶" | "淀粉酶" | "amy" | "amylase" => "amylase"
+    "血清铁" | "铁" | "iron" | "fe" | "si" => "iron"
+    "前白蛋白" | "prealbumin" | "pa" | "palb" => "prealbumin"
+    "转铁蛋白" | "transferrin" | "trf" => "transferrin"
+    "β2-微球蛋白"
+    | "β2微球蛋白"
+    | "b2微球蛋白"
+    | "β2-mg"
+    | "b2-mg"
+    | "beta2_microglobulin" => "beta2_microglobulin"
     "ph" | "ph值" | "酸碱度" | "动脉血ph" => "ph"
     "paco2" | "pco2" | "二氧化碳分压" => "paco2"
     "pao2" | "po2" | "氧分压" => "pao2"
