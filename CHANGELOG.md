@@ -20,6 +20,7 @@
 - 新增 `hco3_from_ph_paco2`（Henderson-Hasselbalch）与 `standard_base_excess`（Siggaard-Andersen SBE）；`derive_notes` 自动派生 HCO3⁻ 与 SBE。
 - CLI：`calc hco3` / `calc sbe`。
 - 测试 101 → 108 → **137**（4 后端全绿）；库包行覆盖率 **96.1%**（920/957，`moon coverage` 实测）。
+- 新增 `labguard/bench_test.mbt`（@bench.T）+ `docs/BENCH.md`：native release 实测 41.5 ns（judge_value）~ 3.86 µs/条（analyze）。
 - 全角等号 `＝` 归一化（`＜＝5.0` 可解析）；CI 增加 `moon info` 接口基线 diff 与覆盖率 summary。
 
 
