@@ -33,6 +33,14 @@
 
 34 个分析物都带 **LOINC 码**（如 血清钾 2823-3、肌酐 2160-0、ALT 1742-6）；`labguard loinc` 可查全部；**已用 LOINC 公开 API 逐个校验（34/34，官方全名见 `docs/LOINC_VERIFY.md`）**。
 
+## 引用（Citation）
+
+如果 labguard 对你的教学/研究有帮助，请引用（`CITATION.cff`）：
+
+> 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.9.0. 2026. https://github.com/CAlM123451/labguard
+
+发布说明见 [docs/RELEASE_NOTES_0.9.0.md](docs/RELEASE_NOTES_0.9.0.md)。
+
 ## 文档导航
 
 - 真实使用案例 → [docs/USE_CASES.md](docs/USE_CASES.md)（教学 / 科室评审 / 脚本批处理 / RCV / 建-验-用 闭环，全可复制命令）
@@ -387,6 +395,15 @@ python scripts/nhanes_analysis.py
 
 4 周期 26,673 行；bootstrap 1000 次 95% CI：血钾 95.08% [94.81,95.34]、总钙 97.22%、胆红素 96.90%、肌酐 67.25%。
 下载 `scripts/download_nhanes.py`，分析 `scripts/nhanes_multi_cycle.py`，结果 `examples/nhanes_multi_cycle_summary.json`。
+
+## CPS 危急值临近评分（本库原创组合模型）
+
+不只问「离阈值多远」，而问「离阈值还差几个波动步」：**RCV 步距 RD = |阈值−值| / (值·√(CVa²+CVi²)/100)**，配 **k 次复查越线概率（反射原理）**；分级 A/B/C/D。
+```bash
+moon run cmd/main -- proximity 5.5 6.0        # CPS B（RD=1.85），k=1 越线 6.37%
+moon run cmd/main -- proximity 5.5 6.0 --k 4  # k=4 越线 35.39%
+```
+详见 [docs/CPS.md](docs/CPS.md)。
 
 ## 大规模计算（A/B/C）
 

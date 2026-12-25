@@ -35,6 +35,8 @@ pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
 
 pub fn corrected_calcium(Double, Double) -> Double?
 
+pub fn crossing_probability(Double, Double, Double, Double, Int32) -> Double?
+
 pub fn cvi_of(String) -> Double?
 
 pub fn delta_check(Double, Double, Double, Double, Double) -> DeltaResult?
@@ -52,6 +54,8 @@ pub fn effective_osmolarity(Double, Double) -> Double?
 pub fn egfr_stage(Double) -> String
 
 pub fn fill_ranges_from_standard(Array[LabItem], Double, Sex) -> Array[LabItem]
+
+pub fn fluctuation_scale(Double, Double, Double) -> Double?
 
 pub fn format_number(Double) -> String
 
@@ -96,6 +100,12 @@ pub fn parse_range(String) -> RangeForm?
 pub fn pf_ratio(Double, Double) -> Double?
 
 pub fn plasma_osmolarity(Double, Double, Double) -> Double?
+
+pub fn proximity_assess(Double, Double, Double, Double, Int32) -> ProximityResult?
+
+pub fn proximity_grade(Double) -> String
+
+pub fn proximity_steps(Double, Double, Double, Double) -> Double?
 
 pub fn range_to_text(RangeForm) -> String
 
@@ -221,6 +231,14 @@ pub(all) struct NormalizedUnit {
   value : Double
   converted : Bool
   unit : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProximityResult {
+  steps : Double
+  grade : String
+  p_cross : Double
+  note : String
 }
 
 #derive(Eq, @debug.Debug)

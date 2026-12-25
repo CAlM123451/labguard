@@ -44,6 +44,8 @@
 | `docs/NHANES_REAL_DATA.md` | 真实公开数据（NHANES）vs WS/T 404 区间 |
 | `docs/CLOSED_LOOP.md` | 参考区间闭环：建(CLSI C28-A3) → 验(WS/T 402) → 用 |
 | `docs/DELTA.md` | RCV / Δ差异检查（公式、CVi 表） |
+| `docs/CPS.md` | **CPS 危急值临近评分（原创组合模型）** |
+| `docs/RELEASE_NOTES_0.9.0.md` | v0.9.0 发布说明 |
 | `docs/BENCH.md` | 性能基准（6 条路径实测） |
 | `docs/BUGS_FOUND.md` | 验证过程发现的真实问题（6 缺陷 + 2 脚本 bug + 3 文档） |
 | `docs/AI_USAGE.md` | AI 做了什么、人做了什么、怎么验证 |

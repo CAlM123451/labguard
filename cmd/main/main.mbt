@@ -138,6 +138,10 @@ fn main {
     run_validate(args)
     return
   }
+  if cmd == "proximity" {
+    run_proximity(args)
+    return
+  }
   if cmd == "loinc" {
     if args.length() >= 3 {
       println(args[2] + "\t" + @labguard.loinc_of(args[2]))
@@ -606,5 +610,52 @@ fn run_delta(args : Array[String]) -> Unit {
       }
     }
     _ => println("参数无效（上次值/本次值须为数字）")
+  }
+}
+
+///|
+fn run_proximity(args : Array[String]) -> Unit {
+  if args.length() < 4 {
+    println(
+      "用法：labguard proximity <值> <阈值> [--cvi N] [--cva N] [--k N]",
+    )
+    println("       cvi 默认 4.8（血钾）；cva 默认 1.0；k 默认 1")
+    return
+  }
+  match (@labguard.parse_number(args[2]), @labguard.parse_number(args[3])) {
+    (Some(v), Some(t)) => {
+      let mut cvi = 4.8
+      let mut cva = 1.0
+      let mut k = 1
+      for i in 4..<args.length() {
+        if args[i] == "--cvi" && i + 1 < args.length() {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(x) => cvi = x
+            None => ()
+          }
+        } else if args[i] == "--cva" && i + 1 < args.length() {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(x) => cva = x
+            None => ()
+          }
+        } else if args[i] == "--k" && i + 1 < args.length() {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(x) => k = x.to_int()
+            None => ()
+          }
+        }
+      }
+      match @labguard.proximity_assess(v, t, cva, cvi, k) {
+        Some(r) => {
+          println("CPS：" + r.grade)
+          println(r.note)
+        }
+        None =>
+          println(
+            "输入无效（值须 >0；CVa/CVi 不能同时为 0；k 须 ≥1）",
+          )
+      }
+    }
+    _ => println("参数无效")
   }
 }
