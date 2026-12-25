@@ -6,6 +6,7 @@ priv struct CriticalRule {
   id : String
   label : String
   desc : String
+  source : String
   matches : (String) -> Bool
   check : (Double, LabItem) -> String?
 }
@@ -40,6 +41,7 @@ fn critical_rules() -> Array[CriticalRule] {
   [
     {
       id: "potassium",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.8 或 ≥6.0 mmol/L；本院可本地化",
       label: "血钾",
       desc: "<3.0 或 >6.0 mmol/L",
       matches: fn(key) {
@@ -58,6 +60,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "sodium",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤120 或 ≥160 mmol/L",
       label: "血钠",
       desc: "<120 或 >160 mmol/L",
       matches: fn(key) {
@@ -76,6 +79,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "glucose",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.5 或 ≥25 mmol/L（新生儿 <2.2）",
       label: "血糖",
       desc: "<2.8 或 >22.2 mmol/L",
       matches: fn(key) {
@@ -96,6 +100,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "troponin",
+      source: "超参考上限 5 倍以上（本库约定；肌钙蛋白I 需可解析参考上限）",
       label: "肌钙蛋白I",
       desc: "超参考上限 5 倍以上",
       matches: fn(key) {
@@ -119,6 +124,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "inr",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≥4.0（ACCP8 出血风险）",
       label: "INR",
       desc: ">3.0",
       matches: fn(key) {
@@ -128,6 +134,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "hemoglobin",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：成人 ≤50 或 ≥200 g/L",
       label: "血红蛋白",
       desc: "<60 g/L",
       matches: fn(key) {
@@ -146,6 +153,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "platelet",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤20×10⁹/L 或 ≥1000×10⁹/L",
       label: "血小板",
       desc: "<30×10⁹/L",
       matches: fn(key) { key.contains("血小板") || key == "plt" },
@@ -159,6 +167,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "creatinine",
+      source: "常用机构参考：>707 μmol/L（DB11/T 3024-2020 列为「建议」项目，需本院自定）",
       label: "肌酐",
       desc: ">707 μmol/L",
       matches: fn(key) {
@@ -177,6 +186,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "ph",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤7.20 或 ≥7.55（本库取 >7.60 更保守）",
       label: "动脉血气 pH",
       desc: "<7.20 或 >7.60",
       matches: fn(key) {
@@ -200,6 +210,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "paco2",
+      source: "常用危急值参考：<20 或 >70 mmHg",
       label: "PaCO2（二氧化碳分压）",
       desc: "<20 或 >70 mmHg",
       matches: fn(key) {
@@ -222,6 +233,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "pao2",
+      source: "常用危急值参考：<40 mmHg",
       label: "PaO2（氧分压）",
       desc: "<40 mmHg",
       matches: fn(key) {
@@ -240,6 +252,7 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "calcium",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤1.5 或 ≥3.4 mmol/L（本库取 >3.5 更保守）",
       label: "血钙",
       desc: "<1.5 或 >3.5 mmol/L",
       matches: fn(key) {
@@ -260,6 +273,175 @@ fn critical_rules() -> Array[CriticalRule] {
           Some("低于 1.5 mmol/L")
         } else if val > 3.5 {
           Some("高于 3.5 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "lactate",
+      source: "《重庆市临床检验危急值管理共识》(2018)/常用参考：>4.0 mmol/L（乳酸酸中毒）",
+      label: "乳酸",
+      desc: ">4.0 mmol/L",
+      matches: fn(key) {
+        key.contains("乳酸") || key == "lac" || key == "lactate"
+      },
+      check: fn(val, _) {
+        if val > 4.0 {
+          Some("高于 4.0 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "ammonia",
+      source: "常用危急值参考：>100 μmol/L（肝性脑病风险）",
+      label: "血氨",
+      desc: ">100 μmol/L",
+      matches: fn(key) {
+        if key.contains("尿") {
+          return false
+        }
+        key.contains("血氨") ||
+        key == "氨" ||
+        key == "nh3" ||
+        key == "ammonia"
+      },
+      check: fn(val, _) {
+        if val > 100.0 {
+          Some("高于 100 μmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "bilirubin",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：婴儿总胆红素 ≥342 μmol/L",
+      label: "总胆红素",
+      desc: ">342 μmol/L（婴儿）",
+      matches: fn(key) {
+        if key.contains("尿") ||
+          key.contains("直接") ||
+          key.contains("结合") {
+          return false
+        }
+        key.contains("总胆红素") ||
+        key == "tbil" ||
+        key == "bil" ||
+        key == "tbili"
+      },
+      check: fn(val, _) {
+        if val > 342.0 {
+          Some("高于 342 μmol/L（婴儿）")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "ck",
+      source: "常用危急值参考：>1000 U/L（横纹肌溶解/心肌损伤风险）",
+      label: "肌酸激酶",
+      desc: ">1000 U/L",
+      matches: fn(key) {
+        if key.contains("同工酶") || key.contains("mb") {
+          return false
+        }
+        key.contains("肌酸激酶") || key == "ck" || key == "cpk"
+      },
+      check: fn(val, _) {
+        if val > 1000.0 {
+          Some("高于 1000 U/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "amylase",
+      source: "DB11/T 3024-2020 列为「建议」项目；常用参考：>1000 U/L 或 >正常上限 3 倍",
+      label: "淀粉酶",
+      desc: ">1000 U/L",
+      matches: fn(key) {
+        if key.contains("尿") {
+          return false
+        }
+        key.contains("淀粉酶") || key == "amy" || key == "amylase"
+      },
+      check: fn(val, _) {
+        if val > 1000.0 {
+          Some("高于 1000 U/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "d_dimer",
+      source: "常用危急值参考：>10 mg/L FEU（肺栓塞/深静脉血栓风险）",
+      label: "D-二聚体",
+      desc: ">10 mg/L FEU",
+      matches: fn(key) {
+        key.contains("d-二聚体") ||
+        key.contains("d二聚体") ||
+        key == "ddimer" ||
+        key == "d-dimer"
+      },
+      check: fn(val, _) {
+        if val > 10.0 {
+          Some("高于 10 mg/L FEU")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "fibrinogen",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：纤维蛋白原 ≤0.8 g/L",
+      label: "纤维蛋白原",
+      desc: "<0.8 g/L",
+      matches: fn(key) {
+        key.contains("纤维蛋白原") || key == "fib" || key == "fibrinogen"
+      },
+      check: fn(val, _) {
+        if val < 0.8 {
+          Some("低于 0.8 g/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "wbc",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.0 或 ≥30×10⁹/L",
+      label: "白细胞",
+      desc: "<2.0 或 >30×10⁹/L",
+      matches: fn(key) { key.contains("白细胞") || key == "wbc" },
+      check: fn(val, _) {
+        if val < 2.0 {
+          Some("低于 2.0×10⁹/L")
+        } else if val > 30.0 {
+          Some("高于 30×10⁹/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "aptt",
+      source: "《重庆市临床检验危急值管理共识》(2018) 参考表：APTT ≥150 s",
+      label: "APTT",
+      desc: ">150 s",
+      matches: fn(key) {
+        key == "aptt" ||
+        key.contains("活化部分凝血活酶时间") ||
+        key.contains("部分凝血活酶时间")
+      },
+      check: fn(val, _) {
+        if val > 150.0 {
+          Some("高于 150 s")
         } else {
           None
         }
@@ -340,6 +522,7 @@ pub fn assess_critical(item : LabItem) -> CriticalAssessment {
                 rule_id: rule.id,
                 label: rule.label,
                 reason: full_reason,
+                source: rule.source,
                 item,
               }),
               verify: None,
@@ -357,5 +540,13 @@ pub fn assess_critical(item : LabItem) -> CriticalAssessment {
 pub fn list_critical_rules() -> Array[String] {
   critical_rules().map(fn(rule) {
     rule.id + "\t" + rule.label + "\t" + rule.desc
+  })
+}
+
+///|
+/// 规则出处清单：`id\tlabel\t阈值\t出处`，每行一条。
+pub fn list_critical_rule_sources() -> Array[String] {
+  critical_rules().map(fn(rule) {
+    rule.id + "\t" + rule.label + "\t" + rule.desc + "\t" + rule.source
   })
 }

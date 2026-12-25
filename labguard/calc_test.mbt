@@ -1,0 +1,159 @@
+// 临床派生计算的测试：参考值来自公式出处 + 边界 + 非法输入。
+
+///|
+/// 近似比较：相对误差 < 0.000001。
+fn approx(a : Double, b : Double) -> Bool {
+  let d = if a > b { a - b } else { b - a }
+  let m = if a > b { a } else { b }
+  if m == 0.0 {
+    d < 0.000000001
+  } else {
+    d / m < 0.000001
+  }
+}
+
+///|
+test "CKD-EPI 2021：正常男性肌酐 80 μmol/L、40 岁" {
+  let r = @labguard.ckd_epi_2021(80.0, 40.0, @labguard.Male)
+  match r {
+    Some(x) => {
+      // 80 μmol/L = 0.905 mg/dL，男 κ=0.9 → ratio≈1.0056；
+      // 142 × 1.0056^(-1.2) × 0.9938^40 ≈ 110.0（Python 独立复算 109.995）
+      assert_true(x.egfr > 109.0 && x.egfr < 111.0)
+      assert_true(x.stage.contains("G1"))
+    }
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "CKD-EPI 2021：女性肌酐 80、40 岁（应低于同肌酐男性）" {
+  let m = @labguard.ckd_epi_2021(80.0, 40.0, @labguard.Male)
+  let f = @labguard.ckd_epi_2021(80.0, 40.0, @labguard.Female)
+  match (m, f) {
+    (Some(a), Some(b)) => {
+      // 女性 80 μmol/L、40 岁 ≈ 82.3（Python 独立复算 82.334）
+      assert_true(b.egfr < a.egfr)
+      assert_true(b.egfr > 81.0 && b.egfr < 84.0)
+    }
+    _ => fail("应返回 Some")
+  }
+}
+
+///|
+test "CKD-EPI 2021：1 mg/dL 男性 40 岁 ≈ 95（与文献对照）" {
+  // 87.0 μmol/L ≈ 0.984 mg/dL，男 40 岁 → 约 89~95
+  let r = @labguard.ckd_epi_2021(88.4, 40.0, @labguard.Male)
+  match r {
+    Some(x) => assert_true(x.egfr > 85.0 && x.egfr < 100.0)
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "CKD-EPI 2021：肌酐越高 eGFR 越低、年龄越大 eGFR 越低" {
+  let a = @labguard.ckd_epi_2021(60.0, 30.0, @labguard.Male)
+  let b = @labguard.ckd_epi_2021(200.0, 30.0, @labguard.Male)
+  let c = @labguard.ckd_epi_2021(60.0, 80.0, @labguard.Male)
+  match (a, b, c) {
+    (Some(x), Some(y), Some(z)) => {
+      assert_true(x.egfr > y.egfr)
+      assert_true(x.egfr > z.egfr)
+    }
+    _ => fail("应返回 Some")
+  }
+}
+
+///|
+test "CKD-EPI 2021：非法输入返回 None" {
+  assert_true(@labguard.ckd_epi_2021(0.0, 40.0, @labguard.Male) is None)
+  assert_true(@labguard.ckd_epi_2021(-1.0, 40.0, @labguard.Male) is None)
+  assert_true(@labguard.ckd_epi_2021(80.0, 10.0, @labguard.Male) is None)
+  assert_true(@labguard.ckd_epi_2021(80.0, 130.0, @labguard.Male) is None)
+}
+
+///|
+test "eGFR 分期边界" {
+  assert_eq(@labguard.egfr_stage(90.0), "G1（正常或偏高）")
+  assert_eq(@labguard.egfr_stage(60.0), "G2（轻度下降）")
+  assert_eq(@labguard.egfr_stage(45.0), "G3a（轻中度下降）")
+  assert_eq(@labguard.egfr_stage(30.0), "G3b（中重度下降）")
+  assert_eq(@labguard.egfr_stage(15.0), "G4（重度下降）")
+  assert_eq(@labguard.egfr_stage(14.9), "G5（肾衰竭）")
+}
+
+///|
+test "校正钙（Payne）：白蛋白 40 g/L 时等于总钙" {
+  match @labguard.corrected_calcium(2.20, 40.0) {
+    Some(x) => assert_true(approx(x, 2.20))
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "校正钙：低白蛋白时升高、高白蛋白时降低" {
+  let lo = @labguard.corrected_calcium(2.20, 30.0)
+  let hi = @labguard.corrected_calcium(2.20, 50.0)
+  match (lo, hi) {
+    (Some(a), Some(b)) => {
+      // 2.20 + 0.02 × (40−30) = 2.40；2.20 + 0.02 × (40−50) = 2.00
+      assert_true(approx(a, 2.40))
+      assert_true(approx(b, 2.00))
+    }
+    _ => fail("应返回 Some")
+  }
+}
+
+///|
+test "校正钙：非法输入返回 None" {
+  assert_true(@labguard.corrected_calcium(0.0, 40.0) is None)
+  assert_true(@labguard.corrected_calcium(2.2, 0.0) is None)
+  assert_true(@labguard.corrected_calcium(2.2, 200.0) is None)
+}
+
+///|
+test "阴离子间隙 AG = Na − (Cl + HCO3)" {
+  match @labguard.anion_gap(140.0, 100.0, 24.0) {
+    Some(x) => assert_true(approx(x, 16.0))
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.anion_gap(0.0, 100.0, 24.0) is None)
+  assert_true(@labguard.anion_gap(140.0, -1.0, 24.0) is None)
+}
+
+///|
+test "白蛋白校正 AG（Figge）" {
+  // 白蛋白 30 g/L = 3.0 g/dL → 校正 AG = AG + 2.5 × (4.4 − 3.0) = AG + 3.5
+  match @labguard.albumin_corrected_anion_gap(12.0, 30.0) {
+    Some(x) => assert_true(approx(x, 15.5))
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.albumin_corrected_anion_gap(12.0, 0.0) is None)
+}
+
+///|
+test "血浆渗透压：2Na + 血糖 + 尿素" {
+  // 140×2 + 5.5 + 5.0 = 290.5 mOsm/kg（正常范围 275~295）
+  match @labguard.plasma_osmolarity(140.0, 5.5, 5.0) {
+    Some(x) => assert_true(approx(x, 290.5))
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.plasma_osmolarity(0.0, 5.0, 5.0) is None)
+}
+
+///|
+test "有效渗透压（张力）= 2Na + 血糖" {
+  match @labguard.effective_osmolarity(140.0, 5.5) {
+    Some(x) => assert_true(approx(x, 285.5))
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "渗透压差 = 实测 − 计算" {
+  match @labguard.osmolal_gap(300.0, 290.5) {
+    Some(x) => assert_true(approx(x, 9.5))
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.osmolal_gap(0.0, 290.5) is None)
+}

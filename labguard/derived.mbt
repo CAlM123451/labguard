@@ -1,0 +1,188 @@
+// 派生报告：从一批检验结果里**自动识别**能算的临床指标（eGFR / 校正钙 / AG / 渗透压），
+// 并把它们作为「派生结果」附在报告后面。
+//
+// 设计取舍：派生计算只在**输入齐全且数值可解析**时才输出；缺项就跳过并给出「缺什么」，
+// 不猜、不补默认值（与 judge_item / assess_critical 的「不猜」原则一致）。
+
+///|
+/// 派生结果：指标标识、显示名、数值文本、单位、说明/出处、缺失原因（如果有）。
+#derive(Debug, Eq)
+pub(all) struct DerivedNote {
+  id : String
+  label : String
+  value : String
+  unit : String
+  note : String
+  missing : String? // Some("缺 xxx") 表示输入不全而跳过
+}
+
+///|
+/// 从条目里按名称找数值（返回解析后的 Double）。
+fn find_value(items : Array[LabItem], names : Array[String]) -> Double? {
+  for it in items {
+    let k = name_key(it.name)
+    for nm in names {
+      if k == nm {
+        match parse_number(it.value) {
+          Some(v) => return Some(v)
+          None => return None
+        }
+      }
+    }
+  }
+  None
+}
+
+///|
+/// 从检验条目自动派生临床指标（eGFR / 校正钙 / AG / 渗透压）。
+/// 需要额外参数（年龄、性别）才能算的指标，由调用方传入；不传则跳过并说明缺项。
+pub fn derive_notes(
+  items : Array[LabItem],
+  age : Double?,
+  sex : Sex?,
+) -> Array[DerivedNote] {
+  let out : Array[DerivedNote] = []
+  // ① eGFR（CKD-EPI 2021）：肌酐 + 年龄 + 性别
+  let crea = find_value(items, [
+    "血肌酐", "肌酐", "crea", "cr", "scr", "creatinine",
+  ])
+  match (crea, age, sex) {
+    (Some(c), Some(a), Some(s)) =>
+      match ckd_epi_2021(c, a, s) {
+        Some(r) =>
+          out.push({
+            id: "egfr",
+            label: "eGFR（CKD-EPI 2021）",
+            value: format_number(r.egfr),
+            unit: "mL/min/1.73m²",
+            note: r.stage + " · " + r.note,
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "egfr",
+            label: "eGFR（CKD-EPI 2021）",
+            value: "—",
+            unit: "mL/min/1.73m²",
+            note: "输入超出适用范围（肌酐须 >0，年龄 18~120）",
+            missing: Some("肌酐或年龄超出范围"),
+          })
+      }
+    _ => {
+      let mut miss = ""
+      if crea is None {
+        miss = "缺肌酐"
+      }
+      if age is None {
+        miss = if miss.is_empty() { "缺年龄" } else { miss + "、年龄" }
+      }
+      if sex is None {
+        miss = if miss.is_empty() { "缺性别" } else { miss + "、性别" }
+      }
+      out.push({
+        id: "egfr",
+        label: "eGFR（CKD-EPI 2021）",
+        value: "—",
+        unit: "mL/min/1.73m²",
+        note: "未计算：" + miss,
+        missing: Some(miss),
+      })
+    }
+  }
+  // ② 校正钙（Payne）：总钙 + 白蛋白
+  let ca = find_value(items, [
+    "血钙", "总钙", "钙", "ca", "ca2+", "calcium",
+  ])
+  let alb = find_value(items, ["白蛋白", "alb", "albumin"])
+  match (ca, alb) {
+    (Some(c), Some(a)) =>
+      match corrected_calcium(c, a) {
+        Some(v) =>
+          out.push({
+            id: "corrected_calcium",
+            label: "白蛋白校正钙（Payne）",
+            value: format_number(v),
+            unit: "mmol/L",
+            note: "校正钙 = 总钙 + 0.02 × (40 − 白蛋白 g/L)",
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "corrected_calcium",
+            label: "白蛋白校正钙（Payne）",
+            value: "—",
+            unit: "mmol/L",
+            note: "输入超出范围",
+            missing: Some("总钙或白蛋白超出范围"),
+          })
+      }
+    _ =>
+      out.push({
+        id: "corrected_calcium",
+        label: "白蛋白校正钙（Payne）",
+        value: "—",
+        unit: "mmol/L",
+        note: "未计算：" +
+        (if ca is None { "缺总钙" } else { "缺白蛋白" }),
+        missing: Some(if ca is None { "缺总钙" } else { "缺白蛋白" }),
+      })
+  }
+  // ③ 阴离子间隙：Na + Cl + HCO3
+  let na = find_value(items, ["血钠", "钠", "na", "na+", "sodium"])
+  let cl = find_value(items, ["血氯", "氯", "cl", "cl-", "chloride"])
+  let hco3 = find_value(items, [
+    "hco3", "hco3-", "碳酸氢根", "碳酸氢盐", "二氧化碳结合力",
+  ])
+  match (na, cl, hco3) {
+    (Some(n), Some(c), Some(h)) =>
+      match anion_gap(n, c, h) {
+        Some(v) =>
+          out.push({
+            id: "anion_gap",
+            label: "阴离子间隙（AG）",
+            value: format_number(v),
+            unit: "mmol/L",
+            note: "AG = Na − (Cl + HCO3)，参考 8~14",
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "anion_gap",
+            label: "阴离子间隙（AG）",
+            value: "—",
+            unit: "mmol/L",
+            note: "输入超出范围",
+            missing: Some("Na / Cl / HCO3 超出范围"),
+          })
+      }
+    _ => ()
+  }
+  // ④ 血浆渗透压：Na + 血糖 + 尿素
+  let glu = find_value(items, ["血糖", "葡萄糖", "glu", "bg", "glucose"])
+  let urea = find_value(items, ["尿素", "urea", "bun", "尿素氮"])
+  match (na, glu, urea) {
+    (Some(n), Some(g), Some(u)) =>
+      match plasma_osmolarity(n, g, u) {
+        Some(v) =>
+          out.push({
+            id: "osmolarity",
+            label: "血浆计算渗透压",
+            value: format_number(v),
+            unit: "mOsm/kg",
+            note: "2×Na + 血糖 + 尿素；参考 275~295",
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "osmolarity",
+            label: "血浆计算渗透压",
+            value: "—",
+            unit: "mOsm/kg",
+            note: "输入超出范围",
+            missing: Some("Na / 血糖 / 尿素超出范围"),
+          })
+      }
+    _ => ()
+  }
+  out
+}

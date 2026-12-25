@@ -47,6 +47,7 @@ pub(all) struct CriticalHit {
   rule_id : String
   label : String
   reason : String
+  source : String
   item : LabItem
 }
 

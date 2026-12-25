@@ -6,13 +6,33 @@ import {
 }
 
 // Values
+pub fn albumin_corrected_anion_gap(Double, Double) -> Double?
+
+pub fn analyte_key(String) -> String
+
 pub fn analyze(Array[LabItem]) -> Report
+
+pub fn anion_gap(Double, Double, Double) -> Double?
 
 pub fn assess_critical(LabItem) -> CriticalAssessment
 
+pub fn ckd_epi_2021(Double, Double, Sex) -> EgfrResult?
+
 pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
 
+pub fn corrected_calcium(Double, Double) -> Double?
+
+pub fn derive_notes(Array[LabItem], Double?, Sex?) -> Array[DerivedNote]
+
+pub fn effective_osmolarity(Double, Double) -> Double?
+
+pub fn egfr_stage(Double) -> String
+
+pub fn fill_ranges_from_standard(Array[LabItem], Double, Sex) -> Array[LabItem]
+
 pub fn format_number(Double) -> String
+
+pub fn interval_to_range(IntervalRow) -> RangeForm
 
 pub fn judge_item(LabItem) -> Judgement?
 
@@ -22,13 +42,23 @@ pub fn level_arrow(Level) -> String
 
 pub fn level_text(Level) -> String
 
+pub fn list_critical_rule_sources() -> Array[String]
+
 pub fn list_critical_rules() -> Array[String]
+
+pub fn list_interval_analytes() -> Array[String]
+
+pub fn lookup_interval(String, Double, Sex) -> IntervalRow?
+
+pub fn osmolal_gap(Double, Double) -> Double?
 
 pub fn parse_items(String) -> Array[LabItem]
 
 pub fn parse_number(String) -> Double?
 
 pub fn parse_range(String) -> RangeForm?
+
+pub fn plasma_osmolarity(Double, Double, Double) -> Double?
 
 pub fn range_to_text(RangeForm) -> String
 
@@ -52,7 +82,38 @@ pub(all) struct CriticalHit {
   rule_id : String
   label : String
   reason : String
+  source : String
   item : LabItem
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DerivedNote {
+  id : String
+  label : String
+  value : String
+  unit : String
+  note : String
+  missing : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EgfrResult {
+  egfr : Double
+  stage : String
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IntervalRow {
+  analyte : String
+  label : String
+  unit : String
+  low : Double
+  high : Double
+  age_min : Double
+  age_max : Double
+  sex : String
+  source : String
 }
 
 #derive(Eq, @debug.Debug)
@@ -107,6 +168,11 @@ pub(all) struct Report {
   normal_count : Int32
   high_count : Int32
   unknown_count : Int32
+}
+
+pub(all) enum Sex {
+  Male
+  Female
 }
 
 // Type aliases

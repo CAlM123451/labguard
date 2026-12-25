@@ -279,8 +279,8 @@ test "未知项目与非法数值不误判" {
 }
 
 ///|
-test "规则清单有 12 条" {
-  assert_eq(@labguard.list_critical_rules().length(), 12)
+test "规则清单有 21 条" {
+  assert_eq(@labguard.list_critical_rules().length(), 21)
 }
 
 ///|
@@ -462,4 +462,207 @@ test "新规则单位不匹配时要核实而不误报" {
   })
   assert_eq(r2.hit, None)
   assert_true(r2.verify is Some(_))
+}
+
+// ===== 规则扩展（第三批）：乳酸 / 血氨 / 胆红素 / CK / 淀粉酶 / D-二聚体 / 纤维蛋白原 / WBC / APTT =====
+
+///|
+test "乳酸危急值：>4.0 命中，4.0 边界不命中" {
+  assert_eq(
+    hit_of({ name: "乳酸", value: "6.0", unit: "mmol/L", range: "0.5-2.2", }),
+    Some("lactate"),
+  )
+  assert_eq(
+    hit_of({ name: "乳酸", value: "4.0", unit: "mmol/L", range: "0.5-2.2", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "Lac", value: "5.0", unit: "mmol/L", range: "0.5-2.2", }),
+    Some("lactate"),
+  )
+}
+
+///|
+test "血氨危急值：>100 命中，排除尿氨" {
+  assert_eq(
+    hit_of({ name: "血氨", value: "150", unit: "μmol/L", range: "11-32", }),
+    Some("ammonia"),
+  )
+  assert_eq(
+    hit_of({ name: "血氨", value: "100", unit: "μmol/L", range: "11-32", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "尿氨", value: "200", unit: "μmol/L", range: "", }),
+    None,
+  )
+}
+
+///|
+test "总胆红素危急值：>342 命中，排除直接胆红素" {
+  assert_eq(
+    hit_of({
+      name: "总胆红素",
+      value: "400",
+      unit: "μmol/L",
+      range: "3.4-20.5",
+    }),
+    Some("bilirubin"),
+  )
+  assert_eq(
+    hit_of({
+      name: "总胆红素",
+      value: "342",
+      unit: "μmol/L",
+      range: "3.4-20.5",
+    }),
+    None,
+  )
+  assert_eq(
+    hit_of({
+      name: "直接胆红素",
+      value: "400",
+      unit: "μmol/L",
+      range: "0-6.8",
+    }),
+    None,
+  )
+}
+
+///|
+test "肌酸激酶危急值：>1000 命中，排除 CK-MB" {
+  assert_eq(
+    hit_of({
+      name: "肌酸激酶",
+      value: "2000",
+      unit: "U/L",
+      range: "50-310",
+    }),
+    Some("ck"),
+  )
+  assert_eq(
+    hit_of({
+      name: "肌酸激酶",
+      value: "1000",
+      unit: "U/L",
+      range: "50-310",
+    }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "CK-MB", value: "2000", unit: "U/L", range: "0-25", }),
+    None,
+  )
+}
+
+///|
+test "淀粉酶危急值：>1000 命中，排除尿淀粉酶" {
+  assert_eq(
+    hit_of({ name: "淀粉酶", value: "1500", unit: "U/L", range: "35-135", }),
+    Some("amylase"),
+  )
+  assert_eq(
+    hit_of({ name: "淀粉酶", value: "1000", unit: "U/L", range: "35-135", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "尿淀粉酶", value: "1500", unit: "U/L", range: "", }),
+    None,
+  )
+}
+
+///|
+test "D-二聚体危急值：>10 命中" {
+  assert_eq(
+    hit_of({
+      name: "D-二聚体",
+      value: "15",
+      unit: "mg/L FEU",
+      range: "<0.5",
+    }),
+    Some("d_dimer"),
+  )
+  assert_eq(
+    hit_of({
+      name: "D-二聚体",
+      value: "10",
+      unit: "mg/L FEU",
+      range: "<0.5",
+    }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "D二聚体", value: "12", unit: "mg/L FEU", range: "<0.5", }),
+    Some("d_dimer"),
+  )
+}
+
+///|
+test "纤维蛋白原危急值：<0.8 命中" {
+  assert_eq(
+    hit_of({ name: "纤维蛋白原", value: "0.5", unit: "g/L", range: "2-4", }),
+    Some("fibrinogen"),
+  )
+  assert_eq(
+    hit_of({ name: "纤维蛋白原", value: "0.8", unit: "g/L", range: "2-4", }),
+    None,
+  )
+}
+
+///|
+test "白细胞危急值：<2.0 或 >30 命中" {
+  assert_eq(
+    hit_of({
+      name: "白细胞",
+      value: "1.5",
+      unit: "×10^9/L",
+      range: "3.5-9.5",
+    }),
+    Some("wbc"),
+  )
+  assert_eq(
+    hit_of({
+      name: "白细胞",
+      value: "35",
+      unit: "×10^9/L",
+      range: "3.5-9.5",
+    }),
+    Some("wbc"),
+  )
+  assert_eq(
+    hit_of({
+      name: "白细胞",
+      value: "2.0",
+      unit: "×10^9/L",
+      range: "3.5-9.5",
+    }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "WBC", value: "30", unit: "×10^9/L", range: "3.5-9.5", }),
+    None,
+  )
+}
+
+///|
+test "APTT 危急值：>150 命中" {
+  assert_eq(
+    hit_of({ name: "APTT", value: "180", unit: "s", range: "25-38", }),
+    Some("aptt"),
+  )
+  assert_eq(
+    hit_of({ name: "APTT", value: "150", unit: "s", range: "25-38", }),
+    None,
+  )
+}
+
+///|
+test "规则出处清单：21 条且每条都有来源" {
+  let srcs = @labguard.list_critical_rule_sources()
+  assert_eq(srcs.length(), 21)
+  for s in srcs {
+    let parts = s.split("\t").collect()
+    assert_true(parts.length() == 4)
+    assert_true(!parts[3].is_empty())
+  }
 }

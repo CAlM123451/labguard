@@ -238,3 +238,32 @@ pub fn report_to_markdown(report : Report) -> String {
   }
   sb.to_string()
 }
+
+///|
+/// 用「中国标准参考区间」（WS/T 404 / 780）按年龄 + 性别补全参考范围。
+/// 只处理 `range` 为空的条目；已有 range 的条目保持原样（用户自填优先）。
+/// 返回补全后的条目数组与「补全了多少条」。
+pub fn fill_ranges_from_standard(
+  items : Array[LabItem],
+  age : Double,
+  sex : Sex,
+) -> Array[LabItem] {
+  let out : Array[LabItem] = []
+  for it in items {
+    if it.range.trim().is_empty() {
+      match lookup_interval(it.name, age, sex) {
+        Some(r) =>
+          out.push({
+            name: it.name,
+            value: it.value,
+            unit: it.unit,
+            range: format_number(r.low) + "-" + format_number(r.high),
+          })
+        None => out.push(it)
+      }
+    } else {
+      out.push(it)
+    }
+  }
+  out
+}

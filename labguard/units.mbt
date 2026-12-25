@@ -157,6 +157,85 @@ pub fn convert_to_standard(
       } else {
         None
       }
+    "lactate" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 9.0, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "ammonia" =>
+      if u == "" || u == "umol/l" || u == "μmol/l" {
+        Some({ value, converted: false, unit: "μmol/L", })
+      } else if u == "ug/dl" || u == "μg/dl" {
+        Some({ value: value * 0.587, converted: true, unit: "μmol/L", })
+      } else {
+        None
+      }
+    "bilirubin" =>
+      if u == "" || u == "umol/l" || u == "μmol/l" {
+        Some({ value, converted: false, unit: "μmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value * 17.1, converted: true, unit: "μmol/L", })
+      } else {
+        None
+      }
+    "ck" =>
+      if u == "" || u == "u/l" || u == "iu/l" {
+        Some({ value, converted: false, unit: "U/L", })
+      } else {
+        None
+      }
+    "amylase" =>
+      if u == "" || u == "u/l" || u == "iu/l" {
+        Some({ value, converted: false, unit: "U/L", })
+      } else {
+        None
+      }
+    "d_dimer" =>
+      if u == "" ||
+        u == "mg/l" ||
+        u == "mg/lfeu" ||
+        u == "ug/ml" ||
+        u == "μg/ml" {
+        Some({ value, converted: false, unit: "mg/L FEU", })
+      } else if u == "ug/l" || u == "μg/l" || u == "ng/ml" {
+        // 1 mg/L = 1000 ng/mL；ng/mL → mg/L 需 ÷1000
+        Some({ value: value / 1000.0, converted: true, unit: "mg/L FEU", })
+      } else {
+        None
+      }
+    "fibrinogen" =>
+      if u == "" || u == "g/l" {
+        Some({ value, converted: false, unit: "g/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 100.0, converted: true, unit: "g/L", })
+      } else {
+        None
+      }
+    "wbc" =>
+      if u == "" ||
+        u == "10^9/l" ||
+        u == "x10^9/l" ||
+        u == "10*9/l" ||
+        u == "x10*9/l" ||
+        u == "10e9/l" ||
+        u == "x10e9/l" ||
+        u == "10^3/ul" ||
+        u == "x10^3/ul" {
+        Some({ value, converted: false, unit: "*10^9/L", })
+      } else if u == "/ul" || (u == "/l" && value > 1000000.0) {
+        Some({ value: value / 1000.0, converted: true, unit: "*10^9/L", })
+      } else {
+        None
+      }
+    "aptt" =>
+      if u == "" || u == "s" || u == "秒" {
+        Some({ value, converted: false, unit: "s", })
+      } else {
+        None
+      }
     _ => None
   }
 }

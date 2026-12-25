@@ -1,0 +1,492 @@
+// 中国人群参考区间数据表（WS/T 404 系列 + WS/T 780-2021）。
+//
+// 设计目标：不是让用户手填「参考范围」，而是**按年龄/性别自动给出中国标准的参考区间**。
+// 这是本库相对通用「参考区间解析器」的核心增量：数据来自国家卫生行业标准，
+// 每一条记录都带标准号（source），可追溯到原文。
+//
+// 数据来源：
+//   - WS/T 404.3-2012 血清钾、钠、氯（成人，不分性别：K 3.5~5.3，Na 137~147，Cl 99~110）
+//   - WS/T 404.5-2015 血清尿素、肌酐（成人 20~79 岁，按性别 × 年龄 60 岁分界）
+//   - WS/T 404.6-2015 总钙、无机磷、镁、铁
+//   - WS/T 404.7-2015 乳酸脱氢酶、肌酸激酶
+//   - WS/T 404.8-2015 血清淀粉酶
+//   - WS/T 404.9-2026 CRP（≤6.0 mg/L）
+//   - WS/T 780-2021 儿童（28 天~18 岁）参考区间
+
+///|
+/// 一条参考区间记录：适用人群（年龄区间 [age_min, age_max)，性别）→ 参考区间。
+#derive(Debug, Eq)
+pub(all) struct IntervalRow {
+  analyte : String // 项目标识（小写，如 "potassium"）
+  label : String // 中文名（如 "血清钾"）
+  unit : String // 标准单位
+  low : Double // 参考下限
+  high : Double // 参考上限
+  age_min : Double // 含（岁）
+  age_max : Double // 不含（岁）
+  sex : String // "M" / "F" / "any"
+  source : String // 标准号
+}
+
+///|
+/// 全部参考区间表（成人 + 儿童），按「项目 → 年龄/性别」查询。
+fn interval_table() -> Array[IntervalRow] {
+  [
+    // ===== 血清钾 WS/T 404.3-2012（成人）+ WS/T 780-2021（儿童，按年龄）=====
+    {
+      analyte: "potassium",
+      label: "血清钾",
+      unit: "mmol/L",
+      low: 3.5,
+      high: 5.3,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.3-2012",
+    },
+    {
+      analyte: "potassium",
+      label: "血清钾",
+      unit: "mmol/L",
+      low: 3.5,
+      high: 4.9,
+      age_min: 16.0,
+      age_max: 18.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "potassium",
+      label: "血清钾",
+      unit: "mmol/L",
+      low: 3.7,
+      high: 5.2,
+      age_min: 3.0,
+      age_max: 16.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "potassium",
+      label: "血清钾",
+      unit: "mmol/L",
+      low: 3.9,
+      high: 5.4,
+      age_min: 2.0,
+      age_max: 3.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "potassium",
+      label: "血清钾",
+      unit: "mmol/L",
+      low: 4.2,
+      high: 5.9,
+      age_min: 0.077,
+      age_max: 2.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    // ===== 血清钠 =====
+    {
+      analyte: "sodium",
+      label: "血清钠",
+      unit: "mmol/L",
+      low: 137.0,
+      high: 147.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.3-2012",
+    },
+    {
+      analyte: "sodium",
+      label: "血清钠",
+      unit: "mmol/L",
+      low: 135.0,
+      high: 145.0,
+      age_min: 1.0,
+      age_max: 18.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "sodium",
+      label: "血清钠",
+      unit: "mmol/L",
+      low: 134.0,
+      high: 143.0,
+      age_min: 0.5,
+      age_max: 1.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "sodium",
+      label: "血清钠",
+      unit: "mmol/L",
+      low: 135.0,
+      high: 150.0,
+      age_min: 0.077,
+      age_max: 0.5,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    // ===== 血清氯 =====
+    {
+      analyte: "chloride",
+      label: "血清氯",
+      unit: "mmol/L",
+      low: 99.0,
+      high: 110.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.3-2012",
+    },
+    {
+      analyte: "chloride",
+      label: "血清氯",
+      unit: "mmol/L",
+      low: 98.0,
+      high: 110.0,
+      age_min: 0.5,
+      age_max: 18.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "chloride",
+      label: "血清氯",
+      unit: "mmol/L",
+      low: 100.0,
+      high: 116.0,
+      age_min: 0.077,
+      age_max: 0.5,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    // ===== 血清尿素 WS/T 404.5-2015（成人 20~79 按性别 × 60 岁）+ 儿童 =====
+    {
+      analyte: "urea",
+      label: "血清尿素",
+      unit: "mmol/L",
+      low: 3.1,
+      high: 8.0,
+      age_min: 20.0,
+      age_max: 60.0,
+      sex: "M",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "urea",
+      label: "血清尿素",
+      unit: "mmol/L",
+      low: 3.6,
+      high: 9.5,
+      age_min: 60.0,
+      age_max: 80.0,
+      sex: "M",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "urea",
+      label: "血清尿素",
+      unit: "mmol/L",
+      low: 2.6,
+      high: 7.5,
+      age_min: 20.0,
+      age_max: 60.0,
+      sex: "F",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "urea",
+      label: "血清尿素",
+      unit: "mmol/L",
+      low: 3.1,
+      high: 8.8,
+      age_min: 60.0,
+      age_max: 80.0,
+      sex: "F",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "urea",
+      label: "血清尿素",
+      unit: "mmol/L",
+      low: 2.7,
+      high: 7.0,
+      age_min: 2.0,
+      age_max: 18.0,
+      sex: "M",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "urea",
+      label: "血清尿素",
+      unit: "mmol/L",
+      low: 2.5,
+      high: 6.5,
+      age_min: 2.0,
+      age_max: 18.0,
+      sex: "F",
+      source: "WS/T 780-2021",
+    },
+    // ===== 血清肌酐 =====
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 57.0,
+      high: 97.0,
+      age_min: 20.0,
+      age_max: 60.0,
+      sex: "M",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 57.0,
+      high: 111.0,
+      age_min: 60.0,
+      age_max: 80.0,
+      sex: "M",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 41.0,
+      high: 73.0,
+      age_min: 20.0,
+      age_max: 60.0,
+      sex: "F",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 41.0,
+      high: 81.0,
+      age_min: 60.0,
+      age_max: 80.0,
+      sex: "F",
+      source: "WS/T 404.5-2015",
+    },
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 52.0,
+      high: 101.0,
+      age_min: 16.0,
+      age_max: 18.0,
+      sex: "M",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 39.0,
+      high: 76.0,
+      age_min: 16.0,
+      age_max: 18.0,
+      sex: "F",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 37.0,
+      high: 93.0,
+      age_min: 13.0,
+      age_max: 16.0,
+      sex: "M",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "creatinine",
+      label: "血清肌酐",
+      unit: "μmol/L",
+      low: 33.0,
+      high: 75.0,
+      age_min: 13.0,
+      age_max: 16.0,
+      sex: "F",
+      source: "WS/T 780-2021",
+    },
+    // ===== 血清总钙 WS/T 404.6-2015 / WS/T 780-2021 =====
+    {
+      analyte: "calcium",
+      label: "血清总钙",
+      unit: "mmol/L",
+      low: 2.11,
+      high: 2.52,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.6-2015",
+    },
+    {
+      analyte: "calcium",
+      label: "血清总钙",
+      unit: "mmol/L",
+      low: 2.1,
+      high: 2.8,
+      age_min: 0.077,
+      age_max: 18.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    // ===== 无机磷 =====
+    {
+      analyte: "phosphate",
+      label: "血清无机磷",
+      unit: "mmol/L",
+      low: 0.85,
+      high: 1.51,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.6-2015",
+    },
+    // ===== 镁 =====
+    {
+      analyte: "magnesium",
+      label: "血清镁",
+      unit: "mmol/L",
+      low: 0.75,
+      high: 1.02,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.6-2015",
+    },
+    // ===== 肌酸激酶 WS/T 404.7-2015 =====
+    {
+      analyte: "ck",
+      label: "肌酸激酶",
+      unit: "U/L",
+      low: 50.0,
+      high: 310.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "M",
+      source: "WS/T 404.7-2015",
+    },
+    {
+      analyte: "ck",
+      label: "肌酸激酶",
+      unit: "U/L",
+      low: 40.0,
+      high: 200.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "F",
+      source: "WS/T 404.7-2015",
+    },
+    // ===== 乳酸脱氢酶 WS/T 404.7-2015 =====
+    {
+      analyte: "ldh",
+      label: "乳酸脱氢酶",
+      unit: "U/L",
+      low: 120.0,
+      high: 250.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.7-2015",
+    },
+    // ===== CRP WS/T 404.9-2026（<=6.0 mg/L，本表用上限型区间表示：low 0，high 6.0）=====
+    {
+      analyte: "crp",
+      label: "C反应蛋白",
+      unit: "mg/L",
+      low: 0.0,
+      high: 6.0,
+      age_min: 18.0,
+      age_max: 80.0,
+      sex: "any",
+      source: "WS/T 404.9-2026",
+    },
+  ]
+}
+
+///|
+/// 项目别名归一化（把中文名/常用缩写映射到 analyte 标识）。
+pub fn analyte_key(raw : String) -> String {
+  let k = raw.trim().to_lower().to_owned()
+  let compact = k.replace(old=" ", new="").replace(old="　", new="")
+  match compact {
+    "血清钾" | "血钾" | "钾" | "k" | "k+" => "potassium"
+    "血清钠" | "血钠" | "钠" | "na" | "na+" => "sodium"
+    "血清氯" | "血氯" | "氯" | "cl" | "cl-" => "chloride"
+    "血清尿素" | "尿素" | "尿素氮" | "bun" | "urea" => "urea"
+    "血清肌酐" | "肌酐" | "crea" | "cr" | "scr" => "creatinine"
+    "血清总钙" | "血钙" | "总钙" | "钙" | "ca" | "ca2+" => "calcium"
+    "无机磷" | "血清无机磷" | "磷" | "ip" | "p" => "phosphate"
+    "镁" | "血清镁" | "mg" => "magnesium"
+    "肌酸激酶" | "ck" | "cpk" => "ck"
+    "乳酸脱氢酶" | "ldh" => "ldh"
+    "c反应蛋白" | "crp" => "crp"
+    _ => compact
+  }
+}
+
+///|
+/// 按「项目 + 年龄（岁）+ 性别」查询中国标准参考区间。
+/// 返回 `None` 表示该人群没有覆盖（例如成人项目查了 <18 岁、或项目不在表中）。
+pub fn lookup_interval(
+  analyte : String,
+  age : Double,
+  sex : Sex,
+) -> IntervalRow? {
+  let key = analyte_key(analyte)
+  let sx = match sex {
+    Male => "M"
+    Female => "F"
+  }
+  let rows = interval_table()
+  // 先精确按性别匹配，再回退到 "any"
+  let mut any_hit : IntervalRow? = None
+  for r in rows {
+    if r.analyte != key {
+      continue
+    }
+    if !(age >= r.age_min && age < r.age_max) {
+      continue
+    }
+    if r.sex == sx {
+      return Some(r)
+    } else if r.sex == "any" {
+      any_hit = Some(r)
+    }
+  }
+  any_hit
+}
+
+///|
+/// 把查询到的区间转成 `RangeForm`（直接用于判定 / 展示）。
+pub fn interval_to_range(row : IntervalRow) -> RangeForm {
+  Between(row.low, row.high)
+}
+
+///|
+/// 表中全部 analyte 标识（去重、按出现顺序）。
+pub fn list_interval_analytes() -> Array[String] {
+  let out : Array[String] = []
+  for r in interval_table() {
+    if !out.contains(r.analyte) {
+      out.push(r.analyte)
+    }
+  }
+  out
+}

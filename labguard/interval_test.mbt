@@ -1,0 +1,103 @@
+// 参考区间数据表的测试：验证 WS/T 404 / 780 关键数值与年龄性别分层。
+
+///|
+fn iv(analyte : String, age : Double, sex : @labguard.Sex) -> (Double, Double)? {
+  match @labguard.lookup_interval(analyte, age, sex) {
+    Some(r) => Some((r.low, r.high))
+    None => None
+  }
+}
+
+///|
+test "WS/T 404.3：成人血清钾/钠/氯" {
+  assert_eq(iv("血清钾", 30.0, @labguard.Male), Some((3.5, 5.3)))
+  assert_eq(iv("血清钠", 30.0, @labguard.Female), Some((137.0, 147.0)))
+  assert_eq(iv("血清氯", 40.0, @labguard.Male), Some((99.0, 110.0)))
+}
+
+///|
+test "WS/T 780：儿童血清钾按年龄分层" {
+  assert_eq(iv("血清钾", 1.0, @labguard.Male), Some((4.2, 5.9)))
+  assert_eq(iv("血清钾", 2.5, @labguard.Female), Some((3.9, 5.4)))
+  assert_eq(iv("血清钾", 10.0, @labguard.Male), Some((3.7, 5.2)))
+  assert_eq(iv("血清钾", 17.0, @labguard.Female), Some((3.5, 4.9)))
+}
+
+///|
+test "WS/T 404.5：成人肌酐按性别 × 年龄分层" {
+  assert_eq(iv("肌酐", 30.0, @labguard.Male), Some((57.0, 97.0)))
+  assert_eq(iv("肌酐", 70.0, @labguard.Male), Some((57.0, 111.0)))
+  assert_eq(iv("肌酐", 30.0, @labguard.Female), Some((41.0, 73.0)))
+  assert_eq(iv("肌酐", 70.0, @labguard.Female), Some((41.0, 81.0)))
+}
+
+///|
+test "WS/T 780：儿童肌酐按年龄 × 性别分层" {
+  assert_eq(iv("肌酐", 14.0, @labguard.Male), Some((37.0, 93.0)))
+  assert_eq(iv("肌酐", 14.0, @labguard.Female), Some((33.0, 75.0)))
+  assert_eq(iv("肌酐", 17.0, @labguard.Male), Some((52.0, 101.0)))
+  assert_eq(iv("肌酐", 17.0, @labguard.Female), Some((39.0, 76.0)))
+}
+
+///|
+test "WS/T 404.6：总钙、无机磷、镁" {
+  assert_eq(iv("总钙", 30.0, @labguard.Male), Some((2.11, 2.52)))
+  assert_eq(iv("无机磷", 30.0, @labguard.Female), Some((0.85, 1.51)))
+  assert_eq(iv("镁", 30.0, @labguard.Male), Some((0.75, 1.02)))
+}
+
+///|
+test "WS/T 404.7：肌酸激酶按性别分层、乳酸脱氢酶不分性别" {
+  assert_eq(iv("肌酸激酶", 30.0, @labguard.Male), Some((50.0, 310.0)))
+  assert_eq(iv("肌酸激酶", 30.0, @labguard.Female), Some((40.0, 200.0)))
+  assert_eq(iv("乳酸脱氢酶", 30.0, @labguard.Female), Some((120.0, 250.0)))
+}
+
+///|
+test "WS/T 404.9：CRP 成人上限 6.0" {
+  match @labguard.lookup_interval("C反应蛋白", 40.0, @labguard.Male) {
+    Some(r) => {
+      assert_eq(r.high, 6.0)
+      assert_eq(r.source, "WS/T 404.9-2026")
+    }
+    None => fail("应有 CRP 记录")
+  }
+}
+
+///|
+test "未覆盖人群返回 None（成人项目查 10 岁儿童）" {
+  assert_true(
+    @labguard.lookup_interval("葡萄糖", 30.0, @labguard.Male) is None,
+  )
+  assert_true(
+    @labguard.lookup_interval("不存在项目", 30.0, @labguard.Male) is None,
+  )
+}
+
+///|
+test "别名归一化：中英文/缩写都能查到" {
+  assert_eq(@labguard.analyte_key("K+"), "potassium")
+  assert_eq(@labguard.analyte_key("Na"), "sodium")
+  assert_eq(@labguard.analyte_key("肌酐"), "creatinine")
+  assert_eq(@labguard.analyte_key("Cr"), "creatinine")
+  assert_eq(@labguard.analyte_key("CRP"), "crp")
+}
+
+///|
+test "interval_to_range 转成 Between 区间" {
+  match @labguard.lookup_interval("血清钾", 30.0, @labguard.Male) {
+    Some(r) => {
+      let rf = @labguard.interval_to_range(r)
+      assert_eq(rf, @labguard.Between(3.5, 5.3))
+    }
+    None => fail("应有记录")
+  }
+}
+
+///|
+test "list_interval_analytes 非空且去重" {
+  let a = @labguard.list_interval_analytes()
+  assert_true(a.length() >= 10)
+  assert_true(a.contains("potassium"))
+  assert_true(a.contains("creatinine"))
+}
