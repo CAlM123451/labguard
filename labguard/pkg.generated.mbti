@@ -26,6 +26,8 @@ pub fn list_critical_rules() -> Array[String]
 
 pub fn parse_items(String) -> Array[LabItem]
 
+pub fn parse_number(String) -> Double?
+
 pub fn parse_range(String) -> RangeForm?
 
 pub fn range_to_text(RangeForm) -> String

@@ -26,14 +26,17 @@ fn normalize_range_text(raw : String) -> String {
 }
 
 ///|
-/// 解析数值文本：允许首尾空白与正负号；空串、非数字、`NaN`、`Infinity` 返回 `None`。
-fn parse_number(raw : String) -> Double? {
+/// 解析数值文本：允许首尾空白、正负号与千分位逗号（如 1,200）；空串、非数字、NaN、Infinity 返回 None。
+pub fn parse_number(raw : String) -> Double? {
   let s = raw.trim().to_owned()
   if s.is_empty() {
     return None
   }
+  // 去掉千分位逗号（`1,200` → `1200`），但保留「逗号即小数分隔符」以外的一切原样：
+  // 仅当形如 `^\d{1,3}(,\d{3})+(\.\d+)?$` 时才去除，避免把 `1,5` 误当 15。
+  let cleaned = strip_thousands(s)
   try {
-    let v = @string.parse_double(s)
+    let v = @string.parse_double(cleaned)
     if v.is_finite() {
       Some(v)
     } else {
@@ -42,6 +45,63 @@ fn parse_number(raw : String) -> Double? {
   } catch {
     _ => None
   }
+}
+
+///|
+/// 千分位去逗号：只有严格符合 `1,234`、`12,345,678`、`1,234.5` 这种分组才处理；
+/// 其它（如 `1,5`、`1,23`）原样返回，交给 parse_double 决定。
+fn strip_thousands(s : String) -> String {
+  if !s.contains(",") {
+    return s
+  }
+  let body = if s.has_prefix("-") || s.has_prefix("+") {
+    s[1:].to_owned()
+  } else {
+    s
+  }
+  let sign = if s.has_prefix("-") {
+    "-"
+  } else if s.has_prefix("+") {
+    "+"
+  } else {
+    ""
+  }
+  let parts = body.split(".").map(fn(x) { x.to_owned() }).collect()
+  let head = parts[0]
+  let tail = if parts.length() >= 2 { "." + parts[1] } else { "" }
+  let groups = head.split(",").map(fn(x) { x.to_owned() }).collect()
+  if groups.length() < 2 {
+    return s
+  }
+  let first = groups[0]
+  if first.is_empty() || first.length() > 3 {
+    return s
+  }
+  for i, g in groups {
+    if i == 0 {
+      continue
+    }
+    if g.length() != 3 {
+      return s
+    }
+    for ch in g {
+      if ch < '0' || ch > '9' {
+        return s
+      }
+    }
+  }
+  for ch in first {
+    if ch < '0' || ch > '9' {
+      return s
+    }
+  }
+  let sb = StringBuilder()
+  sb.write_string(sign)
+  for g in groups {
+    sb.write_string(g)
+  }
+  sb.write_string(tail)
+  sb.to_string()
 }
 
 ///|

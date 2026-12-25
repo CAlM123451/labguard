@@ -86,3 +86,15 @@ test "format_number 尾零与舍入" {
   assert_eq(@labguard.format_number(1.234), "1.23")
   assert_eq(@labguard.format_number(60.0), "60")
 }
+
+///|
+test "parse_number 支持千分位逗号" {
+  assert_eq(@labguard.parse_number("1,200"), Some(1200.0))
+  assert_eq(@labguard.parse_number("12,345,678"), Some(12345678.0))
+  assert_eq(@labguard.parse_number("1,234.5"), Some(1234.5))
+  assert_eq(@labguard.parse_number("-1,200"), Some(-1200.0))
+  // 非规范分组不处理（交给 parse_double 判失败）
+  assert_eq(@labguard.parse_number("1,5"), None)
+  assert_eq(@labguard.parse_number("1,23"), None)
+  assert_eq(@labguard.parse_number("1,23,456"), None)
+}
