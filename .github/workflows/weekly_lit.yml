@@ -1,20 +1,19 @@
 name: weekly-lit-refresh
 
-# E：每周一 03:00 UTC 自动刷新 PubMed 文献检索状态
+# E: 每周一 03:00 UTC 自动刷新 PubMed 文献检索状态
 on:
   schedule:
     - cron: "0 3 * * 1"
   workflow_dispatch:
 
-permissions:/n  contents: write
+permissions:
+  contents: write
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
 
       - uses: actions/setup-python@v5
         with:
