@@ -24,6 +24,8 @@
 - 新增 `derived_to_json` / `derived_to_text` / `derived_to_markdown` 与 `report_to_json_with_derived`；CLI 不再手工拼接 JSON（引号/反斜杠会正确转义）。
 - 危急值规则 21 → **25 条**：新增离子钙（≤0.75/≥1.65）、碳酸氢盐 HCO3⁻（≤10/≥35）、血氯（≤80/≥120）、血镁（≤0.4/≥3.0）；每条带 source。
 - 参考区间扩到 34 分析物 / 70 条（新增 WS/T 404.6 血清铁、404.9-2026 前白蛋白/转铁蛋白/β2-微球蛋白）。
+- 新增 **蒙特卡洛验证**（`scripts/rCV_monte_carlo.py` + `docs/MONTE_CARLO.md`）：RCV 假阳性率 Z=1.96≈5%、Z=1.65≈10%；CI（ubuntu）跑该脚本。
+- 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
 - 新增 **RCV / Δ差异检查**（`delta.mbt`）：`rcv_percent`（√2·Z·√(CVa²+CVi²)）、`delta_check`、`cvi_of`（16 项目 CVi 近似值）+ CLI `delta`；`docs/DELTA.md`。
 - 新增 `docs/COMPARISON.md`（vs LIS/Python 对照）与 `docs/INDEX.md`（评审阅读路径）。
 - 新增 `docs/BUGS_FOUND.md`（验证发现的真实问题清单：6 个功能缺陷 + 2 个对拍脚本 bug + 3 处文档过期）；CI 加 `moon bench` smoke（ubuntu）。

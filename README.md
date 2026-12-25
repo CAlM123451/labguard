@@ -267,6 +267,14 @@ test "快速上手" {
 
 见 [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)：6 个真实缺陷（含「血清钾 6.3 不进危急值」、CLI JSON 手工拼接、全角等号）+ 对拍脚本自身 2 个 bug + 文档过期 3 处，全部已修并有回归测试。
 
+## 蒙特卡洛验证（MONTE_CARLO）
+
+用 numpy 合成数据验证 RCV 公式的假阳性率：Z=1.96 → 约 5%、Z=1.65 → 约 10%（20 万次模拟 × 4 项），见 [docs/MONTE_CARLO.md](docs/MONTE_CARLO.md)。
+
+```bash
+python scripts/rCV_monte_carlo.py
+```
+
 ## 对拍验证（CROSSCHECK）
 
 独立 Python 参考实现 vs CLI 逐条比对，随机 1000 组 0 差异（level 0 / 危急值 0），见 [docs/CROSSCHECK.md](docs/CROSSCHECK.md)。

@@ -30,6 +30,8 @@
 | `docs/ECOSYSTEM_REVIEW.md` | 生态查重 + 价值论证 |
 | `docs/COMPARISON.md` | 与 LIS 硬编码 / Python 手写的对比 |
 | `docs/CROSSCHECK.md` | 独立 Python 参考实现对拍 |
+| `docs/MONTE_CARLO.md` | RCV 假阳性率的蒙特卡洛验证 |
+| `docs/DELTA.md` | RCV / Δ差异检查（公式、CVi 表） |
 | `docs/BENCH.md` | 性能基准（6 条路径实测） |
 | `docs/BUGS_FOUND.md` | 验证过程发现的真实问题（6 缺陷 + 2 脚本 bug + 3 文档） |
 | `docs/AI_USAGE.md` | AI 做了什么、人做了什么、怎么验证 |

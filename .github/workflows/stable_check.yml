@@ -65,3 +65,9 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           moon bench --target native -p CAlM123451/labguard/labguard
+
+      - name: monte-carlo (RCV false-positive rate, ubuntu only)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 -m pip install --quiet numpy
+          python3 scripts/rCV_monte_carlo.py
