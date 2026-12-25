@@ -14,6 +14,28 @@
 
 ---
 
+## 30 秒快速开始
+
+```bash
+git clone https://github.com/CAlM123451/labguard && cd labguard
+moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M
+```
+
+你会看到：15 条检验 → 判定（高/低）+ **2 项危急值**（血钾 6.3、乳酸 4.6）+ **4 个派生指标**
+（eGFR 34.85 G3b、校正钙 2.29、HCO3⁻ 推算 11.9、SBE −8.42）。
+
+```
+危急值 2 项：
+  ! 血钾：血清钾 6.3 mmol/L —— 高于 6.0 mmol/L
+  ! 乳酸：乳酸 4.6 mmol/L —— 高于 4.0 mmol/L
+
+派生指标：
+  * eGFR（CKD-EPI 2021） = 34.85 mL/min/1.73m²（G3b（中重度下降） …）
+  ...
+```
+
+> 不需要手填参考范围：`--ref` 会按年龄/性别从 **WS/T 404 / 780** 表补全（`血清钾 → 3.5-5.3`）。
+
 ## 安装与运行
 
 前置：已安装 [MoonBit 工具链](https://www.moonbitlang.com/download) 与 git。
@@ -28,7 +50,7 @@ moon run cmd/main -- check examples/sample.txt --md
 moon run cmd/main -- rules
 ```
 
-作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.1.0`）：
+作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.6.0`）：
 
 ```bash
 moon add CAlM123451/labguard
