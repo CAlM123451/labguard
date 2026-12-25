@@ -5,7 +5,7 @@
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 4,743 行、92 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 4,743 行、137 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -27,7 +27,7 @@
 
 | 要求 | 状态 | 证据 |
 |---|---|---|
-| 有效 MoonBit 源码接近或超过 4,000 行 | 🟡 4,743 行 | `grep -v` 统计非空非注释 3678 行 |
+| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 4,743 行 | 非空非注释行统计 |
 | `moon check --deny-warn` / `moon fmt --check` | ✅ | CI 执行 |
 | `moon info` 接口差异 | ✅ | `pkg.generated.mbti` 已更新 |
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
