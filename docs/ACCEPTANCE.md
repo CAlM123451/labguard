@@ -5,7 +5,7 @@
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 4,786 行、137 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 5,079 行、137 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -13,7 +13,7 @@
 | # | 要求 | 状态 | 证据 |
 |---|---|---|---|
 | 1 | 有效的 MoonBit 项目 | ✅ | `moon.mod` / `moon.pkg`；`moon build --target all` 通过 |
-| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` 141/141（wasm、wasm-gc、js、native） |
+| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` 146/146（wasm、wasm-gc、js、native） |
 | 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.1.0`（`moon search labguard` 可查） |
 | 4 | 选题与实现有足够价值 | ✅ | 临床检验参考区间判定 + 危急值识别 + 中国国标区间表 + 派生计算；非玩具、非空壳 |
 | 5 | 覆盖申报书的主要承诺 | ✅ | 申报书列的「解析/判定/危急值/单位换算/安全降级/报告/CLI/测试」均在仓库中可验证 |
@@ -27,7 +27,7 @@
 
 | 要求 | 状态 | 证据 |
 |---|---|---|
-| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 4,786 行 | 非空非注释行统计 |
+| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 5,079 行 | 非空非注释行统计 |
 | `moon check --deny-warn` / `moon fmt --check` | ✅ | CI 执行 |
 | `moon info` 接口差异 | ✅ | `pkg.generated.mbti` 已更新 |
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
@@ -70,7 +70,7 @@ native release：`judge_value` 41.5 ns/次、`parse_range` 2.57 µs/次、`asses
 ```
 moon version --all
 moon check --deny-warn          → 0 warnings
-moon test --target all          → 141 passed / 0 failed（4 后端）
+moon test --target all          → 146 passed / 0 failed（4 后端）
 moon fmt --check                → ok
 moon publish --dry-run          → 202 Accepted
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M
