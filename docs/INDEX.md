@@ -26,6 +26,7 @@
 | `README.md` | 入口：功能、快速开始、CLI、规则表、目录结构 |
 | `docs/ARCHITECTURE.md` | 架构与扩展点 |
 | `docs/USE_CASES.md` | 5 个真实使用场景（可复制命令 + 真实输出） |
+| `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/DESIGN.md` | 设计取舍（为什么这样写） |
 | `docs/CLINICAL.md` | 临床出处：WS/T 404/780、危急值共识、公式与争议 |
 | `docs/ECOSYSTEM_REVIEW.md` | 生态查重 + 价值论证 |

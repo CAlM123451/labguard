@@ -1,0 +1,249 @@
+{
+  "RCV 参考变化值": {
+    "query": "reference change value biological variation Harris Yasaka",
+    "top": [
+      {
+        "pmid": "6848276",
+        "title": "On the calculation of a \"reference change\" for comparing two consecutive measurements.",
+        "journal": "Clinical chemistry",
+        "pubdate": "1983 Jan",
+        "authors": [
+          "Harris EK",
+          "Yasaka T"
+        ]
+      }
+    ]
+  },
+  "危急值临界值": {
+    "query": "critical values laboratory medicine consensus",
+    "top": [
+      {
+        "pmid": "33125793",
+        "title": "The Use of Visceral Proteins as Nutrition Markers: An ASPEN Position Paper.",
+        "journal": "Nutrition in clinical practice : official publication of the American Society for Parenteral and Enteral Nutrition",
+        "pubdate": "2021 Feb",
+        "authors": [
+          "Evans DC",
+          "Corkins MR",
+          "Malone A"
+        ]
+      },
+      {
+        "pmid": "31802125",
+        "title": "Revision and Update of the Consensus Definitions of Invasive Fungal Disease From the European Organization for Research and Treatment of Cancer and the Mycoses Study Group Education and Research Consortium.",
+        "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+        "pubdate": "2020 Sep 12",
+        "authors": [
+          "Donnelly JP",
+          "Chen SC",
+          "Kauffman CA"
+        ]
+      }
+    ]
+  },
+  "WS/T 404 参考区间": {
+    "query": "reference intervals Chinese adult population biochemistry",
+    "top": [
+      {
+        "pmid": "39304265",
+        "title": "Global, regional, and national burden of stroke and its risk factors, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021.",
+        "journal": "The Lancet. Neurology",
+        "pubdate": "2024 Oct",
+        "authors": [
+          "GBD 2021 Stroke Risk Factor Collaborators"
+        ]
+      },
+      {
+        "pmid": "39366729",
+        "title": "Forecasting the effects of smoking prevalence scenarios on years of life lost and life expectancy from 2022 to 2050: a systematic analysis for the Global Burden of Disease Study 2021.",
+        "journal": "The Lancet. Public health",
+        "pubdate": "2024 Oct",
+        "authors": [
+          "GBD 2021 Tobacco Forecasting Collaborators"
+        ]
+      }
+    ]
+  },
+  "eGFR CKD-EPI 2021": {
+    "query": "CKD-EPI 2021 creatinine equation GFR",
+    "top": [
+      {
+        "pmid": "35038721",
+        "title": "Clinical Impact of the Refit CKD-EPI 2021 Creatinine-Based eGFR Equation.",
+        "journal": "Clinical chemistry",
+        "pubdate": "2022 Mar 31",
+        "authors": [
+          "Meeusen JW",
+          "Kasozi RN",
+          "Larson TS"
+        ]
+      },
+      {
+        "pmid": "33166224",
+        "title": "Development and Validation of a Modified Full Age Spectrum Creatinine-Based Equation to Estimate Glomerular Filtration Rate : A Cross-sectional Analysis of Pooled Data.",
+        "journal": "Annals of internal medicine",
+        "pubdate": "2021 Feb",
+        "authors": [
+          "Pottel H",
+          "Björk J",
+          "Courbebaisse M"
+        ]
+      }
+    ]
+  },
+  "校正钙 Payne": {
+    "query": "corrected calcium albumin Payne formula",
+    "top": [
+      {
+        "pmid": "43055322",
+        "title": "[Correcting calcium for albumin is useless].",
+        "journal": "Nederlands tijdschrift voor geneeskunde",
+        "pubdate": "2026 Nov 12",
+        "authors": [
+          "Incedalci Z",
+          "Kremer D",
+          "van Acker BAC"
+        ]
+      },
+      {
+        "pmid": "11071975",
+        "title": "Albumin-corrected calcium and ionized calcium in stable haemodialysis patients.",
+        "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+        "pubdate": "2000 Nov",
+        "authors": [
+          "Clase CM",
+          "Norman GL",
+          "Beecroft ML"
+        ]
+      }
+    ]
+  },
+  "阴离子间隙": {
+    "query": "anion gap clinical interpretation",
+    "top": [
+      {
+        "pmid": "40336441",
+        "title": "Mastering blood gas interpretation: A practical guide for primary care providers.",
+        "journal": "South African family practice : official journal of the South African Academy of Family Practice/Primary Care",
+        "pubdate": "2025 Apr 23",
+        "authors": [
+          "Habib T",
+          "Nair A",
+          "Murphy S"
+        ]
+      },
+      {
+        "pmid": "24459484",
+        "title": "Clinical usefulness of the serum anion gap.",
+        "journal": "Electrolyte & blood pressure : E & BP",
+        "pubdate": "2006 Mar",
+        "authors": [
+          "Lee S",
+          "Kang KP",
+          "Kang SK"
+        ]
+      }
+    ]
+  },
+  "渗透压": {
+    "query": "serum osmolality calculated osmolarity",
+    "top": [
+      {
+        "pmid": "33620841",
+        "title": "Serum Osmolality.",
+        "journal": "",
+        "pubdate": "2024 Jan",
+        "authors": [
+          "Najem O",
+          "Shah MM",
+          "Zubair M"
+        ]
+      },
+      {
+        "pmid": "27343561",
+        "title": "Basic concepts and practical equations on osmolality: Biochemical approach.",
+        "journal": "Clinical biochemistry",
+        "pubdate": "2016 Aug",
+        "authors": [
+          "Rasouli M"
+        ]
+      }
+    ]
+  },
+  "A-a 梯度": {
+    "query": "alveolar arterial oxygen gradient",
+    "top": [
+      {
+        "pmid": "23228680",
+        "title": "[Widening of the alveolar-arterial oxygen gradient during incremental exercise].",
+        "journal": "Revue des maladies respiratoires",
+        "pubdate": "2012 Dec",
+        "authors": [
+          "Aguilaniu B",
+          "Péronnet F"
+        ]
+      },
+      {
+        "pmid": "39791618",
+        "title": "Diagnostic Value of the Alveolar-Arterial Oxygen Gradient in Pulmonary Embolism: A Cross-Sectional Study.",
+        "journal": "Healthcare (Basel, Switzerland)",
+        "pubdate": "2024 Dec 24",
+        "authors": [
+          "Maslac A",
+          "Juric Petricevic S",
+          "Vukovic M"
+        ]
+      }
+    ]
+  },
+  "SBE 碱剩余": {
+    "query": "standard base excess Siggaard-Andersen",
+    "top": [
+      {
+        "pmid": "8332859",
+        "title": "Siggaard-Andersen and the \"Great Trans-Atlantic Acid-Base Debate\".",
+        "journal": "Scandinavian journal of clinical and laboratory investigation. Supplementum",
+        "pubdate": "1993",
+        "authors": [
+          "Severinghaus JW"
+        ]
+      },
+      {
+        "pmid": "11369357",
+        "title": "Base excess: a historical review-has the calculation of base excess been more standardised the last 20 years?",
+        "journal": "Clinica chimica acta; international journal of clinical chemistry",
+        "pubdate": "2001 May",
+        "authors": [
+          "Kofstad J"
+        ]
+      }
+    ]
+  },
+  "PI 参考区间": {
+    "query": "reference interval verification CLSI C28-A3",
+    "top": [
+      {
+        "pmid": "42384440",
+        "title": "Indirect methods for the verification of reference intervals in laboratory medicine.",
+        "journal": "Critical reviews in clinical laboratory sciences",
+        "pubdate": "2026 Dec",
+        "authors": [
+          "Hoffmann G",
+          "Trulson I",
+          "Adler J"
+        ]
+      },
+      {
+        "pmid": "36440231",
+        "title": "Determination of iFGF23 Upper Reference Limits (URL) in healthy pediatric population, for its better correct use.",
+        "journal": "Frontiers in endocrinology",
+        "pubdate": "2022",
+        "authors": [
+          "Brescia V",
+          "Fontana A",
+          "Lovero R"
+        ]
+      }
+    ]
+  }
+}

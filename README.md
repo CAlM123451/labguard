@@ -15,6 +15,10 @@
 
 ---
 
+## LOINC 映射
+
+34 个分析物都带 **LOINC 码**（如 血清钾 2823-3、肌酐 2160-0、ALT 1742-6）；`labguard loinc` 可查全部。
+
 ## 文档导航
 
 - 真实使用案例 → [docs/USE_CASES.md](docs/USE_CASES.md)（教学 / 科室评审 / 脚本批处理 / RCV / 建-验-用 闭环，全可复制命令）
@@ -400,7 +404,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **202** 个测试，库包行覆盖率 **100%**（`moon coverage`：1184/1184），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **207** 个测试，库包行覆盖率 **100%**（`moon coverage`：1218/1218），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

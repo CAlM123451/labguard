@@ -15,6 +15,8 @@ pub fn albumin_corrected_anion_gap(Double, Double) -> Double?
 
 pub fn analyte_key(String) -> String
 
+pub fn analyte_of_loinc(String) -> String?
+
 pub fn analyze(Array[LabItem]) -> Report
 
 pub fn anion_gap(Double, Double, Double) -> Double?
@@ -74,6 +76,10 @@ pub fn list_critical_rule_sources() -> Array[String]
 pub fn list_critical_rules() -> Array[String]
 
 pub fn list_interval_analytes() -> Array[String]
+
+pub fn list_loinc() -> Array[String]
+
+pub fn loinc_of(String) -> String
 
 pub fn lookup_interval(String, Double, Sex) -> IntervalRow?
 
@@ -170,6 +176,7 @@ pub(all) struct IntervalRow {
   age_max : Double
   sex : String
   source : String
+  loinc : String
 }
 
 #derive(Eq, @debug.Debug)

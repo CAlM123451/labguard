@@ -26,6 +26,7 @@ pub(all) struct IntervalRow {
   age_max : Double // 不含（岁）
   sex : String // "M" / "F" / "any"
   source : String // 标准号
+  loinc : String // LOINC 码（如 "2823-3"；"-" 表示未收录/不适用）
 }
 
 ///|
@@ -43,6 +44,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.3-2012",
+      loinc: "2823-3",
     },
     {
       analyte: "potassium",
@@ -54,6 +56,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2823-3",
     },
     {
       analyte: "potassium",
@@ -65,6 +68,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 16.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2823-3",
     },
     {
       analyte: "potassium",
@@ -76,6 +80,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 3.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2823-3",
     },
     {
       analyte: "potassium",
@@ -87,6 +92,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 2.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2823-3",
     },
     // ===== 血清钠 =====
     {
@@ -99,6 +105,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.3-2012",
+      loinc: "2951-2",
     },
     {
       analyte: "sodium",
@@ -110,6 +117,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2951-2",
     },
     {
       analyte: "sodium",
@@ -121,6 +129,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 1.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2951-2",
     },
     {
       analyte: "sodium",
@@ -132,6 +141,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 0.5,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2951-2",
     },
     // ===== 血清氯 =====
     {
@@ -144,6 +154,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.3-2012",
+      loinc: "2075-0",
     },
     {
       analyte: "chloride",
@@ -155,6 +166,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2075-0",
     },
     {
       analyte: "chloride",
@@ -166,6 +178,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 0.5,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2075-0",
     },
     // ===== 血清尿素 WS/T 404.5-2015（成人 20~79 按性别 × 60 岁）+ 儿童 =====
     {
@@ -178,6 +191,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 60.0,
       sex: "M",
       source: "WS/T 404.5-2015",
+      loinc: "3094-0",
     },
     {
       analyte: "urea",
@@ -189,6 +203,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "M",
       source: "WS/T 404.5-2015",
+      loinc: "3094-0",
     },
     {
       analyte: "urea",
@@ -200,6 +215,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 60.0,
       sex: "F",
       source: "WS/T 404.5-2015",
+      loinc: "3094-0",
     },
     {
       analyte: "urea",
@@ -211,6 +227,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "F",
       source: "WS/T 404.5-2015",
+      loinc: "3094-0",
     },
     {
       analyte: "urea",
@@ -222,6 +239,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "M",
       source: "WS/T 780-2021",
+      loinc: "3094-0",
     },
     {
       analyte: "urea",
@@ -233,6 +251,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "F",
       source: "WS/T 780-2021",
+      loinc: "3094-0",
     },
     // ===== 血清肌酐 =====
     {
@@ -245,6 +264,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 60.0,
       sex: "M",
       source: "WS/T 404.5-2015",
+      loinc: "2160-0",
     },
     {
       analyte: "creatinine",
@@ -256,6 +276,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "M",
       source: "WS/T 404.5-2015",
+      loinc: "2160-0",
     },
     {
       analyte: "creatinine",
@@ -267,6 +288,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 60.0,
       sex: "F",
       source: "WS/T 404.5-2015",
+      loinc: "2160-0",
     },
     {
       analyte: "creatinine",
@@ -278,6 +300,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "F",
       source: "WS/T 404.5-2015",
+      loinc: "2160-0",
     },
     {
       analyte: "creatinine",
@@ -289,6 +312,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "M",
       source: "WS/T 780-2021",
+      loinc: "2160-0",
     },
     {
       analyte: "creatinine",
@@ -300,6 +324,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "F",
       source: "WS/T 780-2021",
+      loinc: "2160-0",
     },
     {
       analyte: "creatinine",
@@ -311,6 +336,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 16.0,
       sex: "M",
       source: "WS/T 780-2021",
+      loinc: "2160-0",
     },
     {
       analyte: "creatinine",
@@ -322,6 +348,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 16.0,
       sex: "F",
       source: "WS/T 780-2021",
+      loinc: "2160-0",
     },
     // ===== 血清总钙 WS/T 404.6-2015 / WS/T 780-2021 =====
     {
@@ -334,6 +361,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.6-2015",
+      loinc: "17861-6",
     },
     {
       analyte: "calcium",
@@ -345,6 +373,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 18.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "17861-6",
     },
     // ===== 无机磷 =====
     {
@@ -357,6 +386,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.6-2015",
+      loinc: "2777-1",
     },
     // ===== 镁 =====
     {
@@ -369,6 +399,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.6-2015",
+      loinc: "2601-3",
     },
     // ===== 肌酸激酶 WS/T 404.7-2015 =====
     {
@@ -381,6 +412,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "M",
       source: "WS/T 404.7-2015",
+      loinc: "2157-6",
     },
     {
       analyte: "ck",
@@ -392,6 +424,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "F",
       source: "WS/T 404.7-2015",
+      loinc: "2157-6",
     },
     // ===== 乳酸脱氢酶 WS/T 404.7-2015 =====
     {
@@ -404,6 +437,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.7-2015",
+      loinc: "14804-9",
     },
     // ===== CRP WS/T 404.9-2026（<=6.0 mg/L，本表用上限型区间表示：low 0，high 6.0）=====
     {
@@ -416,6 +450,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "any",
       source: "WS/T 404.9-2026",
+      loinc: "1988-5",
     },
     // ===== 动脉血气（常用参考；pH 为无量纲）=====
     {
@@ -428,6 +463,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用血气参考（各院略有差异）",
+      loinc: "2744-1",
     },
     {
       analyte: "paco2",
@@ -439,6 +475,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用血气参考（各院略有差异）",
+      loinc: "2019-8",
     },
     {
       analyte: "pao2",
@@ -450,6 +487,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用血气参考（各院略有差异）",
+      loinc: "2703-7",
     },
     {
       analyte: "hco3",
@@ -461,6 +499,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用血气参考（各院略有差异）",
+      loinc: "1963-8",
     },
     {
       analyte: "be",
@@ -472,6 +511,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用血气参考（各院略有差异）",
+      loinc: "1960-4",
     },
     // ===== 血糖 / 糖化（指南切点，非 WS/T 404）=====
     {
@@ -484,6 +524,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "《中国2型糖尿病防治指南》空腹血糖正常 3.9~6.1（非 WS/T 404 范围）",
+      loinc: "2345-7",
     },
     {
       analyte: "hba1c",
@@ -495,6 +536,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用参考；ADA/中国指南诊断切点 ≥6.5%（非参考区间）",
+      loinc: "4548-4",
     },
     // ===== 凝血（常用参考）=====
     {
@@ -507,6 +549,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用凝血参考（各院试剂略有差异）",
+      loinc: "6301-6",
     },
     {
       analyte: "aptt",
@@ -518,6 +561,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用凝血参考（各院试剂略有差异）",
+      loinc: "3173-2",
     },
     {
       analyte: "pt",
@@ -529,6 +573,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用凝血参考（各院试剂略有差异）",
+      loinc: "5902-2",
     },
     {
       analyte: "fibrinogen",
@@ -540,6 +585,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "常用凝血参考（各院试剂略有差异）",
+      loinc: "3255-7",
     },
     // ===== 血清铁 WS/T 404.6-2015（按性别）=====
     {
@@ -552,6 +598,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "M",
       source: "WS/T 404.6-2015",
+      loinc: "2498-4",
     },
     {
       analyte: "iron",
@@ -563,6 +610,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "F",
       source: "WS/T 404.6-2015",
+      loinc: "2498-4",
     },
     // ===== WS/T 404.9-2026 新增项目（前白蛋白 / 转铁蛋白 / β2-微球蛋白）=====
     {
@@ -575,6 +623,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 79.0,
       sex: "M",
       source: "WS/T 404.9-2026",
+      loinc: "4843-1",
     },
     {
       analyte: "prealbumin",
@@ -586,6 +635,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 79.0,
       sex: "F",
       source: "WS/T 404.9-2026",
+      loinc: "4843-1",
     },
     {
       analyte: "transferrin",
@@ -597,6 +647,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 79.0,
       sex: "any",
       source: "WS/T 404.9-2026",
+      loinc: "3034-3",
     },
     {
       analyte: "beta2_microglobulin",
@@ -608,6 +659,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 60.0,
       sex: "any",
       source: "WS/T 404.9-2026",
+      loinc: "1959-6",
     },
     {
       analyte: "beta2_microglobulin",
@@ -619,6 +671,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 79.0,
       sex: "any",
       source: "WS/T 404.9-2026",
+      loinc: "1959-6",
     },
     // ===== 肝功能 WS/T 404.1-2012（成人，按性别；ALP 女还按 50 岁分界）=====
     {
@@ -631,6 +684,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "M",
       source: "WS/T 404.1-2012",
+      loinc: "1742-6",
     },
     {
       analyte: "alt",
@@ -642,6 +696,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "F",
       source: "WS/T 404.1-2012",
+      loinc: "1742-6",
     },
     {
       analyte: "ast",
@@ -653,6 +708,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "M",
       source: "WS/T 404.1-2012",
+      loinc: "1920-8",
     },
     {
       analyte: "ast",
@@ -664,6 +720,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "F",
       source: "WS/T 404.1-2012",
+      loinc: "1920-8",
     },
     {
       analyte: "alp",
@@ -675,6 +732,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "M",
       source: "WS/T 404.1-2012",
+      loinc: "6768-6",
     },
     {
       analyte: "alp",
@@ -686,6 +744,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 50.0,
       sex: "F",
       source: "WS/T 404.1-2012",
+      loinc: "6768-6",
     },
     {
       analyte: "alp",
@@ -697,6 +756,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "F",
       source: "WS/T 404.1-2012",
+      loinc: "6768-6",
     },
     {
       analyte: "ggt",
@@ -708,6 +768,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "M",
       source: "WS/T 404.1-2012",
+      loinc: "2324-2",
     },
     {
       analyte: "ggt",
@@ -719,6 +780,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "F",
       source: "WS/T 404.1-2012",
+      loinc: "2324-2",
     },
     // ===== 蛋白 WS/T 404.2-2012 =====
     {
@@ -731,6 +793,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.2-2012",
+      loinc: "2885-2",
     },
     {
       analyte: "albumin",
@@ -742,6 +805,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 130.0,
       sex: "any",
       source: "WS/T 404.2-2012",
+      loinc: "1751-7",
     },
     // ===== 胆红素 WS/T 404.4-2018（成人 20~79，按性别；女 21，男/女 23 为通用上限——本表取男女分列）=====
     {
@@ -754,6 +818,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "M",
       source: "WS/T 404.4-2018",
+      loinc: "1975-2",
     },
     {
       analyte: "total_bilirubin",
@@ -765,6 +830,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "F",
       source: "WS/T 404.4-2018",
+      loinc: "1975-2",
     },
     // ===== 淀粉酶 WS/T 404.8-2015 =====
     {
@@ -777,6 +843,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 80.0,
       sex: "any",
       source: "WS/T 404.8-2015",
+      loinc: "2313-9",
     },
     // ===== 儿童部分（WS/T 780-2021 补充：ALT/AST/总蛋白/白蛋白 粗分档，仅取文献明确列出的年龄档）=====
     {
@@ -789,6 +856,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 13.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "1742-6",
     },
     {
       analyte: "ast",
@@ -800,6 +868,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 13.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "1920-8",
     },
     {
       analyte: "total_protein",
@@ -811,6 +880,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 13.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "2885-2",
     },
     {
       analyte: "albumin",
@@ -822,6 +892,7 @@ fn interval_table() -> Array[IntervalRow] {
       age_max: 13.0,
       sex: "any",
       source: "WS/T 780-2021",
+      loinc: "1751-7",
     },
   ]
 }
@@ -1064,6 +1135,46 @@ pub fn interval_status_counts() -> Array[(String, Int32)] {
     }
     if !found {
       out.push((st, 1))
+    }
+  }
+  out
+}
+
+///|
+/// LOINC 码查询：按项目别名返回 LOINC 码（"2823-3" 等；未收录 → "-"）。
+/// 采用「全表第一条该分析物记录的 loinc」——同一分析物的多行（年龄/性别分层）共享同一 LOINC 码。
+pub fn loinc_of(analyte : String) -> String {
+  let key = analyte_key(analyte)
+  for r in interval_table() {
+    if r.analyte == key {
+      return r.loinc
+    }
+  }
+  "-"
+}
+
+///|
+/// 反向：LOINC 码 → 分析物标识（"2823-3" → "potassium"）；查不到 → None。
+pub fn analyte_of_loinc(code : String) -> String? {
+  let c = code.trim().to_owned()
+  for r in interval_table() {
+    if r.loinc == c {
+      return Some(r.analyte)
+    }
+  }
+  None
+}
+
+///|
+/// LOINC 映射清单：`analyte\tlabel\tloinc`，每个分析物一行（去重、按出现顺序）。
+/// 用于 `labguard loinc` 或 README 的映射表。
+pub fn list_loinc() -> Array[String] {
+  let seen : Array[String] = []
+  let out : Array[String] = []
+  for r in interval_table() {
+    if !seen.contains(r.analyte) {
+      seen.push(r.analyte)
+      out.push(r.analyte + "\t" + r.label + "\t" + r.loinc)
     }
   }
   out

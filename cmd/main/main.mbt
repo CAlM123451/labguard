@@ -138,6 +138,16 @@ fn main {
     run_validate(args)
     return
   }
+  if cmd == "loinc" {
+    if args.length() >= 3 {
+      println(args[2] + "\t" + @labguard.loinc_of(args[2]))
+    } else {
+      for line in @labguard.list_loinc() {
+        println(line)
+      }
+    }
+    return
+  }
   if cmd == "delta" {
     run_delta(args)
     return

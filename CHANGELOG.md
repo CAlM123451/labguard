@@ -33,6 +33,8 @@
 - 新增 **真实公开数据验证**：CDC/NCHS NHANES 2017-2018（公共领域）5896 行生化数据 vs WS/T 404 区间（`scripts/nhanes_analysis.py`、`docs/NHANES_REAL_DATA.md`、`examples/nhanes_2017_2018_lab.csv`）；钾 96.7% / 钙 97.6% / 胆红素 98.0%，肌酐 77.2% 印证「需 ID-MS 溯源 + 本地化」。
 - 新增 **蒙特卡洛验证**（`scripts/rCV_monte_carlo.py` + `docs/MONTE_CARLO.md`）：RCV 假阳性率 Z=1.96≈5%、Z=1.65≈10%；CI（ubuntu）跑该脚本。
 - 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
+- **LOINC 映射**：IntervalRow 加 `loinc` 字段，34 分析物全覆盖；`loinc_of` / `analyte_of_loinc` / `list_loinc` + CLI `loinc`。
+- **PubMed 出处**：`scripts/pubmed_lookup.py`（E-utilities）+ `docs/REF_SOURCES.md` + `docs/pubmed_sources.json`。
 - **1000 万次蒙特卡洛（4090 服务器）**：`scripts/big_monte_carlo.py` + `docs/BIG_MC.md` + `docs/big_mc_result.json`；抓出并修复 `delta_check` 分母问题（改用中点判据）。
 - **NHANES 多周期 2011-2018（26,673 行）+ bootstrap 1000 次 CI**：`scripts/nhanes_multi_cycle.py` + `scripts/download_nhanes.py`。
 - 区间状态标注 `interval_status` / `interval_status_counts`（现行国标 / 2026 新国标 / 指南参考）。

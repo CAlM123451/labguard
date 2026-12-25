@@ -324,3 +324,37 @@ test "interval_status_counts：三类合计 = 表中条数" {
   }
   assert_eq(total, 70)
 }
+
+///|
+test "loinc_of：34 个分析物都有非空 LOINC 码（无 '-'）" {
+  let l = @labguard.list_loinc()
+  assert_eq(l.length(), 34)
+  for line in l {
+    let parts = line.split("\t").collect()
+    assert_eq(parts.length(), 3)
+    assert_true(parts[2] != "-")
+  }
+  assert_eq(@labguard.loinc_of("血清钾"), "2823-3")
+  assert_eq(@labguard.loinc_of("肌酐"), "2160-0")
+  assert_eq(@labguard.loinc_of("ALT"), "1742-6")
+  assert_eq(@labguard.loinc_of("血红蛋白"), "-") // 不在区间表中（血常规项目）
+}
+
+///|
+test "analyte_of_loinc：反向查询" {
+  assert_eq(@labguard.analyte_of_loinc("2823-3"), Some("potassium"))
+  assert_eq(@labguard.analyte_of_loinc("2160-0"), Some("creatinine"))
+  assert_eq(@labguard.analyte_of_loinc("9999-9"), None)
+}
+
+///|
+test "lookup_interval 返回的记录带 loinc 字段" {
+  match @labguard.lookup_interval("血清钾", 30.0, @labguard.Male) {
+    Some(r) => assert_eq(r.loinc, "2823-3")
+    None => fail("应有记录")
+  }
+  match @labguard.lookup_interval("肌酐", 17.0, @labguard.Female) {
+    Some(r) => assert_eq(r.loinc, "2160-0")
+    None => fail("应有记录")
+  }
+}
