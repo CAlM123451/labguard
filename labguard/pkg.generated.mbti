@@ -38,6 +38,8 @@ pub fn fill_ranges_from_standard(Array[LabItem], Double, Sex) -> Array[LabItem]
 
 pub fn format_number(Double) -> String
 
+pub fn hco3_from_ph_paco2(Double, Double) -> Double?
+
 pub fn interval_to_range(IntervalRow) -> RangeForm
 
 pub fn judge_item(LabItem) -> Judgement?
@@ -75,6 +77,8 @@ pub fn report_to_json(Report) -> String
 pub fn report_to_markdown(Report) -> String
 
 pub fn report_to_text(Report) -> String
+
+pub fn standard_base_excess(Double, Double) -> Double?
 
 // Errors
 

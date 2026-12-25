@@ -355,6 +355,46 @@ fn run_calc(args : Array[String]) -> Unit {
     }
     return
   }
+  if op == "hco3" {
+    if args.length() < 5 {
+      println("用法：labguard calc hco3 <pH> <PaCO2 mmHg>")
+      return
+    }
+    match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+      (Some(ph), Some(paco2)) =>
+        match @labguard.hco3_from_ph_paco2(ph, paco2) {
+          Some(v) =>
+            println(
+              "HCO3⁻（推算） = " +
+              @labguard.format_number(v) +
+              " mmol/L（Henderson-Hasselbalch：0.0301 × PaCO2 × 10^(pH−6.1)）",
+            )
+          None => println("输入超出范围（pH 6.5~8.0，PaCO2 0~200）")
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
+  if op == "sbe" {
+    if args.length() < 5 {
+      println("用法：labguard calc sbe <pH> <HCO3 mmol/L>")
+      return
+    }
+    match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+      (Some(ph), Some(h)) =>
+        match @labguard.standard_base_excess(ph, h) {
+          Some(v) =>
+            println(
+              "标准碱剩余 SBE = " +
+              @labguard.format_number(v) +
+              " mmol/L（0.9287 × (HCO3⁻ − 24.4 + 14.83 × (pH − 7.40))）",
+            )
+          None => println("输入超出范围")
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
   if op == "aa_gradient" {
     if args.length() < 6 {
       println(

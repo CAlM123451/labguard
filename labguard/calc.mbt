@@ -191,3 +191,25 @@ pub fn calcium_level(corrected : Double) -> String {
     "在参考范围内 2.11~2.52"
   }
 }
+
+///|
+/// 由 pH 与 PaCO2 用 Henderson-Hasselbalch 推算碳酸氢盐 HCO3⁻（mmol/L）：
+/// HCO3⁻ = 0.0301 × PaCO2 × 10^(pH − 6.1)
+/// 仅用于「未直接给出 HCO3⁻ 时的交叉核对」，不能替代实测值。
+pub fn hco3_from_ph_paco2(ph : Double, paco2 : Double) -> Double? {
+  if ph < 6.5 || ph > 8.0 || paco2 <= 0.0 || paco2 > 200.0 {
+    return None
+  }
+  Some(0.0301 * paco2 * @math.pow(10.0, ph - 6.1))
+}
+
+///|
+/// 标准碱剩余 SBE（Siggaard-Andersen，mmol/L）：
+/// SBE = 0.9287 × (HCO3⁻ − 24.4 + 14.83 × (pH − 7.40))
+/// 需同时给出 pH 与实测/推算 HCO3⁻；正常约 −3 ~ +3。
+pub fn standard_base_excess(ph : Double, hco3 : Double) -> Double? {
+  if ph < 6.5 || ph > 8.0 || hco3 <= 0.0 || hco3 > 60.0 {
+    return None
+  }
+  Some(0.9287 * (hco3 - 24.4 + 14.83 * (ph - 7.40)))
+}

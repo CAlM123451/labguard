@@ -199,3 +199,40 @@ test "校正钙的参考判定" {
   assert_eq(@labguard.calcium_level(2.30), "在参考范围内 2.11~2.52")
   assert_eq(@labguard.calcium_level(2.80), "高于参考上限 2.52")
 }
+
+///|
+test "HCO3⁻ 由 pH + PaCO2 推算（Henderson-Hasselbalch）" {
+  // pH 7.40、PaCO2 40 → 24.02（Python 独立复算 24.022958）
+  match @labguard.hco3_from_ph_paco2(7.40, 40.0) {
+    Some(x) => assert_true(x > 23.9 && x < 24.2)
+    None => fail("应返回 Some")
+  }
+  // pH 7.10、PaCO2 80 → 24.08（呼吸性酸中毒代偿后正常 HCO3）
+  match @labguard.hco3_from_ph_paco2(7.10, 80.0) {
+    Some(x) => assert_true(x > 23.9 && x < 24.3)
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.hco3_from_ph_paco2(6.0, 40.0) is None)
+  assert_true(@labguard.hco3_from_ph_paco2(7.40, 0.0) is None)
+}
+
+///|
+test "标准碱剩余 SBE（Siggaard-Andersen）" {
+  // pH 7.40、HCO3 24.4 → 0（Python 复算 0.0）
+  match @labguard.standard_base_excess(7.40, 24.4) {
+    Some(x) => assert_true(approx(x, 0.0))
+    None => fail("应返回 Some")
+  }
+  // pH 7.10、HCO3 24.0 → −4.503（未代偿性酸中毒）
+  match @labguard.standard_base_excess(7.10, 24.0) {
+    Some(x) => assert_true(x > -4.6 && x < -4.4)
+    None => fail("应返回 Some")
+  }
+  // pH 7.48、HCO3 30.0 → 6.303（代谢性碱中毒）
+  match @labguard.standard_base_excess(7.48, 30.0) {
+    Some(x) => assert_true(x > 6.2 && x < 6.4)
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.standard_base_excess(7.40, 0.0) is None)
+  assert_true(@labguard.standard_base_excess(9.0, 24.0) is None)
+}

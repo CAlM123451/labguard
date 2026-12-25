@@ -117,3 +117,55 @@ test "缺项时不硬算：无白蛋白则校正钙标缺项" {
     None => fail("应有 corrected_calcium 条目")
   }
 }
+
+///|
+test "血气派生：pH + PaCO2 推 HCO3⁻，并估算 SBE" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "pH", value: "7.40", unit: "", range: "7.35-7.45", },
+    { name: "PaCO2", value: "40", unit: "mmHg", range: "35-45", },
+  ]
+  let notes = @labguard.derive_notes(items, None, None)
+  match pick(notes, "hco3_calc") {
+    Some(n) => {
+      assert_eq(n.missing, None)
+      assert_true(n.value == "24.02" || n.value == "24")
+    }
+    None => fail("应有 hco3_calc")
+  }
+  match pick(notes, "sbe") {
+    Some(n) => {
+      // 用推算 HCO3⁻(24.02) 代入 SBE → 约 −0.35（不是 0；0 需实测 HCO3 24.4）
+      assert_eq(n.missing, None)
+      assert_true(n.value == "-0.35")
+    }
+    None => fail("应有 sbe")
+  }
+}
+
+///|
+test "血气派生：有实测 HCO3⁻ 时 SBE 用实测值（优先于推算）" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "pH", value: "7.10", unit: "", range: "7.35-7.45", },
+    { name: "PaCO2", value: "80", unit: "mmHg", range: "35-45", },
+    { name: "HCO3", value: "24.0", unit: "mmol/L", range: "22-27", },
+  ]
+  let notes = @labguard.derive_notes(items, None, None)
+  match pick(notes, "sbe") {
+    Some(n) => {
+      // SBE = 0.9287 × (24.0 − 24.4 + 14.83 × (7.10 − 7.40)) = −4.503
+      assert_true(n.value == "-4.5" || n.value == "-4.50")
+      assert_true(n.note.contains("用实测"))
+    }
+    None => fail("应有 sbe")
+  }
+}
+
+///|
+test "血气派生：缺 PaCO2 时不推 HCO3⁻，也不硬算 SBE" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "pH", value: "7.40", unit: "", range: "7.35-7.45", },
+  ]
+  let notes = @labguard.derive_notes(items, None, None)
+  assert_true(pick(notes, "hco3_calc") is None)
+  assert_true(pick(notes, "sbe") is None)
+}

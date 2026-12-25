@@ -184,5 +184,76 @@ pub fn derive_notes(
       }
     _ => ()
   }
+  // ⑤ 血气派生：pH + PaCO2 → 推算 HCO3⁻；pH + HCO3⁻ → SBE
+  let ph = find_value(items, ["ph", "ph值", "酸碱度"])
+  let paco2 = find_value(items, ["paco2", "pco2", "二氧化碳分压"])
+  let hco3_in = find_value(items, [
+    "hco3", "hco3-", "碳酸氢根", "碳酸氢盐",
+  ])
+  match (ph, paco2) {
+    (Some(p), Some(c)) =>
+      match hco3_from_ph_paco2(p, c) {
+        Some(v) =>
+          out.push({
+            id: "hco3_calc",
+            label: "HCO3⁻（由 pH+PaCO2 推算）",
+            value: format_number(v),
+            unit: "mmol/L",
+            note: "Henderson-Hasselbalch；仅作交叉核对，不替代实测值",
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "hco3_calc",
+            label: "HCO3⁻（由 pH+PaCO2 推算）",
+            value: "—",
+            unit: "mmol/L",
+            note: "输入超出范围（pH 6.5~8.0，PaCO2 0~200）",
+            missing: Some("pH 或 PaCO2 超出范围"),
+          })
+      }
+    _ => ()
+  }
+  // SBE：优先用实测 HCO3⁻；否则用推算值
+  let hco3_use = match hco3_in {
+    Some(v) => Some(v)
+    None =>
+      match (ph, paco2) {
+        (Some(p), Some(c)) =>
+          match hco3_from_ph_paco2(p, c) {
+            Some(v) => Some(v)
+            None => None
+          }
+        _ => None
+      }
+  }
+  match (ph, hco3_use) {
+    (Some(p), Some(h)) =>
+      match standard_base_excess(p, h) {
+        Some(v) =>
+          out.push({
+            id: "sbe",
+            label: "标准碱剩余 SBE（估算）",
+            value: format_number(v),
+            unit: "mmol/L",
+            note: if hco3_in is Some(_) {
+              "0.9287 × (HCO3⁻ − 24.4 + 14.83 × (pH − 7.40))；用实测 HCO3⁻"
+            } else {
+              "0.9287 × (HCO3⁻ − 24.4 + 14.83 × (pH − 7.40))；用推算 HCO3⁻"
+            },
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "sbe",
+            label: "标准碱剩余 SBE（估算）",
+            value: "—",
+            unit: "mmol/L",
+            note: "输入超出范围",
+            missing: Some("pH 或 HCO3⁻ 超出范围"),
+          })
+      }
+    _ => ()
+  }
   out
 }

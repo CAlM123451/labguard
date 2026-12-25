@@ -65,12 +65,14 @@ test "WS/T 404.9：CRP 成人上限 6.0" {
 }
 
 ///|
-test "未覆盖人群返回 None（成人项目查 10 岁儿童）" {
-  assert_true(
-    @labguard.lookup_interval("葡萄糖", 30.0, @labguard.Male) is None,
-  )
+test "未覆盖人群返回 None" {
+  // 葡萄糖现在已收录（指南切点 3.9-6.1，仅成人）；改为验证未收录项目与儿童未覆盖项目
   assert_true(
     @labguard.lookup_interval("不存在项目", 30.0, @labguard.Male) is None,
+  )
+  // 总蛋白仅在 18 岁以上与 6~13 岁有档；2 岁不在表内 -> None
+  assert_true(
+    @labguard.lookup_interval("总蛋白", 2.0, @labguard.Male) is None,
   )
 }
 
@@ -140,4 +142,27 @@ test "WS/T 780：儿童 ALT / AST / 总蛋白 / 白蛋白" {
   assert_eq(iv("AST", 8.0, @labguard.Female), Some((14.0, 44.0)))
   assert_eq(iv("总蛋白", 8.0, @labguard.Male), Some((65.0, 84.0)))
   assert_eq(iv("白蛋白", 8.0, @labguard.Female), Some((39.0, 54.0)))
+}
+
+///|
+test "血气参考区间（常用参考）" {
+  assert_eq(iv("pH", 30.0, @labguard.Male), Some((7.35, 7.45)))
+  assert_eq(iv("PaCO2", 30.0, @labguard.Male), Some((35.0, 45.0)))
+  assert_eq(iv("PaO2", 30.0, @labguard.Female), Some((80.0, 100.0)))
+  assert_eq(iv("HCO3", 30.0, @labguard.Male), Some((22.0, 27.0)))
+  assert_eq(iv("BE", 30.0, @labguard.Male), Some((-3.0, 3.0)))
+  // 别名
+  assert_eq(@labguard.analyte_key("碱剩余"), "be")
+  assert_eq(@labguard.analyte_key("碳酸氢根"), "hco3")
+  assert_eq(@labguard.analyte_key("二氧化碳分压"), "paco2")
+}
+
+///|
+test "血糖/糖化/凝血参考区间" {
+  assert_eq(iv("空腹血糖", 30.0, @labguard.Male), Some((3.9, 6.1)))
+  assert_eq(iv("糖化血红蛋白", 30.0, @labguard.Male), Some((4.0, 6.0)))
+  assert_eq(iv("INR", 30.0, @labguard.Male), Some((0.8, 1.2)))
+  assert_eq(iv("APTT", 30.0, @labguard.Male), Some((25.0, 38.0)))
+  assert_eq(iv("PT", 30.0, @labguard.Male), Some((11.0, 14.0)))
+  assert_eq(iv("纤维蛋白原", 30.0, @labguard.Male), Some((2.0, 4.0)))
 }

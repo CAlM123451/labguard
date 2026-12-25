@@ -417,6 +417,130 @@ fn interval_table() -> Array[IntervalRow] {
       sex: "any",
       source: "WS/T 404.9-2026",
     },
+    // ===== 动脉血气（常用参考；pH 为无量纲）=====
+    {
+      analyte: "ph",
+      label: "动脉血 pH",
+      unit: "",
+      low: 7.35,
+      high: 7.45,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用血气参考（各院略有差异）",
+    },
+    {
+      analyte: "paco2",
+      label: "PaCO2",
+      unit: "mmHg",
+      low: 35.0,
+      high: 45.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用血气参考（各院略有差异）",
+    },
+    {
+      analyte: "pao2",
+      label: "PaO2",
+      unit: "mmHg",
+      low: 80.0,
+      high: 100.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用血气参考（各院略有差异）",
+    },
+    {
+      analyte: "hco3",
+      label: "碳酸氢盐 HCO3-",
+      unit: "mmol/L",
+      low: 22.0,
+      high: 27.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用血气参考（各院略有差异）",
+    },
+    {
+      analyte: "be",
+      label: "碱剩余 BE",
+      unit: "mmol/L",
+      low: -3.0,
+      high: 3.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用血气参考（各院略有差异）",
+    },
+    // ===== 血糖 / 糖化（指南切点，非 WS/T 404）=====
+    {
+      analyte: "glucose",
+      label: "空腹血糖",
+      unit: "mmol/L",
+      low: 3.9,
+      high: 6.1,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "《中国2型糖尿病防治指南》空腹血糖正常 3.9~6.1（非 WS/T 404 范围）",
+    },
+    {
+      analyte: "hba1c",
+      label: "糖化血红蛋白",
+      unit: "%",
+      low: 4.0,
+      high: 6.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用参考；ADA/中国指南诊断切点 ≥6.5%（非参考区间）",
+    },
+    // ===== 凝血（常用参考）=====
+    {
+      analyte: "inr",
+      label: "INR",
+      unit: "",
+      low: 0.8,
+      high: 1.2,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用凝血参考（各院试剂略有差异）",
+    },
+    {
+      analyte: "aptt",
+      label: "APTT",
+      unit: "s",
+      low: 25.0,
+      high: 38.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用凝血参考（各院试剂略有差异）",
+    },
+    {
+      analyte: "pt",
+      label: "PT",
+      unit: "s",
+      low: 11.0,
+      high: 14.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用凝血参考（各院试剂略有差异）",
+    },
+    {
+      analyte: "fibrinogen",
+      label: "纤维蛋白原",
+      unit: "g/L",
+      low: 2.0,
+      high: 4.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "常用凝血参考（各院试剂略有差异）",
+    },
     // ===== 肝功能 WS/T 404.1-2012（成人，按性别；ALP 女还按 50 岁分界）=====
     {
       analyte: "alt",
@@ -657,6 +781,19 @@ pub fn analyte_key(raw : String) -> String {
     "血清总胆红素" | "总胆红素" | "tbil" | "bil" | "tbili" =>
       "total_bilirubin"
     "血清淀粉酶" | "淀粉酶" | "amy" | "amylase" => "amylase"
+    "ph" | "ph值" | "酸碱度" | "动脉血ph" => "ph"
+    "paco2" | "pco2" | "二氧化碳分压" => "paco2"
+    "pao2" | "po2" | "氧分压" => "pao2"
+    "hco3" | "hco3-" | "碳酸氢根" | "碳酸氢盐" | "co2结合力" =>
+      "hco3"
+    "be" | "碱剩余" | "碱超" => "be"
+    "空腹血糖" | "血糖" | "葡萄糖" | "glu" | "bg" | "glucose" =>
+      "glucose"
+    "糖化血红蛋白" | "hba1c" | "ghb" => "hba1c"
+    "inr" | "国际标准化比值" => "inr"
+    "aptt" | "活化部分凝血活酶时间" => "aptt"
+    "pt" | "凝血酶原时间" => "pt"
+    "纤维蛋白原" | "fib" | "fibrinogen" => "fibrinogen"
     _ => compact
   }
 }

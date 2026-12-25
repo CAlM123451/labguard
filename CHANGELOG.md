@@ -16,7 +16,10 @@
 - 参考区间扩到 15 个分析物（新增 WS/T 404.1/.2/.4/.8：ALT/AST/ALP/GGT/总蛋白/白蛋白/总胆红素/淀粉酶 + WS/T 780 儿童档）。
 - 新增 A-a 梯度、PaO2/FiO2 氧合指数、酸碱状态、校正钙参考判定。
 - CI 改用 `moon test --deny-warn`。
-- 测试 51 → 101（4 后端全绿）。
+- 参考区间扩到 **26 个分析物 / 63 条**：新增血气（pH/PaCO2/PaO2/HCO3/BE）、血糖/HbA1c、凝血（INR/APTT/PT/纤维蛋白原）。
+- 新增 `hco3_from_ph_paco2`（Henderson-Hasselbalch）与 `standard_base_excess`（Siggaard-Andersen SBE）；`derive_notes` 自动派生 HCO3⁻ 与 SBE。
+- CLI：`calc hco3` / `calc sbe`。
+- 测试 101 → 108（4 后端全绿）。
 
 
 ### Published
