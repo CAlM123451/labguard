@@ -1,6 +1,6 @@
 name = "CAlM123451/labguard"
 
-version = "0.9.0"
+version = "0.9.1"
 
 readme = "README.md"
 
@@ -19,7 +19,7 @@ keywords = [
 
 preferred_target = "wasm-gc"
 
-description = "医学检验参考值与危急值判定库：参考范围解析与判定、30 条危急值规则、WS/T 404/780 参考区间表（34 分析物 70 条 + LOINC）、eGFR/校正钙/AG/渗透压/A-a/HCO3/SBE 与 RCV 连续结果判断等临床计算。"
+description = "医学检验参考值与危急值判定库：参考范围解析与判定、30 条危急值规则、WS/T 404/780 参考区间表（34 分析物 70 条 + LOINC）、eGFR/校正钙/AG/渗透压/A-a/HCO3/SBE 、RCV 连续结果判断与 CPS 危急值临近评分等临床计算。"
 
 import {
   "moonbitlang/x@0.5.10",
