@@ -85,3 +85,47 @@ test "report_to_text 包含关键行" {
   assert_true(text.contains("需核实 1 项"))
   assert_true(text.contains("无法判定"))
 }
+
+///|
+test "report_to_text 无危急值时输出「危急值 0 项」" {
+  let r = @labguard.analyze([
+    @labguard.LabItem::{
+      name: "血钠",
+      value: "140",
+      unit: "mmol/L",
+      range: "137-147",
+    },
+  ])
+  let text = @labguard.report_to_text(r)
+  assert_true(text.contains("危急值 0 项"))
+}
+
+///|
+test "fill_ranges_from_standard：空 range 用国标补全，已有 range 不动" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血清钾", value: "5.9", unit: "mmol/L", range: "", },
+    { name: "血清钠", value: "140", unit: "mmol/L", range: "130-150", },
+    { name: "不存在项目", value: "1", unit: "x", range: "", },
+  ]
+  let filled = @labguard.fill_ranges_from_standard(items, 30.0, @labguard.Male)
+  assert_eq(filled.length(), 3)
+  // 血清钾补成 3.5-5.3（WS/T 404.3）
+  assert_eq(filled[0].range, "3.5-5.3")
+  // 已填 range 的保持原样
+  assert_eq(filled[1].range, "130-150")
+  // 表里没有的保持空
+  assert_eq(filled[2].range, "")
+}
+
+///|
+test "fill_ranges_from_standard：按年龄性别查（儿童/女性）" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "60", unit: "μmol/L", range: "", },
+  ]
+  let filled = @labguard.fill_ranges_from_standard(
+    items,
+    17.0,
+    @labguard.Female,
+  )
+  assert_eq(filled[0].range, "39-76")
+}

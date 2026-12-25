@@ -1,0 +1,308 @@
+// 单位换算表逐规则测试：覆盖 convert_to_standard 的每个分支（含换算与不识别）。
+
+///|
+fn u_of(
+  rule_id : String,
+  value : Double,
+  raw_unit : String,
+) -> (Double, Bool, String)? {
+  match @labguard.convert_to_standard(rule_id, value, raw_unit) {
+    Some(n) => Some((n.value, n.converted, n.unit))
+    None => None
+  }
+}
+
+///|
+test "units：血钾 mmol/L 与 mg/dL" {
+  assert_eq(u_of("potassium", 4.0, "mmol/L"), Some((4.0, false, "mmol/L")))
+  assert_eq(u_of("potassium", 4.0, "mmol/l"), Some((4.0, false, "mmol/L")))
+  assert_eq(u_of("potassium", 4.0, ""), Some((4.0, false, "mmol/L")))
+  // 3.91 mg/dL = 1 mmol/L → 39.1 mg/dL → 10
+  match u_of("potassium", 39.1, "mg/dL") {
+    Some((v, c, unit)) => {
+      assert_true(c)
+      assert_eq(unit, "mmol/L")
+      assert_true(v > 9.9 && v < 10.1)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("potassium", 4.0, "g/dL") is None)
+}
+
+///|
+test "units：血钠 mmol/L 与 mg/dL" {
+  assert_eq(u_of("sodium", 140.0, "mmol/L"), Some((140.0, false, "mmol/L")))
+  match u_of("sodium", 322.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 139.0 && v < 141.0)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("sodium", 140.0, "g/L") is None)
+}
+
+///|
+test "units：血糖 mmol/L、mg/dL、g/L" {
+  assert_eq(u_of("glucose", 5.0, "mmol/L"), Some((5.0, false, "mmol/L")))
+  match u_of("glucose", 180.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 9.9 && v < 10.1)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  match u_of("glucose", 1.8, "g/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 9.9 && v < 10.1)
+    }
+    None => fail("g/L 应可换算")
+  }
+  assert_true(u_of("glucose", 5.0, "ng/mL") is None)
+}
+
+///|
+test "units：肌钙蛋白 ng/mL、ng/L、mg/L" {
+  assert_eq(u_of("troponin", 0.5, "ng/mL"), Some((0.5, false, "ng/mL")))
+  match u_of("troponin", 500.0, "ng/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.49 && v < 0.51)
+    }
+    None => fail("ng/L 应可换算")
+  }
+  match u_of("troponin", 500.0, "pg/mL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.49 && v < 0.51)
+    }
+    None => fail("pg/mL 应可换算")
+  }
+  match u_of("troponin", 0.001, "mg/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.99 && v < 1.01)
+    }
+    None => fail("mg/L 应可换算")
+  }
+  assert_true(u_of("troponin", 0.5, "mmol/L") is None)
+}
+
+///|
+test "units：INR 各种写法" {
+  assert_eq(u_of("inr", 1.0, ""), Some((1.0, false, "")))
+  assert_eq(u_of("inr", 1.0, "INR"), Some((1.0, false, "")))
+  assert_eq(u_of("inr", 1.0, "比值"), Some((1.0, false, "")))
+  assert_eq(u_of("inr", 1.0, "ratio"), Some((1.0, false, "")))
+  assert_eq(u_of("inr", 1.0, "PT-INR"), Some((1.0, false, "")))
+  assert_true(u_of("inr", 1.0, "s") is None)
+}
+
+///|
+test "units：血红蛋白 g/L、g/dL、mg/dL" {
+  assert_eq(u_of("hemoglobin", 130.0, "g/L"), Some((130.0, false, "g/L")))
+  match u_of("hemoglobin", 13.0, "g/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 129.0 && v < 131.0)
+    }
+    None => fail("g/dL 应可换算")
+  }
+  match u_of("hemoglobin", 13000.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 129.0 && v < 131.0)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("hemoglobin", 130.0, "s") is None)
+}
+
+///|
+test "units：血小板 ×10⁹/L 与 /uL" {
+  assert_eq(
+    u_of("platelet", 100.0, "×10⁹/L"),
+    Some((100.0, false, "*10^9/L")),
+  )
+  assert_eq(u_of("platelet", 100.0, "x10^9/L"), Some((100.0, false, "*10^9/L")))
+  assert_eq(u_of("platelet", 100.0, "10^9/l"), Some((100.0, false, "*10^9/L")))
+  // 1,200 /uL → 1.2 ×10⁹/L
+  match u_of("platelet", 1200.0, "/uL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 1.19 && v < 1.21)
+    }
+    None => fail("/uL 应可换算")
+  }
+  assert_true(u_of("platelet", 100.0, "g/L") is None)
+}
+
+///|
+test "units：肌酐 μmol/L、mg/dL、mmol/L" {
+  assert_eq(u_of("creatinine", 80.0, "μmol/L"), Some((80.0, false, "umol/L")))
+  match u_of("creatinine", 1.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 88.0 && v < 89.0)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  match u_of("creatinine", 0.08, "mmol/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 79.0 && v < 81.0)
+    }
+    None => fail("mmol/L 应可换算")
+  }
+  assert_true(u_of("creatinine", 80.0, "mg/L") is None)
+}
+
+///|
+test "units：pH 无量纲" {
+  assert_eq(u_of("ph", 7.4, ""), Some((7.4, false, "")))
+  assert_eq(u_of("ph", 7.4, "pH"), Some((7.4, false, "")))
+  assert_eq(u_of("ph", 7.4, "酸碱度"), Some((7.4, false, "")))
+  assert_true(u_of("ph", 7.4, "mmol/L") is None)
+}
+
+///|
+test "units：PaCO2 / PaO2 mmHg 与 kPa" {
+  assert_eq(u_of("paco2", 40.0, "mmHg"), Some((40.0, false, "mmHg")))
+  match u_of("paco2", 5.3, "kPa") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 39.5 && v < 40.5)
+    }
+    None => fail("kPa 应可换算")
+  }
+  assert_true(u_of("paco2", 40.0, "mmol/L") is None)
+  assert_eq(u_of("pao2", 90.0, "mmHg"), Some((90.0, false, "mmHg")))
+  match u_of("pao2", 10.0, "kPa") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 74.0 && v < 76.0)
+    }
+    None => fail("kPa 应可换算")
+  }
+}
+
+///|
+test "units：血钙 mmol/L、mg/dL、mEq/L" {
+  assert_eq(u_of("calcium", 2.3, "mmol/L"), Some((2.3, false, "mmol/L")))
+  match u_of("calcium", 8.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 1.99 && v < 2.01)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  match u_of("calcium", 4.6, "mEq/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 2.29 && v < 2.31)
+    }
+    None => fail("mEq/L 应可换算")
+  }
+  assert_true(u_of("calcium", 2.3, "g/dL") is None)
+}
+
+///|
+test "units：乳酸 mmol/L 与 mg/dL" {
+  assert_eq(u_of("lactate", 2.0, "mmol/L"), Some((2.0, false, "mmol/L")))
+  match u_of("lactate", 18.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 1.99 && v < 2.01)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("lactate", 2.0, "g/L") is None)
+}
+
+///|
+test "units：血氨 μmol/L 与 μg/dL" {
+  assert_eq(u_of("ammonia", 50.0, "μmol/L"), Some((50.0, false, "μmol/L")))
+  assert_eq(u_of("ammonia", 50.0, "umol/L"), Some((50.0, false, "μmol/L")))
+  match u_of("ammonia", 100.0, "μg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 58.0 && v < 59.0)
+    }
+    None => fail("μg/dL 应可换算")
+  }
+  assert_true(u_of("ammonia", 50.0, "mg/dL") is None)
+}
+
+///|
+test "units：总胆红素 μmol/L 与 mg/dL" {
+  assert_eq(u_of("bilirubin", 20.0, "μmol/L"), Some((20.0, false, "μmol/L")))
+  match u_of("bilirubin", 2.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 34.0 && v < 34.4)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("bilirubin", 20.0, "g/L") is None)
+}
+
+///|
+test "units：CK / 淀粉酶 U/L" {
+  assert_eq(u_of("ck", 100.0, "U/L"), Some((100.0, false, "U/L")))
+  assert_eq(u_of("ck", 100.0, "IU/L"), Some((100.0, false, "U/L")))
+  assert_true(u_of("ck", 100.0, "mmol/L") is None)
+  assert_eq(u_of("amylase", 80.0, "U/L"), Some((80.0, false, "U/L")))
+  assert_true(u_of("amylase", 80.0, "g/L") is None)
+}
+
+///|
+test "units：D-二聚体 mg/L FEU、ng/mL" {
+  assert_eq(u_of("d_dimer", 4.0, "mg/L"), Some((4.0, false, "mg/L FEU")))
+  assert_eq(u_of("d_dimer", 4.0, "mg/L FEU"), Some((4.0, false, "mg/L FEU")))
+  assert_eq(u_of("d_dimer", 4.0, "ug/mL"), Some((4.0, false, "mg/L FEU")))
+  match u_of("d_dimer", 4000.0, "ng/mL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 3.99 && v < 4.01)
+    }
+    None => fail("ng/mL 应可换算")
+  }
+  assert_true(u_of("d_dimer", 4.0, "g/L") is None)
+}
+
+///|
+test "units：纤维蛋白原 g/L 与 mg/dL" {
+  assert_eq(u_of("fibrinogen", 3.0, "g/L"), Some((3.0, false, "g/L")))
+  match u_of("fibrinogen", 300.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 2.99 && v < 3.01)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("fibrinogen", 3.0, "mmol/L") is None)
+}
+
+///|
+test "units：白细胞 ×10⁹/L 与 /uL" {
+  assert_eq(u_of("wbc", 7.0, "×10⁹/L"), Some((7.0, false, "*10^9/L")))
+  assert_eq(u_of("wbc", 7.0, "10^9/L"), Some((7.0, false, "*10^9/L")))
+  match u_of("wbc", 7000.0, "/uL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 6.99 && v < 7.01)
+    }
+    None => fail("/uL 应可换算")
+  }
+  assert_true(u_of("wbc", 7.0, "g/L") is None)
+}
+
+///|
+test "units：APTT 秒与未知规则" {
+  assert_eq(u_of("aptt", 30.0, "s"), Some((30.0, false, "s")))
+  assert_eq(u_of("aptt", 30.0, "秒"), Some((30.0, false, "s")))
+  assert_true(u_of("aptt", 30.0, "mmol/L") is None)
+  // 未知规则 id → None
+  assert_true(u_of("unknown_rule", 1.0, "mmol/L") is None)
+}

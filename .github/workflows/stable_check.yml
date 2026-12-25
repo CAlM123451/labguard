@@ -44,3 +44,14 @@ jobs:
       - name: moon test --release
         run: |
           moon test --target all --release
+
+      - name: interface baseline (moon info)
+        run: |
+          moon info
+          git diff --exit-code -- '*.mbti'
+
+      - name: coverage summary (ubuntu only)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          moon coverage analyze -- --target native
+          moon coverage report -f summary

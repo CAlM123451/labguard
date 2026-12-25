@@ -169,3 +169,41 @@ test "血气派生：缺 PaCO2 时不推 HCO3⁻，也不硬算 SBE" {
   assert_true(pick(notes, "hco3_calc") is None)
   assert_true(pick(notes, "sbe") is None)
 }
+
+///|
+test "派生：非数字肌酐（应返回缺项路径，不崩）" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "待复查", unit: "μmol/L", range: "57-97", },
+  ]
+  let notes = @labguard.derive_notes(items, Some(40.0), Some(@labguard.Male))
+  // 值不是数字 → find_value 返回 None → 走「缺肌酐」分支
+  match pick(notes, "egfr") {
+    Some(n) => assert_true(n.missing is Some(_))
+    None => fail("应有 egfr 条目")
+  }
+}
+
+///|
+test "派生：eGFR 输入越界（年龄 10 岁）走「超出范围」分支" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "80", unit: "μmol/L", range: "57-97", },
+  ]
+  let notes = @labguard.derive_notes(items, Some(10.0), Some(@labguard.Male))
+  match pick(notes, "egfr") {
+    Some(n) => {
+      assert_eq(n.value, "—")
+      assert_true(n.note.contains("超出"))
+    }
+    None => fail("应有 egfr")
+  }
+}
+
+///|
+test "派生：阴离子间隙缺 HCO3 时不输出" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血钠", value: "140", unit: "mmol/L", range: "137-147", },
+    { name: "血氯", value: "100", unit: "mmol/L", range: "99-110", },
+  ]
+  let notes = @labguard.derive_notes(items, None, None)
+  assert_true(pick(notes, "anion_gap") is None)
+}

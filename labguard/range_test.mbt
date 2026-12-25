@@ -98,3 +98,50 @@ test "parse_number 支持千分位逗号" {
   assert_eq(@labguard.parse_number("1,23"), None)
   assert_eq(@labguard.parse_number("1,23,456"), None)
 }
+
+///|
+test "全角符号归一化：＜ ＞ ． 与全角空格" {
+  assert_eq(@labguard.parse_range("＜5.0"), Some(@labguard.AtMost(5.0, false)))
+  assert_eq(
+    @labguard.parse_range("＞1.0"),
+    Some(@labguard.AtLeast(1.0, false)),
+  )
+  assert_eq(
+    @labguard.parse_range("＜＝5.0"),
+    Some(@labguard.AtMost(5.0, true)),
+  )
+  assert_eq(@labguard.parse_range("3．5－5．5").map(fn(r) { r }), None)
+  // 全角空格被去掉
+  assert_eq(
+    @labguard.parse_range(" 3.5 - 5.5 "),
+    Some(@labguard.Between(3.5, 5.5)),
+  )
+}
+
+///|
+test "千分位边界：带正号、尾部分组、非 3 位分组" {
+  assert_eq(@labguard.parse_number("+1,200"), Some(1200.0))
+  assert_eq(@labguard.parse_number("1,234.50"), Some(1234.5))
+  assert_eq(@labguard.parse_number("123,456").map(fn(x) { x }), Some(123456.0))
+  assert_eq(@labguard.parse_number("1,2345"), None)
+  assert_eq(@labguard.parse_number(",234"), None)
+}
+
+///|
+test "range_to_text 与 format_number 的边界" {
+  // 上下限相等（low == high）允许，区间退化为一点
+  assert_eq(@labguard.parse_range("5-5"), Some(@labguard.Between(5.0, 5.0)))
+  assert_eq(@labguard.range_to_text(@labguard.Between(5.0, 5.0)), "5-5")
+  // 负零 / 大数格式化
+  assert_eq(@labguard.format_number(0.0), "0")
+  assert_eq(@labguard.format_number(1234567.0), "1234567")
+}
+
+///|
+test "parse_range 空字符串与非法比较符" {
+  assert_eq(@labguard.parse_range(""), None)
+  assert_eq(@labguard.parse_range("   "), None)
+  assert_eq(@labguard.parse_range("<"), None)
+  assert_eq(@labguard.parse_range(">="), None)
+  assert_eq(@labguard.parse_range("<="), None)
+}

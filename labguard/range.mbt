@@ -13,6 +13,7 @@ fn normalize_range_text(raw : String) -> String {
       '≥' => ">="
       '＜' => "<"
       '＞' => ">"
+      '＝' => "="
       '．' => "."
       _ => ch.to_string()
     }
