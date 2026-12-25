@@ -34,9 +34,11 @@ moon add calm123451/labguard
 
 ## CLI 用法
 
+> 退出码：`0` 无危急值 · `2` 发现危急值 · `1` 参数/读文件错误。
+
 ```
 labguard check <file> [--json|--md]  读取检验结果文件并输出判定报告
-labguard rules                    列出内置危急值规则
+labguard rules                      列出内置危急值规则
 labguard --help                   显示帮助
 ```
 
@@ -194,7 +196,7 @@ test "快速上手" {
 moon test --target all
 ```
 
-当前 **50** 个测试，四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **51** 个测试，四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）
