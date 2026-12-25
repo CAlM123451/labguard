@@ -1,5 +1,5 @@
 import {
-  "calm123451/labguard/labguard",
+  "CAlM123451/labguard/labguard",
   "moonbitlang/x/fs",
   "moonbitlang/core/env",
 }

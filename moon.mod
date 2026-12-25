@@ -1,4 +1,4 @@
-name = "calm123451/labguard"
+name = "CAlM123451/labguard"
 
 version = "0.1.0"
 

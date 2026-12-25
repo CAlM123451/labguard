@@ -29,7 +29,7 @@ moon run cmd/main -- rules
 作为库引用（其他 MoonBit 项目，待发布到 mooncakes.io 后可用，见 Issue #3）：
 
 ```bash
-moon add calm123451/labguard
+moon add CAlM123451/labguard
 ```
 
 ## CLI 用法
@@ -113,7 +113,7 @@ C反应蛋白 | 待复查 | mg/L | 0-10
 | 血钠 | 140 | mmol/L | 137-147 | 正常 |
 ```
 
-## 库 API（`calm123451/labguard/labguard`）
+## 库 API（`CAlM123451/labguard/labguard`）
 
 | API | 说明 |
 |---|---|
