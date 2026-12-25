@@ -1,0 +1,325 @@
+{
+  "note": "PubMed search via NCBI E-utilities (esearch+esummary, api_key from ~/.labguard_ncbi_key). 人工审核：仅保留标题与该规则临床相关者；None = 自动检索无合适文献（不硬凑）。检索结果只作线索，不是每个阈值的原始出处的证明。",
+  "items": {
+    "potassium": {
+      "query": "hyperkalemia critical value threshold",
+      "selected_pmid": "39545528",
+      "pmid": "39545528",
+      "title": "[Acute hyperkalemia management].",
+      "journal": "Revue medicale de Liege",
+      "pubdate": "2024 Nov",
+      "authors": [
+        "Lejeune T",
+        "Résimont G"
+      ]
+    },
+    "sodium": {
+      "query": "hyponatremia critical value threshold",
+      "selected_pmid": null,
+      "title": null
+    },
+    "glucose": {
+      "query": "hyperglycemia critical value threshold",
+      "selected_pmid": null,
+      "title": null
+    },
+    "troponin": {
+      "query": "cardiac troponin critical value myocardial infarction",
+      "selected_pmid": "38420786",
+      "pmid": "38420786",
+      "title": "European Association of Cardio-Thoracic Surgery (EACTS) expert consensus statement on perioperative myocardial infarction after cardiac surgery.",
+      "journal": "European journal of cardio-thoracic surgery : official journal of the European Association for Cardio-thoracic Surgery",
+      "pubdate": "2024 Feb 1",
+      "authors": [
+        "Gaudino M",
+        "Flather M"
+      ]
+    },
+    "inr": {
+      "query": "INR critical value warfarin bleeding threshold",
+      "selected_pmid": "28007718",
+      "pmid": "28007718",
+      "title": "Correction factor to improve agreement between point-of-care and laboratory International Normalized Ratio values.",
+      "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+      "pubdate": "2017 Jan 1",
+      "authors": [
+        "Johnson SA",
+        "Vazquez SR"
+      ]
+    },
+    "hemoglobin": {
+      "query": "hemoglobin critical value anemia threshold g/L",
+      "selected_pmid": "31129009",
+      "pmid": "31129009",
+      "title": "Impacts of Aging on Anemia Tolerance, Transfusion Thresholds, and Patient Blood Management.",
+      "journal": "Transfusion medicine reviews",
+      "pubdate": "2019 Jul",
+      "authors": [
+        "Simon GI",
+        "Craswell A"
+      ]
+    },
+    "platelet": {
+      "query": "platelet count critical value thrombocytopenia threshold",
+      "selected_pmid": "34970675",
+      "pmid": "34970675",
+      "title": "Hematologic Dysfunction Criteria in Critically Ill Children: The PODIUM Consensus Conference.",
+      "journal": "Pediatrics",
+      "pubdate": "2022 Jan 1",
+      "authors": [
+        "Muszynski JA",
+        "Cholette JM"
+      ]
+    },
+    "creatinine": {
+      "query": "serum creatinine acute kidney injury threshold",
+      "selected_pmid": "41793402",
+      "pmid": "41793402",
+      "title": "Kidney Disease and Heart Failure: Recent Advances and Current Challenges: Conclusions From a Kidney Disease: Improving Global Outcomes (KDIGO) Controversies Conference.",
+      "journal": "JACC. Heart failure",
+      "pubdate": "2026 Apr",
+      "authors": [
+        "Lam CSP",
+        "Bozkurt B"
+      ]
+    },
+    "ph": {
+      "query": "arterial blood gas pH critical value acidosis alkalosis",
+      "selected_pmid": null,
+      "title": null
+    },
+    "paco2": {
+      "query": "PaCO2 critical value hypercapnia respiratory failure",
+      "selected_pmid": "42200061",
+      "pmid": "42200061",
+      "title": "PaCO(2): a treatable trait in acute respiratory failure.",
+      "journal": "Frontiers in medicine",
+      "pubdate": "2026",
+      "authors": [
+        "Dueñas-Castell C",
+        "Correa-Guerrero J"
+      ]
+    },
+    "pao2": {
+      "query": "PaO2 hypoxemia critical value respiratory failure",
+      "selected_pmid": "33707902",
+      "pmid": "33707902",
+      "title": "Systemic Oxygen Utilization in Severe COVID-19 Respiratory Failure: A Case Series.",
+      "journal": "Indian journal of critical care medicine : peer-reviewed, official publication of Indian Society of Critical Care Medicine",
+      "pubdate": "2021 Feb",
+      "authors": [
+        "Garg RK",
+        "Kimbrough T"
+      ]
+    },
+    "calcium": {
+      "query": "serum serum calcium critical value hypocalcemia",
+      "selected_pmid": "35297140",
+      "pmid": "35297140",
+      "title": "Prognosis assessment model based on low serum calcium in patients with acute pulmonary thromboembolism.",
+      "journal": "Respirology (Carlton, Vic.)",
+      "pubdate": "2022 Aug",
+      "authors": [
+        "Yang YQ",
+        "Wang X"
+      ]
+    },
+    "lactate": {
+      "query": "lactate critical value lactic acidosis threshold mmol/L",
+      "selected_pmid": "8045820",
+      "pmid": "8045820",
+      "title": "Lactic acidosis as a facilitator of oxyhemoglobin dissociation during exercise.",
+      "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+      "pubdate": "1994 Apr",
+      "authors": [
+        "Stringer W",
+        "Wasserman K"
+      ]
+    },
+    "ammonia": {
+      "query": "ammonia critical value hyperammonemia encephalopathy",
+      "selected_pmid": "43028562",
+      "pmid": "43028562",
+      "title": "Ammonia in Liver Disease: Diagnostic Utility, Preanalytical Challenges, Clinical Interpretation, and Therapeutic Implications: A Critical Narrative Review.",
+      "journal": "Diagnostics (Basel, Switzerland)",
+      "pubdate": "2026 Nov 9",
+      "authors": [
+        "Milovanovic T",
+        "Tomovic A"
+      ]
+    },
+    "bilirubin": {
+      "query": "total bilirubin critical value neonatal hyperbilirubinemia",
+      "selected_pmid": "16188824",
+      "pmid": "16188824",
+      "title": "Bronze baby syndrome and the risk of kernicterus.",
+      "journal": "Acta paediatrica (Oslo, Norway : 1992)",
+      "pubdate": "2005 Jul",
+      "authors": [
+        "Bertini G",
+        "Dani C"
+      ]
+    },
+    "ck": {
+      "query": "creatine kinase critical value rhabdomyolysis threshold",
+      "selected_pmid": "31090905",
+      "pmid": "31090905",
+      "title": "Diagnosis and Management of Rhabdomyolysis in the Absence of Creatine Phosphokinase: A Medical Record Review.",
+      "journal": "Military medicine",
+      "pubdate": "2019 Dec 1",
+      "authors": [
+        "Chandel A",
+        "Brusher K"
+      ]
+    },
+    "amylase": {
+      "query": "amylase critical value acute pancreatitis threshold",
+      "selected_pmid": "40554769",
+      "pmid": "40554769",
+      "title": "Analysis of Influencing Factors of Acute Pancreatitis Complicated With Persistent Inflammation and Construction of a Prediction Model.",
+      "journal": "Pancreas",
+      "pubdate": "2025 Nov-Dec 01",
+      "authors": [
+        "Zou Y",
+        "Li K"
+      ]
+    },
+    "d_dimer": {
+      "query": "D-dimer critical value pulmonary embolism threshold",
+      "selected_pmid": "38343070",
+      "pmid": "38343070",
+      "title": "Distinct age-adjusted D-dimer threshold to rule out acute pulmonary embolism in outpatients and inpatients.",
+      "journal": "The clinical respiratory journal",
+      "pubdate": "2024 Feb",
+      "authors": [
+        "Liu P",
+        "Yu H"
+      ]
+    },
+    "fibrinogen": {
+      "query": "fibrinogen bleeding threshold critical value",
+      "selected_pmid": null,
+      "title": null
+    },
+    "wbc": {
+      "query": "white blood cell count critical value leukopenia leukocytosis",
+      "selected_pmid": "32533986",
+      "pmid": "32533986",
+      "title": "Value of leukocytosis and elevated C-reactive protein in predicting severe coronavirus 2019 (COVID-19): A systematic review and meta-analysis.",
+      "journal": "Clinica chimica acta; international journal of clinical chemistry",
+      "pubdate": "2020 Oct",
+      "authors": [
+        "Yamada T",
+        "Wakabayashi M"
+      ]
+    },
+    "aptt": {
+      "query": "activated partial thromboplastin time critical value heparin",
+      "selected_pmid": "38935318",
+      "pmid": "38935318",
+      "title": "APTT critical value establishment in four different reagent/instrument systems based on single factor deficiencies.",
+      "journal": "Annals of hematology",
+      "pubdate": "2024 Aug",
+      "authors": [
+        "Huang H",
+        "Qu T"
+      ]
+    },
+    "ionized_calcium": {
+      "query": "ionized calcium hypocalcemia critical",
+      "selected_pmid": "39395659",
+      "pmid": "39395659",
+      "title": "Hypocalcemia in critical care settings, from its clinical relevance to its treatment: A narrative review.",
+      "journal": "Anaesthesia, critical care & pain medicine",
+      "pubdate": "2024 Dec",
+      "authors": [
+        "Fernandes C",
+        "Pereira L"
+      ]
+    },
+    "bicarbonate": {
+      "query": "bicarbonate critical value metabolic acidosis alkalosis",
+      "selected_pmid": null,
+      "title": null
+    },
+    "chloride": {
+      "query": "chloride critical value hyperchloremia hypochloremia",
+      "selected_pmid": "22701359",
+      "pmid": "22701359",
+      "title": "The incidence and prognostic value of hypochloremia in critically ill patients.",
+      "journal": "TheScientificWorldJournal",
+      "pubdate": "2012",
+      "authors": [
+        "Tani M",
+        "Morimatsu H"
+      ]
+    },
+    "magnesium": {
+      "query": "magnesium critical value hypomagnesemia",
+      "selected_pmid": "35689124",
+      "pmid": "35689124",
+      "title": "Recommendation on an updated standardization of serum magnesium reference ranges.",
+      "journal": "European journal of nutrition",
+      "pubdate": "2022 Oct",
+      "authors": [
+        "Rosanoff A",
+        "West C"
+      ]
+    },
+    "alt": {
+      "query": "alanine aminotransferase critical value acute liver injury",
+      "selected_pmid": "41831501",
+      "pmid": "41831501",
+      "title": "Evaluation of Abnormal Liver Biochemical Test Results.",
+      "journal": "Gastroenterology",
+      "pubdate": "2026 Jun",
+      "authors": [
+        "Kwo PY",
+        "Masuoka HC"
+      ]
+    },
+    "ast": {
+      "query": "aspartate aminotransferase critical value acute liver injury",
+      "selected_pmid": "41831501",
+      "title": "Evaluation of Abnormal Liver Biochemical Test Results.",
+      "note": "与 ALT 同一篇（肝功评估综述）",
+      "pmid": "41831501"
+    },
+    "procalcitonin": {
+      "query": "procalcitonin sepsis diagnosis threshold",
+      "selected_pmid": "33198109",
+      "pmid": "33198109",
+      "title": "Current Evidence and Limitation of Biomarkers for Detecting Sepsis and Systemic Infection.",
+      "journal": "Biomedicines",
+      "pubdate": "2020 Nov 12",
+      "authors": [
+        "Hung SK",
+        "Lan HM"
+      ]
+    },
+    "nt_probnp": {
+      "query": "NT-proBNP critical value heart failure threshold",
+      "selected_pmid": "35697365",
+      "pmid": "35697365",
+      "title": "Development and validation of a decision support tool for the diagnosis of acute heart failure: systematic review, meta-analysis, and modelling study.",
+      "journal": "BMJ (Clinical research ed.)",
+      "pubdate": "2022 Jun 13",
+      "authors": [
+        "Lee KK",
+        "Doudesis D"
+      ]
+    },
+    "phosphorus": {
+      "query": "phosphate critical value hypophosphatemia hyperphosphatemia",
+      "selected_pmid": "23265292",
+      "pmid": "23265292",
+      "title": "Hypophosphatemia in critically ill patients.",
+      "journal": "Journal of critical care",
+      "pubdate": "2013 Aug",
+      "authors": [
+        "Suzuki S",
+        "Egi M"
+      ]
+    }
+  }
+}

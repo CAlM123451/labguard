@@ -33,6 +33,8 @@
 - 新增 **真实公开数据验证**：CDC/NCHS NHANES 2017-2018（公共领域）5896 行生化数据 vs WS/T 404 区间（`scripts/nhanes_analysis.py`、`docs/NHANES_REAL_DATA.md`、`examples/nhanes_2017_2018_lab.csv`）；钾 96.7% / 钙 97.6% / 胆红素 98.0%，肌酐 77.2% 印证「需 ID-MS 溯源 + 本地化」。
 - 新增 **蒙特卡洛验证**（`scripts/rCV_monte_carlo.py` + `docs/MONTE_CARLO.md`）：RCV 假阳性率 Z=1.96≈5%、Z=1.65≈10%；CI（ubuntu）跑该脚本。
 - 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
+- **规则→文献**：`scripts/rule_refs_lookup.py`（NCBI E-utilities，key 仓库外）+ `docs/RULE_REFS.md`（人工审核：25/30 入选、5 条留空）。
+- **ICD-11 映射**：`scripts/icd11_map.py` + `docs/ICD11_MAP.md`（24/30 通用 stem 码，6 条留空）。
 - **A/B/C 大规模计算**：`scripts/rcv_heatmap.py`（50×50 热图）、`scripts/bootstrap_big.py`（10,000 次）、`scripts/false_positive_screen.py`（NHANES 148,061 条筛查 → 危急值 0.088%）；`docs/SCREENING.md`。
 - `pubmed_lookup.py` 支持 `~/.labguard_ncbi_key`（key 不入库）。
 - **LOINC 映射**：IntervalRow 加 `loinc` 字段，34 分析物全覆盖；`loinc_of` / `analyte_of_loinc` / `list_loinc` + CLI `loinc`。

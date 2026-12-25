@@ -28,6 +28,8 @@
 | `docs/USE_CASES.md` | 5 个真实使用场景（可复制命令 + 真实输出） |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
+| `docs/RULE_REFS.md` | 30 条规则 → PubMed 文献（人工审核 25/30） |
+| `docs/ICD11_MAP.md` | 危急值 → ICD-11 临床状况码（24/30） |
 | `docs/RCV_HEATMAP.md` | 50×50 RCV 热图（抽样表） |
 | `docs/DESIGN.md` | 设计取舍（为什么这样写） |
 | `docs/CLINICAL.md` | 临床出处：WS/T 404/780、危急值共识、公式与争议 |

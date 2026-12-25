@@ -15,6 +15,12 @@
 
 ---
 
+## 外部标准映射（LOINC / ICD-11）
+
+- **LOINC**：34 分析物全部带码（`labguard loinc`）；
+- **ICD-11**（WHO 临床表 API，免费无需 key）：24/30 条规则有「危急值对应临床状况」的通用码（`docs/ICD11_MAP.md`；8 条留空不硬凑）；
+- **PubMed**（NCBI E-utilities）：`scripts/rule_refs_lookup.py` 30 条规则各查文献，人工审核后 25 条入选（`docs/RULE_REFS.md`），5 条留空。
+
 ## LOINC 映射
 
 34 个分析物都带 **LOINC 码**（如 血清钾 2823-3、肌酐 2160-0、ALT 1742-6）；`labguard loinc` 可查全部。

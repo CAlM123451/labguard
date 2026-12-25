@@ -1,0 +1,546 @@
+{
+  "potassium": {
+    "query": "hyperkalaemia",
+    "note": "高钾血症（危急值 >6.0 对应）",
+    "candidates": [
+      {
+        "code": "5C76",
+        "title": "Hyperkalaemia",
+        "type": "stem"
+      },
+      {
+        "code": "KB63.31",
+        "title": "Hyperkalaemia of newborn",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5C76",
+      "title": "Hyperkalaemia",
+      "type": "stem"
+    }
+  },
+  "sodium": {
+    "query": "hyponatraemia",
+    "note": "低钠血症（危急值 <120 对应）",
+    "candidates": [
+      {
+        "code": "KB63.20",
+        "title": "Hyponatremia of newborn",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5C72",
+      "title": "Hypo-osmolality or hyponatraemia",
+      "type": "stem"
+    }
+  },
+  "glucose": {
+    "query": "hypoglycaemia",
+    "note": "低血糖（危急值 <2.8 对应）",
+    "candidates": [
+      {
+        "code": "8D8D",
+        "title": "Hypoglycaemia unawareness",
+        "type": "stem"
+      },
+      {
+        "code": "KB60.4",
+        "title": "Neonatal hypoglycaemia",
+        "type": "stem"
+      },
+      {
+        "code": "KB60.4Z",
+        "title": "Neonatal hypoglycaemia, unspecified",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5A41",
+      "title": "Hypoglycaemia without associated diabetes",
+      "type": "stem"
+    }
+  },
+  "troponin": {
+    "query": "acute myocardial infarction",
+    "note": "急性心肌梗死（肌钙蛋白升高）",
+    "candidates": [
+      {
+        "code": "BA41",
+        "title": "Acute myocardial infarction",
+        "type": "stem"
+      },
+      {
+        "code": "BA41.Z",
+        "title": "Acute myocardial infarction, unspecified",
+        "type": "stem"
+      },
+      {
+        "code": "BA41.0",
+        "title": "Acute ST elevation myocardial infarction",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "BA41",
+      "title": "Acute myocardial infarction",
+      "type": "stem"
+    }
+  },
+  "inr": {
+    "query": "vitamin K deficiency",
+    "note": "出血（INR>3.0 风险）",
+    "candidates": [
+      {
+        "code": "8B00.4",
+        "title": "Intraventricular haemorrhage without parenchymal haemorrhage",
+        "type": "stem"
+      },
+      {
+        "code": "8B00",
+        "title": "Intracerebral haemorrhage",
+        "type": "stem"
+      },
+      {
+        "code": "8B00.1",
+        "title": "Lobar haemorrhage",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5B59",
+      "title": "Vitamin K deficiency",
+      "type": "stem"
+    }
+  },
+  "hemoglobin": {
+    "query": "iron deficiency anaemia",
+    "note": "贫血（Hb<60 对应）",
+    "candidates": [
+      {
+        "code": "2A30",
+        "title": "Refractory anaemia",
+        "type": "stem"
+      },
+      {
+        "code": "3A01.30",
+        "title": "Pernicious anaemia",
+        "type": "stem"
+      },
+      {
+        "code": "3A03.2",
+        "title": "Scorbutic anaemia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "3A00",
+      "title": "Iron deficiency anaemia",
+      "type": "stem"
+    }
+  },
+  "platelet": {
+    "query": "thrombocytopenia",
+    "note": "血小板减少（PLT<30 对应）",
+    "candidates": [
+      {
+        "code": "3B64",
+        "title": "Thrombocytopenia",
+        "type": "stem"
+      },
+      {
+        "code": "2A32",
+        "title": "Refractory thrombocytopenia",
+        "type": "stem"
+      },
+      {
+        "code": "3B62.2",
+        "title": "Isolated thrombocytopenia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "3B64",
+      "title": "Thrombocytopenia",
+      "type": "stem"
+    }
+  },
+  "creatinine": {
+    "query": "acute kidney injury",
+    "note": "急性肾损伤（肌酐>707 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "ph": {
+    "query": "acidosis",
+    "note": "酸中毒（pH<7.20 对应）",
+    "candidates": [
+      {
+        "code": "5C73",
+        "title": "Acidosis",
+        "type": "stem"
+      },
+      {
+        "code": "5A22",
+        "title": "Diabetic acidosis",
+        "type": "stem"
+      },
+      {
+        "code": "5C73.Z",
+        "title": "Acidosis, unspecified",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5C73",
+      "title": "Acidosis",
+      "type": "stem"
+    }
+  },
+  "paco2": {
+    "query": "respiratory failure",
+    "note": "高碳酸血症（PaCO2>70 对应）",
+    "candidates": [],
+    "review": {
+      "code": "CB41.0",
+      "title": "Acute respiratory failure",
+      "type": "stem"
+    }
+  },
+  "pao2": {
+    "query": "respiratory failure",
+    "note": "低氧血症（PaO2<40 对应）",
+    "candidates": [],
+    "review": {
+      "code": "CB41",
+      "title": "Respiratory failure",
+      "type": "stem"
+    }
+  },
+  "calcium": {
+    "query": "hypercalcaemia",
+    "note": "高钙血症（血钙>3.5 对应）",
+    "candidates": [
+      {
+        "code": "5B91.0",
+        "title": "Hypercalcaemia",
+        "type": "stem"
+      },
+      {
+        "code": "5A51.2",
+        "title": "Familial hypocalciuric hypercalcaemia",
+        "type": "stem"
+      },
+      {
+        "code": "8D41.1",
+        "title": "Myopathy due to hypercalcaemia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5B91.0",
+      "title": "Hypercalcaemia",
+      "type": "stem"
+    }
+  },
+  "lactate": {
+    "query": "lactic acidosis",
+    "note": "乳酸酸中毒（乳酸>4.0 对应）",
+    "candidates": [
+      {
+        "code": "5A22.1",
+        "title": "Diabetic lactic acidosis",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5A22.1",
+      "title": "Diabetic lactic acidosis",
+      "type": "stem"
+    }
+  },
+  "ammonia": {
+    "query": "hepatic encephalopathy",
+    "note": "肝性脑病（血氨>100 对应）",
+    "candidates": [
+      {
+        "code": "DB99.5",
+        "title": "Hepatic encephalopathy",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "DB99.5",
+      "title": "Hepatic encephalopathy",
+      "type": "stem"
+    }
+  },
+  "bilirubin": {
+    "query": "hyperbilirubinaemia",
+    "note": "新生儿黄疸（胆红素>342 对应）",
+    "candidates": [],
+    "review": {
+      "code": "KA87",
+      "title": "Neonatal hyperbilirubinaemia",
+      "type": "stem"
+    }
+  },
+  "ck": {
+    "query": "rhabdomyolysis",
+    "note": "横纹肌溶解（CK>1000 对应）",
+    "candidates": [
+      {
+        "code": "8C84",
+        "title": "Secondary rhabdomyolysis",
+        "type": "stem"
+      },
+      {
+        "code": "FB32.20",
+        "title": "Idiopathic rhabdomyolysis",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "8C84",
+      "title": "Secondary rhabdomyolysis",
+      "type": "stem"
+    }
+  },
+  "amylase": {
+    "query": "acute pancreatitis",
+    "note": "急性胰腺炎（淀粉酶>1000 对应）",
+    "candidates": [
+      {
+        "code": "DC31",
+        "title": "Acute pancreatitis",
+        "type": "stem"
+      },
+      {
+        "code": "DC31.0",
+        "title": "Acute idiopathic pancreatitis",
+        "type": "stem"
+      },
+      {
+        "code": "DC31.2",
+        "title": "Acute biliary pancreatitis",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "DC31",
+      "title": "Acute pancreatitis",
+      "type": "stem"
+    }
+  },
+  "d_dimer": {
+    "query": "pulmonary embolism",
+    "note": "肺栓塞（D-二聚体>10 对应）",
+    "candidates": [
+      {
+        "code": "BA60.5",
+        "title": "Pulmonary embolism as current complication following acute myocardial infarction",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "BA60.5",
+      "title": "Pulmonary embolism",
+      "type": "stem"
+    }
+  },
+  "fibrinogen": {
+    "query": "disseminated intravascular coagulation",
+    "note": "DIC（纤维蛋白原<0.8 对应）",
+    "candidates": [
+      {
+        "code": "3B20",
+        "title": "Disseminated intravascular coagulation",
+        "type": "stem"
+      },
+      {
+        "code": "KA88",
+        "title": "Disseminated intravascular coagulation of fetus or newborn",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "3B20",
+      "title": "Disseminated intravascular coagulation",
+      "type": "stem"
+    }
+  },
+  "wbc": {
+    "query": "leukocytosis",
+    "note": "白细胞增多（WBC>30 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "aptt": {
+    "query": "vitamin K deficiency",
+    "note": "凝血病（APTT>150 对应）",
+    "candidates": [],
+    "review": {
+      "code": "5B59",
+      "title": "Vitamin K deficiency",
+      "type": "stem"
+    }
+  },
+  "ionized_calcium": {
+    "query": "calcium deficiency",
+    "note": "低钙血症（离子钙≤0.75 对应）",
+    "candidates": [
+      {
+        "code": "KB61.2",
+        "title": "Neonatal hypocalcaemia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5B5K.1",
+      "title": "Calcium deficiency",
+      "type": "stem"
+    }
+  },
+  "bicarbonate": {
+    "query": "metabolic acidosis",
+    "note": "代谢性酸中毒（HCO3<10 对应）",
+    "candidates": [
+      {
+        "code": "5A22.2",
+        "title": "Diabetic metabolic acidosis",
+        "type": "stem"
+      },
+      {
+        "code": "5C73.2",
+        "title": "Anion gap metabolic acidosis",
+        "type": "stem"
+      },
+      {
+        "code": "KB63.0",
+        "title": "Late metabolic acidosis of newborn",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5C73.2",
+      "title": "Anion gap metabolic acidosis",
+      "type": "stem"
+    }
+  },
+  "chloride": {
+    "query": "hyperchloraemia",
+    "note": "高氯血症（血氯≥120 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "magnesium": {
+    "query": "hypomagnesaemia",
+    "note": "低镁血症（血镁≤0.4 对应）",
+    "candidates": [
+      {
+        "code": "5C64.41",
+        "title": "Hypomagnesaemia",
+        "type": "stem"
+      },
+      {
+        "code": "KB61.0",
+        "title": "Neonatal hypomagnesaemia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5C64.41",
+      "title": "Hypomagnesaemia",
+      "type": "stem"
+    }
+  },
+  "alt": {
+    "query": "acute liver failure",
+    "note": "急性肝损伤（ALT≥1000 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "ast": {
+    "query": "acute liver failure",
+    "note": "急性肝损伤（AST≥1000 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "procalcitonin": {
+    "query": "sepsis",
+    "note": "脓毒症（PCT≥10 对应）",
+    "candidates": [
+      {
+        "code": "JB40.0",
+        "title": "Puerperal sepsis",
+        "type": "stem"
+      },
+      {
+        "code": "XS5E",
+        "title": "Mild sepsis",
+        "type": "extension"
+      },
+      {
+        "code": "XS65",
+        "title": "Severe sepsis",
+        "type": "extension"
+      }
+    ],
+    "review": {
+      "code": "1G40",
+      "title": "Sepsis without septic shock",
+      "type": "stem"
+    }
+  },
+  "nt_probnp": {
+    "query": "heart failure",
+    "note": "心力衰竭（NT-proBNP≥1000 对应）",
+    "candidates": [
+      {
+        "code": "BD10",
+        "title": "Congestive heart failure",
+        "type": "stem"
+      },
+      {
+        "code": "BD1Z",
+        "title": "Heart failure, unspecified",
+        "type": "stem"
+      },
+      {
+        "code": "BD1Y",
+        "title": "Other specified heart failure",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "BD10",
+      "title": "Congestive heart failure",
+      "type": "stem"
+    }
+  },
+  "phosphorus": {
+    "query": "hypophosphataemia",
+    "note": "低磷血症（无机磷≤0.3 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  }
+}
