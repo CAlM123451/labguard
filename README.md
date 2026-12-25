@@ -267,6 +267,16 @@ test "快速上手" {
 
 见 [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)：6 个真实缺陷（含「血清钾 6.3 不进危急值」、CLI JSON 手工拼接、全角等号）+ 对拍脚本自身 2 个 bug + 文档过期 3 处，全部已修并有回归测试。
 
+## 真实公开数据验证（NHANES）
+
+用 CDC/NCHS **NHANES 2017-2018**（公共领域、去标识化）的 5896 行生化数据，对照 WS/T 404 区间的跨人群覆盖：
+钾 96.7%、钠 92.3%、钙 97.6%、胆红素 98.0%（20-59 岁男性：钾 97.7%、钙 98.9%）——
+印证「参考区间必须本地化」；详见 [docs/NHANES_REAL_DATA.md](docs/NHANES_REAL_DATA.md)。
+
+```bash
+python scripts/nhanes_analysis.py
+```
+
 ## 蒙特卡洛验证（MONTE_CARLO）
 
 用 numpy 合成数据验证 RCV 公式的假阳性率：Z=1.96 → 约 5%、Z=1.65 → 约 10%（20 万次模拟 × 4 项），见 [docs/MONTE_CARLO.md](docs/MONTE_CARLO.md)。
