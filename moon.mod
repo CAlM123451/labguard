@@ -1,6 +1,6 @@
 name = "CAlM123451/labguard"
 
-version = "0.2.0"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -19,7 +19,7 @@ keywords = [
 
 preferred_target = "wasm-gc"
 
-description = "医学检验参考值与危急值判定库：解析参考范围、判定高低、21 条危急值规则、中国参考区间表（WS/T 404/780）、eGFR 等临床计算。"
+description = "医学检验参考值与危急值判定库：参考范围解析与判定、21 条危急值规则、WS/T 404/780 参考区间表（15 分析物）、eGFR/校正钙/AG/渗透压/A-a 等临床计算。"
 
 import {
   "moonbitlang/x@0.5.10",

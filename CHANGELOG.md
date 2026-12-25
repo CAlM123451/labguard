@@ -13,7 +13,10 @@
 - `report.fill_ranges_from_standard`：按国标区间补全空参考范围。
 - CLI：`calc` / `interval` / `rules-src` 子命令；`check` 支持 `--age` / `--sex` / `--ref`。
 - 文档：`docs/CLINICAL.md`、`docs/ECOSYSTEM_REVIEW.md`、`docs/AI_USAGE.md`、`docs/ACCEPTANCE.md`。
-- 测试 51 → 92（4 后端全绿）。
+- 参考区间扩到 15 个分析物（新增 WS/T 404.1/.2/.4/.8：ALT/AST/ALP/GGT/总蛋白/白蛋白/总胆红素/淀粉酶 + WS/T 780 儿童档）。
+- 新增 A-a 梯度、PaO2/FiO2 氧合指数、酸碱状态、校正钙参考判定。
+- CI 改用 `moon test --deny-warn`。
+- 测试 51 → 101（4 后端全绿）。
 
 
 ### Published
