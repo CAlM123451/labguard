@@ -1,0 +1,18 @@
+# Changelog
+
+所有值得记录的变更都会写在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [0.1.0] - 2026-12-25
+
+### Added
+
+- 参考范围解析 `parse_range`：支持 `3.5-5.5`、`3.5~5.5`、`3.5—5.5`、`<5.0`、`<=5.0`、`≤5.0`、`>1.0`、`>=1.0`、`≥1.0` 与负数区间（`-1.0-2.0`、`-5--1`），并归一化全角符号与空白。
+- 判定 `judge_value` / `judge_item`：给出 `LowN` / `NormalN` / `HighN` 等级与可复核的依据文本；数值或范围无法解析时返回 `None`（「无法判定」）。
+- 危急值规则 8 条：血钾、血钠、血糖、肌钙蛋白I、INR、血红蛋白、血小板、肌酐；名称匹配含别名与排除项（尿钾、糖化血红蛋白、肌酐清除率）。
+- 单位换算 `convert_to_standard`：mg/dL、g/dL、ng/L、pg/mL、/uL 等换算到规则标准单位，换算后命中会在原因中标注 `换算为 …`。
+- 安全降级：单位不匹配、肌钙蛋白I 缺少参考上限时输出「需核实」提示，不误报。
+- 报告：`analyze` 汇总计数，`report_to_text` / `report_to_json` 两种输出。
+- 输入解析 `parse_items`：`|`、Tab、逗号分隔，支持 `#` 注释、空行、缺列补空与 BOM 去除。
+- CLI：`labguard check <file> [--json]`、`labguard rules`、`labguard --help`。
+- 示例数据 `examples/sample.txt` 与期望输出（`expected_text.txt` / `expected_json.json`）。
+- 测试 41 个，wasm / wasm-gc / js / native 四个后端全部通过；GitHub Actions 在 ubuntu / macos / windows 上校验 fmt、`check --deny-warn`、test（debug 与 release）。
