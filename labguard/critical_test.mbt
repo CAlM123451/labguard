@@ -279,8 +279,8 @@ test "未知项目与非法数值不误判" {
 }
 
 ///|
-test "规则清单有 8 条" {
-  assert_eq(@labguard.list_critical_rules().length(), 8)
+test "规则清单有 12 条" {
+  assert_eq(@labguard.list_critical_rules().length(), 12)
 }
 
 ///|
@@ -317,4 +317,149 @@ test "肌钙蛋白I 参考上限写法为 <0.04 时仍可判定" {
     }),
     None,
   )
+}
+
+// ===== Issue #2：动脉血气（pH / PaCO2 / PaO2）与血钙 =====
+
+///|
+test "动脉血气 pH 危急值：低/高/边界/别名" {
+  assert_eq(
+    hit_of({ name: "pH", value: "7.10", unit: "", range: "7.35-7.45", }),
+    Some("ph"),
+  )
+  assert_eq(
+    hit_of({ name: "pH", value: "7.65", unit: "", range: "7.35-7.45", }),
+    Some("ph"),
+  )
+  // 边界值 7.20 / 7.60 不判危急
+  assert_eq(
+    hit_of({ name: "pH", value: "7.20", unit: "", range: "7.35-7.45", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "pH", value: "7.60", unit: "", range: "7.35-7.45", }),
+    None,
+  )
+  // 别名与中文名
+  assert_eq(
+    hit_of({ name: "酸碱度", value: "7.05", unit: "", range: "7.35-7.45", }),
+    Some("ph"),
+  )
+  // 尿 pH 不按动脉血气判
+  assert_eq(hit_of({ name: "尿pH", value: "5.0", unit: "", range: "", }), None)
+}
+
+///|
+test "PaCO2 危急值：低/高/边界/kPa 换算" {
+  assert_eq(
+    hit_of({ name: "PaCO2", value: "15", unit: "mmHg", range: "35-45", }),
+    Some("paco2"),
+  )
+  assert_eq(
+    hit_of({ name: "PaCO2", value: "80", unit: "mmHg", range: "35-45", }),
+    Some("paco2"),
+  )
+  assert_eq(
+    hit_of({ name: "PaCO2", value: "20", unit: "mmHg", range: "35-45", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "PaCO2", value: "70", unit: "mmHg", range: "35-45", }),
+    None,
+  )
+  // 7.5 kPa ≈ 56.3 mmHg → 不危急；10 kPa ≈ 75 mmHg → 危急（换算后）
+  assert_eq(
+    hit_of({ name: "PaCO2", value: "7.5", unit: "kPa", range: "35-45", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "PaCO2", value: "10", unit: "kPa", range: "35-45", }),
+    Some("paco2"),
+  )
+  // 呼末二氧化碳不按 PaCO2 判
+  assert_eq(
+    hit_of({ name: "EtCO2", value: "10", unit: "mmHg", range: "35-45", }),
+    None,
+  )
+}
+
+///|
+test "PaO2 危急值：低/边界/别名" {
+  assert_eq(
+    hit_of({ name: "PaO2", value: "35", unit: "mmHg", range: "80-100", }),
+    Some("pao2"),
+  )
+  assert_eq(
+    hit_of({ name: "PaO2", value: "40", unit: "mmHg", range: "80-100", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "氧分压", value: "30", unit: "mmHg", range: "80-100", }),
+    Some("pao2"),
+  )
+}
+
+///|
+test "血钙危急值：低/高/边界/mg/dL 换算/排除项" {
+  assert_eq(
+    hit_of({ name: "血钙", value: "1.2", unit: "mmol/L", range: "2.11-2.52", }),
+    Some("calcium"),
+  )
+  assert_eq(
+    hit_of({ name: "血钙", value: "4.0", unit: "mmol/L", range: "2.11-2.52", }),
+    Some("calcium"),
+  )
+  assert_eq(
+    hit_of({ name: "血钙", value: "1.5", unit: "mmol/L", range: "2.11-2.52", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "血钙", value: "3.5", unit: "mmol/L", range: "2.11-2.52", }),
+    None,
+  )
+  // 6.0 mg/dL = 1.497 mmol/L < 1.5 → 换算后命中；14.0 mg/dL = 3.493 → 不命中
+  assert_eq(
+    hit_of({ name: "血钙", value: "6.0", unit: "mg/dL", range: "2.11-2.52", }),
+    Some("calcium"),
+  )
+  assert_eq(
+    hit_of({ name: "血钙", value: "14.0", unit: "mg/dL", range: "2.11-2.52", }),
+    None,
+  )
+  // 别名 Ca2+
+  assert_eq(
+    hit_of({ name: "Ca2+", value: "1.1", unit: "mmol/L", range: "2.11-2.52", }),
+    Some("calcium"),
+  )
+  // 尿钙、游离钙不按总血钙判
+  assert_eq(
+    hit_of({ name: "尿钙", value: "1.0", unit: "mmol/L", range: "", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "游离钙", value: "1.0", unit: "mmol/L", range: "", }),
+    None,
+  )
+}
+
+///|
+test "新规则单位不匹配时要核实而不误报" {
+  // 血钙用 g/dL 无法换算 → verify 提示，且不命中
+  let r = @labguard.assess_critical({
+    name: "血钙",
+    value: "1.2",
+    unit: "g/dL",
+    range: "2.11-2.52",
+  })
+  assert_eq(r.hit, None)
+  assert_true(r.verify is Some(_))
+  // PaCO2 用 mmol/L 无法换算 → verify
+  let r2 = @labguard.assess_critical({
+    name: "PaCO2",
+    value: "15",
+    unit: "mmol/L",
+    range: "35-45",
+  })
+  assert_eq(r2.hit, None)
+  assert_true(r2.verify is Some(_))
 }
