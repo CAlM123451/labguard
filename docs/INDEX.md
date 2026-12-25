@@ -30,6 +30,7 @@
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
 | `docs/RULE_REFS.md` | 30 条规则 → PubMed 文献（人工审核 25/30） |
 | `docs/ICD11_MAP.md` | 危急值 → ICD-11 临床状况码（24/30） |
+| `docs/LOINC_VERIFY.md` | 34 个 LOINC 码的官方全名校验（34/34，修正 5 个错码） |
 | `docs/RCV_HEATMAP.md` | 50×50 RCV 热图（抽样表） |
 | `docs/DESIGN.md` | 设计取舍（为什么这样写） |
 | `docs/CLINICAL.md` | 临床出处：WS/T 404/780、危急值共识、公式与争议 |

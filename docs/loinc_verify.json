@@ -1,0 +1,172 @@
+{
+  "potassium": {
+    "code": "2823-3",
+    "long_common_name": "Potassium [Moles/volume] in Serum or Plasma",
+    "found": true
+  },
+  "sodium": {
+    "code": "2951-2",
+    "long_common_name": "Sodium [Moles/volume] in Serum or Plasma",
+    "found": true
+  },
+  "chloride": {
+    "code": "2075-0",
+    "long_common_name": "Chloride [Moles/volume] in Serum or Plasma",
+    "found": true
+  },
+  "urea": {
+    "code": "3094-0",
+    "long_common_name": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "creatinine": {
+    "code": "2160-0",
+    "long_common_name": "Creatinine [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "calcium": {
+    "code": "17861-6",
+    "long_common_name": "Calcium [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "phosphate": {
+    "code": "2777-1",
+    "long_common_name": "Phosphate [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "magnesium": {
+    "code": "2601-3",
+    "long_common_name": "Magnesium [Moles/volume] in Serum or Plasma",
+    "found": true
+  },
+  "ck": {
+    "code": "2157-6",
+    "long_common_name": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+    "found": true
+  },
+  "ldh": {
+    "code": "14804-9",
+    "long_common_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction",
+    "found": true
+  },
+  "crp": {
+    "code": "1988-5",
+    "long_common_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "alt": {
+    "code": "1742-6",
+    "long_common_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "found": true
+  },
+  "ast": {
+    "code": "1920-8",
+    "long_common_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "found": true
+  },
+  "alp": {
+    "code": "6768-6",
+    "long_common_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+    "found": true
+  },
+  "ggt": {
+    "code": "2324-2",
+    "long_common_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+    "found": true
+  },
+  "total_protein": {
+    "code": "2885-2",
+    "long_common_name": "Protein [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "albumin": {
+    "code": "1751-7",
+    "long_common_name": "Albumin [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "total_bilirubin": {
+    "code": "1975-2",
+    "long_common_name": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "amylase": {
+    "code": "1798-8",
+    "long_common_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+    "found": true
+  },
+  "iron": {
+    "code": "2498-4",
+    "long_common_name": "Iron [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "prealbumin": {
+    "code": "14338-8",
+    "long_common_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "transferrin": {
+    "code": "3034-6",
+    "long_common_name": "Transferrin [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "beta2_microglobulin": {
+    "code": "83078-6",
+    "long_common_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma by Immunoassay",
+    "found": true
+  },
+  "ph": {
+    "code": "2744-1",
+    "long_common_name": "pH of Arterial blood",
+    "found": true
+  },
+  "paco2": {
+    "code": "2019-8",
+    "long_common_name": "Carbon dioxide [Partial pressure] in Arterial blood",
+    "found": true
+  },
+  "pao2": {
+    "code": "2703-7",
+    "long_common_name": "Oxygen [Partial pressure] in Arterial blood",
+    "found": true
+  },
+  "hco3": {
+    "code": "1963-8",
+    "long_common_name": "Bicarbonate [Moles/volume] in Serum or Plasma",
+    "found": true
+  },
+  "be": {
+    "code": "19235-1",
+    "long_common_name": "Base excess standard in Arterial blood by calculation",
+    "found": true
+  },
+  "glucose": {
+    "code": "2345-7",
+    "long_common_name": "Glucose [Mass/volume] in Serum or Plasma",
+    "found": true
+  },
+  "hba1c": {
+    "code": "4548-4",
+    "long_common_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+    "found": true
+  },
+  "inr": {
+    "code": "6301-6",
+    "long_common_name": "INR in Platelet poor plasma by Coagulation assay",
+    "found": true
+  },
+  "aptt": {
+    "code": "3173-2",
+    "long_common_name": "aPTT in Blood by Coagulation assay",
+    "found": true
+  },
+  "pt": {
+    "code": "5902-2",
+    "long_common_name": "Prothrombin time (PT)",
+    "found": true
+  },
+  "fibrinogen": {
+    "code": "3255-7",
+    "long_common_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+    "found": true
+  }
+}

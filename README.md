@@ -23,7 +23,7 @@
 
 ## LOINC 映射
 
-34 个分析物都带 **LOINC 码**（如 血清钾 2823-3、肌酐 2160-0、ALT 1742-6）；`labguard loinc` 可查全部。
+34 个分析物都带 **LOINC 码**（如 血清钾 2823-3、肌酐 2160-0、ALT 1742-6）；`labguard loinc` 可查全部；**已用 LOINC 公开 API 逐个校验（34/34，官方全名见 `docs/LOINC_VERIFY.md`）**。
 
 ## 文档导航
 
