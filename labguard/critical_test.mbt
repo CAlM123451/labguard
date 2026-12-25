@@ -666,3 +666,72 @@ test "规则出处清单：21 条且每条都有来源" {
     assert_true(!parts[3].is_empty())
   }
 }
+
+// ===== 国标用词「血清X」的别名匹配（回归：曾因只认「血钾」漏掉「血清钾」）=====
+
+///|
+test "血清X 写法也能命中危急值规则（WS/T 404 用词）" {
+  assert_eq(
+    hit_of({
+      name: "血清钾",
+      value: "6.8",
+      unit: "mmol/L",
+      range: "3.5-5.3",
+    }),
+    Some("potassium"),
+  )
+  assert_eq(
+    hit_of({
+      name: "血清钠",
+      value: "110",
+      unit: "mmol/L",
+      range: "137-147",
+    }),
+    Some("sodium"),
+  )
+  assert_eq(
+    hit_of({
+      name: "血清钙",
+      value: "1.3",
+      unit: "mmol/L",
+      range: "2.11-2.52",
+    }),
+    Some("calcium"),
+  )
+  assert_eq(
+    hit_of({ name: "血清氨", value: "150", unit: "μmol/L", range: "11-32", }),
+    Some("ammonia"),
+  )
+  // 血清总钙此前已可匹配，回归确认
+  assert_eq(
+    hit_of({
+      name: "血清总钙",
+      value: "3.8",
+      unit: "mmol/L",
+      range: "2.11-2.52",
+    }),
+    Some("calcium"),
+  )
+}
+
+///|
+test "「钾离子/钠离子」写法也能命中" {
+  assert_eq(
+    hit_of({
+      name: "钾离子",
+      value: "2.5",
+      unit: "mmol/L",
+      range: "3.5-5.3",
+    }),
+    Some("potassium"),
+  )
+  assert_eq(
+    hit_of({
+      name: "钠离子",
+      value: "165",
+      unit: "mmol/L",
+      range: "137-147",
+    }),
+    Some("sodium"),
+  )
+}

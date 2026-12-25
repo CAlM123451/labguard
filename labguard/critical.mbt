@@ -46,7 +46,14 @@ fn critical_rules() -> Array[CriticalRule] {
       desc: "<3.0 或 >6.0 mmol/L",
       matches: fn(key) {
         !key.contains("尿") &&
-        (key.contains("血钾") || key == "钾" || key == "k" || key == "k+")
+        (
+          key.contains("血钾") ||
+          key.contains("血清钾") ||
+          key == "钾" ||
+          key == "钾离子" ||
+          key == "k" ||
+          key == "k+"
+        )
       },
       check: fn(val, _) {
         if val < 3.0 {
@@ -65,7 +72,14 @@ fn critical_rules() -> Array[CriticalRule] {
       desc: "<120 或 >160 mmol/L",
       matches: fn(key) {
         !key.contains("尿") &&
-        (key.contains("血钠") || key == "钠" || key == "na" || key == "na+")
+        (
+          key.contains("血钠") ||
+          key.contains("血清钠") ||
+          key == "钠" ||
+          key == "钠离子" ||
+          key == "na" ||
+          key == "na+"
+        )
       },
       check: fn(val, _) {
         if val < 120.0 {
@@ -262,6 +276,7 @@ fn critical_rules() -> Array[CriticalRule] {
           return false
         }
         key.contains("血钙") ||
+        key.contains("血清钙") ||
         key == "钙" ||
         key == "ca" ||
         key == "ca2+" ||
@@ -304,6 +319,7 @@ fn critical_rules() -> Array[CriticalRule] {
           return false
         }
         key.contains("血氨") ||
+        key.contains("血清氨") ||
         key == "氨" ||
         key == "nh3" ||
         key == "ammonia"
