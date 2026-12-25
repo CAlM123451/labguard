@@ -2,6 +2,18 @@
 
 所有值得记录的变更都会写在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Added
+
+- 危急值规则 12 条：新增动脉血气 `ph`（<7.20 或 >7.60）、`paco2`（<20 或 >70 mmHg）、`pao2`（<40 mmHg）与 `calcium`（<1.5 或 >3.5 mmol/L），见 Issue #2。
+- 单位换算：PaCO2 / PaO2 支持 `kPa → mmHg`（× 7.50062）；血钙支持 `mg/dL → mmol/L`（÷ 4.008）与 `mEq/L → mmol/L`（÷ 2.0）。
+- 示例 `examples/sample_bloodgas.txt`。
+
+### Changed
+
+- 测试 45 → 50：新增 pH / PaCO2 / PaO2 / 血钙的边界、换算、别名、排除项与「单位不匹配需核实」断言。
+
 ## [0.1.0] - 2026-12-25
 
 ### Added
