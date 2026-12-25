@@ -125,6 +125,38 @@ pub fn convert_to_standard(
       } else {
         None
       }
+    "ph" =>
+      if u == "" || u == "ph" || u == "ph值" || u == "酸碱度" {
+        Some({ value, converted: false, unit: "", })
+      } else {
+        None
+      }
+    "paco2" =>
+      if u == "" || u == "mmhg" || u == "mm hg" {
+        Some({ value, converted: false, unit: "mmHg", })
+      } else if u == "kpa" {
+        Some({ value: value * 7.50062, converted: true, unit: "mmHg", })
+      } else {
+        None
+      }
+    "pao2" =>
+      if u == "" || u == "mmhg" || u == "mm hg" {
+        Some({ value, converted: false, unit: "mmHg", })
+      } else if u == "kpa" {
+        Some({ value: value * 7.50062, converted: true, unit: "mmHg", })
+      } else {
+        None
+      }
+    "calcium" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 4.008, converted: true, unit: "mmol/L", })
+      } else if u == "meq/l" {
+        Some({ value: value / 2.0, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
     _ => None
   }
 }

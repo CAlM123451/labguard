@@ -34,7 +34,8 @@ fn upper_limit_of_raw(range_raw : String) -> Double? {
 }
 
 ///|
-/// 八条常用危急值规则（阈值来自国内常用危急值报告制度，详见 README「规则与依据」）。
+/// 十二条常用危急值规则（阈值来自国内常用危急值报告制度，详见 README「规则与依据」）。
+/// 前 8 条为基础项目；后 4 条为动脉血气（pH / PaCO2 / PaO2）与血钙（见 Issue #2）。
 fn critical_rules() -> Array[CriticalRule] {
   [
     {
@@ -169,6 +170,96 @@ fn critical_rules() -> Array[CriticalRule] {
       check: fn(val, _) {
         if val > 707.0 {
           Some("高于 707 μmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "ph",
+      label: "动脉血气 pH",
+      desc: "<7.20 或 >7.60",
+      matches: fn(key) {
+        if key.contains("尿") {
+          return false
+        }
+        key == "ph" ||
+        key == "ph值" ||
+        key == "酸碱度" ||
+        key.contains("血气ph")
+      },
+      check: fn(val, _) {
+        if val < 7.20 {
+          Some("低于 7.20（酸血症）")
+        } else if val > 7.60 {
+          Some("高于 7.60（碱血症）")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "paco2",
+      label: "PaCO2（二氧化碳分压）",
+      desc: "<20 或 >70 mmHg",
+      matches: fn(key) {
+        if key.contains("尿") ||
+          key.contains("呼末") ||
+          key.contains("etco2") {
+          return false
+        }
+        key == "paco2" || key == "pco2" || key.contains("二氧化碳分压")
+      },
+      check: fn(val, _) {
+        if val < 20.0 {
+          Some("低于 20 mmHg")
+        } else if val > 70.0 {
+          Some("高于 70 mmHg")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "pao2",
+      label: "PaO2（氧分压）",
+      desc: "<40 mmHg",
+      matches: fn(key) {
+        if key.contains("尿") || key.contains("肺泡") {
+          return false
+        }
+        key == "pao2" || key == "po2" || key.contains("氧分压")
+      },
+      check: fn(val, _) {
+        if val < 40.0 {
+          Some("低于 40 mmHg")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "calcium",
+      label: "血钙",
+      desc: "<1.5 或 >3.5 mmol/L",
+      matches: fn(key) {
+        if key.contains("尿") ||
+          key.contains("离子") ||
+          key.contains("游离") {
+          return false
+        }
+        key.contains("血钙") ||
+        key == "钙" ||
+        key == "ca" ||
+        key == "ca2+" ||
+        key.contains("总钙") ||
+        key == "serum calcium"
+      },
+      check: fn(val, _) {
+        if val < 1.5 {
+          Some("低于 1.5 mmol/L")
+        } else if val > 3.5 {
+          Some("高于 3.5 mmol/L")
         } else {
           None
         }
