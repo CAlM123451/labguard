@@ -1,0 +1,169 @@
+// 报告输出：批量判定后的汇总、文本报告与 JSON 报告。
+
+///|
+/// 一次批量判定的汇总：条目、危急值命中、需核实提示、计数。
+#derive(Debug, Eq)
+pub(all) struct Report {
+  items : Array[JudgedItem]
+  criticals : Array[CriticalHit]
+  verifies : Array[String]
+  total : Int32
+  low_count : Int32
+  normal_count : Int32
+  high_count : Int32
+  unknown_count : Int32
+}
+
+///|
+/// 对一批检验条目做「判定 + 危急值评估」，汇总成报告。
+pub fn analyze(items : Array[LabItem]) -> Report {
+  let judged : Array[JudgedItem] = []
+  let criticals : Array[CriticalHit] = []
+  let verifies : Array[String] = []
+  let mut low = 0
+  let mut normal = 0
+  let mut high = 0
+  let mut unknown = 0
+  for item in items {
+    let judgement = judge_item(item)
+    let assessment = assess_critical(item)
+    match judgement {
+      Some(j) =>
+        match j.level {
+          LowN => low = low + 1
+          NormalN => normal = normal + 1
+          HighN => high = high + 1
+        }
+      None => unknown = unknown + 1
+    }
+    match assessment.hit {
+      Some(h) => criticals.push(h)
+      None =>
+        match assessment.verify {
+          Some(v) => verifies.push(v)
+          None => ()
+        }
+    }
+    judged.push({ item, judgement, critical: assessment, })
+  }
+  {
+    items: judged,
+    criticals,
+    verifies,
+    total: items.length(),
+    low_count: low,
+    normal_count: normal,
+    high_count: high,
+    unknown_count: unknown,
+  }
+}
+
+///|
+/// 判定等级转成 JSON 字符串。
+fn level_json(level : Level?) -> @json.Json {
+  match level {
+    Some(LowN) => @json.Json::string("low")
+    Some(NormalN) => @json.Json::string("normal")
+    Some(HighN) => @json.Json::string("high")
+    None => @json.Json::null()
+  }
+}
+
+///|
+/// 把报告序列化为 JSON 文本（`indent = 2`）。
+pub fn report_to_json(report : Report) -> String {
+  let rows : Array[@json.Json] = []
+  for j in report.items {
+    let row : Map[String, @json.Json] = {
+      "name": @json.Json::string(j.item.name),
+      "value": @json.Json::string(j.item.value),
+      "unit": @json.Json::string(j.item.unit),
+      "range": @json.Json::string(j.item.range),
+      "level": level_json(j.judgement.map(fn(x) { x.level })),
+    }
+    rows.push(@json.Json::object(row))
+  }
+  let crits : Array[@json.Json] = []
+  for c in report.criticals {
+    let row : Map[String, @json.Json] = {
+      "rule_id": @json.Json::string(c.rule_id),
+      "label": @json.Json::string(c.label),
+      "reason": @json.Json::string(c.reason),
+      "name": @json.Json::string(c.item.name),
+      "value": @json.Json::string(c.item.value),
+      "unit": @json.Json::string(c.item.unit),
+    }
+    crits.push(@json.Json::object(row))
+  }
+  let verify_rows : Array[@json.Json] = report.verifies.map(@json.Json::string)
+  let summary : Map[String, @json.Json] = {
+    "total": @json.Json::number(report.total.to_double()),
+    "low": @json.Json::number(report.low_count.to_double()),
+    "normal": @json.Json::number(report.normal_count.to_double()),
+    "high": @json.Json::number(report.high_count.to_double()),
+    "unknown": @json.Json::number(report.unknown_count.to_double()),
+    "critical": @json.Json::number(report.criticals.length().to_double()),
+  }
+  let root : Map[String, @json.Json] = {
+    "items": @json.Json::array(rows),
+    "summary": @json.Json::object(summary),
+    "criticals": @json.Json::array(crits),
+    "verifies": @json.Json::array(verify_rows),
+  }
+  @json.Json::object(root).stringify(indent=2)
+}
+
+///|
+/// 把报告渲染成人类可读的文本（用于 CLI 终端输出）。
+pub fn report_to_text(report : Report) -> String {
+  let sb = StringBuilder()
+  sb.write_string("共 " + report.total.to_string() + " 项：正常 ")
+  sb.write_string(report.normal_count.to_string())
+  sb.write_string("，偏高 " + report.high_count.to_string())
+  sb.write_string("，偏低 " + report.low_count.to_string())
+  sb.write_string("，无法判定 " + report.unknown_count.to_string())
+  sb.write_string("\n")
+  for j in report.items {
+    sb.write_string("  " + j.item.name + " " + j.item.value + " " + j.item.unit)
+    sb.write_string("  [" + j.item.range + "]  ")
+    match j.judgement {
+      Some(x) =>
+        sb.write_string(
+          level_text(x.level) + level_arrow(x.level) + "（" + x.note + "）",
+        )
+      None => sb.write_string("无法判定")
+    }
+    sb.write_string("\n")
+  }
+  if report.criticals.length() > 0 {
+    sb.write_string(
+      "\n危急值 " + report.criticals.length().to_string() + " 项：\n",
+    )
+    for c in report.criticals {
+      sb.write_string(
+        "  ! " +
+        c.label +
+        "：" +
+        c.item.name +
+        " " +
+        c.item.value +
+        " " +
+        c.item.unit +
+        " —— " +
+        c.reason +
+        "\n",
+      )
+    }
+  } else {
+    sb.write_string("\n危急值 0 项。\n")
+  }
+  if report.verifies.length() > 0 {
+    sb.write_string(
+      "\n需核实 " + report.verifies.length().to_string() + " 项：\n",
+    )
+    for v in report.verifies {
+      sb.write_string("  ? " + v + "\n")
+    }
+  }
+  sb.to_string()
+}

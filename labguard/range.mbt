@@ -1,0 +1,168 @@
+// 参考范围解析与数值文本解析。
+
+///|
+/// 去掉所有空白，并把全角/特殊符号归一化为半角：
+/// `～ ~ — – −` → `-`，`≤` → `<=`，`≥` → `>=`，`＜` → `<`，`＞` → `>`，全角 `．` → `.`。
+fn normalize_range_text(raw : String) -> String {
+  let s = raw.trim().to_owned()
+  let sb = StringBuilder()
+  for ch in s {
+    let mapped = match ch {
+      '～' | '~' | '—' | '–' | '−' => "-"
+      '≤' => "<="
+      '≥' => ">="
+      '＜' => "<"
+      '＞' => ">"
+      '．' => "."
+      _ => ch.to_string()
+    }
+    for m in mapped {
+      if m != ' ' && m != '\t' && m != '\n' && m != '\r' && m != '　' {
+        sb.write_char(m)
+      }
+    }
+  }
+  sb.to_string()
+}
+
+///|
+/// 解析数值文本：允许首尾空白与正负号；空串、非数字、`NaN`、`Infinity` 返回 `None`。
+fn parse_number(raw : String) -> Double? {
+  let s = raw.trim().to_owned()
+  if s.is_empty() {
+    return None
+  }
+  try {
+    let v = @string.parse_double(s)
+    if v.is_finite() {
+      Some(v)
+    } else {
+      None
+    }
+  } catch {
+    _ => None
+  }
+}
+
+///|
+/// 把 `(比较符, 数值)` 组合成范围形态。
+fn cmp_form(op : String, v : Double) -> RangeForm {
+  match op {
+    "<=" => AtMost(v, true)
+    "<" => AtMost(v, false)
+    ">=" => AtLeast(v, true)
+    _ => AtLeast(v, false)
+  }
+}
+
+///|
+/// 解析参考范围文本，支持：
+/// `3.5-5.5`、`3.5~5.5`、`3.5—5.5`、`3.5 – 5.5`、`<5.0`、`<=5.0`、`≤5.0`、
+/// `>1.0`、`>=1.0`、`≥1.0`。区间要求 `low <= high`，否则返回 `None`。
+pub fn parse_range(raw : String) -> RangeForm? {
+  let t = normalize_range_text(raw)
+  if t.is_empty() {
+    return None
+  }
+  // 比较符写法（先匹配两字符操作符，避免 `<=5.0` 被拆成 `<` + `=5.0`）。
+  let cmp_op : String? = if t.has_prefix("<=") {
+    Some("<=")
+  } else if t.has_prefix(">=") {
+    Some(">=")
+  } else if t.has_prefix("<") {
+    Some("<")
+  } else if t.has_prefix(">") {
+    Some(">")
+  } else {
+    None
+  }
+  if cmp_op is Some(op) {
+    let rest = t[op.length():].to_owned()
+    return match parse_number(rest) {
+      Some(v) => Some(cmp_form(op, v))
+      None => None
+    }
+  }
+  // 区间写法：按 `-` 分割，左右两侧必须都能解析为数字。
+  let parts = t.split("-").collect()
+  if parts.length() == 2 {
+    return match
+      (parse_number(parts[0].to_owned()), parse_number(parts[1].to_owned())) {
+      (Some(low), Some(high)) =>
+        if low <= high {
+          Some(Between(low, high))
+        } else {
+          None
+        }
+      _ => None
+    }
+  }
+  if parts.length() == 3 {
+    // 形如 `-1.0-2.0`（下限为负）或 `-5--1`（上限也为负）。
+    let low_text = parts[0].to_owned() + "-" + parts[1].to_owned()
+    let high_text = if parts[2].is_empty() {
+      // `-5--1` 拆分后可能是 ["", "5", "", "1"]，会在四段分支处理
+      ""
+    } else {
+      parts[2].to_owned()
+    }
+    if !high_text.is_empty() {
+      return match (parse_number(low_text), parse_number(high_text)) {
+        (Some(low), Some(high)) =>
+          if low <= high {
+            Some(Between(low, high))
+          } else {
+            None
+          }
+        _ => None
+      }
+    }
+  }
+  if parts.length() == 4 && parts[0].is_empty() && parts[2].is_empty() {
+    // 形如 `-5--1`：上下限都是负数。
+    let low_text = "-" + parts[1].to_owned()
+    let high_text = "-" + parts[3].to_owned()
+    match (parse_number(low_text), parse_number(high_text)) {
+      (Some(low), Some(high)) =>
+        if low <= high {
+          Some(Between(low, high))
+        } else {
+          None
+        }
+      _ => None
+    }
+  } else {
+    None
+  }
+}
+
+///|
+/// 参考范围的规范文本表示（用于报告回显）。
+pub fn range_to_text(r : RangeForm) -> String {
+  match r {
+    Between(low, high) => format_number(low) + "-" + format_number(high)
+    AtMost(v, true) => "<=" + format_number(v)
+    AtMost(v, false) => "<" + format_number(v)
+    AtLeast(v, true) => ">=" + format_number(v)
+    AtLeast(v, false) => ">" + format_number(v)
+  }
+}
+
+///|
+/// 数字格式化：最多保留两位小数，去掉无意义的尾零（`5.0` → `5`，`3.50` → `3.5`）。
+pub fn format_number(x : Double) -> String {
+  let rounded = (x * 100.0).round() / 100.0
+  let s = rounded.to_string()
+  if s.contains(".") {
+    let mut out = s
+    while out.has_suffix("0") {
+      out = out[0:out.length() - 1].to_owned()
+    }
+    if out.has_suffix(".") {
+      out = out[0:out.length() - 1].to_owned()
+    }
+    out
+  } else {
+    s
+  }
+}

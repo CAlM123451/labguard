@@ -1,0 +1,130 @@
+// 单位归一化与换算：把录入值换算到危急值规则使用的标准单位。
+
+///|
+/// 单位归一化：去空白、统一希腊字母 `μ/µ` → `u`、上标 `⁹/³/²` → `^9/^3/^2`、
+/// `×` → `x`、全角 `/` → `/`，并转小写。
+fn unit_key(raw : String) -> String {
+  let t = raw.trim().to_owned()
+  let sb = StringBuilder()
+  for ch in t {
+    let mapped = match ch {
+      ' ' | '\t' | '\n' | '\r' | '　' => ""
+      '×' => "x"
+      'μ' | 'µ' => "u"
+      '⁹' => "^9"
+      '³' => "^3"
+      '²' => "^2"
+      '／' => "/"
+      _ => ch.to_string().to_lower()
+    }
+    sb.write_string(mapped)
+  }
+  sb.to_string()
+}
+
+///|
+/// 换算结果：换算后的数值 + 是否发生过换算 + 标准单位文本。
+#derive(Debug, Eq)
+pub(all) struct NormalizedUnit {
+  value : Double
+  converted : Bool
+  unit : String
+}
+
+///|
+/// 把 `(规则标识, 数值, 原始单位)` 换算到规则的标准单位。
+/// 单位无法识别时返回 `None`（要求调用方提示核实，避免把单位错误当成危急值）。
+pub fn convert_to_standard(
+  rule_id : String,
+  value : Double,
+  raw_unit : String,
+) -> NormalizedUnit? {
+  let u = unit_key(raw_unit)
+  match rule_id {
+    "potassium" =>
+      if u == "" || u == "mmol/l" || u == "meq/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 3.91, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "sodium" =>
+      if u == "" || u == "mmol/l" || u == "meq/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 2.3, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "glucose" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 18.018, converted: true, unit: "mmol/L", })
+      } else if u == "g/l" {
+        Some({ value: value / 0.18016, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "troponin" =>
+      if u == "" || u == "ng/ml" || u == "ug/l" {
+        Some({ value, converted: false, unit: "ng/mL", })
+      } else if u == "ng/l" || u == "pg/ml" {
+        Some({ value: value / 1000.0, converted: true, unit: "ng/mL", })
+      } else if u == "mg/l" {
+        Some({ value: value * 1000.0, converted: true, unit: "ng/mL", })
+      } else {
+        None
+      }
+    "inr" =>
+      if u == "" ||
+        u == "inr" ||
+        u == "比值" ||
+        u == "ratio" ||
+        u == "/" ||
+        u == "pt-inr" ||
+        u == "国际标准化比值" {
+        Some({ value, converted: false, unit: "", })
+      } else {
+        None
+      }
+    "hemoglobin" =>
+      if u == "" || u == "g/l" {
+        Some({ value, converted: false, unit: "g/L", })
+      } else if u == "g/dl" {
+        Some({ value: value * 10.0, converted: true, unit: "g/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 100.0, converted: true, unit: "g/L", })
+      } else {
+        None
+      }
+    "platelet" =>
+      if u == "" ||
+        u == "10^9/l" ||
+        u == "x10^9/l" ||
+        u == "10*9/l" ||
+        u == "x10*9/l" ||
+        u == "10e9/l" ||
+        u == "x10e9/l" ||
+        u == "10^3/ul" ||
+        u == "x10^3/ul" {
+        Some({ value, converted: false, unit: "*10^9/L", })
+      } else if u == "/ul" || (u == "/l" && value > 1000000.0) {
+        Some({ value: value / 1000.0, converted: true, unit: "*10^9/L", })
+      } else {
+        None
+      }
+    "creatinine" =>
+      if u == "" || u == "umol/l" {
+        Some({ value, converted: false, unit: "umol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value * 88.4, converted: true, unit: "umol/L", })
+      } else if u == "mmol/l" {
+        Some({ value: value * 1000.0, converted: true, unit: "umol/L", })
+      } else {
+        None
+      }
+    _ => None
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "items": [
+    {
+      "name": "血钾",
+      "value": "6.8",
+      "unit": "mmol/L",
+      "range": "3.5-5.5",
+      "level": "high"
+    },
+    {
+      "name": "血钠",
+      "value": "140",
+      "unit": "mmol/L",
+      "range": "137-147",
+      "level": "normal"
+    },
+    {
+      "name": "血红蛋白",
+      "value": "92",
+      "unit": "g/L",
+      "range": "130-175",
+      "level": "low"
+    },
+    {
+      "name": "血糖",
+      "value": "500",
+      "unit": "mg/dL",
+      "range": "70-99",
+      "level": "high"
+    },
+    {
+      "name": "肌钙蛋白I",
+      "value": "0.6",
+      "unit": "ng/mL",
+      "range": "<0.04",
+      "level": "high"
+    },
+    {
+      "name": "肌钙蛋白I",
+      "value": "0.2",
+      "unit": "ng/mL",
+      "range": "",
+      "level": null
+    },
+    {
+      "name": "肌酐",
+      "value": "850",
+      "unit": "μmol/L",
+      "range": "57-111",
+      "level": "high"
+    },
+    {
+      "name": "C反应蛋白",
+      "value": "待复查",
+      "unit": "mg/L",
+      "range": "0-10",
+      "level": null
+    },
+    {
+      "name": "血钾",
+      "value": "2.5",
+      "unit": "g/dL",
+      "range": "3.5-5.5",
+      "level": "low"
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "low": 2,
+    "normal": 1,
+    "high": 4,
+    "unknown": 2,
+    "critical": 4
+  },
+  "criticals": [
+    {
+      "rule_id": "potassium",
+      "label": "血钾",
+      "reason": "高于 6.0 mmol/L",
+      "name": "血钾",
+      "value": "6.8",
+      "unit": "mmol/L"
+    },
+    {
+      "rule_id": "glucose",
+      "label": "血糖",
+      "reason": "换算为 27.75 mmol/L，高于 22.2 mmol/L",
+      "name": "血糖",
+      "value": "500",
+      "unit": "mg/dL"
+    },
+    {
+      "rule_id": "troponin",
+      "label": "肌钙蛋白I",
+      "reason": "超参考上限 15 倍",
+      "name": "肌钙蛋白I",
+      "value": "0.6",
+      "unit": "ng/mL"
+    },
+    {
+      "rule_id": "creatinine",
+      "label": "肌酐",
+      "reason": "高于 707 μmol/L",
+      "name": "肌酐",
+      "value": "850",
+      "unit": "μmol/L"
+    }
+  ],
+  "verifies": [
+    "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值",
+    "单位「g/dL」与血钾不匹配，请核实后判定危急值"
+  ]
+}

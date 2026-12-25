@@ -1,0 +1,220 @@
+# labguard
+
+**医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
+
+输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
+
+1. **解析参考范围** —— 支持 `3.5-5.5`、`3.5~5.5`、`<5.0`、`<=5.0`、`≤5.0`、`>1.0`、`≥1.0`、负数区间（`-1.0-2.0`）；
+2. **判定低 / 正常 / 高** —— 给出等级与可复核的依据（区间、边界、开闭性）；
+3. **识别危急值** —— 8 条常用危急值规则；遇到**单位不匹配**或**缺参考上限**时输出「需核实」提示，而不是猜测或误报。
+
+> 仅用于检验结果整理与教学演示，**不构成医疗建议**，不能替代医院危急值报告流程。
+
+---
+
+## 安装与运行
+
+前置：已安装 [MoonBit 工具链](https://www.moonbitlang.com/download) 与 git。
+
+```bash
+moon version --all      # 验证工具链
+moon check --deny-warn  # 静态检查（零警告）
+moon test --target all  # 全部测试（wasm / wasm-gc / js / native）
+moon run cmd/main -- check examples/sample.txt
+moon run cmd/main -- check examples/sample.txt --json
+moon run cmd/main -- rules
+```
+
+作为库引用（其他 MoonBit 项目）：
+
+```bash
+moon add calm123451/labguard
+```
+
+## CLI 用法
+
+```
+labguard check <file> [--json]    读取检验结果文件并输出判定报告
+labguard rules                    列出内置危急值规则
+labguard --help                   显示帮助
+```
+
+**输入格式**：每行一条检验结果，`|`、Tab 或逗号分隔，四列 `名称 | 数值 | 单位 | 参考范围`。
+以 `#` 开头的行与空行会被忽略；只有两列时单位、参考范围留空。
+
+`examples/sample.txt`：
+
+```
+# 示例检验结果（| 分隔，每行一条：名称 | 数值 | 单位 | 参考范围）
+血钾 | 6.8 | mmol/L | 3.5-5.5
+血钠 | 140 | mmol/L | 137-147
+血红蛋白 | 92 | g/L | 130-175
+血糖 | 500 | mg/dL | 70-99
+肌钙蛋白I | 0.6 | ng/mL | <0.04
+肌钙蛋白I | 0.2 | ng/mL | 
+肌酐 | 850 | μmol/L | 57-111
+C反应蛋白 | 待复查 | mg/L | 0-10
+血钾 | 2.5 | g/dL | 3.5-5.5
+```
+
+**文本输出**（`moon run cmd/main -- check examples/sample.txt`，与 `examples/expected_text.txt` 一致）：
+
+```
+共 9 项：正常 1，偏高 4，偏低 2，无法判定 2
+  血钾 6.8 mmol/L  [3.5-5.5]  高↑（高于参考范围 3.5-5.5）
+  血钠 140 mmol/L  [137-147]  正常（在参考范围内 137-147）
+  血红蛋白 92 g/L  [130-175]  低↓（低于参考范围 130-175）
+  血糖 500 mg/dL  [70-99]  高↑（高于参考范围 70-99）
+  肌钙蛋白I 0.6 ng/mL  [<0.04]  高↑（高于参考范围 <0.04）
+  肌钙蛋白I 0.2 ng/mL  []  无法判定
+  肌酐 850 μmol/L  [57-111]  高↑（高于参考范围 57-111）
+  C反应蛋白 待复查 mg/L  [0-10]  无法判定
+  血钾 2.5 g/dL  [3.5-5.5]  低↓（低于参考范围 3.5-5.5）
+
+危急值 4 项：
+  ! 血钾：血钾 6.8 mmol/L —— 高于 6.0 mmol/L
+  ! 血糖：血糖 500 mg/dL —— 换算为 27.75 mmol/L，高于 22.2 mmol/L
+  ! 肌钙蛋白I：肌钙蛋白I 0.6 ng/mL —— 超参考上限 15 倍
+  ! 肌酐：肌酐 850 μmol/L —— 高于 707 μmol/L
+
+需核实 2 项：
+  ? 肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值
+  ? 单位「g/dL」与血钾不匹配，请核实后判定危急值
+```
+
+`--json` 输出同结构的 JSON（`examples/expected_json.json`）：
+
+```json
+{
+  "items": [
+    { "name": "血钾", "value": "6.8", "unit": "mmol/L", "range": "3.5-5.5", "level": "high" }
+  ],
+  "summary": { "total": 9, "low": 2, "normal": 1, "high": 4, "unknown": 2, "critical": 4 },
+  "criticals": [
+    { "rule_id": "potassium", "label": "血钾", "reason": "高于 6.0 mmol/L", "name": "血钾", "value": "6.8", "unit": "mmol/L" }
+  ],
+  "verifies": [ "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值" ]
+}
+```
+
+> 上例节选 1 条 item 与 1 条 critical，完整内容见 `examples/expected_json.json`。
+
+## 库 API（`calm123451/labguard/labguard`）
+
+| API | 说明 |
+|---|---|
+| `parse_range(text) -> RangeForm?` | 解析参考范围；非法输入返回 `None` |
+| `range_to_text(range) -> String` | 规范化回显（`<=5.0` → `<=5`） |
+| `judge_value(value, range) -> Level` | 单值判定：`LowN` / `NormalN` / `HighN` |
+| `judge_item(item) -> Judgement?` | 单条判定，附依据文本；值或范围无法解析时 `None` |
+| `assess_critical(item) -> CriticalAssessment` | 危急值评估：`hit`（命中） / `verify`（需核实） |
+| `convert_to_standard(rule_id, value, unit) -> NormalizedUnit?` | 单位换算到规则标准单位 |
+| `analyze(items) -> Report` | 批量判定 + 汇总计数 + 危急值清单 |
+| `report_to_text(report) / report_to_json(report)` | 文本 / JSON 报告 |
+| `parse_items(text) -> Array[LabItem]` | 解析 `名称 \| 数值 \| 单位 \| 范围` 文本 |
+| `list_critical_rules() -> Array[String]` | 规则清单 |
+
+示例：
+
+```moonbit
+///|
+test "快速上手" {
+  let item : @labguard.LabItem = {
+    name: "血钾",
+    value: "6.8",
+    unit: "mmol/L",
+    range: "3.5-5.5",
+  }
+  let report = @labguard.analyze([item])
+  assert_eq(report.criticals.length(), 1)
+  assert_eq(report.criticals[0].rule_id, "potassium")
+}
+```
+
+## 参考范围写法
+
+| 写法 | 解析结果 | 正常条件 |
+|---|---|---|
+| `3.5-5.5`、`3.5~5.5`、`3.5—5.5`、`3.5 – 5.5` | `Between(3.5, 5.5)` | `3.5 ≤ x ≤ 5.5` |
+| `< 5.0`、`<5.0` | `AtMost(5.0, false)` | `x < 5.0` |
+| `<= 5.0`、`≤5.0` | `AtMost(5.0, true)` | `x ≤ 5.0` |
+| `> 1.0` | `AtLeast(1.0, false)` | `x > 1.0` |
+| `>= 1.0`、`≥1.0` | `AtLeast(1.0, true)` | `x ≥ 1.0` |
+| `-1.0-2.0`、`-5--1` | 负数区间 | 同区间规则 |
+
+全角 `＜＞．` 与 `～ — – −` 会先归一化；上下限写反（`5.5-3.5`）、空串、`abc` 等返回 `None`，判定结果为「无法判定」。
+
+## 危急值规则（8 条）
+
+| 规则 ID | 项目 | 阈值（标准单位） | 名称匹配（去空白、转小写后） |
+|---|---|---|---|
+| `potassium` | 血钾 | `<3.0` 或 `>6.0 mmol/L` | 含「血钾」，或等于 `钾` / `K` / `K+`；排除含「尿」 |
+| `sodium` | 血钠 | `<120` 或 `>160 mmol/L` | 含「血钠」，或等于 `钠` / `Na` / `Na+`；排除含「尿」 |
+| `glucose` | 血糖 | `<2.8` 或 `>22.2 mmol/L` | 含「血糖」/「葡萄糖」，或等于 `GLU` / `BG` |
+| `troponin` | 肌钙蛋白I | 超参考上限 5 倍以上 | 含「肌钙蛋白i」，或等于 `TNI` / `cTnI` / `hsTNI` / `hs-cTnI` |
+| `inr` | INR | `>3.0` | 含 `inr` 或「国际标准化比值」 |
+| `hemoglobin` | 血红蛋白 | `<60 g/L` | 含「血红蛋白」或等于 `HGB` / `HB`；排除「糖化」 |
+| `platelet` | 血小板 | `<30 ×10⁹/L` | 含「血小板」或等于 `PLT` |
+| `creatinine` | 肌酐 | `>707 μmol/L` | 含「肌酐」或等于 `CREA` / `CR` / `SCR`；排除「清除率」与含「尿」 |
+
+**单位换算**（换算后命中时，原因里会附带 `换算为 …`）：
+
+- 血钾 `mg/dL` ÷ 3.91；血钠 `mg/dL` ÷ 2.3；
+- 血糖 `mg/dL` ÷ 18.018、`g/L` ÷ 0.18016；
+- 肌钙蛋白I `ng/L` / `pg/mL` ÷ 1000、`mg/L` × 1000；
+- 血红蛋白 `g/dL` × 10、`mg/dL` ÷ 100；
+- 血小板 `/uL` ÷ 1000、`/L` 且值 > 1,000,000 时 ÷ 1000；
+- 肌酐 `mg/dL` × 88.4、`mmol/L` × 1000。
+
+单位无法识别 → **不判危急值**，返回「单位「X」与项目不匹配，请核实后判定危急值」；
+肌钙蛋白I 缺可解析的参考上限 → 返回「需核实」而不是误报。
+
+## 测试
+
+```bash
+moon test --target all
+```
+
+当前 **41** 个测试，四个后端（wasm / wasm-gc / js / native）全部通过：
+
+- 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
+- 判定（区间边界、开闭边界、无法解析）
+- 危急值（8 条规则的低/高/边界/别名/排除项、单位换算、换算说明、单位不匹配需核实、未知项目不误判）
+- 报告（汇总计数、空输入、JSON 结构与数值、文本关键行）
+- 输入解析（竖线 / Tab / 逗号、缺列补空、注释与空行、BOM）
+
+## 目录结构
+
+```
+labguard/
+├── moon.mod
+├── labguard/            # 库包
+│   ├── types.mbt        # 数据模型（RangeForm / Level / LabItem / CriticalHit …）
+│   ├── range.mbt        # 参考范围与数值解析、格式化
+│   ├── judge.mbt        # 判定
+│   ├── units.mbt        # 单位归一化与换算
+│   ├── critical.mbt     # 危急值规则表与评估
+│   ├── report.mbt       # 批量分析、文本与 JSON 报告
+│   ├── parse.mbt        # 输入文本解析
+│   └── *_test.mbt       # 测试
+├── cmd/main/            # CLI 入口
+├── examples/            # 示例输入与期望输出
+└── .github/workflows/   # CI：fmt / check / test（多后端）
+```
+
+## 设计取舍
+
+- **不猜**：数值或参考范围解析失败时返回「无法判定」，单位不匹配时返回「需核实」，宁可不报也不误报。
+- **可追溯**：每条判定都附带依据文本（区间本身、边界开闭），每条危急值都带 rule_id 与原因。
+- **闭区间语义**：`3.5-5.5` 两端都算正常；`<5.0` 与 `<=5.0` 明确区分 5.0 本身是否正常。
+- **名称匹配排除项**：`尿钾` 不按血钾规则、`糖化血红蛋白` 不按血红蛋白规则、`肌酐清除率` 不按肌酐规则。
+
+## 来源与致谢
+
+- 规则与换算系数参考国内常用「危急值报告制度」及公开检验医学资料整理；
+- 逻辑与作者此前的临床查房小工具（`chafang-xiaoka`）中的检验参考值/危急值模块一致，本次以 MoonBit 重新实现为独立可复用的库与 CLI，并补齐了负数区间、开闭边界区分与测试；
+- 项目骨架来自 `moon new` 官方模板。
+
+## 许可证
+
+[Apache-2.0](LICENSE)

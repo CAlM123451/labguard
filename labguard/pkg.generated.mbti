@@ -1,0 +1,110 @@
+// Generated file, DON'T EDIT IT
+package "calm123451/labguard/labguard"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn analyze(Array[LabItem]) -> Report
+
+pub fn assess_critical(LabItem) -> CriticalAssessment
+
+pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
+
+pub fn format_number(Double) -> String
+
+pub fn judge_item(LabItem) -> Judgement?
+
+pub fn judge_value(Double, RangeForm) -> Level
+
+pub fn level_arrow(Level) -> String
+
+pub fn level_text(Level) -> String
+
+pub fn list_critical_rules() -> Array[String]
+
+pub fn parse_items(String) -> Array[LabItem]
+
+pub fn parse_range(String) -> RangeForm?
+
+pub fn range_to_text(RangeForm) -> String
+
+pub fn report_to_json(Report) -> String
+
+pub fn report_to_text(Report) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CriticalAssessment {
+  hit : CriticalHit?
+  verify : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CriticalHit {
+  rule_id : String
+  label : String
+  reason : String
+  item : LabItem
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JudgedItem {
+  item : LabItem
+  judgement : Judgement?
+  critical : CriticalAssessment
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Judgement {
+  level : Level
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LabItem {
+  name : String
+  value : String
+  unit : String
+  range : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Level {
+  LowN
+  NormalN
+  HighN
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NormalizedUnit {
+  value : Double
+  converted : Bool
+  unit : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RangeForm {
+  Between(Double, Double)
+  AtMost(Double, Bool)
+  AtLeast(Double, Bool)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Report {
+  items : Array[JudgedItem]
+  criticals : Array[CriticalHit]
+  verifies : Array[String]
+  total : Int32
+  low_count : Int32
+  normal_count : Int32
+  high_count : Int32
+  unknown_count : Int32
+}
+
+// Type aliases
+
+// Traits
