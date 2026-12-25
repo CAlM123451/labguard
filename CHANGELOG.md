@@ -19,7 +19,8 @@
 - 参考区间扩到 **26 个分析物 / 63 条**：新增血气（pH/PaCO2/PaO2/HCO3/BE）、血糖/HbA1c、凝血（INR/APTT/PT/纤维蛋白原）。
 - 新增 `hco3_from_ph_paco2`（Henderson-Hasselbalch）与 `standard_base_excess`（Siggaard-Andersen SBE）；`derive_notes` 自动派生 HCO3⁻ 与 SBE。
 - CLI：`calc hco3` / `calc sbe`。
-- 测试 101 → 108（4 后端全绿）。
+- 测试 101 → 108 → **137**（4 后端全绿）；库包行覆盖率 **96.1%**（920/957，`moon coverage` 实测）。
+- 全角等号 `＝` 归一化（`＜＝5.0` 可解析）；CI 增加 `moon info` 接口基线 diff 与覆盖率 summary。
 
 
 ### Published
