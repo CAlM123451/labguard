@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+### Added（临床深度）
+
+- `calc.mbt`：CKD-EPI 2021 eGFR（含 KDIGO 分期）、Payne 校正钙、阴离子间隙（含白蛋白校正）、血浆/有效渗透压与渗透压差。
+- `interval.mbt`：中国参考区间表（WS/T 404.3/404.5/404.6/404.7/404.9-2026 + WS/T 780-2021），按年龄/性别查询，每条带标准号。
+- `derived.mbt`：从检验条目自动派生 eGFR / 校正钙 / AG / 渗透压（缺项标「未计算：缺 X」）。
+- 危急值规则 12 → 21 条（新增乳酸、血氨、总胆红素、肌酸激酶、淀粉酶、D-二聚体、纤维蛋白原、白细胞、APTT）；每条规则带 `source` 出处（`list_critical_rule_sources` / `labguard rules-src`）。
+- `report.fill_ranges_from_standard`：按国标区间补全空参考范围。
+- CLI：`calc` / `interval` / `rules-src` 子命令；`check` 支持 `--age` / `--sex` / `--ref`。
+- 文档：`docs/CLINICAL.md`、`docs/ECOSYSTEM_REVIEW.md`、`docs/AI_USAGE.md`、`docs/ACCEPTANCE.md`。
+- 测试 51 → 92（4 后端全绿）。
+
+
 ### Published
 
 - 发布到 mooncakes.io：`CAlM123451/labguard@0.1.0`（`moon add CAlM123451/labguard`）
