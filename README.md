@@ -216,6 +216,14 @@ test "快速上手" {
 单位无法识别 → **不判危急值**，返回「单位「X」与项目不匹配，请核实后判定危急值」；
 肌钙蛋白I 缺可解析的参考上限 → 返回「需核实」而不是误报。
 
+## 对拍验证（CROSSCHECK）
+
+独立 Python 参考实现 vs CLI 逐条比对，随机 1000 组 0 差异（level 0 / 危急值 0），见 [docs/CROSSCHECK.md](docs/CROSSCHECK.md)。
+
+```bash
+python scripts/cross_check.py 1000
+```
+
 ## 性能基准
 
 ```bash
