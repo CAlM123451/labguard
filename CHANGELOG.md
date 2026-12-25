@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Published
+
+- 发布到 mooncakes.io：`CAlM123451/labguard@0.1.0`（`moon add CAlM123451/labguard`）
+
 ### Added
 
 - 危急值规则 12 条：新增动脉血气 `ph`（<7.20 或 >7.60）、`paco2`（<20 或 >70 mmHg）、`pao2`（<40 mmHg）与 `calcium`（<1.5 或 >3.5 mmol/L），见 Issue #2。

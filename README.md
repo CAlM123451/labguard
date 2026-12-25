@@ -26,7 +26,7 @@ moon run cmd/main -- check examples/sample.txt --md
 moon run cmd/main -- rules
 ```
 
-作为库引用（其他 MoonBit 项目，待发布到 mooncakes.io 后可用，见 Issue #3）：
+作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.1.0`）：
 
 ```bash
 moon add CAlM123451/labguard
