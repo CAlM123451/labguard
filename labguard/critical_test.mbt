@@ -279,8 +279,8 @@ test "未知项目与非法数值不误判" {
 }
 
 ///|
-test "规则清单有 21 条" {
-  assert_eq(@labguard.list_critical_rules().length(), 21)
+test "规则清单有 25 条" {
+  assert_eq(@labguard.list_critical_rules().length(), 25)
 }
 
 ///|
@@ -659,7 +659,7 @@ test "APTT 危急值：>150 命中" {
 ///|
 test "规则出处清单：21 条且每条都有来源" {
   let srcs = @labguard.list_critical_rule_sources()
-  assert_eq(srcs.length(), 21)
+  assert_eq(srcs.length(), 25)
   for s in srcs {
     let parts = s.split("\t").collect()
     assert_true(parts.length() == 4)
@@ -733,5 +733,133 @@ test "「钾离子/钠离子」写法也能命中" {
       range: "137-147",
     }),
     Some("sodium"),
+  )
+}
+
+// ===== 第四批规则：离子钙 / 碳酸氢盐 / 血氯 / 血镁 =====
+
+///|
+test "离子钙危急值：≤0.75 或 ≥1.65 mmol/L" {
+  assert_eq(
+    hit_of({
+      name: "游离钙",
+      value: "0.70",
+      unit: "mmol/L",
+      range: "1.15-1.33",
+    }),
+    Some("ionized_calcium"),
+  )
+  assert_eq(
+    hit_of({
+      name: "离子钙",
+      value: "1.70",
+      unit: "mmol/L",
+      range: "1.15-1.33",
+    }),
+    Some("ionized_calcium"),
+  )
+  // 边界：0.75 / 1.65 本身也算（≤ / ≥）
+  assert_eq(
+    hit_of({
+      name: "游离钙",
+      value: "0.75",
+      unit: "mmol/L",
+      range: "1.15-1.33",
+    }),
+    Some("ionized_calcium"),
+  )
+  assert_eq(
+    hit_of({
+      name: "游离钙",
+      value: "1.65",
+      unit: "mmol/L",
+      range: "1.15-1.33",
+    }),
+    Some("ionized_calcium"),
+  )
+  assert_eq(
+    hit_of({
+      name: "离子钙",
+      value: "1.2",
+      unit: "mmol/L",
+      range: "1.15-1.33",
+    }),
+    None,
+  )
+  // 注意：总钙规则不应把「游离钙」当总钙；反之亦然（总钙 2.2 不命中离子钙）
+  assert_eq(
+    hit_of({ name: "血钙", value: "2.2", unit: "mmol/L", range: "2.11-2.52", }),
+    None,
+  )
+}
+
+///|
+test "碳酸氢盐 HCO3⁻ 危急值：≤10 或 ≥35" {
+  assert_eq(
+    hit_of({ name: "HCO3", value: "8", unit: "mmol/L", range: "22-27", }),
+    Some("bicarbonate"),
+  )
+  assert_eq(
+    hit_of({
+      name: "碳酸氢根",
+      value: "40",
+      unit: "mmol/L",
+      range: "22-27",
+    }),
+    Some("bicarbonate"),
+  )
+  assert_eq(
+    hit_of({ name: "HCO3", value: "10", unit: "mmol/L", range: "22-27", }),
+    Some("bicarbonate"),
+  )
+  assert_eq(
+    hit_of({ name: "HCO3", value: "24", unit: "mmol/L", range: "22-27", }),
+    None,
+  )
+}
+
+///|
+test "血氯危急值：≤80 或 ≥120" {
+  assert_eq(
+    hit_of({ name: "血氯", value: "70", unit: "mmol/L", range: "99-110", }),
+    Some("chloride"),
+  )
+  assert_eq(
+    hit_of({ name: "血清氯", value: "130", unit: "mmol/L", range: "99-110", }),
+    Some("chloride"),
+  )
+  assert_eq(
+    hit_of({ name: "血氯", value: "120", unit: "mmol/L", range: "99-110", }),
+    Some("chloride"),
+  )
+  assert_eq(
+    hit_of({ name: "血氯", value: "105", unit: "mmol/L", range: "99-110", }),
+    None,
+  )
+  // 尿氯不按血氯
+  assert_eq(
+    hit_of({ name: "尿氯", value: "60", unit: "mmol/L", range: "", }),
+    None,
+  )
+}
+
+///|
+test "血镁危急值：≤0.4 或 ≥3.0" {
+  assert_eq(
+    hit_of({
+      name: "血清镁",
+      value: "0.3",
+      unit: "mmol/L",
+      range: "0.75-1.02",
+    }),
+    Some("magnesium"),
+  )
+  assert_eq(
+    hit_of({ name: "血镁", value: "3.5", unit: "mmol/L", range: "0.75-1.02", }),
+    Some("magnesium"),
+  )
+  assert_eq(
+    hit_of({ name: "血镁", value: "0.9", unit: "mmol/L", range: "0.75-1.02", }),
+    None,
   )
 }

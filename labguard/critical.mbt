@@ -463,6 +463,102 @@ fn critical_rules() -> Array[CriticalRule] {
         }
       },
     },
+    {
+      id: "ionized_calcium",
+      source: "OHSU 实验室危急值：Measured ICA ≤0.75 或 ≥1.62 mmol/L；台中医师离子钙警示值 ≤0.75 / ≥1.65 mmol/L（本库取 ≤0.75 / ≥1.65）",
+      label: "离子钙（游离钙）",
+      desc: "≤0.75 或 ≥1.65 mmol/L",
+      matches: fn(key) {
+        key.contains("游离钙") ||
+        key.contains("离子钙") ||
+        key == "ica" ||
+        key == "ionized calcium" ||
+        key == "free calcium"
+      },
+      check: fn(val, _) {
+        if val <= 0.75 {
+          Some("≤0.75 mmol/L")
+        } else if val >= 1.65 {
+          Some("≥1.65 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "bicarbonate",
+      source: "三甲妇幼保健院《检验科危急值速查表》：二氧化碳结合力（CO2）≤10.0 或 ≥35.0 mmol/L（本库按 HCO3⁻ 同阈值）",
+      label: "碳酸氢盐 HCO3⁻",
+      desc: "≤10.0 或 ≥35.0 mmol/L",
+      matches: fn(key) {
+        if key.contains("尿") {
+          return false
+        }
+        key.contains("hco3") ||
+        key.contains("碳酸氢") ||
+        key.contains("二氧化碳结合力") ||
+        key == "co2cp"
+      },
+      check: fn(val, _) {
+        if val <= 10.0 {
+          Some("≤10.0 mmol/L")
+        } else if val >= 35.0 {
+          Some("≥35.0 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "chloride",
+      source: "三甲妇幼保健院《检验科危急值速查表》：血氯 ≤80 或 ≥120 mmol/L",
+      label: "血氯",
+      desc: "≤80 或 ≥120 mmol/L",
+      matches: fn(key) {
+        !key.contains("尿") &&
+        (
+          key.contains("血氯") ||
+          key.contains("血清氯") ||
+          key == "氯" ||
+          key == "cl" ||
+          key == "cl-"
+        )
+      },
+      check: fn(val, _) {
+        if val <= 80.0 {
+          Some("≤80 mmol/L")
+        } else if val >= 120.0 {
+          Some("≥120 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "magnesium",
+      source: "三甲妇幼保健院《检验科危急值速查表》：血镁（产科）≤0.4 或 ≥3.0 mmol/L",
+      label: "血镁",
+      desc: "≤0.4 或 ≥3.0 mmol/L",
+      matches: fn(key) {
+        !key.contains("尿") &&
+        (
+          key.contains("血镁") ||
+          key.contains("血清镁") ||
+          key == "镁" ||
+          key == "mg" ||
+          key == "mg2+"
+        )
+      },
+      check: fn(val, _) {
+        if val <= 0.4 {
+          Some("≤0.4 mmol/L")
+        } else if val >= 3.0 {
+          Some("≥3.0 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
   ]
 }
 

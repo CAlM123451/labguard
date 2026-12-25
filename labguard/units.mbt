@@ -236,6 +236,38 @@ pub fn convert_to_standard(
       } else {
         None
       }
+    "ionized_calcium" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "meq/l" {
+        Some({ value: value / 2.0, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "bicarbonate" =>
+      if u == "" || u == "mmol/l" || u == "meq/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "chloride" =>
+      if u == "" || u == "mmol/l" || u == "meq/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 3.545, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "magnesium" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 2.43, converted: true, unit: "mmol/L", })
+      } else if u == "meq/l" {
+        Some({ value: value / 2.0, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
     _ => None
   }
 }
