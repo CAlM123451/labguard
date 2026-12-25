@@ -1032,3 +1032,39 @@ pub fn validate_interval_by_name(
     Some(row) => Some(validate_interval(samples, row.low, row.high))
   }
 }
+
+///|
+/// 参考区间的「标准状态」：帮助使用者判断这条区间是现行国标、新发布国标、还是指南/常用参考。
+/// 依据 source 字符串推导（不改区间表结构、零改动 70 条构造）：
+/// - `WS/T 404.9-2026` → "已发布（2026-11-01 实施）"（2026-05-25 发布的新版）
+/// - 其他 `WS/T 404.x` / `WS/T 780` → "现行国标（WS/T）"
+/// - 其余（指南/常用参考）→ "指南/常用参考（非国标）"
+pub fn interval_status(source : String) -> String {
+  if source.contains("404.9-2026") {
+    "已发布（2026-11-01 实施）"
+  } else if source.has_prefix("WS/T ") {
+    "现行国标（WS/T）"
+  } else {
+    "指南/常用参考（非国标）"
+  }
+}
+
+///|
+/// 区间表统计：按状态分组的条数（给报告/README 用）。
+pub fn interval_status_counts() -> Array[(String, Int32)] {
+  let out : Array[(String, Int32)] = []
+  for r in interval_table() {
+    let st = interval_status(r.source)
+    let mut found = false
+    for i in 0..<out.length() {
+      if out[i].0 == st {
+        out[i] = (st, out[i].1 + 1)
+        found = true
+      }
+    }
+    if !found {
+      out.push((st, 1))
+    }
+  }
+  out
+}

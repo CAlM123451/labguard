@@ -365,6 +365,11 @@ test "快速上手-验证区间" {
 python scripts/nhanes_analysis.py
 ```
 
+## NHANES 多周期（2011-2018）+ bootstrap
+
+4 周期 26,673 行；bootstrap 1000 次 95% CI：血钾 95.08% [94.81,95.34]、总钙 97.22%、胆红素 96.90%、肌酐 67.25%。
+下载 `scripts/download_nhanes.py`，分析 `scripts/nhanes_multi_cycle.py`，结果 `examples/nhanes_multi_cycle_summary.json`。
+
 ## 蒙特卡洛验证（MONTE_CARLO）
 
 用 numpy 合成数据验证 RCV 公式的假阳性率：Z=1.96 → 约 5%、Z=1.65 → 约 10%（20 万次模拟 × 4 项），见 [docs/MONTE_CARLO.md](docs/MONTE_CARLO.md)。

@@ -67,8 +67,19 @@ pub fn delta_check(
   match rcv_percent(cva, cvi, z) {
     None => None
     Some(rcv) => {
+      // 判据（Harris & Yasaka 严格形式）：|本次 − 上次| > μ × RCV%，μ 取中点 (prev+cur)/2。
+      // 不能用 previous 作分母：prev 是随机变量，CVi 越大假阳性率越高
+      // （1000 万次蒙特卡洛实测：ALT CVi 15.3% 时用 prev 分母 FP=6.4%，理论 5%；
+      //   用中点后 5.53%，用真值 μ 时 4.98% ≈ 5%）。
+      let mid = (previous + current) / 2.0
       let change = (current - previous) / previous * 100.0
-      let significant = (if change >= 0.0 { change } else { -change }) > rcv
+      let change_mid = (current - previous) / mid * 100.0
+      let significant = (if change_mid >= 0.0 {
+          change_mid
+        } else {
+          -change_mid
+        }) >
+        rcv
       let direction = if change > 0.0 {
         "up"
       } else if change < 0.0 {

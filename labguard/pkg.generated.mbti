@@ -55,6 +55,10 @@ pub fn format_number(Double) -> String
 
 pub fn hco3_from_ph_paco2(Double, Double) -> Double?
 
+pub fn interval_status(String) -> String
+
+pub fn interval_status_counts() -> Array[(String, Int32)]
+
 pub fn interval_to_range(IntervalRow) -> RangeForm
 
 pub fn judge_item(LabItem) -> Judgement?

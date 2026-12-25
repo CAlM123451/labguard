@@ -292,3 +292,35 @@ test "WS/T 402 验证：空样本 → n=0，ratio=0，不通过" {
   assert_eq(r.ratio, 0.0)
   assert_false(r.pass)
 }
+
+///|
+test "interval_status：现行国标 / 新发布 / 指南参考" {
+  assert_eq(
+    @labguard.interval_status("WS/T 404.3-2012"),
+    "现行国标（WS/T）",
+  )
+  assert_eq(
+    @labguard.interval_status("WS/T 780-2021"),
+    "现行国标（WS/T）",
+  )
+  assert_eq(
+    @labguard.interval_status("WS/T 404.9-2026"),
+    "已发布（2026-11-01 实施）",
+  )
+  assert_eq(
+    @labguard.interval_status("常用血气参考（各院略有差异）"),
+    "指南/常用参考（非国标）",
+  )
+}
+
+///|
+test "interval_status_counts：三类合计 = 表中条数" {
+  let counts = @labguard.interval_status_counts()
+  assert_true(counts.length() >= 2)
+  let mut total = 0
+  for c in counts {
+    assert_true(c.1 > 0)
+    total = total + c.1
+  }
+  assert_eq(total, 70)
+}

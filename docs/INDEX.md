@@ -31,7 +31,8 @@
 | `docs/ECOSYSTEM_REVIEW.md` | 生态查重 + 价值论证 |
 | `docs/COMPARISON.md` | 与 LIS 硬编码 / Python 手写的对比 |
 | `docs/CROSSCHECK.md` | 独立 Python 参考实现对拍 |
-| `docs/MONTE_CARLO.md` | RCV 假阳性率的蒙特卡洛验证 |
+| `docs/MONTE_CARLO.md` | RCV 假阳性率的蒙特卡洛验证（20 万次） |
+| `docs/BIG_MC.md` | 1000 万次蒙特卡洛（4090 服务器） |
 | `docs/NHANES_REAL_DATA.md` | 真实公开数据（NHANES）vs WS/T 404 区间 |
 | `docs/CLOSED_LOOP.md` | 参考区间闭环：建(CLSI C28-A3) → 验(WS/T 402) → 用 |
 | `docs/DELTA.md` | RCV / Δ差异检查（公式、CVi 表） |

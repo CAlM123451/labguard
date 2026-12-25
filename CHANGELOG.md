@@ -33,6 +33,9 @@
 - 新增 **真实公开数据验证**：CDC/NCHS NHANES 2017-2018（公共领域）5896 行生化数据 vs WS/T 404 区间（`scripts/nhanes_analysis.py`、`docs/NHANES_REAL_DATA.md`、`examples/nhanes_2017_2018_lab.csv`）；钾 96.7% / 钙 97.6% / 胆红素 98.0%，肌酐 77.2% 印证「需 ID-MS 溯源 + 本地化」。
 - 新增 **蒙特卡洛验证**（`scripts/rCV_monte_carlo.py` + `docs/MONTE_CARLO.md`）：RCV 假阳性率 Z=1.96≈5%、Z=1.65≈10%；CI（ubuntu）跑该脚本。
 - 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
+- **1000 万次蒙特卡洛（4090 服务器）**：`scripts/big_monte_carlo.py` + `docs/BIG_MC.md` + `docs/big_mc_result.json`；抓出并修复 `delta_check` 分母问题（改用中点判据）。
+- **NHANES 多周期 2011-2018（26,673 行）+ bootstrap 1000 次 CI**：`scripts/nhanes_multi_cycle.py` + `scripts/download_nhanes.py`。
+- 区间状态标注 `interval_status` / `interval_status_counts`（现行国标 / 2026 新国标 / 指南参考）。
 - RCV 进阶：`bayesian_rcv_probability`（尾部概率）、`anion_gap_with_uncertainty` / `osmolarity_with_uncertainty`（误差传播）、`rcv_sensitivity`（CVi 敏感性）；CLI `delta --prob`。引用更正：Harris & Yasaka **1983** Clin Chem 29:25-30。
 - 新增 **RCV / Δ差异检查**（`delta.mbt`）：`rcv_percent`（√2·Z·√(CVa²+CVi²)）、`delta_check`、`cvi_of`（16 项目 CVi 近似值）+ CLI `delta`；`docs/DELTA.md`。
 - 新增 `docs/COMPARISON.md`（vs LIS/Python 对照）与 `docs/INDEX.md`（评审阅读路径）。
