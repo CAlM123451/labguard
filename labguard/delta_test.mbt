@@ -115,3 +115,9 @@ test "delta_check：变化为 0 → direction none，不显著" {
 test "delta_check：CVa 为负（非法）→ None" {
   assert_true(@labguard.delta_check(4.0, 4.5, -1.0, 4.8, 1.96) is None)
 }
+
+///|
+test "cvi_of：血红蛋白 / 白细胞" {
+  assert_eq(@labguard.cvi_of("血红蛋白"), Some(2.7))
+  assert_eq(@labguard.cvi_of("白细胞"), Some(11.1))
+}

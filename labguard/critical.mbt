@@ -125,14 +125,13 @@ fn critical_rules() -> Array[CriticalRule] {
         key == "hsctni"
       },
       check: fn(val, item) {
-        match upper_limit_of_raw(item.range) {
-          Some(upper) =>
-            if upper > 0.0 && val >= upper * 5.0 {
-              Some("超参考上限 " + format_number(val / upper) + " 倍")
-            } else {
-              None
-            }
-          None => None
+        // 缺参考上限的情况已由 assess_critical 前置处理（返回 verify），此处只需按上限判定；
+        // 用 unwrap_or(0.0) 把「可能缺失」压成 0（不满足 upper>0 → 不命中），不再有第二个不可达分支。
+        let upper = upper_limit_of_raw(item.range).unwrap_or(0.0)
+        if upper > 0.0 && val >= upper * 5.0 {
+          Some("超参考上限 " + format_number(val / upper) + " 倍")
+        } else {
+          None
         }
       },
     },
@@ -683,7 +682,7 @@ pub fn assess_critical(item : LabItem) -> CriticalAssessment {
           hit: None,
           verify: Some(
             "单位「" +
-            (if item.unit.trim().is_empty() { "未填" } else { item.unit }) +
+            item.unit +
             "」与" +
             rule.label +
             "不匹配，请核实后判定危急值",

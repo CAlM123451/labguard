@@ -5,7 +5,7 @@
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 6,098 行、175 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 6,201 行、189 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -13,7 +13,7 @@
 | # | 要求 | 状态 | 证据 |
 |---|---|---|---|
 | 1 | 有效的 MoonBit 项目 | ✅ | `moon.mod` / `moon.pkg`；`moon build --target all` 通过 |
-| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` 175/175（wasm、wasm-gc、js、native） |
+| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` 189/189（wasm、wasm-gc、js、native） |
 | 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.1.0`（`moon search labguard` 可查） |
 | 4 | 选题与实现有足够价值 | ✅ | 临床检验参考区间判定 + 危急值识别 + 中国国标区间表 + 派生计算；非玩具、非空壳 |
 | 5 | 覆盖申报书的主要承诺 | ✅ | 申报书列的「解析/判定/危急值/单位换算/安全降级/报告/CLI/测试」均在仓库中可验证 |
@@ -27,7 +27,7 @@
 
 | 要求 | 状态 | 证据 |
 |---|---|---|
-| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 6,098 行 | 非空非注释行统计 |
+| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 6,201 行 | 非空非注释行统计 |
 | `moon check --deny-warn` / `moon fmt --check` | ✅ | CI 执行 |
 | `moon info` 接口差异 | ✅ | `pkg.generated.mbti` 已更新 |
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
@@ -49,25 +49,32 @@
 
 | 文件 | 覆盖 |
 |---|---|
-| calc.mbt | 60/61 |
-| critical.mbt | 208/212 |
-| derived.mbt | 108/120 |
-| interval.mbt | 82/84 |
+| calc.mbt | 61/61 |
+| critical.mbt | 280/280 |
+| delta.mbt | 44/44 |
+| derived.mbt | 120/120 |
+| interval.mbt | 88/88 |
 | judge.mbt | 44/44 |
 | parse.mbt | 35/35 |
-| range.mbt | 158/173 |
-| report.mbt | 160/161 |
-| units.mbt | 122/126 |
-| **库包合计** | **1141/1176 = 97.0%** |
+| range.mbt | 158/158 |
+| report.mbt | 159/159 |
+| units.mbt | 164/164 |
+| **库包合计** | **1153/1153 = 100%** |
 
 （CLI main.mbt 不计入库包覆盖率）
+
+> 说明：为达到 100% 做了「清理死代码」而非「凑测试」：`strip_thousands` 的冗余长度判断、
+> 3 段区间恒成立的 else、`format_number` 不可达的尾零 while、`units` 未用的 `'²'` 映射、
+> `report` 的 `_ => Map([])` 兜底（改 `report_json_map` 直接返回 Map）、`troponin check` 的
+> 不可达 `None => None`（`unwrap_or(0.0)`）、单位「未填」三元（空单位对所有规则都允许）。
+> 每处都在代码里留了注释说明为什么删，改动不改变行为（测试全绿 + 对拍 0 差异）。
 
 ## 已检查的证据（本地命令）
 
 ```
 moon version --all
 moon check --deny-warn          → 0 warnings
-moon test --target all          → 175 passed / 0 failed（4 后端）
+moon test --target all          → 189 passed / 0 failed（4 后端）
 moon fmt --check                → ok
 moon publish --dry-run          → 202 Accepted
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M

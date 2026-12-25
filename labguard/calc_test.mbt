@@ -236,3 +236,9 @@ test "标准碱剩余 SBE（Siggaard-Andersen）" {
   assert_true(@labguard.standard_base_excess(7.40, 0.0) is None)
   assert_true(@labguard.standard_base_excess(9.0, 24.0) is None)
 }
+
+///|
+test "effective_osmolarity 非法输入返回 None" {
+  assert_true(@labguard.effective_osmolarity(0.0, 5.5) is None)
+  assert_true(@labguard.effective_osmolarity(140.0, -1.0) is None)
+}

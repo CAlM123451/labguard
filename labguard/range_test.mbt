@@ -165,3 +165,17 @@ test "format_number 整数/大数（无小数分支）" {
   assert_eq(@labguard.format_number(1234567.0), "1234567")
   assert_eq(@labguard.format_number(-5.0), "-5")
 }
+
+///|
+test "千分位：非数字开头分组 / 3 段高位为空 / 4 段负数 low>high / 非法段" {
+  // "a1,234" → first="a1" 首字符非数字 → return s（96）
+  assert_eq(@labguard.parse_number("a1,234"), None)
+  // "-1-" → split("-") = ["", "1", ""] 3 段且 parts[2] 空 → 166 分支
+  assert_eq(@labguard.parse_range("-1-"), None)
+  // "-1--5" → 4 段 low=-1 high=-5（low>high）→ 191
+  assert_eq(@labguard.parse_range("-1--5"), None)
+  // "-1-abc" → 3 段 high 非数字 → 178
+  assert_eq(@labguard.parse_range("-1-abc"), None)
+  // "-2--x" → 4 段 high 非数字 → 193
+  assert_eq(@labguard.parse_range("-2--x"), None)
+}

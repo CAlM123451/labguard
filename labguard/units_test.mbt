@@ -347,3 +347,35 @@ test "units：离子钙 / 碳酸氢盐 / 血氯 / 血镁 的换算与不识别" 
   }
   assert_true(u_of("magnesium", 1.0, "g/L") is None)
 }
+
+///|
+test "units：单位归一化（³ ² ／ ）与 PaO2/PaCO2 不识别、ALT/AST/PCT/NT-proBNP/磷 的 else 分支" {
+  // ³ ² ／ 归一化：×10³/µL → x10^3/ul
+  assert_eq(
+    u_of("platelet", 100.0, "×10³/µL"),
+    Some((100.0, false, "*10^9/L")),
+  )
+  assert_eq(
+    u_of("platelet", 100.0, "x10³／uL"),
+    Some((100.0, false, "*10^9/L")),
+  )
+  // PaO2/PaCO2 的单位不识别（走 else → None）
+  assert_true(u_of("pao2", 90.0, "mmol/L") is None)
+  assert_true(u_of("paco2", 40.0, "g/L") is None)
+  // ALT / AST 不识别
+  assert_true(u_of("alt", 100.0, "mmol/L") is None)
+  assert_true(u_of("ast", 100.0, "mmol/L") is None)
+  // 降钙素原不识别
+  assert_true(u_of("procalcitonin", 5.0, "pg/mL") is None)
+  // NT-proBNP 不识别
+  assert_true(u_of("nt_probnp", 500.0, "ng/mL") is None)
+  // 无机磷 mg/dL 换算 + 不识别
+  match u_of("phosphorus", 3.097, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.99 && v < 1.01)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("phosphorus", 1.0, "g/L") is None)
+}

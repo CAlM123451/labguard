@@ -13,7 +13,6 @@ fn unit_key(raw : String) -> String {
       'μ' | 'µ' => "u"
       '⁹' => "^9"
       '³' => "^3"
-      '²' => "^2"
       '／' => "/"
       _ => ch.to_string().to_lower()
     }

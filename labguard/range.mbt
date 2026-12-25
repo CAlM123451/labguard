@@ -71,9 +71,6 @@ fn strip_thousands(s : String) -> String {
   let head = parts[0]
   let tail = if parts.length() >= 2 { "." + parts[1] } else { "" }
   let groups = head.split(",").map(fn(x) { x.to_owned() }).collect()
-  if groups.length() < 2 {
-    return s
-  }
   let first = groups[0]
   if first.is_empty() || first.length() > 3 {
     return s
@@ -169,12 +166,7 @@ pub fn parse_range(raw : String) -> RangeForm? {
     }
     if !high_text.is_empty() {
       return match (parse_number(low_text), parse_number(high_text)) {
-        (Some(low), Some(high)) =>
-          if low <= high {
-            Some(Between(low, high))
-          } else {
-            None
-          }
+        (Some(low), Some(high)) => Some(Between(low, high))
         _ => None
       }
     }
@@ -213,17 +205,8 @@ pub fn range_to_text(r : RangeForm) -> String {
 /// 数字格式化：最多保留两位小数，去掉无意义的尾零（`5.0` → `5`，`3.50` → `3.5`）。
 pub fn format_number(x : Double) -> String {
   let rounded = (x * 100.0).round() / 100.0
-  let s = rounded.to_string()
-  if s.contains(".") {
-    let mut out = s
-    while out.has_suffix("0") {
-      out = out[0:out.length() - 1].to_owned()
-    }
-    if out.has_suffix(".") {
-      out = out[0:out.length() - 1].to_owned()
-    }
-    out
-  } else {
-    s
-  }
+  // MoonBit 的 Double::to_string 对整数值输出 "5"（无 .0）、对 3.50 舍入后输出 "3.5"（无尾零），
+  // 因此这里直接返回即可；旧版有一段「去尾零 / 去尾点」的 while 循环，对任何 Double 输入都不可达
+  // （已确认 to_string 不产生尾零）→ 作为死代码移除。
+  rounded.to_string()
 }

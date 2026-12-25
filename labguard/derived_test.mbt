@@ -340,3 +340,34 @@ test "派生：输入越界走「输入超出范围」分支（校正钙/AG/渗�
     None => fail("应有 sbe")
   }
 }
+
+///|
+test "派生 eGFR：缺肌酐但给了年龄/性别 → miss 拼接含「缺肌酐、性别」" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血钠", value: "140", unit: "mmol/L", range: "137-147", },
+  ]
+  let notes = @labguard.derive_notes(items, Some(40.0), None)
+  match pick(notes, "egfr") {
+    Some(n) => {
+      // 缺肌酐 → "缺肌酐"；age 有值；sex 缺 → miss 非空 → 走 "、" 拼接
+      assert_true(n.note.contains("缺肌酐"))
+      assert_true(n.note.contains("性别"))
+      assert_eq(n.value, "—")
+    }
+    None => fail("应有 egfr")
+  }
+}
+
+///|
+test "派生 eGFR：只有 sex 缺（miss 为空）→ 走「缺性别」而非拼接" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "80", unit: "μmol/L", range: "57-97", },
+  ]
+  let notes = @labguard.derive_notes(items, Some(40.0), None)
+  match pick(notes, "egfr") {
+    Some(n) =>
+      // crea 有、age 有、sex 缺 → miss 初始为空 → 走 "缺性别"
+      assert_true(n.note.contains("缺性别"))
+    None => fail("应有 egfr")
+  }
+}

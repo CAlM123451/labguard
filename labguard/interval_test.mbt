@@ -268,3 +268,27 @@ test "WS/T 404.9-2026：前白蛋白 / 转铁蛋白 / β2-微球蛋白" {
   assert_eq(@labguard.analyte_key("β2-微球蛋白"), "beta2_microglobulin")
   assert_eq(@labguard.analyte_key("β2微球蛋白"), "beta2_microglobulin")
 }
+
+///|
+test "analyte_key：尿素别名" {
+  assert_eq(@labguard.analyte_key("血清尿素"), "urea")
+  assert_eq(@labguard.analyte_key("尿素氮"), "urea")
+  assert_eq(@labguard.analyte_key("BUN"), "urea")
+}
+
+///|
+test "analyte_key：尿素/尿素氮/BUN 全部别名" {
+  assert_eq(@labguard.analyte_key("尿素"), "urea")
+  assert_eq(@labguard.analyte_key("血清尿素"), "urea")
+  assert_eq(@labguard.analyte_key("尿素氮"), "urea")
+  assert_eq(@labguard.analyte_key("BUN"), "urea")
+  assert_eq(@labguard.analyte_key("urea"), "urea")
+}
+
+///|
+test "WS/T 402 验证：空样本 → n=0，ratio=0，不通过" {
+  let r = @labguard.validate_interval([], 3.5, 5.3)
+  assert_eq(r.n, 0)
+  assert_eq(r.ratio, 0.0)
+  assert_false(r.pass)
+}

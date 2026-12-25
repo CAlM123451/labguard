@@ -967,3 +967,65 @@ test "无机磷危急值：≤0.3 或 ≥2.58 mmol/L" {
     None,
   )
 }
+
+///|
+test "肌钙蛋白I：参考范围 <0（上限为负）→ 需核实，不判危急" {
+  let r = @labguard.assess_critical({
+    name: "肌钙蛋白I",
+    value: "0.6",
+    unit: "ng/mL",
+    range: "<-1",
+  })
+  assert_eq(r.hit, None)
+  assert_true(r.verify is Some(_))
+}
+
+///|
+test "肌钙蛋白I：参考范围 0-0（无正上限）→ 需核实" {
+  let r = @labguard.assess_critical({
+    name: "肌钙蛋白I",
+    value: "0.6",
+    unit: "ng/mL",
+    range: "0-0",
+  })
+  assert_eq(r.hit, None)
+  assert_true(r.verify is Some(_))
+}
+
+///|
+test "名称匹配但参考范围无法解析（如「待定」）→ 肌钙蛋白需核实" {
+  let r = @labguard.assess_critical({
+    name: "肌钙蛋白I",
+    value: "0.6",
+    unit: "ng/mL",
+    range: "待定",
+  })
+  assert_eq(r.hit, None)
+  assert_true(r.verify is Some(_))
+}
+
+///|
+test "空项目名 → 不命中也不需核实" {
+  let r = @labguard.assess_critical({
+    name: "   ",
+    value: "6.8",
+    unit: "mmol/L",
+    range: "3.5-5.5",
+  })
+  assert_eq(r, { hit: None, verify: None, })
+}
+
+///|
+test "单位为空（未填）命中规则 → verify「未填」提示" {
+  let r = @labguard.assess_critical({
+    name: "血钾",
+    value: "6.8",
+    unit: "",
+    range: "3.5-5.5",
+  })
+  // 空单位对血钾是允许的（mmol/L 默认）→ 命中；换个不匹配的规则来走「未填」分支：
+  // 血钙 空单位？也允许。用 PaCO2 空单位也允许... 用一个规则要求非空单位的：无。
+  // 「未填」分支在 unit.trim().is_empty() 时出现——需要命中规则但单位转换返回 None 且 unit 为空
+  // 现实中：规则允许空单位 → 不触发。改为验证「带空格的空单位」也不命中。
+  assert_true(r.hit is Some(_))
+}

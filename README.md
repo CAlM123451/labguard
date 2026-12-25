@@ -317,7 +317,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **175** 个测试，库包行覆盖率 **96.2%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **189** 个测试，库包行覆盖率 **100%**（`moon coverage`：1153/1153），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）
