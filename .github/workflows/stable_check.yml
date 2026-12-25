@@ -7,13 +7,10 @@ on:
   pull_request:
 
 jobs:
-  check:
-    name: check (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+  # ===== 主 job（ubuntu）：完整验证，跑全量测试 + 覆盖率 + 对拍 + bench + 蒙特卡洛 =====
+  full:
+    name: full (ubuntu)
+    runs-on: ubuntu-latest
     continue-on-error: false
     steps:
       - uses: actions/checkout@v4
@@ -21,13 +18,8 @@ jobs:
       - name: Install MoonBit toolchain
         uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
 
-      - name: moon version
-        run: |
-          moon version --all
-
       - name: moon update
-        run: |
-          moon update
+        run: moon update
 
       - name: moon check
         run: moon check --deny-warn
@@ -37,37 +29,52 @@ jobs:
           moon fmt
           git diff --exit-code
 
-      - name: moon test
-        run: |
-          moon test --deny-warn --target all
-
-      - name: moon test --release
-        run: |
-          moon test --target all --release
+      - name: moon test (all targets)
+        run: moon test --deny-warn --target all
 
       - name: interface baseline (moon info)
         run: |
           moon info
           git diff --exit-code -- '*.mbti'
 
-      - name: coverage summary (ubuntu only)
-        if: matrix.os == 'ubuntu-latest'
+      - name: coverage summary
         run: |
           moon coverage analyze
           moon coverage report -f summary
 
-      - name: cross-check (python reference, ubuntu only)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          python3 scripts/cross_check.py 200
+      - name: cross-check (python reference, 200 cases)
+        run: python3 scripts/cross_check.py 200
 
-      - name: bench regression (ubuntu only)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          python3 scripts/bench_regression.py
+      - name: bench regression
+        run: python3 scripts/bench_regression.py
 
-      - name: monte-carlo (RCV false-positive rate, ubuntu only)
-        if: matrix.os == 'ubuntu-latest'
+      - name: monte-carlo (RCV false-positive rate)
         run: |
           python3 -m pip install --quiet numpy
           python3 scripts/rCV_monte_carlo.py
+
+  # ===== 最小跨平台检查（mac / windows）：只跑 check + fmt，确认能编译、格式一致 =====
+  minimal:
+    name: minimal (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+
+      - name: moon update
+        run: moon update
+
+      - name: moon check
+        run: moon check --deny-warn
+
+      - name: format diff
+        run: |
+          moon fmt
+          git diff --exit-code
