@@ -7,3 +7,14 @@
 
 - 首次运行：记录基线（12 个主题，共 36 个 PMID）
 
+## 2026-12-25
+
+- 新增：aptt → PMID 34381261
+- 新增：procalcitonin → PMID 39494704
+- 新增：nt_probnp → PMID 35697365
+- 新增：alt → PMID 36289758
+- 消失：aptt → PMID 37943110
+- 消失：procalcitonin → PMID 27885969
+- 消失：nt_probnp → PMID 35092243
+- 消失：alt → PMID 37545450
+
