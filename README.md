@@ -47,6 +47,7 @@ labguard calc corrected_calcium <总钙 mmol/L> <白蛋白 g/L>          校正�
 labguard calc anion_gap <Na> <Cl> <HCO3>                            阴离子间隙
 labguard calc osmolarity <Na> <血糖 mmol/L> <尿素 mmol/L>           血浆渗透压
 labguard interval <项目> <年龄> <M|F>                               按国标查参考区间（WS/T 404 / 780）
+labguard validate <项目> <年龄> <M|F> <值1> <值2> ...             按 WS/T 402 验证参考区间（≥20 个样本）
 labguard --version                  显示版本
 labguard --help                     显示帮助
 ```
@@ -229,7 +230,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **141** 个测试，库包行覆盖率 **96.1%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **146** 个测试，库包行覆盖率 **96.1%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

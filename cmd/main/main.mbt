@@ -24,6 +24,9 @@ fn usage() -> Unit {
     "  labguard interval <项目> <年龄> <M|F>        按中国标准（WS/T 404 / 780）查参考区间",
   )
   println("  labguard rules-src                  列出规则 + 出处")
+  println(
+    "  labguard validate <项目> <年龄> <M|F> <值1> <值2> ...   按 WS/T 402 验证参考区间（≥20 个值）",
+  )
   println("  labguard --version                  显示版本")
   println("  labguard --help                     显示帮助")
   println("")
@@ -129,6 +132,10 @@ fn main {
   }
   if cmd == "interval" {
     run_interval(args)
+    return
+  }
+  if cmd == "validate" {
+    run_validate(args)
     return
   }
   if cmd == "check" {
@@ -425,6 +432,47 @@ fn run_interval(args : Array[String]) -> Unit {
             "该人群无覆盖（项目未收录，或年龄/性别不在标准范围）",
           )
       }
+    _ => println("参数无效（年龄须为数字，性别须 M 或 F）")
+  }
+}
+
+///|
+fn run_validate(args : Array[String]) -> Unit {
+  if args.length() < 6 {
+    println(
+      "用法：labguard validate <项目> <年龄> <M|F> <值1> <值2> ...（至少 20 个值）",
+    )
+    return
+  }
+  let analyte = args[2]
+  match (@labguard.parse_number(args[3]), parse_sex(args[4])) {
+    (Some(age), Some(sex)) => {
+      let samples : Array[Double] = []
+      for i in 5..<args.length() {
+        match @labguard.parse_number(args[i]) {
+          Some(v) => samples.push(v)
+          None => println("忽略非数字：" + args[i])
+        }
+      }
+      match @labguard.validate_interval_by_name(analyte, age, sex, samples) {
+        Some(r) => {
+          println(
+            "样本 " +
+            r.n.to_string() +
+            " 个，超出 " +
+            r.out_of_range.to_string() +
+            " 个，超出比例 " +
+            @labguard.format_number(r.ratio * 100.0) +
+            "%",
+          )
+          println((if r.pass { "通过：" } else { "未通过：" }) + r.note)
+        }
+        None =>
+          println(
+            "该人群无参考区间可验证（项目未收录或年龄/性别未覆盖）",
+          )
+      }
+    }
     _ => println("参数无效（年龄须为数字，性别须 M 或 F）")
   }
 }

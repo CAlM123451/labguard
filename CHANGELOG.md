@@ -22,6 +22,7 @@
 - 测试 101 → 108 → **137**（4 后端全绿）；库包行覆盖率 **96.1%**（920/957，`moon coverage` 实测）。
 - 新增 `labguard/bench_test.mbt`（@bench.T）+ `docs/BENCH.md`：native release 实测 41.5 ns（judge_value）~ 3.86 µs/条（analyze）。
 - 新增 `derived_to_json` / `derived_to_text` / `derived_to_markdown` 与 `report_to_json_with_derived`；CLI 不再手工拼接 JSON（引号/反斜杠会正确转义）。
+- 新增 **WS/T 402-2012 参考区间验证**：`validate_interval` / `validate_interval_by_name`（20 名 ≤2 个 / >20 名 ≤10%）与 CLI `validate`。
 - 全角等号 `＝` 归一化（`＜＝5.0` 可解析）；CI 增加 `moon info` 接口基线 diff 与覆盖率 summary。
 
 

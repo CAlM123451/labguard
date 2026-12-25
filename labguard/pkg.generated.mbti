@@ -89,6 +89,10 @@ pub fn report_to_text(Report) -> String
 
 pub fn standard_base_excess(Double, Double) -> Double?
 
+pub fn validate_interval(Array[Double], Double, Double) -> IntervalValidation
+
+pub fn validate_interval_by_name(String, Double, Sex, Array[Double]) -> IntervalValidation?
+
 // Errors
 
 // Types and methods
@@ -135,6 +139,15 @@ pub(all) struct IntervalRow {
   age_max : Double
   sex : String
   source : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IntervalValidation {
+  n : Int32
+  out_of_range : Int32
+  ratio : Double
+  pass : Bool
+  note : String
 }
 
 #derive(Eq, @debug.Debug)

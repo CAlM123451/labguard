@@ -847,3 +847,100 @@ pub fn list_interval_analytes() -> Array[String] {
   }
   out
 }
+
+///|
+/// WS/T 402-2012 参考区间验证结果。
+#derive(Debug, Eq)
+pub(all) struct IntervalValidation {
+  n : Int32 // 参考个体数
+  out_of_range : Int32 // 落在参考区间外的个数
+  ratio : Double // 超出比例
+  pass : Bool // 是否通过验证（可直接使用该参考区间）
+  note : String // 判定依据
+}
+
+///|
+/// 参考区间验证（WS/T 402-2012）：
+/// - 选 20 名合格参考个体：超出参考区间 ≤2 个 → 通过；否则另选 20 名重验；
+/// - 参考个体多于 20 名：超出 ≤10% → 通过；否则另选至少 20 名重验；
+/// - 少于 20 名：不满足验证前提，标记为不通过并说明（需补足样本）。
+/// 输入为样本值数组（已换算到标准单位）；区间为闭区间 [low, high]。
+pub fn validate_interval(
+  samples : Array[Double],
+  low : Double,
+  high : Double,
+) -> IntervalValidation {
+  let n = samples.length()
+  let mut out = 0
+  for v in samples {
+    if v < low || v > high {
+      out = out + 1
+    }
+  }
+  let ratio = if n == 0 { 0.0 } else { out.to_double() / n.to_double() }
+  if n < 20 {
+    return {
+      n,
+      out_of_range: out,
+      ratio,
+      pass: false,
+      note: "样本不足 20 名：WS/T 402 要求至少 20 名合格参考个体才能验证",
+    }
+  }
+  if n == 20 {
+    let ok = out <= 2
+    return {
+      n,
+      out_of_range: out,
+      ratio,
+      pass: ok,
+      note: if ok {
+        "20 名参考个体中超出 ≤2 个 → 通过验证，可直接使用该参考区间"
+      } else {
+        "20 名参考个体中超出 " +
+        out.to_string() +
+        " 个（>2）→ 未通过，应另选 20 名重新验证或查找原因"
+      },
+    }
+  }
+  // n > 20
+  let ok = ratio <= 0.10
+  {
+    n,
+    out_of_range: out,
+    ratio,
+    pass: ok,
+    note: if ok {
+      "共 " +
+      n.to_string() +
+      " 名，超出 " +
+      out.to_string() +
+      " 个（" +
+      format_number(ratio * 100.0) +
+      "% ≤ 10%）→ 通过验证"
+    } else {
+      "共 " +
+      n.to_string() +
+      " 名，超出 " +
+      out.to_string() +
+      " 个（" +
+      format_number(ratio * 100.0) +
+      "% > 10%）→ 未通过，应另选至少 20 名重新验证"
+    },
+  }
+}
+
+///|
+/// 按「项目 + 年龄 + 性别」查标准参考区间后，再对样本做 WS/T 402 验证。
+/// 查不到区间（未收录/人群未覆盖）返回 `None`。
+pub fn validate_interval_by_name(
+  analyte : String,
+  age : Double,
+  sex : Sex,
+  samples : Array[Double],
+) -> IntervalValidation? {
+  match lookup_interval(analyte, age, sex) {
+    None => None
+    Some(row) => Some(validate_interval(samples, row.low, row.high))
+  }
+}

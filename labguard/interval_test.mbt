@@ -166,3 +166,87 @@ test "血糖/糖化/凝血参考区间" {
   assert_eq(iv("PT", 30.0, @labguard.Male), Some((11.0, 14.0)))
   assert_eq(iv("纤维蛋白原", 30.0, @labguard.Male), Some((2.0, 4.0)))
 }
+
+///|
+test "WS/T 402 验证：20 名中超出 ≤2 个 → 通过" {
+  // 血清钾 3.5~5.3；18 个在区间内 + 2 个超出 → 通过
+  let samples : Array[Double] = [
+    4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1,
+    4.2, 4.3, 5.5, 3.0,
+  ]
+  let r = @labguard.validate_interval(samples, 3.5, 5.3)
+  assert_eq(r.n, 20)
+  assert_eq(r.out_of_range, 2)
+  assert_true(r.pass)
+  assert_true(r.note.contains("通过验证"))
+}
+
+///|
+test "WS/T 402 验证：20 名中超出 3 个 → 未通过" {
+  let samples : Array[Double] = [
+    4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1,
+    4.2, 5.5, 5.6, 3.0,
+  ]
+  let r = @labguard.validate_interval(samples, 3.5, 5.3)
+  assert_eq(r.out_of_range, 3)
+  assert_false(r.pass)
+  assert_true(r.note.contains("未通过"))
+}
+
+///|
+test "WS/T 402 验证：>20 名按 10% 判定（30 名超出 3 个=10% 通过，4 个=13.3% 不通过）" {
+  let ok30 : Array[Double] = [
+    4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1,
+    4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 3.6, 3.7, 3.8, 5.5, 5.6, 3.0,
+  ]
+  let r1 = @labguard.validate_interval(ok30, 3.5, 5.3)
+  assert_eq(r1.n, 30)
+  assert_eq(r1.out_of_range, 3)
+  assert_true(r1.pass)
+  let bad30 : Array[Double] = [
+    4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1,
+    4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 3.6, 3.7, 5.5, 5.6, 5.7, 3.0,
+  ]
+  let r2 = @labguard.validate_interval(bad30, 3.5, 5.3)
+  assert_eq(r2.out_of_range, 4)
+  assert_false(r2.pass)
+}
+
+///|
+test "WS/T 402 验证：样本不足 20 名 → 不通过并说明" {
+  let r = @labguard.validate_interval([4.0, 4.1, 4.2], 3.5, 5.3)
+  assert_eq(r.n, 3)
+  assert_false(r.pass)
+  assert_true(r.note.contains("不足 20"))
+}
+
+///|
+test "WS/T 402 验证：按项目查区间后验证（血清钾 30 岁男）" {
+  let samples : Array[Double] = [
+    4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1,
+    4.2, 4.3, 4.4, 5.5,
+  ]
+  match
+    @labguard.validate_interval_by_name(
+      "血清钾",
+      30.0,
+      @labguard.Male,
+      samples,
+    ) {
+    Some(r) => {
+      assert_eq(r.n, 20)
+      assert_eq(r.out_of_range, 1)
+      assert_true(r.pass)
+    }
+    None => fail("应有结果")
+  }
+  assert_true(
+    @labguard.validate_interval_by_name(
+      "不存在项目",
+      30.0,
+      @labguard.Male,
+      samples,
+    )
+    is None,
+  )
+}
