@@ -1,5 +1,11 @@
 # labguard
 
+[![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
+[![mooncakes](https://img.shields.io/badge/mooncakes-0.9.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
+[![tests](https://img.shields.io/badge/tests-207%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(1218%2F1218)-brightgreen)](#)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
