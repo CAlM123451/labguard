@@ -20,7 +20,7 @@
 | `units.mbt` | 单位键归一化与「规则 → 标准单位」换算表（25 条规则） | 无 |
 | `critical.mbt` | **25 条**规则表（名称匹配 + 阈值 + `source` 出处）、`assess_critical`、规则/出处清单 | `types`、`range`、`units` |
 | `calc.mbt` | 临床计算：CKD-EPI 2021 eGFR（KDIGO 分期）、Payne 校正钙、阴离子间隙、渗透压、A-a 梯度、PaO₂/FiO₂、HCO₃⁻ 推算、SBE | `moonbitlang/core/math`（`pow`） |
-| `interval.mbt` | 中国参考区间表（WS/T 404 全系列 + WS/T 780-2021，**26 分析物 / 63 条**），按年龄 × 性别查询 | 无 |
+| `interval.mbt` | 中国参考区间表（WS/T 404 全系列 + WS/T 780-2021，**34 分析物 / 70 条**），按年龄 × 性别查询 | 无 |
 | `derived.mbt` | 从检验条目自动派生 eGFR / 校正钙 / AG / 渗透压 / HCO₃⁻ / SBE；JSON/文本/Markdown 序列化 | `calc`、`range`、`critical`（`name_key`）、`json` |
 | `report.mbt` | 批量分析、计数汇总、文本 / JSON / Markdown 渲染、`fill_ranges_from_standard`、`report_to_json_with_derived` | `critical`、`judge`、`derived`、`json` |
 | `parse.mbt` | 四列文本解析（`|` / Tab / 逗号） | `types` |

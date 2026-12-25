@@ -97,7 +97,7 @@
 
 | 项 | 现状 |
 |---|---|
-| 测试 | 152 个，4 后端（wasm / wasm-gc / js / native） |
+| 测试 | 154 个，4 后端（wasm / wasm-gc / js / native） |
 | 覆盖率 | 库包行覆盖 96.2%（`moon coverage`） |
 | 基准 | `moon bench --target native -p CAlM123451/labguard/labguard`，6 条路径，见 `docs/BENCH.md` |
 | CI | `.github/workflows/stable_check.yml`：fmt diff、check --deny-warn、test --deny-warn（debug+release）、`moon info` 接口基线、覆盖率 summary（ubuntu） |

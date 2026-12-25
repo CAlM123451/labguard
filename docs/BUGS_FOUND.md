@@ -28,14 +28,14 @@
 
 | # | 问题 | 修复 |
 |---|---|---|
-| 9 | `docs/ACCEPTANCE.md` 残留 5,157 行 / 137 测试 / 覆盖率 920/957 | 改为 5,400 行 / 152 测试 / 977/1016 = 96.2% |
+| 9 | `docs/ACCEPTANCE.md` 残留 5,157 行 / 137 测试 / 覆盖率 920/957 | 改为 5,400 行 / 154 测试 / 977/1016 = 96.2% |
 | 10 | 申报书「25 条规则」清单只列了 21 个 | 补 离子钙 / 碳酸氢盐 / 血氯 / 血镁 |
-| 11 | 多份 md 的「21 条」「96.1%」「137 个」 | 批量清查为 25 条 / 96.2% / 152 个 |
+| 11 | 多份 md 的「21 条」「96.1%」「137 个」 | 批量清查为 25 条 / 96.2% / 154 个 |
 
 ## 证据链（可复现）
 
 ```bash
-moon test --deny-warn --target all        # 152/152，4 后端
+moon test --deny-warn --target all        # 154/154，4 后端
 python scripts/cross_check.py 1000        # 1000 组，0 差异
 moon coverage analyze && moon coverage report -f summary -p CAlM123451/labguard/labguard
 # → Total: 977/1016 = 96.2%
