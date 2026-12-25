@@ -5,7 +5,7 @@
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 5,400 行、163 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 5,400 行、175 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -13,7 +13,7 @@
 | # | 要求 | 状态 | 证据 |
 |---|---|---|---|
 | 1 | 有效的 MoonBit 项目 | ✅ | `moon.mod` / `moon.pkg`；`moon build --target all` 通过 |
-| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` 163/163（wasm、wasm-gc、js、native） |
+| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` 175/175（wasm、wasm-gc、js、native） |
 | 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.1.0`（`moon search labguard` 可查） |
 | 4 | 选题与实现有足够价值 | ✅ | 临床检验参考区间判定 + 危急值识别 + 中国国标区间表 + 派生计算；非玩具、非空壳 |
 | 5 | 覆盖申报书的主要承诺 | ✅ | 申报书列的「解析/判定/危急值/单位换算/安全降级/报告/CLI/测试」均在仓库中可验证 |
@@ -58,7 +58,7 @@
 | range.mbt | 158/173 |
 | report.mbt | 160/161 |
 | units.mbt | 122/126 |
-| **库包合计** | **977/1016 = 96.2%** |
+| **库包合计** | **1093/1121 = 97.5%** |
 
 （CLI main.mbt 不计入库包覆盖率）
 
@@ -67,7 +67,7 @@
 ```
 moon version --all
 moon check --deny-warn          → 0 warnings
-moon test --target all          → 163 passed / 0 failed（4 后端）
+moon test --target all          → 175 passed / 0 failed（4 后端）
 moon fmt --check                → ok
 moon publish --dry-run          → 202 Accepted
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M

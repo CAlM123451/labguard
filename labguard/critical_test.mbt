@@ -279,8 +279,8 @@ test "未知项目与非法数值不误判" {
 }
 
 ///|
-test "规则清单有 25 条" {
-  assert_eq(@labguard.list_critical_rules().length(), 25)
+test "规则清单有 30 条" {
+  assert_eq(@labguard.list_critical_rules().length(), 30)
 }
 
 ///|
@@ -659,7 +659,7 @@ test "APTT 危急值：>150 命中" {
 ///|
 test "规则出处清单：21 条且每条都有来源" {
   let srcs = @labguard.list_critical_rule_sources()
-  assert_eq(srcs.length(), 25)
+  assert_eq(srcs.length(), 30)
   for s in srcs {
     let parts = s.split("\t").collect()
     assert_true(parts.length() == 4)
@@ -860,6 +860,110 @@ test "血镁危急值：≤0.4 或 ≥3.0" {
   )
   assert_eq(
     hit_of({ name: "血镁", value: "0.9", unit: "mmol/L", range: "0.75-1.02", }),
+    None,
+  )
+}
+
+// ===== 第五批规则：ALT / AST / 降钙素原 / NT-proBNP / 无机磷 =====
+
+///|
+test "谷丙转氨酶危急值：≥1000 U/L" {
+  assert_eq(
+    hit_of({
+      name: "谷丙转氨酶",
+      value: "1500",
+      unit: "U/L",
+      range: "9-50",
+    }),
+    Some("alt"),
+  )
+  assert_eq(
+    hit_of({ name: "ALT", value: "1000", unit: "U/L", range: "9-50", }),
+    Some("alt"),
+  )
+  assert_eq(
+    hit_of({ name: "ALT", value: "999", unit: "U/L", range: "9-50", }),
+    None,
+  )
+}
+
+///|
+test "谷草转氨酶危急值：≥1000 U/L" {
+  assert_eq(
+    hit_of({
+      name: "谷草转氨酶",
+      value: "1200",
+      unit: "U/L",
+      range: "15-40",
+    }),
+    Some("ast"),
+  )
+  assert_eq(
+    hit_of({ name: "AST", value: "999", unit: "U/L", range: "15-40", }),
+    None,
+  )
+}
+
+///|
+test "降钙素原危急值：≥10 ng/mL" {
+  assert_eq(
+    hit_of({ name: "降钙素原", value: "12", unit: "ng/mL", range: "0-0.5", }),
+    Some("procalcitonin"),
+  )
+  assert_eq(
+    hit_of({ name: "PCT", value: "10", unit: "ng/mL", range: "0-0.5", }),
+    Some("procalcitonin"),
+  )
+  assert_eq(
+    hit_of({ name: "PCT", value: "5", unit: "ng/mL", range: "0-0.5", }),
+    None,
+  )
+}
+
+///|
+test "NT-proBNP 危急值：≥1000 pg/mL" {
+  assert_eq(
+    hit_of({ name: "NT-proBNP", value: "1500", unit: "pg/mL", range: "0-125", }),
+    Some("nt_probnp"),
+  )
+  assert_eq(
+    hit_of({ name: "NT-proBNP", value: "999", unit: "pg/mL", range: "0-125", }),
+    None,
+  )
+  // ng/L → pg/mL 换算（1500 ng/L = 1500 pg/mL）
+  assert_eq(
+    hit_of({ name: "NT-proBNP", value: "1500", unit: "ng/L", range: "0-125", }),
+    Some("nt_probnp"),
+  )
+}
+
+///|
+test "无机磷危急值：≤0.3 或 ≥2.58 mmol/L" {
+  assert_eq(
+    hit_of({
+      name: "无机磷",
+      value: "0.2",
+      unit: "mmol/L",
+      range: "0.85-1.51",
+    }),
+    Some("phosphorus"),
+  )
+  assert_eq(
+    hit_of({
+      name: "血清磷",
+      value: "3.0",
+      unit: "mmol/L",
+      range: "0.85-1.51",
+    }),
+    Some("phosphorus"),
+  )
+  assert_eq(
+    hit_of({ name: "磷", value: "1.0", unit: "mmol/L", range: "0.85-1.51", }),
+    None,
+  )
+  // 尿磷不按血磷
+  assert_eq(
+    hit_of({ name: "尿磷", value: "0.1", unit: "mmol/L", range: "", }),
     None,
   )
 }

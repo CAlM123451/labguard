@@ -559,6 +559,101 @@ fn critical_rules() -> Array[CriticalRule] {
         }
       },
     },
+    {
+      id: "alt",
+      source: "《2023 检验科危急值速查表》（好医师/论坛报汇总）：谷丙转氨酶 ALT ≥1000 U/L",
+      label: "谷丙转氨酶",
+      desc: "≥1000 U/L",
+      matches: fn(key) {
+        key.contains("谷丙转氨酶") ||
+        key.contains("丙氨酸氨基转移酶") ||
+        key == "alt" ||
+        key == "gpt"
+      },
+      check: fn(val, _) {
+        if val >= 1000.0 {
+          Some("≥1000 U/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "ast",
+      source: "《2023 检验科危急值速查表》：谷草转氨酶 AST ≥1000 U/L",
+      label: "谷草转氨酶",
+      desc: "≥1000 U/L",
+      matches: fn(key) {
+        key.contains("谷草转氨酶") ||
+        key.contains("天门冬氨酸氨基转移酶") ||
+        key.contains("天冬氨酸氨基转移酶") ||
+        key == "ast" ||
+        key == "got"
+      },
+      check: fn(val, _) {
+        if val >= 1000.0 {
+          Some("≥1000 U/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "procalcitonin",
+      source: "《2023 检验科危急值速查表》：降钙素原 PCT ≥10 ng/mL（新生儿除外）",
+      label: "降钙素原",
+      desc: "≥10 ng/mL",
+      matches: fn(key) {
+        key.contains("降钙素原") || key == "pct" || key == "procalcitonin"
+      },
+      check: fn(val, _) { if val >= 10.0 { Some("≥10 ng/mL") } else { None } },
+    },
+    {
+      id: "nt_probnp",
+      source: "《2023 检验科危急值速查表》：NT-proBNP ≥1000 pg/mL（心衰风险）",
+      label: "NT-proBNP",
+      desc: "≥1000 pg/mL",
+      matches: fn(key) {
+        key.contains("nt-probnp") ||
+        key.contains("ntprobnp") ||
+        key.contains("n端脑利肽") ||
+        key.contains("n末端脑利肽") ||
+        key.contains("probnp")
+      },
+      check: fn(val, _) {
+        if val >= 1000.0 {
+          Some("≥1000 pg/mL")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "phosphorus",
+      source: "《2023 检验科危急值速查表》：无机磷 ≤0.3 或 ≥2.58 mmol/L",
+      label: "无机磷",
+      desc: "≤0.3 或 ≥2.58 mmol/L",
+      matches: fn(key) {
+        !key.contains("尿") &&
+        (
+          key.contains("无机磷") ||
+          key.contains("血清磷") ||
+          key == "磷" ||
+          key == "p" ||
+          key == "ip" ||
+          key == "phosphate"
+        )
+      },
+      check: fn(val, _) {
+        if val <= 0.3 {
+          Some("≤0.3 mmol/L")
+        } else if val >= 2.58 {
+          Some("≥2.58 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
   ]
 }
 

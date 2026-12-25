@@ -24,6 +24,8 @@
 - 新增 `derived_to_json` / `derived_to_text` / `derived_to_markdown` 与 `report_to_json_with_derived`；CLI 不再手工拼接 JSON（引号/反斜杠会正确转义）。
 - 危急值规则 21 → **25 条**：新增离子钙（≤0.75/≥1.65）、碳酸氢盐 HCO3⁻（≤10/≥35）、血氯（≤80/≥120）、血镁（≤0.4/≥3.0）；每条带 source。
 - 参考区间扩到 34 分析物 / 70 条（新增 WS/T 404.6 血清铁、404.9-2026 前白蛋白/转铁蛋白/β2-微球蛋白）。
+- 危急值规则 25 → **30 条**：新增谷丙转氨酶(≥1000)、谷草转氨酶(≥1000)、降钙素原(≥10)、NT-proBNP(≥1000)、无机磷(≤0.3/≥2.58)，出处《2023 检验科危急值速查表》。
+- 测试 163 → 175；库包覆盖率 96.2% → 97.5%。
 - 新增 `docs/CLOSED_LOOP.md`（建→验→用 参考区间闭环）与 `scripts/bench_regression.py`（bench 回归阈值，CI ubuntu 改用）。
 - `validate` 支持 `--file samples.csv`（从 CSV 读样本值）。
 - 新增 **真实公开数据验证**：CDC/NCHS NHANES 2017-2018（公共领域）5896 行生化数据 vs WS/T 404 区间（`scripts/nhanes_analysis.py`、`docs/NHANES_REAL_DATA.md`、`examples/nhanes_2017_2018_lab.csv`）；钾 96.7% / 钙 97.6% / 胆红素 98.0%，肌酐 77.2% 印证「需 ID-MS 溯源 + 本地化」。

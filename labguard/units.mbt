@@ -268,6 +268,40 @@ pub fn convert_to_standard(
       } else {
         None
       }
+    "alt" =>
+      if u == "" || u == "u/l" || u == "iu/l" {
+        Some({ value, converted: false, unit: "U/L", })
+      } else {
+        None
+      }
+    "ast" =>
+      if u == "" || u == "u/l" || u == "iu/l" {
+        Some({ value, converted: false, unit: "U/L", })
+      } else {
+        None
+      }
+    "procalcitonin" =>
+      if u == "" || u == "ng/ml" || u == "ug/l" || u == "μg/l" {
+        Some({ value, converted: false, unit: "ng/mL", })
+      } else {
+        None
+      }
+    "nt_probnp" =>
+      if u == "" || u == "pg/ml" || u == "pg/mL" {
+        Some({ value, converted: false, unit: "pg/mL", })
+      } else if u == "ng/l" || u == "ng/L" {
+        Some({ value, converted: true, unit: "pg/mL", })
+      } else {
+        None
+      }
+    "phosphorus" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 3.097, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
     _ => None
   }
 }
