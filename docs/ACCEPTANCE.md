@@ -5,7 +5,7 @@
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 5,157 行、137 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 5,400 行、152 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -27,7 +27,7 @@
 
 | 要求 | 状态 | 证据 |
 |---|---|---|
-| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 5,157 行 | 非空非注释行统计 |
+| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 5,400 行 | 非空非注释行统计 |
 | `moon check --deny-warn` / `moon fmt --check` | ✅ | CI 执行 |
 | `moon info` 接口差异 | ✅ | `pkg.generated.mbti` 已更新 |
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
@@ -50,24 +50,17 @@
 | 文件 | 覆盖 |
 |---|---|
 | calc.mbt | 60/61 |
-| critical.mbt | 204/208 |
-| derived.mbt | 88/100 |
-| interval.mbt | 57/58 |
+| critical.mbt | 208/212 |
+| derived.mbt | 108/120 |
+| interval.mbt | 82/84 |
 | judge.mbt | 44/44 |
 | parse.mbt | 35/35 |
 | range.mbt | 158/173 |
-| report.mbt | 152/152 |
+| report.mbt | 160/161 |
 | units.mbt | 122/126 |
-| **库包合计** | **920/957 = 96.1%** |
+| **库包合计** | **977/1016 = 96.2%** |
+
 （CLI main.mbt 不计入库包覆盖率）
-
-## 对拍（CROSSCHECK）
-
-`python scripts/cross_check.py 1000` → 总用例 1000、level 差异 0、危急值差异 0（独立 Python 参考实现 vs CLI JSON）。详见 `docs/CROSSCHECK.md`。
-
-## 性能（moon bench 实测）
-
-native release：`judge_value` 41.5 ns/次、`parse_range` 2.57 µs/次、`assess_critical` 2.95 µs/次、`lookup_interval` 309 ns/次、`ckd_epi_2021` 216 ns/次；详见 `docs/BENCH.md`。
 
 ## 已检查的证据（本地命令）
 
