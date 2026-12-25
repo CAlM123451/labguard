@@ -32,6 +32,7 @@
 | `docs/CROSSCHECK.md` | 独立 Python 参考实现对拍 |
 | `docs/MONTE_CARLO.md` | RCV 假阳性率的蒙特卡洛验证 |
 | `docs/NHANES_REAL_DATA.md` | 真实公开数据（NHANES）vs WS/T 404 区间 |
+| `docs/CLOSED_LOOP.md` | 参考区间闭环：建(CLSI C28-A3) → 验(WS/T 402) → 用 |
 | `docs/DELTA.md` | RCV / Δ差异检查（公式、CVi 表） |
 | `docs/BENCH.md` | 性能基准（6 条路径实测） |
 | `docs/BUGS_FOUND.md` | 验证过程发现的真实问题（6 缺陷 + 2 脚本 bug + 3 文档） |

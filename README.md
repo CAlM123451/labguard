@@ -90,6 +90,7 @@ labguard calc anion_gap <Na> <Cl> <HCO3>                            阴离子间
 labguard calc osmolarity <Na> <血糖 mmol/L> <尿素 mmol/L>           血浆渗透压
 labguard interval <项目> <年龄> <M|F>                               按国标查参考区间（WS/T 404 / 780）
 labguard validate <项目> <年龄> <M|F> <值1> <值2> ...             按 WS/T 402 验证参考区间（≥20 个样本）
+labguard validate <项目> <年龄> <M|F> --file samples.csv        从 CSV 读样本值
 labguard delta <项目> <上次值> <本次值> [--cva N] [--z N]         RCV / Δ差异检查
 labguard --version                  显示版本
 labguard --help                     显示帮助
@@ -266,6 +267,10 @@ test "快速上手" {
 ## 验证过程发现的真实问题
 
 见 [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)：6 个真实缺陷（含「血清钾 6.3 不进危急值」、CLI JSON 手工拼接、全角等号）+ 对拍脚本自身 2 个 bug + 文档过期 3 处，全部已修并有回归测试。
+
+## 参考区间的完整闭环：建 → 验 → 用
+
+`scripts/ref_interval_ref.py`（CLSI C28-A3 建区间）→ `validate`（WS/T 402 验证）→ `lookup_interval`/`judge_item`（用）+ NHANES 对照。详见 [docs/CLOSED_LOOP.md](docs/CLOSED_LOOP.md)。
 
 ## 真实公开数据验证（NHANES）
 

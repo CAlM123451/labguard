@@ -442,9 +442,12 @@ fn run_interval(args : Array[String]) -> Unit {
 
 ///|
 fn run_validate(args : Array[String]) -> Unit {
-  if args.length() < 6 {
+  // 两种用法：
+  //   validate <项目> <年龄> <M|F> <值1> <值2> ...       （命令行给值）
+  //   validate <项目> <年龄> <M|F> --file <文件.csv>      （从 CSV 读值；每行一个数，或 "值" 列）
+  if args.length() < 5 {
     println(
-      "用法：labguard validate <项目> <年龄> <M|F> <值1> <值2> ...（至少 20 个值）",
+      "用法：labguard validate <项目> <年龄> <M|F> <值1> <值2> ...  或  ... --file samples.csv",
     )
     return
   }
@@ -452,10 +455,40 @@ fn run_validate(args : Array[String]) -> Unit {
   match (@labguard.parse_number(args[3]), parse_sex(args[4])) {
     (Some(age), Some(sex)) => {
       let samples : Array[Double] = []
+      let mut file_mode = false
       for i in 5..<args.length() {
-        match @labguard.parse_number(args[i]) {
-          Some(v) => samples.push(v)
-          None => println("忽略非数字：" + args[i])
+        if args[i] == "--file" && i + 1 < args.length() {
+          file_mode = true
+          let path = args[i + 1]
+          let text = @fs.read_file_to_string(path) catch {
+            _ => {
+              println("读取文件失败：" + path)
+              return
+            }
+          }
+          // CSV：每行一个数（可有表头/注释）；空行与 # 跳过；非数字忽略
+          let cols = text.split("\n")
+          for raw in cols {
+            let line = raw.trim().to_owned()
+            if line.is_empty() || line.has_prefix("#") {
+              continue
+            }
+            // 取该行第一列（逗号分隔）
+            let cells = line
+              .split(",")
+              .map(fn(c) { c.trim().to_owned() })
+              .collect()
+            let first = if cells.length() > 0 { cells[0] } else { "" }
+            match @labguard.parse_number(first) {
+              Some(v) => samples.push(v)
+              None => ()
+            }
+          }
+        } else {
+          match @labguard.parse_number(args[i]) {
+            Some(v) => samples.push(v)
+            None => if !file_mode { println("忽略非数字：" + args[i]) }
+          }
         }
       }
       match @labguard.validate_interval_by_name(analyte, age, sex, samples) {
