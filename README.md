@@ -215,6 +215,14 @@ test "快速上手" {
 单位无法识别 → **不判危急值**，返回「单位「X」与项目不匹配，请核实后判定危急值」；
 肌钙蛋白I 缺可解析的参考上限 → 返回「需核实」而不是误报。
 
+## 性能基准
+
+```bash
+moon bench --target native -p CAlM123451/labguard/labguard
+```
+
+实测（native release，2026-12-25）：`judge_value` 41.5 ns/次、`parse_range` 2.57 µs/次、`assess_critical` 2.95 µs/次、`lookup_interval` 309 ns/次、`ckd_epi_2021` 216 ns/次。详见 [docs/BENCH.md](docs/BENCH.md)。
+
 ## 测试
 
 ```bash
