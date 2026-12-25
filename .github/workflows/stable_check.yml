@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - main
-  pull_request:
+  # 仅 main 的 push 触发（无 PR 流程）；需要手动跑时用 workflow_dispatch
+  workflow_dispatch:
 
 jobs:
   # ===== 主 job（ubuntu）：完整验证，跑全量测试 + 覆盖率 + 对拍 + bench + 蒙特卡洛 =====
@@ -37,7 +38,8 @@ jobs:
           moon info
           git diff --exit-code -- '*.mbti'
 
-      - name: coverage summary
+      - name: coverage summary (main only)
+        if: github.ref == 'refs/heads/main'
         run: |
           moon coverage analyze
           moon coverage report -f summary
