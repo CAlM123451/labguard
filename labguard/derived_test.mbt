@@ -281,3 +281,62 @@ test "derived_to_text / derived_to_markdown 输出关键行" {
   assert_true(md.contains("## 派生指标"))
   assert_true(md.contains("| 指标 | 数值 | 单位 | 说明 |"))
 }
+
+///|
+test "派生：输入越界走「输入超出范围」分支（校正钙/AG/渗透压/HCO3/SBE）" {
+  // 总钙 0 + 白蛋白 40 → corrected_calcium None 分支
+  let a : Array[@labguard.LabItem] = [
+    { name: "总钙", value: "0", unit: "mmol/L", range: "", },
+    { name: "白蛋白", value: "40", unit: "g/L", range: "", },
+  ]
+  let na = @labguard.derive_notes(a, None, None)
+  match pick(na, "corrected_calcium") {
+    Some(n) => {
+      assert_eq(n.value, "—")
+      assert_true(n.note.contains("超出范围"))
+    }
+    None => fail("应有 corrected_calcium")
+  }
+  // Na 0 + Cl 100 + HCO3 24 → anion_gap None 分支
+  let b : Array[@labguard.LabItem] = [
+    { name: "血钠", value: "0", unit: "mmol/L", range: "", },
+    { name: "血氯", value: "100", unit: "mmol/L", range: "", },
+    { name: "HCO3", value: "24", unit: "mmol/L", range: "", },
+  ]
+  let nb = @labguard.derive_notes(b, None, None)
+  match pick(nb, "anion_gap") {
+    Some(n) => assert_true(n.note.contains("超出范围"))
+    None => fail("应有 anion_gap")
+  }
+  // Na 0 + 血糖 5 + 尿素 5 → osmolarity None 分支
+  let c : Array[@labguard.LabItem] = [
+    { name: "血钠", value: "0", unit: "mmol/L", range: "", },
+    { name: "血糖", value: "5", unit: "mmol/L", range: "", },
+    { name: "尿素", value: "5", unit: "mmol/L", range: "", },
+  ]
+  let nc = @labguard.derive_notes(c, None, None)
+  match pick(nc, "osmolarity") {
+    Some(n) => assert_true(n.note.contains("超出范围"))
+    None => fail("应有 osmolarity")
+  }
+  // pH 5.0 + PaCO2 40 → hco3_calc None 分支
+  let d : Array[@labguard.LabItem] = [
+    { name: "pH", value: "5.0", unit: "", range: "", },
+    { name: "PaCO2", value: "40", unit: "mmHg", range: "", },
+  ]
+  let nd = @labguard.derive_notes(d, None, None)
+  match pick(nd, "hco3_calc") {
+    Some(n) => assert_true(n.note.contains("超出范围"))
+    None => fail("应有 hco3_calc")
+  }
+  // pH 5.0 + 实测 HCO3 24 → SBE None 分支
+  let e : Array[@labguard.LabItem] = [
+    { name: "pH", value: "5.0", unit: "", range: "", },
+    { name: "HCO3", value: "24", unit: "mmol/L", range: "", },
+  ]
+  let ne = @labguard.derive_notes(e, None, None)
+  match pick(ne, "sbe") {
+    Some(n) => assert_true(n.note.contains("超出范围"))
+    None => fail("应有 sbe")
+  }
+}

@@ -145,3 +145,23 @@ test "parse_range 空字符串与非法比较符" {
   assert_eq(@labguard.parse_range(">="), None)
   assert_eq(@labguard.parse_range("<="), None)
 }
+
+///|
+test "parse_number 边界：NaN / 非数字 / 千分位非法分组（覆盖各 return 分支）" {
+  assert_eq(@labguard.parse_number("NaN"), None)
+  assert_eq(@labguard.parse_number("abc"), None)
+  // 千分位非规范：第一组 4 位、尾组不是 3 位、含字母
+  assert_eq(@labguard.parse_number("1234,567"), None)
+  assert_eq(@labguard.parse_number("1,2345"), None)
+  assert_eq(@labguard.parse_number("1,23a"), None)
+  // 只有小数点、没有逗号 → 走 "无逗号" 分支
+  assert_eq(@labguard.parse_number("3.5"), Some(3.5))
+  // 无符号 + 前导零
+  assert_eq(@labguard.parse_number("007"), Some(7.0))
+}
+
+///|
+test "format_number 整数/大数（无小数分支）" {
+  assert_eq(@labguard.format_number(1234567.0), "1234567")
+  assert_eq(@labguard.format_number(-5.0), "-5")
+}

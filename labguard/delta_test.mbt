@@ -83,3 +83,35 @@ test "cvi_of：常见项目有文献近似值，未收录返回 None" {
   assert_true(@labguard.cvi_of("血糖") is Some(_))
   assert_true(@labguard.cvi_of("不存在项目") is None)
 }
+
+///|
+test "cvi_of：其余项目（钠/钙/血小板/白蛋白/尿素/尿酸/ALT/AST/乳酸/总胆红素/血氯）" {
+  assert_eq(@labguard.cvi_of("血钠"), Some(1.0))
+  assert_eq(@labguard.cvi_of("血钙"), Some(2.3))
+  assert_eq(@labguard.cvi_of("血小板"), Some(9.6))
+  assert_eq(@labguard.cvi_of("白蛋白"), Some(2.6))
+  assert_eq(@labguard.cvi_of("尿素"), Some(12.3))
+  assert_eq(@labguard.cvi_of("尿酸"), Some(8.6))
+  assert_eq(@labguard.cvi_of("ALT"), Some(15.3))
+  assert_eq(@labguard.cvi_of("AST"), Some(12.0))
+  assert_eq(@labguard.cvi_of("乳酸"), Some(8.0))
+  assert_eq(@labguard.cvi_of("总胆红素"), Some(19.3))
+  assert_eq(@labguard.cvi_of("血氯"), Some(1.5))
+}
+
+///|
+test "delta_check：变化为 0 → direction none，不显著" {
+  match @labguard.delta_check(4.0, 4.0, 1.0, 4.8, 1.96) {
+    Some(r) => {
+      assert_eq(r.change_percent, 0.0)
+      assert_eq(r.direction, "none")
+      assert_false(r.significant)
+    }
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "delta_check：CVa 为负（非法）→ None" {
+  assert_true(@labguard.delta_check(4.0, 4.5, -1.0, 4.8, 1.96) is None)
+}

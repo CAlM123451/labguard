@@ -306,3 +306,44 @@ test "units：APTT 秒与未知规则" {
   // 未知规则 id → None
   assert_true(u_of("unknown_rule", 1.0, "mmol/L") is None)
 }
+
+///|
+test "units：离子钙 / 碳酸氢盐 / 血氯 / 血镁 的换算与不识别" {
+  // 离子钙 mEq/L ÷2
+  match u_of("ionized_calcium", 4.6, "mEq/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 2.29 && v < 2.31)
+    }
+    None => fail("mEq/L 应可换算")
+  }
+  assert_true(u_of("ionized_calcium", 1.2, "mg/dL") is None)
+  // 碳酸氢盐
+  assert_eq(u_of("bicarbonate", 24.0, "mmol/L"), Some((24.0, false, "mmol/L")))
+  assert_true(u_of("bicarbonate", 24.0, "g/L") is None)
+  // 血氯 mg/dL ÷3.545
+  match u_of("chloride", 355.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 99.5 && v < 100.5)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("chloride", 100.0, "g/L") is None)
+  // 血镁 mg/dL ÷2.43、mEq/L ÷2
+  match u_of("magnesium", 2.43, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.99 && v < 1.01)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  match u_of("magnesium", 2.0, "mEq/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.99 && v < 1.01)
+    }
+    None => fail("mEq/L 应可换算")
+  }
+  assert_true(u_of("magnesium", 1.0, "g/L") is None)
+}
