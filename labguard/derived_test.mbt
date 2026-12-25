@@ -207,3 +207,77 @@ test "派生：阴离子间隙缺 HCO3 时不输出" {
   let notes = @labguard.derive_notes(items, None, None)
   assert_true(pick(notes, "anion_gap") is None)
 }
+
+///|
+test "derived_to_json：结构合法、可解析、字段齐全" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "80", unit: "μmol/L", range: "57-97", },
+    { name: "总钙", value: "2.20", unit: "mmol/L", range: "2.11-2.52", },
+    { name: "白蛋白", value: "30", unit: "g/L", range: "40-55", },
+  ]
+  let notes = @labguard.derive_notes(items, Some(40.0), Some(@labguard.Male))
+  let j = @labguard.derived_to_json(notes)
+  let s = j.stringify(indent=2)
+  assert_true(@json.valid(s))
+  // 解析回来：数组长度 = 派生条数，每条有 id/label/value/unit/note
+  match (Some(@json.parse(s)) catch { _ => None }) {
+    Some(Array(arr)) => {
+      assert_eq(arr.length(), notes.length())
+      match arr[0] {
+        Object(m) => {
+          assert_true(m.contains("id"))
+          assert_true(m.contains("label"))
+          assert_true(m.contains("value"))
+          assert_true(m.contains("unit"))
+          assert_true(m.contains("note"))
+        }
+        _ => fail("应为对象")
+      }
+    }
+    _ => fail("应为数组")
+  }
+}
+
+///|
+test "derived_to_json：含引号/特殊字符也能被正确转义（不再手工拼接）" {
+  // note 里含「双引号」与反斜杠，手工拼接会破坏 JSON；@json 会正确转义
+  let notes : Array[@labguard.DerivedNote] = [
+    {
+      id: "t",
+      label: "测试\"引号\"",
+      value: "1",
+      unit: "x",
+      note: "路径 C://a//b",
+      missing: None,
+    },
+  ]
+  let s = @labguard.derived_to_json(notes).stringify()
+  assert_true(@json.valid(s))
+  match (Some(@json.parse(s)) catch { _ => None }) {
+    Some(Array(arr)) =>
+      match arr[0] {
+        Object(m) =>
+          match m.get("label") {
+            Some(String(v)) => assert_eq(v, "测试\"引号\"")
+            _ => fail("label 应回读为原字符串")
+          }
+        _ => fail("应为对象")
+      }
+    _ => fail("应为数组")
+  }
+}
+
+///|
+test "derived_to_text / derived_to_markdown 输出关键行" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "总钙", value: "2.20", unit: "mmol/L", range: "2.11-2.52", },
+    { name: "白蛋白", value: "30", unit: "g/L", range: "40-55", },
+  ]
+  let notes = @labguard.derive_notes(items, None, None)
+  let t = @labguard.derived_to_text(notes)
+  assert_true(t.contains("派生指标："))
+  assert_true(t.contains("白蛋白校正钙"))
+  let md = @labguard.derived_to_markdown(notes)
+  assert_true(md.contains("## 派生指标"))
+  assert_true(md.contains("| 指标 | 数值 | 单位 | 说明 |"))
+}

@@ -63,61 +63,17 @@ fn run_check(
   }
   let report = @labguard.analyze(items)
   if format == "json" {
-    let base = @labguard.report_to_json(report)
     let derived = @labguard.derive_notes(items, age, sex)
     if derived.length() > 0 {
-      // 在 JSON 根部追加 "derived" 数组（简单文本级拼接：去掉末尾 } 再补字段）
-      let trimmed = base.trim()
-      let body = trimmed[0:trimmed.length() - 1].to_owned()
-      let sb = StringBuilder()
-      sb.write_string(body)
-      sb.write_string(",\n\"derived\": [")
-      for i, d in derived {
-        if i > 0 {
-          sb.write_string(",")
-        }
-        sb.write_string(
-          "{\"id\":\"" +
-          d.id +
-          "\",\"label\":\"" +
-          d.label +
-          "\",\"value\":\"" +
-          d.value +
-          "\",\"unit\":\"" +
-          d.unit +
-          "\",\"note\":\"" +
-          d.note +
-          "\"}",
-        )
-      }
-      sb.write_string("]\n}")
-      println(sb.to_string())
+      println(@labguard.report_to_json_with_derived(report, derived))
     } else {
-      println(base)
+      println(@labguard.report_to_json(report))
     }
   } else if format == "md" {
     let md = @labguard.report_to_markdown(report)
     let derived = @labguard.derive_notes(items, age, sex)
     if derived.length() > 0 {
-      let sb = StringBuilder()
-      sb.write_string(md)
-      sb.write_string(
-        "\n## 派生指标\n\n| 指标 | 数值 | 单位 | 说明 |\n| --- | --- | --- | --- |\n",
-      )
-      for d in derived {
-        sb.write_string(
-          "| " +
-          d.label +
-          " | " +
-          d.value +
-          " | " +
-          d.unit +
-          " | " +
-          d.note +
-          " |\n",
-        )
-      }
-      println(sb.to_string())
+      println(md + "\n" + @labguard.derived_to_markdown(derived))
     } else {
       println(md)
     }
@@ -125,23 +81,7 @@ fn run_check(
     let txt = @labguard.report_to_text(report)
     let derived = @labguard.derive_notes(items, age, sex)
     if derived.length() > 0 {
-      let sb = StringBuilder()
-      sb.write_string(txt)
-      sb.write_string("\n派生指标：\n")
-      for d in derived {
-        sb.write_string(
-          "  * " +
-          d.label +
-          " = " +
-          d.value +
-          " " +
-          d.unit +
-          "（" +
-          d.note +
-          "）\n",
-        )
-      }
-      println(sb.to_string())
+      println(txt + "\n" + @labguard.derived_to_text(derived))
     } else {
       println(txt)
     }

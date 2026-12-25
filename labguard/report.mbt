@@ -72,6 +72,26 @@ fn level_json(level : Level?) -> @json.Json {
 ///|
 /// 把报告序列化为 JSON 文本（`indent = 2`）。
 pub fn report_to_json(report : Report) -> String {
+  report_json_value(report).stringify(indent=2)
+}
+
+///|
+/// 报告 + 派生指标 → JSON 文本（`derived` 作为根对象的附加字段）。
+/// 用 `@json` 序列化，`note` 里的引号/反斜杠会被正确转义。
+pub fn report_to_json_with_derived(
+  report : Report,
+  derived : Array[DerivedNote],
+) -> String {
+  let root = match report_json_value(report) {
+    Object(m) => m
+    _ => Map([])
+  }
+  root.set("derived", derived_to_json(derived))
+  @json.Json::object(root).stringify(indent=2)
+}
+
+///|
+fn report_json_value(report : Report) -> @json.Json {
   let rows : Array[@json.Json] = []
   for j in report.items {
     let row : Map[String, @json.Json] = {
@@ -110,7 +130,7 @@ pub fn report_to_json(report : Report) -> String {
     "criticals": @json.Json::array(crits),
     "verifies": @json.Json::array(verify_rows),
   }
-  @json.Json::object(root).stringify(indent=2)
+  @json.Json::object(root)
 }
 
 ///|

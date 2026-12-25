@@ -129,3 +129,24 @@ test "fill_ranges_from_standard：按年龄性别查（儿童/女性）" {
   )
   assert_eq(filled[0].range, "39-76")
 }
+
+///|
+test "report_to_json_with_derived：根对象含 derived 且 JSON 合法" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "80", unit: "μmol/L", range: "57-97", },
+    { name: "总钙", value: "2.20", unit: "mmol/L", range: "2.11-2.52", },
+    { name: "白蛋白", value: "30", unit: "g/L", range: "40-55", },
+  ]
+  let r = @labguard.analyze(items)
+  let d = @labguard.derive_notes(items, Some(40.0), Some(@labguard.Male))
+  let s = @labguard.report_to_json_with_derived(r, d)
+  assert_true(@json.valid(s))
+  match (Some(@json.parse(s)) catch { _ => None }) {
+    Some(Object(root)) => {
+      assert_true(root.contains("derived"))
+      assert_true(root.contains("items"))
+      assert_true(root.contains("summary"))
+    }
+    _ => fail("根应为对象")
+  }
+}

@@ -3,6 +3,7 @@ package "CAlM123451/labguard/labguard"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -29,6 +30,12 @@ pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
 pub fn corrected_calcium(Double, Double) -> Double?
 
 pub fn derive_notes(Array[LabItem], Double?, Sex?) -> Array[DerivedNote]
+
+pub fn derived_to_json(Array[DerivedNote]) -> @json.Json
+
+pub fn derived_to_markdown(Array[DerivedNote]) -> String
+
+pub fn derived_to_text(Array[DerivedNote]) -> String
 
 pub fn effective_osmolarity(Double, Double) -> Double?
 
@@ -73,6 +80,8 @@ pub fn plasma_osmolarity(Double, Double, Double) -> Double?
 pub fn range_to_text(RangeForm) -> String
 
 pub fn report_to_json(Report) -> String
+
+pub fn report_to_json_with_derived(Report, Array[DerivedNote]) -> String
 
 pub fn report_to_markdown(Report) -> String
 

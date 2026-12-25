@@ -257,3 +257,64 @@ pub fn derive_notes(
   }
   out
 }
+
+///|
+/// 派生指标 → `@json.Json` 数组（供报告 JSON 使用，保证转义正确）。
+pub fn derived_to_json(notes : Array[DerivedNote]) -> @json.Json {
+  let arr : Array[@json.Json] = []
+  for d in notes {
+    let obj : Map[String, @json.Json] = {
+      "id": @json.Json::string(d.id),
+      "label": @json.Json::string(d.label),
+      "value": @json.Json::string(d.value),
+      "unit": @json.Json::string(d.unit),
+      "note": @json.Json::string(d.note),
+    }
+    arr.push(@json.Json::object(obj))
+  }
+  @json.Json::array(arr)
+}
+
+///|
+/// 派生指标的人类可读文本（每行一条）。
+pub fn derived_to_text(notes : Array[DerivedNote]) -> String {
+  let sb = StringBuilder()
+  sb.write_string("派生指标：\n")
+  for d in notes {
+    sb.write_string(
+      "  * " +
+      d.label +
+      " = " +
+      d.value +
+      " " +
+      d.unit +
+      "（" +
+      d.note +
+      "）\n",
+    )
+  }
+  sb.to_string()
+}
+
+///|
+/// 派生指标的 Markdown 表格（附在 Markdown 报告末尾）。
+pub fn derived_to_markdown(notes : Array[DerivedNote]) -> String {
+  let sb = StringBuilder()
+  sb.write_string(
+    "## 派生指标\n\n| 指标 | 数值 | 单位 | 说明 |\n| --- | --- | --- | --- |\n",
+  )
+  for d in notes {
+    sb.write_string(
+      "| " +
+      d.label +
+      " | " +
+      d.value +
+      " | " +
+      d.unit +
+      " | " +
+      d.note +
+      " |\n",
+    )
+  }
+  sb.to_string()
+}

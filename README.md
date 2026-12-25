@@ -229,7 +229,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **137** 个测试，库包行覆盖率 **96.1%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **141** 个测试，库包行覆盖率 **96.1%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）
@@ -255,7 +255,8 @@ labguard/
 │   ├── calc.mbt         # 临床计算：CKD-EPI 2021 eGFR / 校正钙 / 阴离子间隙 / 渗透压
 │   ├── interval.mbt     # 中国参考区间表（WS/T 404 / 780-2021）
 │   ├── derived.mbt      # 派生指标自动识别（eGFR / 校正钙 / AG / 渗透压）
-│   ├── report.mbt       # 批量分析、文本与 JSON 报告
+│   ├── report.mbt       # 批量分析、文本/JSON/Markdown 报告、国标补全
+│   ├── bench_test.mbt   # @bench.T 性能基准（6 条核心路径）
 │   ├── parse.mbt        # 输入文本解析
 │   └── *_test.mbt       # 测试
 ├── cmd/main/            # CLI 入口
