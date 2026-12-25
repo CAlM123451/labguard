@@ -6,7 +6,7 @@ fn usage() -> Unit {
   println("")
   println("用法：")
   println(
-    "  labguard check <file> [--json]    读取检验结果文件并输出判定报告",
+    "  labguard check <file> [--json|--md]  读取检验结果文件并输出判定报告",
   )
   println("  labguard rules                    列出内置危急值规则")
   println("  labguard --help                   显示帮助")
