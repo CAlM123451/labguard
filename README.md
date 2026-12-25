@@ -8,7 +8,8 @@
 2. **判定低 / 正常 / 高** —— 给出等级与可复核的依据（区间、边界、开闭性）；
 3. **识别危急值** —— **25 条**常用危急值规则（基础 8 + 血气 pH/PaCO2/PaO2 与血钙 4 + 乳酸/血氨/胆红素/CK/淀粉酶/D-二聚体/纤维蛋白原/WBC/APTT 9 + 离子钙/碳酸氢盐/血氯/血镁 4），每条规则带 **出处**（`labguard rules-src`）；遇到**单位不匹配**或**缺参考上限**时输出「需核实」提示，而不是猜测或误报。
 4. **中国参考区间表**（按年龄/性别查询）—— **34 个分析物 / 70 条分层记录**：K/Na/Cl/尿素/肌酐/钙/磷/镁/铁/CK/LDH/CRP/前白蛋白/转铁蛋白/β2-微球蛋白 + ALT/AST/ALP/GGT/总蛋白/白蛋白/总胆红素/淀粉酶（WS/T 404 全系列 + WS/T 780-2021 儿童档）+ 血气 pH/PaCO2/PaO2/HCO3/BE + 血糖/HbA1c + 凝血 INR/APTT/PT/纤维蛋白原：`labguard interval ALT 30 M`；`check --ref --age 30 --sex M` 可给空参考范围的条目**自动补全**。
-5. **临床派生计算** —— CKD-EPI 2021 eGFR、Payne 校正钙、阴离子间隙、血浆渗透压、A-a 梯度、PaO2/FiO2 氧合指数、HCO3⁻ 推算（Henderson-Hasselbalch）、标准碱剩余 SBE；`check --age 40 --sex M` 会在报告中自动派生（缺项标「未计算：缺 X」）。
+5. **RCV / Δ差异检查** —— 连续结果显著性：`RCV = √2·Z·√(CVa²+CVi²)`，判断「这次 vs 上次」变化是否超出生物+分析波动（`labguard delta 血钾 4.0 4.5`）；内置 16 个项目的文献 CVi 近似值。详见 [docs/DELTA.md](docs/DELTA.md)。
+6. **临床派生计算** —— CKD-EPI 2021 eGFR、Payne 校正钙、阴离子间隙、血浆渗透压、A-a 梯度、PaO2/FiO2 氧合指数、HCO3⁻ 推算（Henderson-Hasselbalch）、标准碱剩余 SBE；`check --age 40 --sex M` 会在报告中自动派生（缺项标「未计算：缺 X」）。
 
 > 仅用于检验结果整理与教学演示，**不构成医疗建议**，不能替代医院危急值报告流程。
 
@@ -19,6 +20,19 @@
 - 第一次看？→ [docs/INDEX.md](docs/INDEX.md)（按评审维度 01–04 的阅读路径 + 全部文档索引）
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
+
+## 为什么做这个
+
+临床上，**危急值报告制度**是卫健委《医疗质量安全核心制度要点》里必须执行的制度；但**全国没有统一的数值标准**——
+每家医院按共识和本院实际自定阈值（DB11/T 3024、重庆共识、专家共识都要求「本地化」）。
+结果就是：各院 LIS 里规则**硬编码**、口径不一、**没出处、没测试**，改阈值要改代码。
+
+我是一名临床医学专业学生。做 `labguard` 的出发点是：把「检验结果文本 → 可复核的判定」这件事做成
+**带出处、可测试、可复用**的工具——参考区间依据 WS/T 404/780（中国人群标准），
+危急值每条规则带 `source`，能算的（eGFR/校正钙/AG/渗透压/RCV）都算出来，
+**拿不准的（单位不匹配、缺参考上限、数值非数字）就明确说「需核实」而不是猜**。
+
+> 仅用于检验结果整理与教学演示，**不构成医疗建议**，不能替代医院危急值报告流程。
 
 ## 30 秒快速开始
 
@@ -76,6 +90,7 @@ labguard calc anion_gap <Na> <Cl> <HCO3>                            阴离子间
 labguard calc osmolarity <Na> <血糖 mmol/L> <尿素 mmol/L>           血浆渗透压
 labguard interval <项目> <年龄> <M|F>                               按国标查参考区间（WS/T 404 / 780）
 labguard validate <项目> <年龄> <M|F> <值1> <值2> ...             按 WS/T 402 验证参考区间（≥20 个样本）
+labguard delta <项目> <上次值> <本次值> [--cva N] [--z N]         RCV / Δ差异检查
 labguard --version                  显示版本
 labguard --help                     显示帮助
 ```
@@ -274,7 +289,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **154** 个测试，库包行覆盖率 **96.2%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **163** 个测试，库包行覆盖率 **96.2%**（`moon coverage`），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

@@ -138,6 +138,10 @@ fn main {
     run_validate(args)
     return
   }
+  if cmd == "delta" {
+    run_delta(args)
+    return
+  }
   if cmd == "check" {
     if args.length() < 3 {
       println(
@@ -474,5 +478,75 @@ fn run_validate(args : Array[String]) -> Unit {
       }
     }
     _ => println("参数无效（年龄须为数字，性别须 M 或 F）")
+  }
+}
+
+///|
+fn run_delta(args : Array[String]) -> Unit {
+  if args.length() < 5 {
+    println(
+      "用法：labguard delta <项目> <上次值> <本次值> [--cva N] [--z N]",
+    )
+    println(
+      "       CVi 自动取文献近似值；CVa 默认 2.0%（可用 --cva 指定本院值）；Z 默认 1.96（可用 --z 指定）",
+    )
+    return
+  }
+  let analyte = args[2]
+  match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+    (Some(prev), Some(cur)) => {
+      let mut cva = 2.0
+      let mut z = 1.96
+      for i in 5..<args.length() {
+        if args[i] == "--cva" && i + 1 < args.length() {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(v) => cva = v
+            None => ()
+          }
+        } else if args[i] == "--z" && i + 1 < args.length() {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(v) => z = v
+            None => ()
+          }
+        }
+      }
+      match @labguard.cvi_of(analyte) {
+        Some(cvi) =>
+          match @labguard.delta_check(prev, cur, cva, cvi, z) {
+            Some(r) => {
+              println(
+                analyte +
+                "：" +
+                @labguard.format_number(prev) +
+                " → " +
+                @labguard.format_number(cur) +
+                "（变化 " +
+                @labguard.format_number(r.change_percent) +
+                "%）",
+              )
+              println(r.note)
+              println(
+                (if r.significant { "显著：" } else { "不显著：" }) +
+                "|变化| " +
+                (if r.significant { ">" } else { "≤" }) +
+                " RCV " +
+                @labguard.format_number(r.rcv_percent) +
+                "% → " +
+                (if r.significant {
+                  "值得关注（变化超出生物+分析波动）"
+                } else {
+                  "在生理波动 + 分析误差范围内"
+                }),
+              )
+            }
+            None => println("输入超出范围（两值须 >0）")
+          }
+        None =>
+          println(
+            "未收录该项目的 CVi（可用 --cva 与手动 CVi；或项目名写常见别名如 血钾/肌酐/血糖）",
+          )
+      }
+    }
+    _ => println("参数无效（上次值/本次值须为数字）")
   }
 }

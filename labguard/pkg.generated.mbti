@@ -29,6 +29,10 @@ pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
 
 pub fn corrected_calcium(Double, Double) -> Double?
 
+pub fn cvi_of(String) -> Double?
+
+pub fn delta_check(Double, Double, Double, Double, Double) -> DeltaResult?
+
 pub fn derive_notes(Array[LabItem], Double?, Sex?) -> Array[DerivedNote]
 
 pub fn derived_to_json(Array[DerivedNote]) -> @json.Json
@@ -79,6 +83,8 @@ pub fn plasma_osmolarity(Double, Double, Double) -> Double?
 
 pub fn range_to_text(RangeForm) -> String
 
+pub fn rcv_percent(Double, Double, Double) -> Double?
+
 pub fn report_to_json(Report) -> String
 
 pub fn report_to_json_with_derived(Report, Array[DerivedNote]) -> String
@@ -92,6 +98,10 @@ pub fn standard_base_excess(Double, Double) -> Double?
 pub fn validate_interval(Array[Double], Double, Double) -> IntervalValidation
 
 pub fn validate_interval_by_name(String, Double, Sex, Array[Double]) -> IntervalValidation?
+
+pub fn z_one_sided_95() -> Double
+
+pub fn z_two_sided_95() -> Double
 
 // Errors
 
@@ -109,6 +119,15 @@ pub(all) struct CriticalHit {
   reason : String
   source : String
   item : LabItem
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DeltaResult {
+  rcv_percent : Double
+  change_percent : Double
+  direction : String
+  significant : Bool
+  note : String
 }
 
 #derive(Eq, @debug.Debug)
@@ -190,6 +209,13 @@ pub(all) enum RangeForm {
   Between(Double, Double)
   AtMost(Double, Bool)
   AtLeast(Double, Bool)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RcvInput {
+  cva : Double
+  cvi : Double
+  z : Double
 }
 
 #derive(Eq, @debug.Debug)
