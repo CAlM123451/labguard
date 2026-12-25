@@ -355,10 +355,57 @@ fn run_calc(args : Array[String]) -> Unit {
     }
     return
   }
+  if op == "aa_gradient" {
+    if args.length() < 6 {
+      println(
+        "用法：labguard calc aa_gradient <PaO2 mmHg> <PaCO2 mmHg> <FiO2 0~1>",
+      )
+      return
+    }
+    match
+      (
+        @labguard.parse_number(args[3]),
+        @labguard.parse_number(args[4]),
+        @labguard.parse_number(args[5]),
+      ) {
+      (Some(pao2), Some(paco2), Some(fio2)) =>
+        match @labguard.aa_gradient(pao2, paco2, fio2) {
+          Some(v) =>
+            println(
+              "A-a 梯度 = " +
+              @labguard.format_number(v) +
+              " mmHg（吸空气正常约 <15~20，随年龄升高）",
+            )
+          None => println("输入超出范围（FiO2 须在 0~1）")
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
+  if op == "pf_ratio" {
+    if args.length() < 5 {
+      println("用法：labguard calc pf_ratio <PaO2 mmHg> <FiO2 0~1>")
+      return
+    }
+    match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+      (Some(pao2), Some(fio2)) =>
+        match @labguard.pf_ratio(pao2, fio2) {
+          Some(v) =>
+            println(
+              "氧合指数 PaO2/FiO2 = " +
+              @labguard.format_number(v) +
+              " mmHg（≤300 提示氧合受损）",
+            )
+          None => println("输入超出范围")
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
   println(
     "未知操作：" +
     op +
-    "（支持 egfr / corrected_calcium / anion_gap / osmolarity）",
+    "（支持 egfr / corrected_calcium / anion_gap / osmolarity / aa_gradient / pf_ratio）",
   )
 }
 

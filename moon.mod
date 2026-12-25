@@ -8,7 +8,14 @@ repository = "https://github.com/CAlM123451/labguard"
 
 license = "Apache-2.0"
 
-keywords = [ "clinical", "laboratory", "reference-range", "critical-value", "egfr", "ws-t-404" ]
+keywords = [
+  "clinical",
+  "laboratory",
+  "reference-range",
+  "critical-value",
+  "egfr",
+  "ws-t-404",
+]
 
 preferred_target = "wasm-gc"
 

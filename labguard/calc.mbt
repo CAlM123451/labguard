@@ -146,3 +146,48 @@ pub fn osmolal_gap(measured : Double, calculated : Double) -> Double? {
   }
   Some(measured - calculated)
 }
+
+///|
+/// 肺泡-动脉氧分压差（A-a gradient，简化式，吸空气/海平面）：
+/// P(A-a)O2 = FiO2 × (760 − 47) − PaCO2/0.8 − PaO2（mmHg）
+/// FiO2 以小数表示（吸空气 0.21）；仅作呼吸科/ICU 参考，高原/吸氧时须相应调整。
+pub fn aa_gradient(pao2 : Double, paco2 : Double, fio2 : Double) -> Double? {
+  if pao2 <= 0.0 || paco2 <= 0.0 || fio2 <= 0.0 || fio2 > 1.0 {
+    return None
+  }
+  Some(fio2 * (760.0 - 47.0) - paco2 / 0.8 - pao2)
+}
+
+///|
+/// 氧合指数（PaO2/FiO2，P/F ratio，mmHg）：ARDS 柏林定义用 ≤300 / ≤200 / ≤100 分级。
+pub fn pf_ratio(pao2 : Double, fio2 : Double) -> Double? {
+  if pao2 <= 0.0 || fio2 <= 0.0 || fio2 > 1.0 {
+    return None
+  }
+  Some(pao2 / fio2)
+}
+
+///|
+/// 由 pH 判定酸碱状态（仅描述 pH 本身，不代替血气整体判断）：
+/// pH <7.35 酸血症；>7.45 碱血症；否则正常。
+pub fn acid_base_status(ph : Double) -> String {
+  if ph < 7.35 {
+    "酸血症"
+  } else if ph > 7.45 {
+    "碱血症"
+  } else {
+    "酸碱度正常"
+  }
+}
+
+///|
+/// 校正钙偏低/偏高参考（与危急值阈值解耦，仅给「参考范围 2.11~2.52」的判定）。
+pub fn calcium_level(corrected : Double) -> String {
+  if corrected < 2.11 {
+    "低于参考下限 2.11"
+  } else if corrected > 2.52 {
+    "高于参考上限 2.52"
+  } else {
+    "在参考范围内 2.11~2.52"
+  }
+}

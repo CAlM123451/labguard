@@ -417,6 +417,209 @@ fn interval_table() -> Array[IntervalRow] {
       sex: "any",
       source: "WS/T 404.9-2026",
     },
+    // ===== 肝功能 WS/T 404.1-2012（成人，按性别；ALP 女还按 50 岁分界）=====
+    {
+      analyte: "alt",
+      label: "丙氨酸氨基转移酶",
+      unit: "U/L",
+      low: 9.0,
+      high: 50.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "M",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "alt",
+      label: "丙氨酸氨基转移酶",
+      unit: "U/L",
+      low: 7.0,
+      high: 40.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "F",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "ast",
+      label: "天门冬氨酸氨基转移酶",
+      unit: "U/L",
+      low: 15.0,
+      high: 40.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "M",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "ast",
+      label: "天门冬氨酸氨基转移酶",
+      unit: "U/L",
+      low: 13.0,
+      high: 35.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "F",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "alp",
+      label: "碱性磷酸酶",
+      unit: "U/L",
+      low: 45.0,
+      high: 125.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "M",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "alp",
+      label: "碱性磷酸酶",
+      unit: "U/L",
+      low: 35.0,
+      high: 100.0,
+      age_min: 20.0,
+      age_max: 50.0,
+      sex: "F",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "alp",
+      label: "碱性磷酸酶",
+      unit: "U/L",
+      low: 50.0,
+      high: 135.0,
+      age_min: 50.0,
+      age_max: 80.0,
+      sex: "F",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "ggt",
+      label: "γ-谷氨酰基转移酶",
+      unit: "U/L",
+      low: 10.0,
+      high: 60.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "M",
+      source: "WS/T 404.1-2012",
+    },
+    {
+      analyte: "ggt",
+      label: "γ-谷氨酰基转移酶",
+      unit: "U/L",
+      low: 7.0,
+      high: 45.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "F",
+      source: "WS/T 404.1-2012",
+    },
+    // ===== 蛋白 WS/T 404.2-2012 =====
+    {
+      analyte: "total_protein",
+      label: "血清总蛋白",
+      unit: "g/L",
+      low: 65.0,
+      high: 85.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.2-2012",
+    },
+    {
+      analyte: "albumin",
+      label: "血清白蛋白",
+      unit: "g/L",
+      low: 40.0,
+      high: 55.0,
+      age_min: 18.0,
+      age_max: 130.0,
+      sex: "any",
+      source: "WS/T 404.2-2012",
+    },
+    // ===== 胆红素 WS/T 404.4-2018（成人 20~79，按性别；女 21，男/女 23 为通用上限——本表取男女分列）=====
+    {
+      analyte: "total_bilirubin",
+      label: "血清总胆红素",
+      unit: "μmol/L",
+      low: 0.0,
+      high: 26.0,
+      age_min: 20.0,
+      age_max: 80.0,
+      sex: "M",
+      source: "WS/T 404.4-2018",
+    },
+    {
+      analyte: "total_bilirubin",
+      label: "血清总胆红素",
+      unit: "μmol/L",
+      low: 0.0,
+      high: 21.0,
+      age_min: 20.0,
+      age_max: 80.0,
+      sex: "F",
+      source: "WS/T 404.4-2018",
+    },
+    // ===== 淀粉酶 WS/T 404.8-2015 =====
+    {
+      analyte: "amylase",
+      label: "血清淀粉酶",
+      unit: "U/L",
+      low: 35.0,
+      high: 135.0,
+      age_min: 20.0,
+      age_max: 80.0,
+      sex: "any",
+      source: "WS/T 404.8-2015",
+    },
+    // ===== 儿童部分（WS/T 780-2021 补充：ALT/AST/总蛋白/白蛋白 粗分档，仅取文献明确列出的年龄档）=====
+    {
+      analyte: "alt",
+      label: "丙氨酸氨基转移酶",
+      unit: "U/L",
+      low: 7.0,
+      high: 30.0,
+      age_min: 2.0,
+      age_max: 13.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "ast",
+      label: "天门冬氨酸氨基转移酶",
+      unit: "U/L",
+      low: 14.0,
+      high: 44.0,
+      age_min: 2.0,
+      age_max: 13.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "total_protein",
+      label: "血清总蛋白",
+      unit: "g/L",
+      low: 65.0,
+      high: 84.0,
+      age_min: 6.0,
+      age_max: 13.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
+    {
+      analyte: "albumin",
+      label: "血清白蛋白",
+      unit: "g/L",
+      low: 39.0,
+      high: 54.0,
+      age_min: 0.5,
+      age_max: 13.0,
+      sex: "any",
+      source: "WS/T 780-2021",
+    },
   ]
 }
 
@@ -437,6 +640,23 @@ pub fn analyte_key(raw : String) -> String {
     "肌酸激酶" | "ck" | "cpk" => "ck"
     "乳酸脱氢酶" | "ldh" => "ldh"
     "c反应蛋白" | "crp" => "crp"
+    "丙氨酸氨基转移酶" | "谷丙转氨酶" | "alt" | "gpt" => "alt"
+    "天门冬氨酸氨基转移酶"
+    | "天冬氨酸氨基转移酶"
+    | "谷草转氨酶"
+    | "ast"
+    | "got" => "ast"
+    "碱性磷酸酶" | "alp" | "akp" => "alp"
+    "γ-谷氨酰基转移酶"
+    | "γ-谷氨酰转肽酶"
+    | "谷氨酰转肽酶"
+    | "ggt"
+    | "γ-gt" => "ggt"
+    "血清总蛋白" | "总蛋白" | "tp" => "total_protein"
+    "血清白蛋白" | "白蛋白" | "alb" | "albumin" => "albumin"
+    "血清总胆红素" | "总胆红素" | "tbil" | "bil" | "tbili" =>
+      "total_bilirubin"
+    "血清淀粉酶" | "淀粉酶" | "amy" | "amylase" => "amylase"
     _ => compact
   }
 }

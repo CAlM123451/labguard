@@ -157,3 +157,45 @@ test "渗透压差 = 实测 − 计算" {
   }
   assert_true(@labguard.osmolal_gap(0.0, 290.5) is None)
 }
+
+///|
+test "A-a 梯度（海平面对照）" {
+  // FiO2 0.21、PaCO2 40、PaO2 95 → 0.21×713 − 50 − 95 = 149.73 − 145 = 4.73（正常 <15~20 随年龄）
+  match @labguard.aa_gradient(95.0, 40.0, 0.21) {
+    Some(x) => assert_true(x > 4.0 && x < 5.5)
+    None => fail("应返回 Some")
+  }
+  // FiO2 1.0、PaCO2 40、PaO2 300 → 713 − 50 − 300 = 363
+  match @labguard.aa_gradient(300.0, 40.0, 1.0) {
+    Some(x) => assert_true(approx(x, 363.0))
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.aa_gradient(0.0, 40.0, 0.21) is None)
+  assert_true(@labguard.aa_gradient(95.0, 40.0, 1.5) is None)
+}
+
+///|
+test "氧合指数 P/F" {
+  // PaO2 100、FiO2 0.5 → 200（ARDS 中度）
+  match @labguard.pf_ratio(100.0, 0.5) {
+    Some(x) => assert_true(approx(x, 200.0))
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.pf_ratio(100.0, 0.0) is None)
+}
+
+///|
+test "酸碱状态（由 pH）" {
+  assert_eq(@labguard.acid_base_status(7.10), "酸血症")
+  assert_eq(@labguard.acid_base_status(7.50), "碱血症")
+  assert_eq(@labguard.acid_base_status(7.40), "酸碱度正常")
+  assert_eq(@labguard.acid_base_status(7.35), "酸碱度正常")
+  assert_eq(@labguard.acid_base_status(7.45), "酸碱度正常")
+}
+
+///|
+test "校正钙的参考判定" {
+  assert_eq(@labguard.calcium_level(2.0), "低于参考下限 2.11")
+  assert_eq(@labguard.calcium_level(2.30), "在参考范围内 2.11~2.52")
+  assert_eq(@labguard.calcium_level(2.80), "高于参考上限 2.52")
+}

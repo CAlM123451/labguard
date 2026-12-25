@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub fn aa_gradient(Double, Double, Double) -> Double?
+
+pub fn acid_base_status(Double) -> String
+
 pub fn albumin_corrected_anion_gap(Double, Double) -> Double?
 
 pub fn analyte_key(String) -> String
@@ -15,6 +19,8 @@ pub fn analyze(Array[LabItem]) -> Report
 pub fn anion_gap(Double, Double, Double) -> Double?
 
 pub fn assess_critical(LabItem) -> CriticalAssessment
+
+pub fn calcium_level(Double) -> String
 
 pub fn ckd_epi_2021(Double, Double, Sex) -> EgfrResult?
 
@@ -57,6 +63,8 @@ pub fn parse_items(String) -> Array[LabItem]
 pub fn parse_number(String) -> Double?
 
 pub fn parse_range(String) -> RangeForm?
+
+pub fn pf_ratio(Double, Double) -> Double?
 
 pub fn plasma_osmolarity(Double, Double, Double) -> Double?
 

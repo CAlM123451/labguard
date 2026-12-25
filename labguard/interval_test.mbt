@@ -101,3 +101,43 @@ test "list_interval_analytes 非空且去重" {
   assert_true(a.contains("potassium"))
   assert_true(a.contains("creatinine"))
 }
+
+///|
+test "WS/T 404.1：ALT / AST / GGT 按性别" {
+  assert_eq(iv("ALT", 30.0, @labguard.Male), Some((9.0, 50.0)))
+  assert_eq(iv("ALT", 30.0, @labguard.Female), Some((7.0, 40.0)))
+  assert_eq(iv("AST", 30.0, @labguard.Male), Some((15.0, 40.0)))
+  assert_eq(iv("AST", 30.0, @labguard.Female), Some((13.0, 35.0)))
+  assert_eq(iv("GGT", 30.0, @labguard.Male), Some((10.0, 60.0)))
+  assert_eq(iv("GGT", 30.0, @labguard.Female), Some((7.0, 45.0)))
+  assert_eq(@labguard.analyte_key("谷丙转氨酶"), "alt")
+  assert_eq(@labguard.analyte_key("谷草转氨酶"), "ast")
+}
+
+///|
+test "WS/T 404.1：ALP 女性 50 岁前后分界" {
+  assert_eq(iv("ALP", 30.0, @labguard.Male), Some((45.0, 125.0)))
+  assert_eq(iv("ALP", 40.0, @labguard.Female), Some((35.0, 100.0)))
+  assert_eq(iv("ALP", 60.0, @labguard.Female), Some((50.0, 135.0)))
+}
+
+///|
+test "WS/T 404.2：总蛋白 / 白蛋白" {
+  assert_eq(iv("总蛋白", 30.0, @labguard.Male), Some((65.0, 85.0)))
+  assert_eq(iv("白蛋白", 30.0, @labguard.Female), Some((40.0, 55.0)))
+}
+
+///|
+test "WS/T 404.4：总胆红素按性别；WS/T 404.8 淀粉酶" {
+  assert_eq(iv("总胆红素", 30.0, @labguard.Male), Some((0.0, 26.0)))
+  assert_eq(iv("总胆红素", 30.0, @labguard.Female), Some((0.0, 21.0)))
+  assert_eq(iv("淀粉酶", 30.0, @labguard.Male), Some((35.0, 135.0)))
+}
+
+///|
+test "WS/T 780：儿童 ALT / AST / 总蛋白 / 白蛋白" {
+  assert_eq(iv("ALT", 8.0, @labguard.Male), Some((7.0, 30.0)))
+  assert_eq(iv("AST", 8.0, @labguard.Female), Some((14.0, 44.0)))
+  assert_eq(iv("总蛋白", 8.0, @labguard.Male), Some((65.0, 84.0)))
+  assert_eq(iv("白蛋白", 8.0, @labguard.Female), Some((39.0, 54.0)))
+}
