@@ -82,8 +82,6 @@ fn main {
       "json"
     } else if args.length() >= 4 && args[3] == "--md" {
       "md"
-    } else if args.length() >= 4 && args[3] == "--strict" {
-      "text"
     } else {
       "text"
     }
