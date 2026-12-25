@@ -14,7 +14,7 @@ RCV(%) = √2 × Z × √(CVa² + CVi²)
 - `Z`：双侧 95% → 1.96；单侧 95% → 1.65（`--z` 可改）；
 - 变化 % = (本次 − 上次) / 上次 × 100；|变化| > RCV → 显著（值得关注），否则在生理波动+分析误差内。
 
-依据：Harris & Yasaka (1972)；Fraser, *Reference change values*（PubMed 21958344）；
+依据：**Harris EK, Yasaka T. On the calculation of a "reference change" for comparing two consecutive measurements. Clin Chem. 1983;29(1):25-30**；Fraser, *Reference change values*（PubMed 21958344）；
 Lex et al. *Biochem Med* 2019;29(2):020502；EFLM 生物变异数据库。
 
 ## 内置 CVi（文献常见近似值，%）
@@ -72,3 +72,27 @@ moon run cmd/main -- delta 肌酐 80 100
 | 是否危及生命？ | 危急值规则（`assess_critical`） |
 
 > 注：RCV 假设稳态、两值可比（同方法/同实验室）、数值近似正态；Δ 检查在临床实验室也用于**自动审核**。
+
+## 进阶：贝叶斯概率 / 误差传播 / CVi 敏感性
+
+### 1) 贝叶斯 RCV 概率（`bayesian_rcv_probability`）
+
+不止「超没超阈值」，还给一个**尾部概率**：`P(|变化| ≥ 观测值 | 稳态)`。
+- 变化 20%（CVa 1%、CVi 4.8%）→ 尾部概率 **0.65%**（很小 → 变化「很显著」）；
+- 变化 0 → 概率 **100%**（无变化最可能）；
+- 变化 13.59% ≈ RCV → 概率 ≈ **5%**（与 Z=1.96 双侧 95% 一致——自洽）。
+- CLI：`labguard delta 血钾 4.0 4.8 --prob`。
+
+实现用 Abramowitz-Stegun 的 `erf` 近似（误差 <1.5e-7，无需外部数学库）。
+
+### 2) 误差传播（组合指标的不确定度）
+
+`anion_gap_with_uncertainty(na, cl, hco3, u_na, u_cl, u_hco3)`
+→ `(AG, u_AG)`，`u_AG = √(u_Na² + u_Cl² + u_HCO3²)`（偏导 ±1）；
+`osmolarity_with_uncertainty(na, glu, urea, ...)` → `u = √((2u_Na)² + u_Glu² + u_Urea²)`。
+用途：报告 AG=16±0.77、渗透压=290.5±1.0 —— **给出不确定度**，而不是一个光秃秃的数字。
+
+### 3) CVi 敏感性（`rcv_sensitivity`）
+
+`rcv_sensitivity(cva, [cvi...], z)` → `[(cvi, rcv)...]`：CVi 从 2% 到 8% 时 RCV 怎么变
+（单调递增）。回答「**CVi 估计不准会怎样**」——敏感性分析。

@@ -530,8 +530,11 @@ fn run_delta(args : Array[String]) -> Unit {
     (Some(prev), Some(cur)) => {
       let mut cva = 2.0
       let mut z = 1.96
+      let mut prob = false
       for i in 5..<args.length() {
-        if args[i] == "--cva" && i + 1 < args.length() {
+        if args[i] == "--prob" {
+          prob = true
+        } else if args[i] == "--cva" && i + 1 < args.length() {
           match @labguard.parse_number(args[i + 1]) {
             Some(v) => cva = v
             None => ()
@@ -571,6 +574,18 @@ fn run_delta(args : Array[String]) -> Unit {
                   "在生理波动 + 分析误差范围内"
                 }),
               )
+              if prob {
+                match
+                  @labguard.bayesian_rcv_probability(r.change_percent, cva, cvi) {
+                  Some(p) =>
+                    println(
+                      "贝叶斯视角：这次变化为「超出随机波动」的尾部概率 ≈ " +
+                      @labguard.format_number(p * 100.0) +
+                      "%",
+                    )
+                  None => ()
+                }
+              }
             }
             None => println("输入超出范围（两值须 >0）")
           }

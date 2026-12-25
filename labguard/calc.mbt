@@ -213,3 +213,81 @@ pub fn standard_base_excess(ph : Double, hco3 : Double) -> Double? {
   }
   Some(0.9287 * (hco3 - 24.4 + 14.83 * (ph - 7.40)))
 }
+
+///|
+/// 误差传播：给组合指标的「单次测量不确定度」一个估计。
+/// 模型：各输入独立、相对不确定度分别为 u_i（%），输出 y=f(x1..xn) 的相对不确定度
+///   u(y) = sqrt( Σ (∂y/∂xi · xi/y)² · u_i² )   （相对形式）
+/// 对 AG = Na − (Cl + HCO3)：∂AG/∂Na = 1, ∂AG/∂Cl = -1, ∂AG/∂HCO3 = -1
+///   u(AG) = sqrt( (Na/AG · u_Na)² + (Cl/AG · u_Cl)² + (HCO3/AG · u_HCO3)² )
+/// 输入用「绝对不确定度」（与值同单位）更直观：u_abs(y) = sqrt( Σ (∂y/∂xi · u_abs_i)² )。
+/// 返回 (值, 绝对不确定度)；非法输入返回 None。
+pub fn anion_gap_with_uncertainty(
+  na : Double,
+  cl : Double,
+  hco3 : Double,
+  u_na : Double,
+  u_cl : Double,
+  u_hco3 : Double,
+) -> (Double, Double)? {
+  match anion_gap(na, cl, hco3) {
+    None => None
+    Some(v) =>
+      if u_na < 0.0 || u_cl < 0.0 || u_hco3 < 0.0 {
+        None
+      } else {
+        // 偏导：+1, -1, -1（平方后符号无关）
+        let u = @math.pow(u_na * u_na + u_cl * u_cl + u_hco3 * u_hco3, 0.5)
+        Some((v, u))
+      }
+  }
+}
+
+///|
+/// 血浆渗透压 + 误差传播：2·Na + Glu + Urea。
+/// 偏导：∂/∂Na = 2, ∂/∂Glu = 1, ∂/∂Urea = 1 →
+///   u(osm) = sqrt( (2·u_Na)² + u_Glu² + u_Urea² )
+pub fn osmolarity_with_uncertainty(
+  na : Double,
+  glucose : Double,
+  urea : Double,
+  u_na : Double,
+  u_glucose : Double,
+  u_urea : Double,
+) -> (Double, Double)? {
+  match plasma_osmolarity(na, glucose, urea) {
+    None => None
+    Some(v) =>
+      if u_na < 0.0 || u_glucose < 0.0 || u_urea < 0.0 {
+        None
+      } else {
+        let a = 2.0 * u_na
+        let u = @math.pow(a * a + u_glucose * u_glucose + u_urea * u_urea, 0.5)
+        Some((v, u))
+      }
+  }
+}
+
+///|
+/// CVi 敏感性分析：给定 CVa、Z 与一组 CVi（%），返回对应的 RCV 列表。
+/// 用于回答「若 CVi 估计不准，RCV 会怎么变」—— 例如 CVi 从 4.0 到 6.0 时 RCV 的范围。
+/// 返回 None 表示输入非法（空数组/负值/Z<=0）。
+pub fn rcv_sensitivity(
+  cva : Double,
+  cvi_list : Array[Double],
+  z : Double,
+) -> Array[(Double, Double)]? {
+  if cvi_list.length() == 0 || z <= 0.0 || cva < 0.0 {
+    return None
+  }
+  let out : Array[(Double, Double)] = []
+  for cvi in cvi_list {
+    if cvi < 0.0 {
+      return None
+    }
+    // 此处 cva>=0、cvi>=0、z>0 已成立 → rcv_percent 必为 Some（unwrap_or 兜底，不再有不可达分支）
+    let r = rcv_percent(cva, cvi, z).unwrap_or(0.0)
+    out.push((cvi, r))
+  }
+  Some(out)
+}

@@ -242,3 +242,51 @@ test "effective_osmolarity 非法输入返回 None" {
   assert_true(@labguard.effective_osmolarity(0.0, 5.5) is None)
   assert_true(@labguard.effective_osmolarity(140.0, -1.0) is None)
 }
+
+///|
+test "AG 误差传播：u = sqrt(u_na² + u_cl² + u_hco3²)" {
+  // Python: sqrt(0.5²+0.3²+0.5²) = 0.76811
+  match
+    @labguard.anion_gap_with_uncertainty(140.0, 100.0, 24.0, 0.5, 0.3, 0.5) {
+    Some((v, u)) => {
+      assert_true(approx(v, 16.0))
+      assert_true(u > 0.75 && u < 0.78)
+    }
+    None => fail("应返回 Some")
+  }
+  // 负的不确定度 → None
+  assert_true(
+    @labguard.anion_gap_with_uncertainty(140.0, 100.0, 24.0, -0.1, 0.3, 0.5)
+    is None,
+  )
+  // 输入非法 → None
+  assert_true(
+    @labguard.anion_gap_with_uncertainty(0.0, 100.0, 24.0, 0.5, 0.3, 0.5)
+    is None,
+  )
+}
+
+///|
+test "渗透压误差传播：u = sqrt((2·u_Na)² + u_Glu² + u_Urea²)" {
+  // Python: sqrt(1.0²+0.1²+0.1²) = 1.00995
+  match @labguard.osmolarity_with_uncertainty(140.0, 5.5, 5.0, 0.5, 0.1, 0.1) {
+    Some((v, u)) => {
+      assert_true(approx(v, 290.5))
+      assert_true(u > 1.0 && u < 1.02)
+    }
+    None => fail("应返回 Some")
+  }
+  assert_true(
+    @labguard.osmolarity_with_uncertainty(140.0, 5.5, 5.0, 0.5, -1.0, 0.1)
+    is None,
+  )
+  assert_true(
+    @labguard.osmolarity_with_uncertainty(0.0, 5.5, 5.0, 0.5, 0.1, 0.1) is None,
+  )
+}
+
+///|
+test "rcv_sensitivity：cvi 列表里含负数 → None（走循环内 return）" {
+  let vals : Array[Double] = [2.0, -3.0]
+  assert_true(@labguard.rcv_sensitivity(1.0, vals, 1.96) is None)
+}

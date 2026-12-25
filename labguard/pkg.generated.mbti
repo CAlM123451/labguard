@@ -19,7 +19,11 @@ pub fn analyze(Array[LabItem]) -> Report
 
 pub fn anion_gap(Double, Double, Double) -> Double?
 
+pub fn anion_gap_with_uncertainty(Double, Double, Double, Double, Double, Double) -> (Double, Double)?
+
 pub fn assess_critical(LabItem) -> CriticalAssessment
+
+pub fn bayesian_rcv_probability(Double, Double, Double) -> Double?
 
 pub fn calcium_level(Double) -> String
 
@@ -71,6 +75,8 @@ pub fn lookup_interval(String, Double, Sex) -> IntervalRow?
 
 pub fn osmolal_gap(Double, Double) -> Double?
 
+pub fn osmolarity_with_uncertainty(Double, Double, Double, Double, Double, Double) -> (Double, Double)?
+
 pub fn parse_items(String) -> Array[LabItem]
 
 pub fn parse_number(String) -> Double?
@@ -84,6 +90,8 @@ pub fn plasma_osmolarity(Double, Double, Double) -> Double?
 pub fn range_to_text(RangeForm) -> String
 
 pub fn rcv_percent(Double, Double, Double) -> Double?
+
+pub fn rcv_sensitivity(Double, Array[Double], Double) -> Array[(Double, Double)]?
 
 pub fn report_to_json(Report) -> String
 

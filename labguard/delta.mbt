@@ -121,3 +121,45 @@ pub fn cvi_of(analyte : String) -> Double? {
     _ => None
   }
 }
+
+///|
+/// 贝叶斯 RCV：给「变化是否显著」一个**概率**（后验），而不是只看阈值。
+/// 模型（简化）：真实变化 Δ 的先验 ~ N(0, τ²)（稳态下无变化的先验），
+/// 观测到变化 d_obs，其噪声方差 = 2·(CVa²+CVi²)·均值²（两次测量）。
+/// 后验「有变化」概率 P(|Δ|>0 | d_obs) 用正态后验近似：
+///   σ_obs² = 2·(CVa²+CVi²)   （相对方差）
+///   P(变化显著) ≈ 2·Φ(-|d_obs| / σ_obs)   ← 双侧尾部概率
+/// 注意：这是「把 RCV 阈值换成概率」的近似，不是完整贝叶斯推断（先验/似然简化）。
+pub fn bayesian_rcv_probability(
+  change_percent : Double,
+  cva : Double,
+  cvi : Double,
+) -> Double? {
+  if cva < 0.0 || cvi < 0.0 || cva > 100.0 || cvi > 100.0 {
+    return None
+  }
+  let sigma = @math.pow(2.0 * (cva * cva + cvi * cvi), 0.5)
+  if sigma <= 0.0 {
+    return None
+  }
+  // 标准正态尾部：Φ(-x) ≈ 0.5·erfc(x/√2)；用 Abramowitz-Stegun 近似（无需 math.erf）
+  let z = (if change_percent >= 0.0 { change_percent } else { -change_percent }) /
+    sigma
+  // 数学上 p_two ∈ [0, 1]（1 - erf），无需再钳位
+  Some(1.0 - erf_approx(z / 1.4142135623730951))
+}
+
+///|
+/// erf 近似（Abramowitz & Stegun 7.1.26，误差 < 1.5e-7）。
+fn erf_approx(x : Double) -> Double {
+  // 只被 bayesian_rcv_probability 以非负 z 调用（z = |change|/sigma ≥ 0）；若需负数请用 -erf_approx(-x)
+  let ax = x
+  let t = 1.0 / (1.0 + 0.3275911 * ax)
+  let a1 = 0.254829592
+  let a2 = -0.284496736
+  let a3 = 1.421413741
+  let a4 = -1.453152027
+  let a5 = 1.061405429
+  let poly = ((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t
+  1.0 - poly * @math.exp(-ax * ax)
+}

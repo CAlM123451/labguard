@@ -121,3 +121,90 @@ test "cvi_of：血红蛋白 / 白细胞" {
   assert_eq(@labguard.cvi_of("血红蛋白"), Some(2.7))
   assert_eq(@labguard.cvi_of("白细胞"), Some(11.1))
 }
+
+///|
+test "bayesian_rcv_probability：20% 变化 vs σ（CVa1,CVi4.8）→ 概率约 0.0039" {
+  // Python: 1 - erf(z/√2), z = 20/√(2*(1+23.04)) → 0.003922
+  match @labguard.bayesian_rcv_probability(20.0, 1.0, 4.8) {
+    Some(p) => assert_true(p > 0.003 && p < 0.005)
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "bayesian_rcv_probability：变化 0 → 概率 1（无变化最可能）" {
+  match @labguard.bayesian_rcv_probability(0.0, 1.0, 4.8) {
+    Some(p) => assert_true(p > 0.99)
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "bayesian_rcv_probability：RCV 附近（13.59%）→ 概率约 0.05" {
+  match @labguard.bayesian_rcv_probability(13.59, 1.0, 4.8) {
+    Some(p) => assert_true(p > 0.04 && p < 0.06)
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "bayesian_rcv_probability：非法输入 → None" {
+  assert_true(@labguard.bayesian_rcv_probability(10.0, -1.0, 4.8) is None)
+  assert_true(@labguard.bayesian_rcv_probability(10.0, 1.0, -1.0) is None)
+  assert_true(@labguard.bayesian_rcv_probability(10.0, 200.0, 4.8) is None)
+}
+
+///|
+test "bayesian_rcv_probability：变化越大 → 概率越小（单调）" {
+  let a = @labguard.bayesian_rcv_probability(5.0, 1.0, 4.8)
+  let b = @labguard.bayesian_rcv_probability(20.0, 1.0, 4.8)
+  let c = @labguard.bayesian_rcv_probability(50.0, 1.0, 4.8)
+  match (a, b, c) {
+    (Some(x), Some(y), Some(z)) => assert_true(x > y && y > z)
+    _ => fail("应返回 Some")
+  }
+}
+
+///|
+test "rcv_sensitivity：CVi 从 2 到 8 的 RCV 单调递增" {
+  let vals : Array[Double] = [2.0, 4.0, 4.8, 6.0, 8.0]
+  match @labguard.rcv_sensitivity(1.0, vals, 1.96) {
+    Some(list) => {
+      assert_eq(list.length(), 5)
+      let v0 = list[0].0
+      assert_eq(v0, 2.0)
+      for i in 1..<5 {
+        assert_true(list[i].1 > list[i - 1].1)
+      }
+    }
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "rcv_sensitivity：非法输入 → None" {
+  let empty : Array[Double] = []
+  assert_true(@labguard.rcv_sensitivity(1.0, empty, 1.96) is None)
+  let neg : Array[Double] = [2.0, -1.0]
+  assert_true(@labguard.rcv_sensitivity(1.0, neg, 1.96) is None)
+  assert_true(@labguard.rcv_sensitivity(1.0, [4.8], 0.0) is None)
+}
+
+///|
+test "bayesian_rcv_probability：负变化（下降）也走同一 |变化| 分支" {
+  match @labguard.bayesian_rcv_probability(-20.0, 1.0, 4.8) {
+    Some(p) => assert_true(p > 0.003 && p < 0.005)
+    None => fail("应返回 Some")
+  }
+}
+
+///|
+test "bayesian_rcv_probability：极小 sigma（CVa=CVi=0）→ None（避免除零）" {
+  assert_true(@labguard.bayesian_rcv_probability(10.0, 0.0, 0.0) is None)
+}
+
+///|
+test "bayesian_rcv_probability：CVa 超 100 → None（走 cva>100 分支）" {
+  assert_true(@labguard.bayesian_rcv_probability(10.0, 105.0, 4.8) is None)
+  assert_true(@labguard.bayesian_rcv_probability(10.0, 1.0, 105.0) is None)
+}
