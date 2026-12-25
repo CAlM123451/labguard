@@ -53,5 +53,5 @@ jobs:
       - name: coverage summary (ubuntu only)
         if: matrix.os == 'ubuntu-latest'
         run: |
-          moon coverage analyze -- --target native
+          moon coverage analyze
           moon coverage report -f summary
