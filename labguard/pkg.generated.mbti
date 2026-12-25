@@ -32,6 +32,8 @@ pub fn range_to_text(RangeForm) -> String
 
 pub fn report_to_json(Report) -> String
 
+pub fn report_to_markdown(Report) -> String
+
 pub fn report_to_text(Report) -> String
 
 // Errors

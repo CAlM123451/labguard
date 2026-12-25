@@ -22,6 +22,7 @@ moon check --deny-warn  # 静态检查（零警告）
 moon test --target all  # 全部测试（wasm / wasm-gc / js / native）
 moon run cmd/main -- check examples/sample.txt
 moon run cmd/main -- check examples/sample.txt --json
+moon run cmd/main -- check examples/sample.txt --md
 moon run cmd/main -- rules
 ```
 
@@ -34,7 +35,7 @@ moon add calm123451/labguard
 ## CLI 用法
 
 ```
-labguard check <file> [--json]    读取检验结果文件并输出判定报告
+labguard check <file> [--json|--md]  读取检验结果文件并输出判定报告
 labguard rules                    列出内置危急值规则
 labguard --help                   显示帮助
 ```
@@ -99,6 +100,17 @@ C反应蛋白 | 待复查 | mg/L | 0-10
 
 > 上例节选 1 条 item 与 1 条 critical，完整内容见 `examples/expected_json.json`。
 
+`--md` 输出 Markdown 表格，便于直接粘贴到讨论或周报：
+
+```markdown
+# 检验结果判定报告
+
+| 项目 | 结果 | 单位 | 参考范围 | 判定 |
+| --- | --- | --- | --- | --- |
+| 血钾 | 6.8 | mmol/L | 3.5-5.5 | 高↑ |
+| 血钠 | 140 | mmol/L | 137-147 | 正常 |
+```
+
 ## 库 API（`calm123451/labguard/labguard`）
 
 | API | 说明 |
@@ -110,7 +122,7 @@ C反应蛋白 | 待复查 | mg/L | 0-10
 | `assess_critical(item) -> CriticalAssessment` | 危急值评估：`hit`（命中） / `verify`（需核实） |
 | `convert_to_standard(rule_id, value, unit) -> NormalizedUnit?` | 单位换算到规则标准单位 |
 | `analyze(items) -> Report` | 批量判定 + 汇总计数 + 危急值清单 |
-| `report_to_text(report) / report_to_json(report)` | 文本 / JSON 报告 |
+| `report_to_text(report)` / `report_to_json(report)` / `report_to_markdown(report)` | 文本 / JSON / Markdown 报告 |
 | `parse_items(text) -> Array[LabItem]` | 解析 `名称 \| 数值 \| 单位 \| 范围` 文本 |
 | `list_critical_rules() -> Array[String]` | 规则清单 |
 
@@ -175,13 +187,14 @@ test "快速上手" {
 moon test --target all
 ```
 
-当前 **41** 个测试，四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **45** 个测试，四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）
 - 危急值（8 条规则的低/高/边界/别名/排除项、单位换算、换算说明、单位不匹配需核实、未知项目不误判）
 - 报告（汇总计数、空输入、JSON 结构与数值、文本关键行）
 - 输入解析（竖线 / Tab / 逗号、缺列补空、注释与空行、BOM）
+- Markdown 报告（表头、判定列、危急值/需核实小节、空输入）
 
 ## 目录结构
 

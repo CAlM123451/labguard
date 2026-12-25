@@ -167,3 +167,74 @@ pub fn report_to_text(report : Report) -> String {
   }
   sb.to_string()
 }
+
+///|
+/// 把报告渲染成 Markdown 表格（用于粘贴到病历讨论、周报或 Issue）。
+/// 危急值与需核实分别作为独立小节附在表格之后。
+pub fn report_to_markdown(report : Report) -> String {
+  let sb = StringBuilder()
+  sb.write_string("# 检验结果判定报告\n\n")
+  sb.write_string("| 项目 | 结果 | 单位 | 参考范围 | 判定 |\n")
+  sb.write_string("| --- | --- | --- | --- | --- |\n")
+  for j in report.items {
+    let verdict = match j.judgement {
+      Some(x) => level_text(x.level) + level_arrow(x.level)
+      None => "无法判定"
+    }
+    sb.write_string(
+      "| " +
+      j.item.name +
+      " | " +
+      j.item.value +
+      " | " +
+      j.item.unit +
+      " | " +
+      j.item.range +
+      " | " +
+      verdict +
+      " |\n",
+    )
+  }
+  sb.write_string(
+    "\n共 " +
+    report.total.to_string() +
+    " 项：正常 " +
+    report.normal_count.to_string() +
+    "，偏高 " +
+    report.high_count.to_string() +
+    "，偏低 " +
+    report.low_count.to_string() +
+    "，无法判定 " +
+    report.unknown_count.to_string() +
+    "。\n",
+  )
+  if report.criticals.length() > 0 {
+    sb.write_string(
+      "\n## 危急值（" + report.criticals.length().to_string() + "）\n\n",
+    )
+    for c in report.criticals {
+      sb.write_string(
+        "- **" +
+        c.label +
+        "**：" +
+        c.item.name +
+        " " +
+        c.item.value +
+        " " +
+        c.item.unit +
+        " —— " +
+        c.reason +
+        "\n",
+      )
+    }
+  }
+  if report.verifies.length() > 0 {
+    sb.write_string(
+      "\n## 需核实（" + report.verifies.length().to_string() + "）\n\n",
+    )
+    for v in report.verifies {
+      sb.write_string("- " + v + "\n")
+    }
+  }
+  sb.to_string()
+}

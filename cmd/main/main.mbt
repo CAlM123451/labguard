@@ -18,7 +18,7 @@ fn usage() -> Unit {
 }
 
 ///|
-fn run_check(path : String, as_json : Bool) -> Unit {
+fn run_check(path : String, format : String) -> Unit {
   let text = @fs.read_file_to_string(path) catch {
     _ => {
       println("读取文件失败：" + path)
@@ -27,8 +27,10 @@ fn run_check(path : String, as_json : Bool) -> Unit {
   }
   let items = @labguard.parse_items(text)
   let report = @labguard.analyze(items)
-  if as_json {
+  if format == "json" {
     println(@labguard.report_to_json(report))
+  } else if format == "md" {
+    println(@labguard.report_to_markdown(report))
   } else {
     println(@labguard.report_to_text(report))
   }
@@ -56,13 +58,19 @@ fn main {
   if cmd == "check" {
     if args.length() < 3 {
       println(
-        "缺少输入文件路径。用法：labguard check <file> [--json]",
+        "缺少输入文件路径。用法：labguard check <file> [--json|--md]",
       )
       return
     }
     let path = args[2]
-    let as_json = args.length() >= 4 && args[3] == "--json"
-    run_check(path, as_json)
+    let format = if args.length() >= 4 && args[3] == "--json" {
+      "json"
+    } else if args.length() >= 4 && args[3] == "--md" {
+      "md"
+    } else {
+      "text"
+    }
+    run_check(path, format)
     return
   }
   println("未知命令：" + cmd)

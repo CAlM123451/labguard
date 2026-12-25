@@ -11,7 +11,7 @@
 - 危急值规则 8 条：血钾、血钠、血糖、肌钙蛋白I、INR、血红蛋白、血小板、肌酐；名称匹配含别名与排除项（尿钾、糖化血红蛋白、肌酐清除率）。
 - 单位换算 `convert_to_standard`：mg/dL、g/dL、ng/L、pg/mL、/uL 等换算到规则标准单位，换算后命中会在原因中标注 `换算为 …`。
 - 安全降级：单位不匹配、肌钙蛋白I 缺少参考上限时输出「需核实」提示，不误报。
-- 报告：`analyze` 汇总计数，`report_to_text` / `report_to_json` 两种输出。
+- 报告：`analyze` 汇总计数，`report_to_text` / `report_to_json` / `report_to_markdown` 三种输出（CLI 对应 `--json` / `--md`）。
 - 输入解析 `parse_items`：`|`、Tab、逗号分隔，支持 `#` 注释、空行、缺列补空与 BOM 去除。
 - CLI：`labguard check <file> [--json]`、`labguard rules`、`labguard --help`。
 - 示例数据 `examples/sample.txt` 与期望输出（`expected_text.txt` / `expected_json.json`）。
