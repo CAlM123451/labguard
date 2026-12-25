@@ -1,0 +1,174 @@
+{
+  "note": "PubMed search via NCBI E-utilities; 人工审核后仅保留与「参考区间建立/验证」直接相关的文献；空=该主题无合适文献（不硬凑）",
+  "topics": {
+    "参考区间建立（C28-A3 / 总体）": {
+      "query": "reference intervals establishing verifying clinical laboratory C28-A3",
+      "selected": [
+        {
+          "pmid": "42384440",
+          "title": "Indirect methods for the verification of reference intervals in laboratory medicine.",
+          "journal": "Critical reviews in clinical laboratory sciences",
+          "pubdate": "2026 Dec",
+          "authors": [
+            "Hoffmann G",
+            "Trulson I"
+          ]
+        }
+      ]
+    },
+    "参考区间间接法（大数据）": {
+      "query": "reference intervals indirect method big data laboratory",
+      "selected": [
+        {
+          "pmid": "34999059",
+          "title": "Big data and reference intervals.",
+          "journal": "Clinica chimica acta; international journal of clinical chemistry",
+          "pubdate": "2022 Feb 15",
+          "authors": [
+            "Yang D",
+            "Su Z"
+          ]
+        }
+      ]
+    },
+    "中国成人生化参考区间": {
+      "query": "reference intervals Chinese adult population clinical chemistry",
+      "selected": []
+    },
+    "儿童参考区间": {
+      "query": "pediatric reference intervals CALIPER",
+      "selected": [
+        {
+          "pmid": "29017389",
+          "title": "The Canadian laboratory initiative on pediatric reference intervals: A CALIPER white paper.",
+          "journal": "Critical reviews in clinical laboratory sciences",
+          "pubdate": "2017 Sep",
+          "authors": [
+            "Adeli K",
+            "Higgins V"
+          ]
+        },
+        {
+          "pmid": "22371482",
+          "title": "Closing the gaps in pediatric laboratory reference intervals: a CALIPER database of 40 biochemical markers in a healthy and multiethnic population of children.",
+          "journal": "Clinical chemistry",
+          "pubdate": "2012 May",
+          "authors": [
+            "Colantonio DA",
+            "Kyriakopoulou L"
+          ]
+        }
+      ]
+    },
+    "老年参考区间": {
+      "query": "reference intervals elderly population laboratory",
+      "selected": [
+        {
+          "pmid": "33426932",
+          "title": "Reference intervals for 12 clinical laboratory tests in a Danish population: The Lolland-Falster Health Study.",
+          "journal": "Scandinavian journal of clinical and laboratory investigation",
+          "pubdate": "2021 Apr",
+          "authors": [
+            "Bruun-Rasmussen NE",
+            "Napolitano G"
+          ]
+        }
+      ]
+    },
+    "妊娠期参考区间": {
+      "query": "reference intervals pregnancy laboratory",
+      "selected": [
+        {
+          "pmid": "40037777",
+          "title": "Haptoglobin in pregnancy: Trimester-specific reference intervals.",
+          "journal": "American journal of clinical pathology",
+          "pubdate": "2025 Aug 26",
+          "authors": [
+            "Chaves Rivera MN",
+            "Choucair I"
+          ]
+        },
+        {
+          "pmid": "35861700",
+          "title": "TSH and FT4 Reference Intervals in Pregnancy: A Systematic Review and Individual Participant Data Meta-Analysis.",
+          "journal": "The Journal of clinical endocrinology and metabolism",
+          "pubdate": "2022 Sep 28",
+          "authors": [
+            "Osinga JAJ",
+            "Derakhshan A"
+          ]
+        }
+      ]
+    },
+    "参考区间验证（WS/T 402 方法）": {
+      "query": "verification of reference intervals 20 subjects laboratory",
+      "selected": [
+        {
+          "pmid": "29729142",
+          "title": "Verification of reference intervals in routine clinical laboratories: practical challenges and recommendations.",
+          "journal": "Clinical chemistry and laboratory medicine",
+          "pubdate": "2018 Dec 19",
+          "authors": [
+            "Ozarda Y",
+            "Higgins V"
+          ]
+        }
+      ]
+    },
+    "生物学变异与参考区间": {
+      "query": "biological variation reference intervals EFLM",
+      "selected": [
+        {
+          "pmid": "36537071",
+          "title": "Biological variation: recent development and future challenges.",
+          "journal": "Clinical chemistry and laboratory medicine",
+          "pubdate": "2023 Apr 25",
+          "authors": [
+            "Sandberg S",
+            "Carobene A"
+          ]
+        },
+        {
+          "pmid": "34894385",
+          "title": "Personalized reference intervals - statistical approaches and considerations.",
+          "journal": "Clinical chemistry and laboratory medicine",
+          "pubdate": "2022 Mar 28",
+          "authors": [
+            "Coskun A",
+            "Sandberg S"
+          ]
+        }
+      ]
+    },
+    "检验项目参考值标准化": {
+      "query": "harmonization reference values laboratory medicine",
+      "selected": [
+        {
+          "pmid": "32979036",
+          "title": "Standardization of Prothrombin Time/International Normalized Ratio (PT/INR).",
+          "journal": "International journal of laboratory hematology",
+          "pubdate": "2021 Feb",
+          "authors": [
+            "Dorgalaleh A",
+            "Favaloro EJ"
+          ]
+        }
+      ]
+    },
+    "eGFR 参考区间/决策值": {
+      "query": "eGFR reference interval decision limit CKD-EPI",
+      "selected": [
+        {
+          "pmid": "29262800",
+          "title": "Comparison of equations for estimating glomerular filtration rate in screening for chronic kidney disease in asymptomatic black Africans: a cross sectional study.",
+          "journal": "BMC nephrology",
+          "pubdate": "2017 Dec 20",
+          "authors": [
+            "Omuse G",
+            "Maina D"
+          ]
+        }
+      ]
+    }
+  }
+}

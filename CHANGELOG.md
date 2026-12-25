@@ -33,6 +33,8 @@
 - 新增 **真实公开数据验证**：CDC/NCHS NHANES 2017-2018（公共领域）5896 行生化数据 vs WS/T 404 区间（`scripts/nhanes_analysis.py`、`docs/NHANES_REAL_DATA.md`、`examples/nhanes_2017_2018_lab.csv`）；钾 96.7% / 钙 97.6% / 胆红素 98.0%，肌酐 77.2% 印证「需 ID-MS 溯源 + 本地化」。
 - 新增 **蒙特卡洛验证**（`scripts/rCV_monte_carlo.py` + `docs/MONTE_CARLO.md`）：RCV 假阳性率 Z=1.96≈5%、Z=1.65≈10%；CI（ubuntu）跑该脚本。
 - 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
+- **参考区间原始文献**（B）：`scripts/ref_interval_lit.py` → `docs/REF_INTERVAL_LIT.md`（12 篇，含 WS/T 402 验证 29729142、CALIPER 29017389）。
+- **每周文献刷新**（E）：`scripts/weekly_lit_refresh.py` + `.github/workflows/weekly_lit.yml`（cron 周一 03:00 UTC）+ `docs/lit_refresh_log.md`（只记变化）。
 - **LOINC 校验**：`scripts/loinc_verify.py` 用 LOINC 公开 API 校验 34 码 → 修正 5 个错码（amylase 1798-8 / prealbumin 14338-8 / transferrin 3034-6 / β2MG 83078-6 / BE 19235-1），34/34 通过；`docs/LOINC_VERIFY.md`。
 - **规则→文献**：`scripts/rule_refs_lookup.py`（NCBI E-utilities，key 仓库外）+ `docs/RULE_REFS.md`（人工审核：25/30 入选、5 条留空）。
 - **ICD-11 映射**：`scripts/icd11_map.py` + `docs/ICD11_MAP.md`（24/30 通用 stem 码，6 条留空）。
