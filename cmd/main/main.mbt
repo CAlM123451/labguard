@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "cooccur" {
+    run_cooccur(args)
+    return
+  }
   if cmd == "validate-csv" {
     run_validate_csv(args)
     return
@@ -1151,4 +1155,21 @@ fn run_validate_csv(args : Array[String]) -> Unit {
     rules.push(@clean.Required(table.header[0]))
   }
   println(@clean.validate_report(table, rules))
+}
+
+///|
+/// cooccur：异常共现贝叶斯 —— 给定「已知异常」→ 建议关注（按 lift 降序）。
+fn run_cooccur(args : Array[String]) -> Unit {
+  if args.length() < 3 {
+    println(
+      "用法：labguard cooccur <异常1> <异常2> ...（如 ALT 血清钠）",
+    )
+    return
+  }
+  let abnormal : Array[String] = []
+  for i in 2..<args.length() {
+    abnormal.push(args[i])
+  }
+  let rows = @labguard.cooccur_suggest(abnormal, 5, 2.0)
+  println(@labguard.cooccur_text(abnormal, rows))
 }

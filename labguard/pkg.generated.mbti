@@ -39,6 +39,10 @@ pub fn ckd_epi_2021(Double, Double, Sex) -> EgfrResult?
 
 pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
 
+pub fn cooccur_suggest(Array[String], Int32, Double) -> Array[CooccurRow]
+
+pub fn cooccur_text(Array[String], Array[CooccurRow]) -> String
+
 pub fn corrected_calcium(Double, Double) -> Double?
 
 pub fn crossing_probability(Double, Double, Double, Double, Int32) -> Double?
@@ -198,6 +202,14 @@ pub(all) struct AuditRow {
   ours : Level?
   verdict : String
   note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct CooccurRow {
+  a : String
+  b : String
+  p_b_given_a : Double
+  lift : Double
 }
 
 #derive(Eq, @debug.Debug)

@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 异常共现贝叶斯（COOCCURRENCE · 新算法）
+
+看到某指标异常时「还该看哪些」：`labguard cooccur ALT` → **AST 58.81%（lift 6.22）**、GGT 38.31%。从 NHANES 26,673 人学得；详见 [docs/COOCCURRENCE.md](docs/COOCCURRENCE.md)。
+
 ## 三线架构：通用 mc × 清洗 clean × 医疗 labguard
 
 ![labguard 三线架构](docs/images/architecture.svg)
