@@ -1,0 +1,80 @@
+{
+  "bupa": {
+    "source": "UCI id=60 (CC BY 4.0)",
+    "n_rows": 345,
+    "n_items": 1380,
+    "n_critical": 0,
+    "n_verify": 0,
+    "per_analyte": {
+      "碱性磷酸酶": {
+        "n": 345,
+        "critical": 0,
+        "high": 0,
+        "low": 0
+      },
+      "谷丙转氨酶": {
+        "n": 345,
+        "critical": 0,
+        "high": 0,
+        "low": 0
+      },
+      "谷草转氨酶": {
+        "n": 345,
+        "critical": 0,
+        "high": 0,
+        "low": 0
+      },
+      "γ-谷氨酰基转移酶": {
+        "n": 345,
+        "critical": 0,
+        "high": 0,
+        "low": 0
+      }
+    }
+  },
+  "ilpd": {
+    "source": "UCI id=225 (CC BY 4.0)",
+    "n_rows": 583,
+    "n_items": 3498,
+    "n_critical": 93,
+    "n_verify": 0,
+    "per_analyte": {
+      "总胆红素": {
+        "n": 583,
+        "critical": 18,
+        "high": 0,
+        "low": 0
+      },
+      "碱性磷酸酶": {
+        "n": 583,
+        "critical": 0,
+        "high": 0,
+        "low": 0
+      },
+      "谷丙转氨酶": {
+        "n": 583,
+        "critical": 6,
+        "high": 0,
+        "low": 0
+      },
+      "谷草转氨酶": {
+        "n": 583,
+        "critical": 6,
+        "high": 0,
+        "low": 0
+      },
+      "总蛋白": {
+        "n": 583,
+        "critical": 3,
+        "high": 0,
+        "low": 0
+      },
+      "白蛋白": {
+        "n": 583,
+        "critical": 60,
+        "high": 0,
+        "low": 0
+      }
+    }
+  }
+}

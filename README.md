@@ -409,6 +409,10 @@ test "快速上手-验证区间" {
 
 `scripts/ref_interval_ref.py`（CLSI C28-A3 建区间）→ `validate`（WS/T 402 验证）→ `lookup_interval`/`judge_item`（用）+ NHANES 对照。详见 [docs/CLOSED_LOOP.md](docs/CLOSED_LOOP.md)。
 
+## 第四、五份真实数据：UCI BUPA（345）+ ILPD（583）
+
+肝酶/胆红素/蛋白数据：BUPA 1,380 条（危急 0）、ILPD 3,498 条（危急 93：TB 18 / ALT 6 / AST 6 / TP 3 / ALB 60）；TB/ALB 的 mg/dL、g/dL 自动换算。详见 [docs/LIVER_SCREEN.md](docs/LIVER_SCREEN.md)。
+
 ## 第三份真实数据：UCI CKD（400 例）
 
 400 例 × 9 项（肌酐/尿素/血糖/钠/钾/血红蛋白/压积/白细胞/红细胞）= 2,985 条 → 危急值 96；**抓到 `million/uL` 单位坑**（需核实 269 → 0）。详见 [docs/CKD_SCREEN.md](docs/CKD_SCREEN.md)。
