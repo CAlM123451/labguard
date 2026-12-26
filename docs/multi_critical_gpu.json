@@ -1,0 +1,68 @@
+{
+  "source": "NHANES 2011-2018",
+  "n": 26673,
+  "rules": 12,
+  "hit_distribution": {
+    "0": {
+      "n": 26370,
+      "pct": 98.864
+    },
+    "1": {
+      "n": 295,
+      "pct": 1.106
+    },
+    "2": {
+      "n": 7,
+      "pct": 0.0262
+    },
+    "3": {
+      "n": 1,
+      "pct": 0.0037
+    },
+    "4": {
+      "n": 0,
+      "pct": 0.0
+    }
+  },
+  "ge2_n": 8,
+  "ge2_pct": 0.03,
+  "ge1_pct": 1.136,
+  "cooccurrence_top": [
+    {
+      "a": "LBXSCR",
+      "b": "LBXSPH",
+      "n": 3
+    },
+    {
+      "a": "LBXSCR",
+      "b": "LBXSBU",
+      "n": 2
+    },
+    {
+      "a": "LBXSKSI",
+      "b": "LBXSNASI",
+      "n": 1
+    },
+    {
+      "a": "LBXSKSI",
+      "b": "LBXSBU",
+      "n": 1
+    },
+    {
+      "a": "LBXSNASI",
+      "b": "LBXSBU",
+      "n": 1
+    },
+    {
+      "a": "LBXSPH",
+      "b": "LBXSBU",
+      "n": 1
+    },
+    {
+      "a": "LBXSPH",
+      "b": "LBXSCK",
+      "n": 1
+    }
+  ],
+  "note": "NHANES 普通人群（不是 ICU）；规则阈值=labbguard 当前值；cot 窗口为同一行数据（同一人同一时点）"
+}
