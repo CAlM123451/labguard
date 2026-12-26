@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 参考区间的转应用验证（CLSI EP28-A3c 的 20 人规则）
+
+`labguard trans <e> <n>`：e≤2 接受 / 3-4 再测 / >4 拒绝；**接受概率**（真实超出率 5%→92.5%，10%→67.7%，20%→20.6%）→ 「20 人验证通过 ≠ 区间一定对」。详见 [docs/TRANSFERENCE.md](docs/TRANSFERENCE.md)。
+
 ## 参考限的 90% 置信区间（二项秩法，CLSI EP28-A3c）
 
 `labguard refci --file`：n=120、p=0.025 的 95% CI = **秩区间 [1,7]**（覆盖 96.8%）；n=20 时**不存在**；n=400 → [6,18]。详见 [docs/REF_CI.md](docs/REF_CI.md)。

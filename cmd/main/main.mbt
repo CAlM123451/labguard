@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "trans" {
+    run_trans(args)
+    return
+  }
   if cmd == "refci" {
     run_refci(args)
     return
@@ -1286,5 +1290,31 @@ fn run_refci(args : Array[String]) -> Unit {
           " → 样本不足，95% 秩区间不存在",
         )
     }
+  }
+}
+
+///|
+/// trans：参考区间转应用验证（CLSI EP28-A3c 的 20 人规则）。
+fn run_trans(args : Array[String]) -> Unit {
+  if args.length() < 4 {
+    println("用法：labguard trans <超出人数 e> <样本数 n>")
+    println(
+      "      如：labguard trans 2 20 → 接受（CLSI EP28-A3c：e≤2）",
+    )
+    return
+  }
+  let e = int_of(args[2])
+  let n = int_of(args[3])
+  match @labguard.transference_verdict(e, n) {
+    Some(v) =>
+      println(
+        "e=" +
+        e.to_string() +
+        " / n=" +
+        n.to_string() +
+        " → " +
+        @labguard.trans_text(v),
+      )
+    None => println("参数无效（需 0 ≤ e ≤ n 且 n > 0）")
   }
 }

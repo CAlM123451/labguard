@@ -9,6 +9,8 @@ import {
 // Values
 pub fn aa_gradient(Double, Double, Double) -> Double?
 
+pub fn accept_probability(Double, Int32) -> Double?
+
 pub fn acid_base_status(Double) -> String
 
 pub fn albumin_corrected_anion_gap(Double, Double) -> Double?
@@ -176,6 +178,10 @@ pub fn rule_id_for(LabItem) -> String?
 pub fn rule_threshold(String, Double) -> (Double, String)?
 
 pub fn standard_base_excess(Double, Double) -> Double?
+
+pub fn trans_text(TransVerdict) -> String
+
+pub fn transference_verdict(Int32, Int32) -> TransVerdict?
 
 pub fn trend_score(Array[Double], Double, Double, Double) -> Double?
 
@@ -429,6 +435,13 @@ pub(all) struct Report {
 pub(all) enum Sex {
   Male
   Female
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TransVerdict {
+  Accept
+  Recheck
+  Reject
 }
 
 // Type aliases
