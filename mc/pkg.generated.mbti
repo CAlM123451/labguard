@@ -1,0 +1,52 @@
+// Generated file, DON'T EDIT IT
+package "CAlM123451/labguard/mc"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bootstrap_means(Pcg32, Array[Double], Int32) -> Array[Double]?
+
+pub fn max2(Double, Double) -> Double
+
+pub fn mc_integrate(Pcg32, (Double) -> Double, Int32) -> Double?
+
+pub fn mc_pi(Pcg32, Int32) -> Double?
+
+pub fn normal_cdf(Double) -> Double
+
+pub fn normal_ppf(Double) -> Double?
+
+pub fn permutation_test(Pcg32, Array[Double], Array[Double], Int32) -> Double?
+
+pub fn quantile(Array[Double], Double) -> Double?
+
+pub fn sample_binomial(Pcg32, Int32, Double) -> Int32?
+
+pub fn sample_exponential(Pcg32, Double) -> Double?
+
+pub fn sample_gamma_int(Pcg32, Int32, Double) -> Double?
+
+pub fn sample_normal(Pcg32) -> Double
+
+pub fn sample_poisson(Pcg32, Double) -> Int32?
+
+pub fn sample_uniform(Pcg32) -> Double
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Pcg32 {
+  mut state : UInt64
+  inc : UInt64
+}
+pub fn Pcg32::new(UInt64, UInt64) -> Self
+pub fn Pcg32::next_f64(Self) -> Double
+pub fn Pcg32::next_int(Self, Int32, Int32) -> Int32
+pub fn Pcg32::next_u32(Self) -> UInt32
+
+// Type aliases
+
+// Traits

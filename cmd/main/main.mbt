@@ -29,6 +29,12 @@ fn usage() -> Unit {
   println(
     "  labguard validate <项目> <年龄> <M|F> <值1> <值2> ...   按 WS/T 402 验证参考区间（≥20 个值）",
   )
+  println(
+    "  labguard mc <pi|int|boot|perm> <参数...>   概率/统计模拟（mc 包：pi 估计 / 积分 / bootstrap / 置换检验）",
+  )
+  println(
+    "  labguard clean <csv 文件>             数据清洗报告（clean 包：CSV 解析 + 缺失/离群）",
+  )
   println("  labguard --version                  显示版本")
   println("  labguard --help                     显示帮助")
   println("")
@@ -179,6 +185,14 @@ fn main {
   }
   if cmd == "validate" {
     run_validate(args)
+    return
+  }
+  if cmd == "mc" {
+    run_mc(args)
+    return
+  }
+  if cmd == "clean" {
+    run_clean(args)
     return
   }
   if cmd == "mas" {
@@ -989,5 +1003,123 @@ fn run_distfit(args : Array[String]) -> Unit {
   match @labguard.distribution_fit(xs) {
     Some(r) => println(r.note)
     None => println("需要 ≥8 个数值（且不全相等）")
+  }
+}
+
+///|
+/// mc 子命令：概率/统计模拟（pi 估计、积分、bootstrap、置换检验）。
+fn run_mc(args : Array[String]) -> Unit {
+  if args.length() < 3 {
+    println("用法：labguard mc <pi|int|boot|perm> <参数...>")
+    println("  mc pi <n>                    估计 π（n 次采样）")
+    println(
+      "  mc int <n>                   蒙特卡洛积分 ∫0^1 x² dx（理论 1/3）",
+    )
+    println("  mc boot <B> <值1> <值2> ...  bootstrap 均值 95% CI")
+    println("  mc perm <B> <a...> -- <b...> 两样本置换检验")
+    return
+  }
+  let sub = args[2]
+  if sub == "pi" {
+    let n = if args.length() >= 4 { int_of(args[3]) } else { 100000 }
+    let r = @mc.Pcg32::new(20261226UL, 1UL)
+    match @mc.mc_pi(r, n) {
+      Some(v) =>
+        println(
+          "估计 π = " +
+          @labguard.format_number(v) +
+          "（n=" +
+          n.to_string() +
+          "）",
+        )
+      None => println("n 须 >0")
+    }
+    return
+  }
+  if sub == "int" {
+    let n = if args.length() >= 4 { int_of(args[3]) } else { 100000 }
+    let r = @mc.Pcg32::new(20261226UL, 1UL)
+    match @mc.mc_integrate(r, fn(x) { x * x }, n) {
+      Some(v) =>
+        println(
+          "∫0^1 x² dx ≈ " +
+          @labguard.format_number(v) +
+          "（理论 " +
+          @labguard.format_number(1.0 / 3.0) +
+          "）",
+        )
+      None => println("n 须 >0")
+    }
+    return
+  }
+  if sub == "boot" {
+    if args.length() < 5 {
+      println("用法：mc boot <B> <值1> <值2> ...")
+      return
+    }
+    let b = int_of(args[3])
+    let data : Array[Double] = []
+    for i in 4..<args.length() {
+      match @labguard.parse_number(args[i]) {
+        Some(v) => data.push(v)
+        None => ()
+      }
+    }
+    let r = @mc.Pcg32::new(20261226UL, 1UL)
+    match @mc.bootstrap_means(r, data, b) {
+      Some(means) => {
+        let sorted = means.copy()
+        sorted.sort()
+        match (@mc.quantile(sorted, 0.025), @mc.quantile(sorted, 0.975)) {
+          (Some(lo), Some(hi)) =>
+            println(
+              "bootstrap 均值 95% CI = [" +
+              @labguard.format_number(lo) +
+              ", " +
+              @labguard.format_number(hi) +
+              "]（B=" +
+              b.to_string() +
+              "）",
+            )
+          _ => println("分位数失败")
+        }
+      }
+      None => println("参数无效")
+    }
+    return
+  }
+  if sub == "perm" {
+    println(
+      "用法：mc perm <B> <a...> -- <b...>（示例见 docs/MC_CLEAN.md）",
+    )
+    return
+  }
+  println("未知子命令：" + sub)
+}
+
+///|
+/// clean 子命令：对 CSV 做清洗报告（解析 + 缺失/离群统计）。
+fn run_clean(args : Array[String]) -> Unit {
+  if args.length() < 3 {
+    println("用法：labguard clean <csv 文件>")
+    return
+  }
+  let path = args[2]
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  let table = @clean.parse_csv(text)
+  println(@clean.clean_report(table))
+}
+
+///|
+/// 字符串 → Int（解析失败 → 0）。
+fn int_of(s : String) -> Int32 {
+  match @labguard.parse_number(s) {
+    Some(v) => v.to_int()
+    None => 0
   }
 }

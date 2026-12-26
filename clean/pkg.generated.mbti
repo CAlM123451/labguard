@@ -1,0 +1,41 @@
+// Generated file, DON'T EDIT IT
+package "CAlM123451/labguard/clean"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn clean_report(CsvTable) -> String
+
+pub fn column_stats(CsvTable, Int32) -> ColumnStats?
+
+pub fn is_missing(String) -> Bool
+
+pub fn parse_csv(String) -> CsvTable
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct ColumnStats {
+  name : String
+  n : Int32
+  missing : Int32
+  numeric : Int32
+  mean : Double?
+  sd : Double?
+  min : Double?
+  max : Double?
+  outliers : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub struct CsvTable {
+  header : Array[String]
+  rows : Array[Array[String]]
+}
+
+// Type aliases
+
+// Traits
