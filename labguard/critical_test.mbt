@@ -1253,3 +1253,56 @@ test "乳酸规则不误吃「乳酸脱氢酶」(LDH)——NHANES 筛查抓出�
     Some("lactate"),
   )
 }
+
+// ===== 子串匹配陷阱系统复查（2026-12-26）=====
+
+///|
+test "子串陷阱：白细胞介素/网织红细胞/尿尿酸/乙酰胆碱酯酶/前白蛋白 不误匹配" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "1", unit: "", range: "", })
+  }
+  assert_eq(probe("白细胞介素"), None)
+  assert_eq(probe("网织红细胞"), None)
+  assert_eq(probe("尿尿酸"), None)
+  assert_eq(probe("乙酰胆碱酯酶"), None)
+  assert_eq(probe("前白蛋白"), None)
+  // 正常项目仍命中
+  assert_eq(probe("白细胞"), Some("wbc"))
+  assert_eq(probe("红细胞"), Some("rbc"))
+  assert_eq(probe("尿酸"), Some("uric_acid"))
+  assert_eq(probe("胆碱酯酶"), Some("cholinesterase"))
+  assert_eq(probe("白蛋白"), Some("albumin"))
+}
+
+///|
+test "子串陷阱：动脉血pH 现在能命中 ph 规则（此前漏匹配）" {
+  assert_eq(
+    @labguard.rule_id_for({
+      name: "动脉血pH",
+      value: "7.2",
+      unit: "",
+      range: "",
+    }),
+    Some("ph"),
+  )
+  assert_eq(
+    @labguard.rule_id_for({ name: "pH值", value: "7.2", unit: "", range: "", }),
+    Some("ph"),
+  )
+  // 尿 pH 仍被排除
+  assert_eq(
+    @labguard.rule_id_for({ name: "尿pH", value: "9.0", unit: "", range: "", }),
+    None,
+  )
+}
+
+///|
+test "子串陷阱：LDH / CK-MB / 直接胆红素 / 降钙素 仍按预期" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "1", unit: "", range: "", })
+  }
+  assert_eq(probe("乳酸脱氢酶"), None)
+  assert_eq(probe("CK-MB"), Some("ckmb"))
+  assert_eq(probe("直接胆红素"), None)
+  assert_eq(probe("降钙素"), None)
+}

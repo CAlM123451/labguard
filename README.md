@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
 [![mooncakes](https://img.shields.io/badge/mooncakes-0.9.2-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
-[![tests](https://img.shields.io/badge/tests-249%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(1716%2F1716)-brightgreen)](#)
+[![tests](https://img.shields.io/badge/tests-253%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(1729%2F1729)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
@@ -17,7 +17,7 @@
 > 同一份血、两套标准、两个结论 —— 仪器按本院 3.5-5.5 判「正常」，按国标 WS/T 404 是「高」。这种「仪器 vs 国标」的对照，LIS 不会做。
 > 详见 [docs/POSITIONING.md](docs/POSITIONING.md) 与 [docs/SCENARIOS.md](docs/SCENARIOS.md)。
 
-> **实测数字（可复现，脚本在 `scripts/`）**：249 测试 × 4 后端 · 库包覆盖率 **100%**（1716/1716）· 对拍 1000 组 **0 差异** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · 40 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> **实测数字（可复现，脚本在 `scripts/`）**：253 测试 × 4 后端 · 库包覆盖率 **100%**（1729/1729）· 对拍 1000 组 **0 差异** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · 40 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
 > 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：

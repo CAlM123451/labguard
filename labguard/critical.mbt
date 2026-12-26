@@ -209,7 +209,8 @@ fn critical_rules() -> Array[CriticalRule] {
         key == "ph" ||
         key == "ph值" ||
         key == "酸碱度" ||
-        key.contains("血气ph")
+        key.contains("血气ph") ||
+        key.contains("动脉血ph")
       },
       check: fn(val, _) {
         if val < 7.20 {
@@ -437,7 +438,12 @@ fn critical_rules() -> Array[CriticalRule] {
       source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.0 或 ≥30×10⁹/L",
       label: "白细胞",
       desc: "<2.0 或 >30×10⁹/L",
-      matches: fn(key) { key.contains("白细胞") || key == "wbc" },
+      matches: fn(key) {
+        if key.contains("介素") {
+          return false
+        }
+        key.contains("白细胞") || key == "wbc"
+      },
       check: fn(val, _) {
         if val < 2.0 {
           Some("低于 2.0×10⁹/L")
@@ -682,13 +688,14 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "白蛋白",
       desc: "≤20 或 ≥80 g/L",
       matches: fn(key) {
-        !key.contains("尿") &&
-        (
-          key.contains("白蛋白") ||
-          key == "alb" ||
-          key == "albumin" ||
-          key == "albin"
-        )
+        // 排除「前白蛋白」(prealbumin) 与含「尿」的写法
+        if key.contains("尿") || key.contains("前白蛋白") {
+          return false
+        }
+        key.contains("白蛋白") ||
+        key == "alb" ||
+        key == "albumin" ||
+        key == "albin"
       },
       check: fn(val, _) {
         if val <= 20.0 {
@@ -724,6 +731,10 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "尿酸",
       desc: "≥900 μmol/L",
       matches: fn(key) {
+        // 排除「尿尿酸」（尿检）——「尿酸」本身以「尿」开头，不能用 has_prefix("尿")
+        if key.contains("尿尿酸") {
+          return false
+        }
         key.contains("尿酸") ||
         key == "ua" ||
         key == "uric" ||
@@ -743,10 +754,10 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "胆碱酯酶",
       desc: "≤2500 U/L",
       matches: fn(key) {
-        key.contains("胆碱酯酶") ||
-        key == "che" ||
-        key == "che" ||
-        key == "cholinesterase"
+        if key.contains("乙酰") {
+          return false
+        }
+        key.contains("胆碱酯酶") || key == "che" || key == "cholinesterase"
       },
       check: fn(val, _) {
         if val <= 2500.0 {
@@ -818,6 +829,7 @@ fn critical_rules() -> Array[CriticalRule] {
       matches: fn(key) {
         if key.contains("压积") ||
           key.contains("比容") ||
+          key.contains("网织") ||
           key.contains("尿") {
           return false
         }
