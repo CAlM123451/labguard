@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 阈值评价：Youden 指数 + DCA 决策曲线
+
+`labguard youden 5,6,7,8 --cases ... --controls ...` → **最优截断 7（sens 100%/spec 100%/J=1）**；`labguard dca 7 0.2` → **NB=0.5**（>全治 0.375）。详见 [docs/THRESHOLD_EVAL.md](docs/THRESHOLD_EVAL.md)。
+
 ## 多重检验：查 10 项化验，至少 1 项异常的概率 = 40.1%
 
 `labguard mtest 10` → **40.13%**（k=20 → 64.2%）；Bonferroni α/k + BH-FDR（`bh_adjust`）。详见 [docs/MULTIPLE_TESTING.md](docs/MULTIPLE_TESTING.md)。

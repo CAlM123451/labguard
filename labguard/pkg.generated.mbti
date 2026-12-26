@@ -35,6 +35,8 @@ pub fn audit_to_text(AuditReport) -> String
 
 pub fn bayesian_rcv_probability(Double, Double, Double) -> Double?
 
+pub fn best_youden(Array[YoudenPoint]) -> YoudenPoint?
+
 pub fn bh_adjust(Array[Double]) -> Array[Double]
 
 pub fn bonferroni_threshold(Double, Int32) -> Double?
@@ -141,6 +143,10 @@ pub fn mv_ref_2(Double, Double, Double, Double, Double, Double, Double) -> MvRes
 
 pub fn mv_ref_3(Double, Double, Double, Double, Double, Double, Array[Array[Double]]) -> MvResult?
 
+pub fn net_benefit(Array[Double], Array[Double], Double, Double) -> Double?
+
+pub fn net_benefit_all(Int32, Int32, Double) -> Double?
+
 pub fn normal_interval(Array[Double]) -> (Double, Double)?
 
 pub fn normalize_loinc_names(Array[LabItem]) -> Array[LabItem]
@@ -218,6 +224,8 @@ pub fn trend_score(Array[Double], Double, Double, Double) -> Double?
 pub fn validate_interval(Array[Double], Double, Double) -> IntervalValidation
 
 pub fn validate_interval_by_name(String, Double, Sex, Array[Double]) -> IntervalValidation?
+
+pub fn youden_scan(Array[Double], Array[Double], Array[Double]) -> Array[YoudenPoint]?
 
 pub fn z_one_sided_95() -> Double
 
@@ -496,6 +504,14 @@ pub(all) enum TransVerdict {
   Accept
   Recheck
   Reject
+}
+
+#derive(Eq, @debug.Debug)
+pub struct YoudenPoint {
+  threshold : Double
+  sensitivity : Double
+  specificity : Double
+  youden : Double
 }
 
 // Type aliases

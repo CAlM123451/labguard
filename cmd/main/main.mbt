@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "youden" || cmd == "dca" {
+    run_threshold_eval(cmd, args)
+    return
+  }
   if cmd == "mtest" {
     run_mtest(args)
     return
@@ -1519,4 +1523,83 @@ fn run_mtest(args : Array[String]) -> Unit {
     }
     None => println("参数无效")
   }
+}
+
+///|
+/// youden / dca：阈值评价 —— Youden 最优截断 + DCA 净获益。
+fn run_threshold_eval(cmd : String, args : Array[String]) -> Unit {
+  // 解析 --cases / --controls（后面跟逗号分隔的数值）
+  let mut cases : Array[Double] = []
+  let mut controls : Array[Double] = []
+  for i in 2..<args.length() {
+    if args[i] == "--cases" && i + 1 < args.length() {
+      cases = parse_csv_nums(args[i + 1])
+    } else if args[i] == "--controls" && i + 1 < args.length() {
+      controls = parse_csv_nums(args[i + 1])
+    }
+  }
+  if cmd == "youden" {
+    if args.length() < 3 {
+      println(
+        "用法：labguard youden <阈值1,阈值2,...> --cases 7.5,8,9 --controls 4,5,6",
+      )
+      return
+    }
+    let ths = parse_csv_nums(args[2])
+    match @labguard.youden_scan(cases, controls, ths) {
+      Some(pts) =>
+        match @labguard.best_youden(pts) {
+          Some(b) =>
+            println(
+              "最优截断：" +
+              @labguard.format_number(b.threshold) +
+              "（灵敏度 " +
+              @labguard.format_number(b.sensitivity) +
+              "%，特异度 " +
+              @labguard.format_number(b.specificity) +
+              "%，Youden J=" +
+              @labguard.format_number(b.youden) +
+              "）",
+            )
+          None => println("无结果")
+        }
+      None => println("参数无效（需 cases/controls/阈值 均非空）")
+    }
+    return
+  }
+  // dca
+  if args.length() < 4 {
+    println(
+      "用法：labguard dca <阈值> <pt> --cases 7.5,8,9 --controls 4,5,6",
+    )
+    return
+  }
+  let t = parse_or(args[2], 7.0)
+  let pt = parse_or(args[3], 0.2)
+  match @labguard.net_benefit(cases, controls, t, pt) {
+    Some(nb) =>
+      println(
+        "阈值 " +
+        @labguard.format_number(t) +
+        " 的净获益 NB = " +
+        @labguard.format_number(nb) +
+        "（pt=" +
+        @labguard.format_number(pt) +
+        "）",
+      )
+    None => println("参数无效")
+  }
+}
+
+///|
+/// 逗号分隔数字 → Array[Double]。
+fn parse_csv_nums(s : String) -> Array[Double] {
+  let out : Array[Double] = []
+  for part in s.split(",") {
+    match @labguard.parse_number(part.trim().to_owned()) {
+      Some(v) => out.push(v)
+      None => ()
+    }
+  }
+  out
 }
