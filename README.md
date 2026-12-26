@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 检验质量工具：六西格玛 Σ + Bland-Altman 一致性
+
+`labguard sigma 7.5 2.0 1.5` → **Σ=3.67 临界**（推荐多规则）；`labguard ba 1,2,3,4,5 1.1,2.1,2.9,4.2,4.8` → **bias -0.02、LoA [-0.34,0.3]、ICC 0.99**。详见 [docs/QUALITY_TOOLS.md](docs/QUALITY_TOOLS.md)。
+
 ## 个体性指数 II（Harris 1974）—— 群体区间对个体监测有用吗？
 
 `labguard ii 4.8 12.7` → **II=0.41 → 个体性「低」**（群体参考区间对个体监测有用）；II>1.4 → 需个体化（PRI/RCV）。详见 [docs/II.md](docs/II.md)。

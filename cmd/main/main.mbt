@@ -195,6 +195,14 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "sigma" {
+    run_sigma(args)
+    return
+  }
+  if cmd == "ba" {
+    run_ba(args)
+    return
+  }
   if cmd == "ii" {
     run_ii(args)
     return
@@ -1719,4 +1727,56 @@ fn run_ii(args : Array[String]) -> Unit {
     Some(r) => println(r.note)
     None => println("参数无效（需 CVi>0、CVtot>CVi）")
   }
+}
+
+///|
+fn run_sigma(args : Array[String]) -> Unit {
+  if args.length() < 5 {
+    println(
+      "用法：labguard sigma <TEa%> <bias%> <CV%>（如 labguard sigma 7.5 2.0 1.5）",
+    )
+    return
+  }
+  let tea = parse_or(args[2], -1.0)
+  let bias = parse_or(args[3], 0.0)
+  let cv = parse_or(args[4], -1.0)
+  match @labguard.sigma_metric(tea, bias, cv) {
+    Some(r) => {
+      println(r.note)
+      println("  推荐质控规则：" + @labguard.sigma_qc_rule(r.sigma))
+    }
+    None => println("参数无效（TEa>0、CV>0）")
+  }
+}
+
+///|
+fn run_ba(args : Array[String]) -> Unit {
+  if args.length() < 4 {
+    println("用法：labguard ba <A:1,2,3> <B:1.1,2.1,2.9>")
+    return
+  }
+  let a = parse_csv_nums_ba(args[2])
+  let b = parse_csv_nums_ba(args[3])
+  match @labguard.bland_altman(a, b) {
+    Some(r) => {
+      println(r.note)
+      match @labguard.icc_approx(a, b) {
+        Some(icc) => println("  ICC(近似) = " + @labguard.format_number(icc))
+        None => ()
+      }
+    }
+    None => println("参数无效（需两组等长且 n≥2）")
+  }
+}
+
+///|
+fn parse_csv_nums_ba(s : String) -> Array[Double] {
+  let out : Array[Double] = []
+  for part in s.split(",") {
+    match @labguard.parse_number(part.trim().to_owned()) {
+      Some(v) => out.push(v)
+      None => ()
+    }
+  }
+  out
 }

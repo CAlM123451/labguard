@@ -39,6 +39,8 @@ pub fn best_youden(Array[YoudenPoint]) -> YoudenPoint?
 
 pub fn bh_adjust(Array[Double]) -> Array[Double]
 
+pub fn bland_altman(Array[Double], Array[Double]) -> BaResult?
+
 pub fn bonferroni_threshold(Double, Int32) -> Double?
 
 pub fn calcium_level(Double) -> String
@@ -92,6 +94,8 @@ pub fn format_number(Double) -> String
 pub fn hco3_from_ph_paco2(Double, Double) -> Double?
 
 pub fn hd_quantile(Array[Double], Double) -> Double?
+
+pub fn icc_approx(Array[Double], Array[Double]) -> Double?
 
 pub fn import_lis_text(String) -> (Array[LabItem], String)
 
@@ -215,6 +219,10 @@ pub fn rule_id_for(LabItem) -> String?
 
 pub fn rule_threshold(String, Double) -> (Double, String)?
 
+pub fn sigma_metric(Double, Double, Double) -> SigmaResult?
+
+pub fn sigma_qc_rule(Double) -> String
+
 pub fn standard_base_excess(Double, Double) -> Double?
 
 pub fn standard_uncertainty(Double, Double) -> Double?
@@ -255,6 +263,17 @@ pub(all) struct AuditRow {
   instrument : InstrumentFlag
   ours : Level?
   verdict : String
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct BaResult {
+  n : Int32
+  bias : Double
+  sd_diff : Double
+  loa_low : Double
+  loa_high : Double
+  within_loa_pct : Double
   note : String
 }
 
@@ -510,6 +529,16 @@ pub(all) struct Report {
 pub(all) enum Sex {
   Male
   Female
+}
+
+#derive(Eq, @debug.Debug)
+pub struct SigmaResult {
+  sigma : Double
+  tea : Double
+  bias : Double
+  cv : Double
+  level : String
+  note : String
 }
 
 #derive(Eq, @debug.Debug)
