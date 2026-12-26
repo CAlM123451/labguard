@@ -81,6 +81,8 @@ pub fn interval_to_range(IntervalRow) -> RangeForm
 
 pub fn is_near_proximity(String, Double) -> Bool
 
+pub fn item_arrow(JudgedItem) -> String
+
 pub fn judge_item(LabItem) -> Judgement?
 
 pub fn judge_value(Double, RangeForm) -> Level

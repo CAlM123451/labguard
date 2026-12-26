@@ -114,7 +114,8 @@ function render(res) {
   out.push(`<table><thead><tr><th>项目</th><th>结果</th><th>单位</th><th>判定</th><th>依据</th></tr></thead><tbody>`);
   for (const it of res.items) {
     const [t, c] = lv[it.level] || lv.unknown;
-    out.push(`<tr><td>${esc(it.name)}</td><td>${esc(it.value)}</td><td>${esc(it.unit)}</td><td><span class="tag ${c}">${t}</span></td><td class="muted">${esc(it.note)}</td></tr>`);
+    const arrow = it.arrow || '';
+    out.push(`<tr><td>${esc(it.name)}</td><td>${esc(it.value)}</td><td>${esc(it.unit)}</td><td><span class="tag ${c}">${esc(arrow)} ${t}</span></td><td class="muted">${esc(it.note)}</td></tr>`);
   }
   out.push('</tbody></table>');
 

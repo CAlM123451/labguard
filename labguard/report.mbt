@@ -84,6 +84,21 @@ pub fn analyze(items : Array[LabItem]) -> Report {
 }
 
 ///|
+/// 单项的「箭头」标记：高 ↑、低 ↓、正常 ""（空串）、无法判定 "?"。
+/// 与 `level_arrow` 不同：无法判定也给出可区分的 "?"，便于化验单/JSON 直接显示。
+pub fn item_arrow(j : JudgedItem) -> String {
+  match j.judgement {
+    Some(x) =>
+      match x.level {
+        LowN => "↓"
+        NormalN => ""
+        HighN => "↑"
+      }
+    None => "?"
+  }
+}
+
+///|
 /// 判定等级转成 JSON 字符串。
 fn level_json(level : Level?) -> @json.Json {
   match level {
@@ -122,6 +137,7 @@ fn report_json_map(report : Report) -> Map[String, @json.Json] {
       "unit": @json.Json::string(j.item.unit),
       "range": @json.Json::string(j.item.range),
       "level": level_json(j.judgement.map(fn(x) { x.level })),
+      "arrow": @json.Json::string(item_arrow(j)),
     }
     rows.push(@json.Json::object(row))
   }

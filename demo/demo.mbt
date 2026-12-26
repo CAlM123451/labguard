@@ -33,6 +33,8 @@ pub fn labguard_demo(text : String) -> String {
       escape(j.item.unit) +
       "\",\"level\":\"" +
       level +
+      "\",\"arrow\":\"" +
+      @labguard.item_arrow(j) +
       "\",\"note\":\"" +
       escape(
         match j.judgement {

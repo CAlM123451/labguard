@@ -195,3 +195,33 @@ test "report_to_slip：化验单样式（含 !! 危急值、↑↓、正常）" 
   assert_true(s.contains("C反应蛋白\t待复查\tmg/L\t0-10\t?"))
   assert_true(s.contains("危急值 1"))
 }
+
+///|
+test "item_arrow：高↑ / 低↓ / 正常空 / 无法判定?" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血钾", value: "6.8", unit: "mmol/L", range: "3.5-5.5", },
+    { name: "血钠", value: "140", unit: "mmol/L", range: "137-147", },
+    { name: "血红蛋白", value: "92", unit: "g/L", range: "130-175", },
+    { name: "C反应蛋白", value: "待复查", unit: "mg/L", range: "0-10", },
+  ]
+  let r = @labguard.analyze(items)
+  assert_eq(@labguard.item_arrow(r.items[0]), "↑")
+  assert_eq(@labguard.item_arrow(r.items[1]), "")
+  assert_eq(@labguard.item_arrow(r.items[2]), "↓")
+  assert_eq(@labguard.item_arrow(r.items[3]), "?")
+}
+
+///|
+test "report_to_json：items 含 arrow 字段（↑/↓/空/?）" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血钾", value: "6.8", unit: "mmol/L", range: "3.5-5.5", },
+    { name: "血钠", value: "140", unit: "mmol/L", range: "137-147", },
+    { name: "血红蛋白", value: "92", unit: "g/L", range: "130-175", },
+    { name: "C反应蛋白", value: "待复查", unit: "mg/L", range: "0-10", },
+  ]
+  let j = @labguard.report_to_json(@labguard.analyze(items))
+  assert_true(j.contains("\"arrow\": \"↑\""))
+  assert_true(j.contains("\"arrow\": \"↓\""))
+  assert_true(j.contains("\"arrow\": \"\""))
+  assert_true(j.contains("\"arrow\": \"?\""))
+}
