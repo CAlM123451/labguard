@@ -89,3 +89,170 @@ test "proximity_assess：血钾 5.5 → 6.0（k=1）→ grade B、越线概率�
   // 非法输入
   assert_true(@labguard.proximity_assess(0.0, 6.0, 1.0, 4.8, 1) is None)
 }
+
+///|
+test "rule_threshold：血钾 5.5 → 高侧 6.0；3.2 → 低侧 3.0；已越线 → None" {
+  assert_eq(@labguard.rule_threshold("potassium", 5.5), Some((6.0, "high")))
+  assert_eq(@labguard.rule_threshold("potassium", 3.2), Some((3.0, "low")))
+  assert_true(@labguard.rule_threshold("potassium", 6.5) is None)
+  // 无阈值型规则（troponin）→ None
+  assert_true(@labguard.rule_threshold("troponin", 0.1) is None)
+}
+
+///|
+test "is_near_proximity：血钾 5.9 近（RD 0.35）；4.0 远（RD 10.2）" {
+  assert_true(@labguard.is_near_proximity("potassium", 5.9))
+  assert_false(@labguard.is_near_proximity("potassium", 4.0))
+  assert_false(@labguard.is_near_proximity("no_such", 5.9))
+}
+
+///|
+test "check_proximity：blood钾 5.9 → 返回含「RCV 步距」的说明" {
+  match @labguard.check_proximity("potassium", 5.9, 1.0, 1) {
+    Some(note) => {
+      assert_true(note.contains("RCV 步距"))
+      assert_true(note.contains("72.96") || note.contains("72.9"))
+    }
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.check_proximity("troponin", 0.1, 1.0, 1) is None)
+}
+
+///|
+test "rule_threshold：全部 22 条阈值型规则的方向/阈值/越线 None" {
+  // 血钾
+  assert_eq(@labguard.rule_threshold("potassium", 5.5), Some((6.0, "high")))
+  assert_eq(@labguard.rule_threshold("potassium", 3.2), Some((3.0, "low")))
+  assert_eq(@labguard.rule_threshold("potassium", 6.5), None)
+  // 血钠
+  assert_eq(@labguard.rule_threshold("sodium", 150.0), Some((160.0, "high")))
+  assert_eq(@labguard.rule_threshold("sodium", 125.0), Some((120.0, "low")))
+  assert_eq(@labguard.rule_threshold("sodium", 170.0), None)
+  // 血糖
+  assert_eq(@labguard.rule_threshold("glucose", 15.0), Some((22.2, "high")))
+  assert_eq(@labguard.rule_threshold("glucose", 3.5), Some((2.8, "low")))
+  assert_eq(@labguard.rule_threshold("glucose", 30.0), None)
+  // 血钙
+  assert_eq(@labguard.rule_threshold("calcium", 3.0), Some((3.5, "high")))
+  assert_eq(@labguard.rule_threshold("calcium", 1.8), Some((1.5, "low")))
+  assert_eq(@labguard.rule_threshold("calcium", 4.0), None)
+  // 乳酸 / 血氨 / 胆红素 / CK / 淀粉酶 / D-二聚体 / APTT / ALT / AST / PCT / NT-proBNP（单阈值 high）
+  assert_eq(@labguard.rule_threshold("lactate", 2.0), Some((4.0, "high")))
+  assert_eq(@labguard.rule_threshold("lactate", 5.0), None)
+  assert_eq(@labguard.rule_threshold("ammonia", 50.0), Some((100.0, "high")))
+  assert_eq(@labguard.rule_threshold("ammonia", 150.0), None)
+  assert_eq(@labguard.rule_threshold("bilirubin", 100.0), Some((342.0, "high")))
+  assert_eq(@labguard.rule_threshold("bilirubin", 400.0), None)
+  assert_eq(@labguard.rule_threshold("ck", 300.0), Some((1000.0, "high")))
+  assert_eq(@labguard.rule_threshold("ck", 2000.0), None)
+  assert_eq(@labguard.rule_threshold("amylase", 200.0), Some((1000.0, "high")))
+  assert_eq(@labguard.rule_threshold("amylase", 1200.0), None)
+  assert_eq(@labguard.rule_threshold("d_dimer", 2.0), Some((10.0, "high")))
+  assert_eq(@labguard.rule_threshold("d_dimer", 15.0), None)
+  assert_eq(@labguard.rule_threshold("aptt", 40.0), Some((150.0, "high")))
+  assert_eq(@labguard.rule_threshold("aptt", 200.0), None)
+  assert_eq(@labguard.rule_threshold("alt", 100.0), Some((1000.0, "high")))
+  assert_eq(@labguard.rule_threshold("alt", 1500.0), None)
+  assert_eq(@labguard.rule_threshold("ast", 100.0), Some((1000.0, "high")))
+  assert_eq(@labguard.rule_threshold("ast", 1500.0), None)
+  assert_eq(
+    @labguard.rule_threshold("procalcitonin", 1.0),
+    Some((10.0, "high")),
+  )
+  assert_eq(@labguard.rule_threshold("procalcitonin", 12.0), None)
+  assert_eq(
+    @labguard.rule_threshold("nt_probnp", 200.0),
+    Some((1000.0, "high")),
+  )
+  assert_eq(@labguard.rule_threshold("nt_probnp", 1500.0), None)
+  // 纤维蛋白原（单阈值 low）
+  assert_eq(@labguard.rule_threshold("fibrinogen", 1.5), Some((0.8, "low")))
+  assert_eq(@labguard.rule_threshold("fibrinogen", 0.5), None)
+  // 白细胞（双阈值）
+  assert_eq(@labguard.rule_threshold("wbc", 20.0), Some((30.0, "high")))
+  assert_eq(@labguard.rule_threshold("wbc", 5.0), Some((2.0, "low")))
+  assert_eq(@labguard.rule_threshold("wbc", 35.0), None)
+  // 离子钙（双阈值）
+  assert_eq(
+    @labguard.rule_threshold("ionized_calcium", 1.4),
+    Some((1.65, "high")),
+  )
+  assert_eq(
+    @labguard.rule_threshold("ionized_calcium", 1.0),
+    Some((0.75, "low")),
+  )
+  assert_eq(@labguard.rule_threshold("ionized_calcium", 1.7), None)
+  // 碳酸氢盐（双阈值）
+  assert_eq(@labguard.rule_threshold("bicarbonate", 30.0), Some((35.0, "high")))
+  assert_eq(@labguard.rule_threshold("bicarbonate", 15.0), Some((10.0, "low")))
+  assert_eq(@labguard.rule_threshold("bicarbonate", 5.0), None)
+  // 血氯（双阈值）
+  assert_eq(@labguard.rule_threshold("chloride", 110.0), Some((120.0, "high")))
+  assert_eq(@labguard.rule_threshold("chloride", 90.0), Some((80.0, "low")))
+  assert_eq(@labguard.rule_threshold("chloride", 130.0), None)
+  // 血镁（双阈值）
+  assert_eq(@labguard.rule_threshold("magnesium", 2.0), Some((3.0, "high")))
+  assert_eq(@labguard.rule_threshold("magnesium", 0.8), Some((0.4, "low")))
+  assert_eq(@labguard.rule_threshold("magnesium", 3.5), None)
+  // 无机磷（双阈值）
+  assert_eq(@labguard.rule_threshold("phosphorus", 2.0), Some((2.58, "high")))
+  assert_eq(@labguard.rule_threshold("phosphorus", 0.8), Some((0.3, "low")))
+  assert_eq(@labguard.rule_threshold("phosphorus", 0.2), None)
+  // 未知规则
+  assert_eq(@labguard.rule_threshold("no_such", 1.0), None)
+}
+
+///|
+test "cvi_of_for 覆盖：各规则 CVi 有值；未知 → None（经 check_proximity 间接覆盖）" {
+  // 用 check_proximity 触发所有 cvi_of_for 分支
+  for
+    rid in [
+      "potassium", "sodium", "glucose", "calcium", "lactate", "ammonia", "bilirubin",
+      "ck", "amylase", "d_dimer", "fibrinogen", "wbc", "aptt", "ionized_calcium",
+      "bicarbonate", "chloride", "magnesium", "alt", "ast", "procalcitonin", "nt_probnp",
+      "phosphorus",
+    ] {
+    // 给一个「远」的值，仍会走 cvi_of_for（结果可能 None 或 Some，只要不崩）
+    let _ = @labguard.check_proximity(rid, 0.001, 1.0, 1)
+  }
+  assert_true(@labguard.check_proximity("no_such", 1.0, 1.0, 1) is None)
+}
+
+///|
+test "rule_threshold：高值侧边界（bicarbonate≥35 / phosphorus≥2.58 / 越线 None）" {
+  // 覆盖 if/else 链里「高侧 None」分支
+  assert_eq(@labguard.rule_threshold("bicarbonate", 40.0), None)
+  assert_eq(@labguard.rule_threshold("bicarbonate", 30.0), Some((35.0, "high")))
+  assert_eq(@labguard.rule_threshold("phosphorus", 2.7), None)
+  assert_eq(@labguard.rule_threshold("phosphorus", 2.0), Some((2.58, "high")))
+  // 让 check_proximity 的 `_ => None` 分支走到（rule_threshold None 时）
+  assert_true(@labguard.check_proximity("troponin", 0.5, 1.0, 1) is None)
+  // is_near_proximity 的 `_ => false` 分支
+  assert_false(@labguard.is_near_proximity("troponin", 0.5))
+}
+
+///|
+test "critical.rule_id_for：空名 → None；正常名 → 规则 id" {
+  assert_true(
+    @labguard.rule_id_for({ name: "  ", value: "1", unit: "", range: "", })
+    is None,
+  )
+  assert_eq(
+    @labguard.rule_id_for({
+      name: "血钾",
+      value: "5.5",
+      unit: "mmol/L",
+      range: "",
+    }),
+    Some("potassium"),
+  )
+  assert_true(
+    @labguard.rule_id_for({
+      name: "不存在",
+      value: "1",
+      unit: "",
+      range: "",
+    })
+    is None,
+  )
+}

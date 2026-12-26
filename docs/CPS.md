@@ -55,3 +55,18 @@ CPS：A（射程内：约一次波动即可触达阈值）… k=1 次复查内�
 - **可解释**：「RD=1.85 步、k=4 越线 35%」比「离阈值还有 0.5」有信息量。
 
 > 诚实说明：这不是「全新数学定理」，而是**临床可用的原创组合模型**；与 RCV/delta_check 互补。
+
+## 已接入 check 报告（自动输出）
+
+`check` 现在会**自动**对「未命中危急值、但离阈值近（RD<2，A/B 级）」的条目输出 CPS 提示：
+
+```
+危急值临近（CPS）2 项：
+  ~ 血钾 5.5 mmol/L：RCV 步距 RD=1.85（1 步≈一次测量的√(CVa²+CVi²)波动）；k=1 次复查内越线概率≈6.37%
+  ~ 血钾 5.9 mmol/L：RCV 步距 RD=0.35（…）；k=1 次复查内越线概率≈72.96%
+```
+
+- 实现：`Report.proximities`（`analyze` 里用 `rule_id_for` + `check_proximity` + `is_near_proximity` 过滤）；
+- 三种格式都输出：text「危急值临近（CPS）」段、JSON `proximities` 数组、Markdown「## 危急值临近（CPS）」；
+- 只收 A/B 级（RD<2 步）→ 不刷屏；已命中危急值的不重复进 CPS；troponin（依赖参考上限）不适用 → 跳过；
+- `check_proximity(rule_id, value, cva=1.0, k=1)` 默认 CVa 1.0%（可用 `proximity` 子命令自定）。

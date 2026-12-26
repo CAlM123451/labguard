@@ -94,3 +94,12 @@ test "report_to_markdown 空输入只有标题与汇总" {
   assert_true(md.contains("共 0 项"))
   assert_false(md.contains("## 危急值"))
 }
+
+///|
+test "report_to_markdown：含 CPS 段（血钾 5.9）" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血钾", value: "5.9", unit: "mmol/L", range: "3.5-5.3", },
+  ]
+  let md = @labguard.report_to_markdown(@labguard.analyze(items))
+  assert_true(md.contains("## 危急值临近（CPS"))
+}

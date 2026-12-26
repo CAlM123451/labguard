@@ -29,6 +29,8 @@ pub fn bayesian_rcv_probability(Double, Double, Double) -> Double?
 
 pub fn calcium_level(Double) -> String
 
+pub fn check_proximity(String, Double, Double, Int32) -> String?
+
 pub fn ckd_epi_2021(Double, Double, Sex) -> EgfrResult?
 
 pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
@@ -66,6 +68,8 @@ pub fn interval_status(String) -> String
 pub fn interval_status_counts() -> Array[(String, Int32)]
 
 pub fn interval_to_range(IntervalRow) -> RangeForm
+
+pub fn is_near_proximity(String, Double) -> Bool
 
 pub fn judge_item(LabItem) -> Judgement?
 
@@ -120,6 +124,10 @@ pub fn report_to_json_with_derived(Report, Array[DerivedNote]) -> String
 pub fn report_to_markdown(Report) -> String
 
 pub fn report_to_text(Report) -> String
+
+pub fn rule_id_for(LabItem) -> String?
+
+pub fn rule_threshold(String, Double) -> (Double, String)?
 
 pub fn standard_base_excess(Double, Double) -> Double?
 
@@ -265,6 +273,7 @@ pub(all) struct Report {
   normal_count : Int32
   high_count : Int32
   unknown_count : Int32
+  proximities : Array[String]
 }
 
 pub(all) enum Sex {

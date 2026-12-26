@@ -756,3 +756,18 @@ pub fn list_critical_rule_sources() -> Array[String] {
     rule.id + "\t" + rule.label + "\t" + rule.desc + "\t" + rule.source
   })
 }
+
+///|
+/// 按检验项目名称反查规则 id（用规则表的 matches 判定）；未命中任何规则 → None。
+pub fn rule_id_for(item : LabItem) -> String? {
+  let key = name_key(item.name)
+  if key.is_empty() {
+    return None
+  }
+  for rule in critical_rules() {
+    if (rule.matches)(key) {
+      return Some(rule.id)
+    }
+  }
+  None
+}

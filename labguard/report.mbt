@@ -12,6 +12,7 @@ pub(all) struct Report {
   normal_count : Int32
   high_count : Int32
   unknown_count : Int32
+  proximities : Array[String] // CPS 预警提示（离危急阈值近但尚未越线的项）
 }
 
 ///|
@@ -20,6 +21,7 @@ pub fn analyze(items : Array[LabItem]) -> Report {
   let judged : Array[JudgedItem] = []
   let criticals : Array[CriticalHit] = []
   let verifies : Array[String] = []
+  let proximities : Array[String] = []
   let mut low = 0
   let mut normal = 0
   let mut high = 0
@@ -38,11 +40,33 @@ pub fn analyze(items : Array[LabItem]) -> Report {
     }
     match assessment.hit {
       Some(h) => criticals.push(h)
-      None =>
+      None => {
+        // CPS：未命中危急值、但「离阈值近」（A/B 级）→ 给预警提示
+        match (rule_id_for(item), parse_number(item.value)) {
+          (Some(rid), Some(v)) =>
+            match check_proximity(rid, v, 1.0, 1) {
+              Some(note) =>
+                // 只收「近」的（A/B 级，RD<2 步）；C/D 级太远，不刷屏
+                if is_near_proximity(rid, v) {
+                  proximities.push(
+                    item.name +
+                    " " +
+                    item.value +
+                    " " +
+                    item.unit +
+                    "：" +
+                    note,
+                  )
+                }
+              None => ()
+            }
+          _ => ()
+        }
         match assessment.verify {
           Some(v) => verifies.push(v)
           None => ()
         }
+      }
     }
     judged.push({ item, judgement, critical: assessment, })
   }
@@ -55,6 +79,7 @@ pub fn analyze(items : Array[LabItem]) -> Report {
     normal_count: normal,
     high_count: high,
     unknown_count: unknown,
+    proximities,
   }
 }
 
@@ -121,11 +146,13 @@ fn report_json_map(report : Report) -> Map[String, @json.Json] {
     "unknown": @json.Json::number(report.unknown_count.to_double()),
     "critical": @json.Json::number(report.criticals.length().to_double()),
   }
+  let prox_rows : Array[@json.Json] = report.proximities.map(@json.Json::string)
   let root : Map[String, @json.Json] = {
     "items": @json.Json::array(rows),
     "summary": @json.Json::object(summary),
     "criticals": @json.Json::array(crits),
     "verifies": @json.Json::array(verify_rows),
+    "proximities": @json.Json::array(prox_rows),
   }
   root
 }
@@ -180,6 +207,16 @@ pub fn report_to_text(report : Report) -> String {
     )
     for v in report.verifies {
       sb.write_string("  ? " + v + "\n")
+    }
+  }
+  if report.proximities.length() > 0 {
+    sb.write_string(
+      "\n危急值临近（CPS）" +
+      report.proximities.length().to_string() +
+      " 项：\n",
+    )
+    for p in report.proximities {
+      sb.write_string("  ~ " + p + "\n")
     }
   }
   sb.to_string()
@@ -251,6 +288,16 @@ pub fn report_to_markdown(report : Report) -> String {
     )
     for v in report.verifies {
       sb.write_string("- " + v + "\n")
+    }
+  }
+  if report.proximities.length() > 0 {
+    sb.write_string(
+      "\n## 危急值临近（CPS，" +
+      report.proximities.length().to_string() +
+      "）\n\n",
+    )
+    for p in report.proximities {
+      sb.write_string("- " + p + "\n")
     }
   }
   sb.to_string()

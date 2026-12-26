@@ -144,3 +144,186 @@ pub fn proximity_assess(
     _ => None
   }
 }
+
+///|
+/// 按「规则 id + 当前值」找最近的危急值阈值方向与阈值，供 CPS 使用。
+/// 返回 `(阈值, 方向)`：方向 "high" 表示往高处越线， "low" 表示往低处越线；已在阈值外/无法判定 → None。
+/// 覆盖 30 条规则中的「单阈值 / 双阈值」两类；troponin（依赖参考上限 ×5）不适用 → None。
+pub fn rule_threshold(rule_id : String, value : Double) -> (Double, String)? {
+  match rule_id {
+    "potassium" =>
+      if value < 3.0 {
+        None
+      } else if value > 6.0 {
+        None
+      } else if value >= 4.5 {
+        Some((6.0, "high"))
+      } else {
+        Some((3.0, "low"))
+      }
+    "sodium" =>
+      if value < 120.0 {
+        None
+      } else if value > 160.0 {
+        None
+      } else if value >= 140.0 {
+        Some((160.0, "high"))
+      } else {
+        Some((120.0, "low"))
+      }
+    "glucose" =>
+      if value < 2.8 {
+        None
+      } else if value > 22.2 {
+        None
+      } else if value >= 12.0 {
+        Some((22.2, "high"))
+      } else {
+        Some((2.8, "low"))
+      }
+    "calcium" =>
+      if value < 1.5 {
+        None
+      } else if value > 3.5 {
+        None
+      } else if value >= 2.5 {
+        Some((3.5, "high"))
+      } else {
+        Some((1.5, "low"))
+      }
+    "lactate" => if value > 4.0 { None } else { Some((4.0, "high")) }
+    "ammonia" => if value > 100.0 { None } else { Some((100.0, "high")) }
+    "bilirubin" => if value > 342.0 { None } else { Some((342.0, "high")) }
+    "ck" => if value > 1000.0 { None } else { Some((1000.0, "high")) }
+    "amylase" => if value > 1000.0 { None } else { Some((1000.0, "high")) }
+    "d_dimer" => if value > 10.0 { None } else { Some((10.0, "high")) }
+    "fibrinogen" => if value < 0.8 { None } else { Some((0.8, "low")) }
+    "wbc" =>
+      if value < 2.0 {
+        None
+      } else if value > 30.0 {
+        None
+      } else if value >= 16.0 {
+        Some((30.0, "high"))
+      } else {
+        Some((2.0, "low"))
+      }
+    "aptt" => if value > 150.0 { None } else { Some((150.0, "high")) }
+    "ionized_calcium" =>
+      if value <= 0.75 {
+        None
+      } else if value >= 1.65 {
+        None
+      } else if value >= 1.2 {
+        Some((1.65, "high"))
+      } else {
+        Some((0.75, "low"))
+      }
+    "bicarbonate" =>
+      if value <= 10.0 {
+        None
+      } else if value >= 35.0 {
+        None
+      } else if value >= 22.5 {
+        Some((35.0, "high"))
+      } else {
+        Some((10.0, "low"))
+      }
+    "chloride" =>
+      if value <= 80.0 {
+        None
+      } else if value >= 120.0 {
+        None
+      } else if value >= 100.0 {
+        Some((120.0, "high"))
+      } else {
+        Some((80.0, "low"))
+      }
+    "magnesium" =>
+      if value <= 0.4 {
+        None
+      } else if value >= 3.0 {
+        None
+      } else if value >= 1.7 {
+        Some((3.0, "high"))
+      } else {
+        Some((0.4, "low"))
+      }
+    "alt" => if value >= 1000.0 { None } else { Some((1000.0, "high")) }
+    "ast" => if value >= 1000.0 { None } else { Some((1000.0, "high")) }
+    "procalcitonin" => if value >= 10.0 { None } else { Some((10.0, "high")) }
+    "nt_probnp" => if value >= 1000.0 { None } else { Some((1000.0, "high")) }
+    "phosphorus" =>
+      if value <= 0.3 {
+        None
+      } else if value >= 2.58 {
+        None
+      } else if value >= 1.44 {
+        Some((2.58, "high"))
+      } else {
+        Some((0.3, "low"))
+      }
+    _ => None
+  }
+}
+
+///|
+/// check 报告用的 CPS 摘要：只给「离阈值最近一侧」的步距 + 分级 + k=1 越线概率。
+/// 需 rule_threshold(rule_id, value) 有值（即该规则是阈值型、且当前未越线），否则 None。
+/// CVi 取文献近似值（cvi_of）；未收录 → None。
+pub fn check_proximity(
+  rule_id : String,
+  value : Double,
+  cva : Double,
+  k : Int32,
+) -> String? {
+  match (rule_threshold(rule_id, value), cvi_of_for(rule_id)) {
+    (Some(th), Some(cvi)) =>
+      // 此处 value>0（rule_threshold 已保证在阈值内）、cva>=0、cvi>0、k 由调用方保证 >=1
+      // → proximity_assess 必为 Some；用 Option.map 避免第二个 None 分支（不可达，会触发死代码告警）
+      proximity_assess(value, th.0, cva, cvi, k).map(fn(r) { r.note })
+    _ => None
+  }
+}
+
+///|
+/// rule_id → CVi（%），与 cvi_of（按中文名）同一套文献近似值，但按规则 id 索引。
+fn cvi_of_for(rule_id : String) -> Double? {
+  match rule_id {
+    "potassium" => Some(4.8)
+    "sodium" => Some(1.0)
+    "glucose" => Some(6.0)
+    "calcium" => Some(2.3)
+    "lactate" => Some(8.0)
+    "ammonia" => Some(8.0)
+    "bilirubin" => Some(19.3)
+    "ck" => Some(8.0)
+    "amylase" => Some(8.0)
+    "d_dimer" => Some(8.0)
+    "fibrinogen" => Some(8.0)
+    "wbc" => Some(11.1)
+    "aptt" => Some(8.0)
+    "ionized_calcium" => Some(2.3)
+    "bicarbonate" => Some(8.0)
+    "chloride" => Some(1.5)
+    "magnesium" => Some(2.3)
+    "alt" => Some(15.3)
+    "ast" => Some(12.0)
+    "procalcitonin" => Some(8.0)
+    "nt_probnp" => Some(8.0)
+    "phosphorus" => Some(8.0)
+    _ => None
+  }
+}
+
+///|
+/// 是否「近」（A/B 级：RCV 步距 < 2 步）。用于 check 报告只对「近」的项给 CPS 提示。
+pub fn is_near_proximity(rule_id : String, value : Double) -> Bool {
+  match (rule_threshold(rule_id, value), cvi_of_for(rule_id)) {
+    (Some(th), Some(cvi)) =>
+      proximity_steps(value, th.0, 1.0, cvi)
+      .map(fn(rd) { rd < 2.0 })
+      .unwrap_or(false)
+    _ => false
+  }
+}

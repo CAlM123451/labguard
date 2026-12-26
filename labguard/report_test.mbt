@@ -150,3 +150,31 @@ test "report_to_json_with_derived：根对象含 derived 且 JSON 合法" {
     _ => fail("根应为对象")
   }
 }
+
+///|
+test "analyze：血钾 5.9 未越危急值但进入 proximities（CPS 预警）" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血钾", value: "5.9", unit: "mmol/L", range: "3.5-5.3", },
+  ]
+  let r = @labguard.analyze(items)
+  assert_eq(r.criticals.length(), 0)
+  assert_eq(r.proximities.length(), 1)
+  assert_true(r.proximities[0].contains("RCV 步距"))
+  // text 报告含 CPS 段
+  assert_true(@labguard.report_to_text(r).contains("危急值临近（CPS）"))
+}
+
+///|
+test "analyze：正常值（血钾 4.0）不进 proximities；危急值（6.8）不重复进 proximities" {
+  let normal : Array[@labguard.LabItem] = [
+    { name: "血钾", value: "4.0", unit: "mmol/L", range: "3.5-5.3", },
+  ]
+  let r1 = @labguard.analyze(normal)
+  assert_eq(r1.proximities.length(), 0)
+  let crit : Array[@labguard.LabItem] = [
+    { name: "血钾", value: "6.8", unit: "mmol/L", range: "3.5-5.3", },
+  ]
+  let r2 = @labguard.analyze(crit)
+  assert_eq(r2.criticals.length(), 1)
+  assert_eq(r2.proximities.length(), 0)
+}
