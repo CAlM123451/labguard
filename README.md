@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 站在巨人的肩膀上：LMS 法（Cole 1992）—— 修掉 BPRI 的负下限
+
+**LMS**（Box-Cox 偏态正态，PMID 1518992）在 4090 上 GPU 实现：GGT 的 2.5% 下界从「均值±SD 的 −73.6」变回 **7.65~10.53（全正）**；偏度 L 随亚群变化（肌酐 +0.5→−0.94）。详见 [docs/LMS_METHOD.md](docs/LMS_METHOD.md)。
+
 ## 科研报告：BPRI（贝叶斯个体化区间）+ 年龄连续参考区间
 
 - **BPRI**：经验贝叶斯收缩 θ=(μ/τ²+nȳ/s²)/(1/τ²+n/s²) → 8 亚群（年龄×性别）参考区间；**发现 GGT 负下限 = 偏态指标不能套正态 BPRI**；
