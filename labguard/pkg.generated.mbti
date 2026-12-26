@@ -69,6 +69,8 @@ pub fn format_number(Double) -> String
 
 pub fn hco3_from_ph_paco2(Double, Double) -> Double?
 
+pub fn import_lis_text(String) -> (Array[LabItem], String)
+
 pub fn instrument_flag(String) -> InstrumentFlag
 
 pub fn interval_diff_to_text(IntervalDiff) -> String
@@ -101,13 +103,21 @@ pub fn list_loinc() -> Array[String]
 
 pub fn loinc_of(String) -> String
 
+pub fn loinc_to_name(String) -> String?
+
 pub fn lookup_interval(String, Double, Sex) -> IntervalRow?
+
+pub fn normalize_loinc_names(Array[LabItem]) -> Array[LabItem]
 
 pub fn osmolal_gap(Double, Double) -> Double?
 
 pub fn osmolarity_with_uncertainty(Double, Double, Double, Double, Double, Double) -> (Double, Double)?
 
 pub fn parse_audit_items(String) -> Array[(String, String, String, InstrumentFlag)]
+
+pub fn parse_csv_export(String) -> Array[LabItem]
+
+pub fn parse_hl7_oru(String) -> Array[LabItem]
 
 pub fn parse_items(String) -> Array[LabItem]
 

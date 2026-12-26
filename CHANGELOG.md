@@ -38,6 +38,7 @@
 - 危急值规则 35 → **40 条**：肌红蛋白(≥500 ng/mL)、CK-MB(≥100 U/L)、红细胞压积(≤20/≥60%)、红细胞(≤2.0/≥6.6×10¹²/L)、凝血酶原时间(≤8/≥30 s)，出处《2023 检验科危急值速查表》。
 - 新增 POSITIONING.md（定位）；README 顶部「一句话定位 + audit 示例」+ demo 截图。
 - **CPS 公式修正**（`scripts/cps_validate.py` 1e7 模拟驱动）：旧版误用「连续监测反射原理 2·Φ̄(RD/√k)」偏高一倍 → 改为「k 次离散复查独立」`P = 1−(1−Φ̄(RD))^k`；RD=0 特判 P=1；测试/文档同步（5.5→6.0: 3.19%/6.27%/12.15%；5.9→6.0: 36.48%）。
+- **LIS 导入**（`lis_import.mbt`）：HL7 v2 ORU / CSV 导出 → LabItem；LOINC→中文名 43 码；CLI `import`；`docs/LIS_IMPORT.md`。
 - **NHANES 17 分析物 bootstrap + WS/T 402 演示**；**1e7 CPS 验证**（4090）；**对照文献**（NEWS/Δ检查，5 篇）。
 - **↑↓ 标记补齐**：JSON items 加 `arrow` 字段（↑/↓/空/?）· `item_arrow(j)` 函数 · demo 判定列显示箭头。
 - **report_to_slip**（化验单样式：项目/结果/单位/参考范围/标记，`!!` 危急值、`↑↓`、`?`）+ CLI `--slip`。

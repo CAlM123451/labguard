@@ -181,6 +181,10 @@ fn main {
     run_validate(args)
     return
   }
+  if cmd == "import" {
+    run_import(args)
+    return
+  }
   if cmd == "audit" {
     run_audit(args)
     return
@@ -779,5 +783,41 @@ fn run_diff(args : Array[String]) -> Unit {
       }
     }
     _ => println("参数无效")
+  }
+}
+
+///|
+/// LIS 导入：读 HL7 v2 ORU 或 CSV → LabItem → 判定/危急值（可带 --age/--sex 派生）。
+fn run_import(args : Array[String]) -> Unit {
+  if args.length() < 3 {
+    println(
+      "用法：labguard import <hl7|csvexport 文件> [--age N --sex M|F]",
+    )
+    return
+  }
+  let path = args[2]
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  let (items, kind) = @labguard.import_lis_text(text)
+  println("导入 " + kind + "：" + items.length().to_string() + " 条")
+  let report = @labguard.analyze(items)
+  println(@labguard.report_to_text(report))
+  // 可选：--age/--sex 派生
+  let mut age : Double? = None
+  let mut sex : @labguard.Sex? = None
+  for i in 3..<args.length() {
+    if args[i] == "--age" && i + 1 < args.length() {
+      age = @labguard.parse_number(args[i + 1])
+    } else if args[i] == "--sex" && i + 1 < args.length() {
+      sex = parse_sex(args[i + 1])
+    }
+  }
+  let derived = @labguard.derive_notes(items, age, sex)
+  if derived.length() > 0 {
+    println("\n派生指标：\n" + @labguard.derived_to_text(derived))
   }
 }

@@ -122,6 +122,7 @@ moon add CAlM123451/labguard
 
 ```
 labguard audit <文件> <年龄> <M|F>            仪器判定 vs 国标判定（5 列：名称|值|单位|仪器判定）
+labguard import <hl7|csv 文件> [--age N --sex M|F]   LIS/仪器数据导入（HL7 v2 ORU / CSV）
 labguard check <文件> --audit --age N --sex M|F   判定 + 复核 一次输出（5 列输入）
 labguard diff <项目> <年龄> <M|F> <本院低> <本院高> <值...>   国标 vs 本院 区间差异
 labguard check <file> [--json|--md|--slip] [--age N] [--sex M|F] [--ref] [--audit]   判定报告
