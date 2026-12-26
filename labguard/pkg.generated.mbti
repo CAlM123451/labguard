@@ -25,6 +25,10 @@ pub fn anion_gap_with_uncertainty(Double, Double, Double, Double, Double, Double
 
 pub fn assess_critical(LabItem) -> CriticalAssessment
 
+pub fn audit_items(String, Double, Sex) -> AuditReport
+
+pub fn audit_to_text(AuditReport) -> String
+
 pub fn bayesian_rcv_probability(Double, Double, Double) -> Double?
 
 pub fn calcium_level(Double) -> String
@@ -51,6 +55,8 @@ pub fn derived_to_markdown(Array[DerivedNote]) -> String
 
 pub fn derived_to_text(Array[DerivedNote]) -> String
 
+pub fn diff_interval(String, Double, Sex, Array[Double], Double, Double) -> IntervalDiff?
+
 pub fn effective_osmolarity(Double, Double) -> Double?
 
 pub fn egfr_stage(Double) -> String
@@ -62,6 +68,10 @@ pub fn fluctuation_scale(Double, Double, Double) -> Double?
 pub fn format_number(Double) -> String
 
 pub fn hco3_from_ph_paco2(Double, Double) -> Double?
+
+pub fn instrument_flag(String) -> InstrumentFlag
+
+pub fn interval_diff_to_text(IntervalDiff) -> String
 
 pub fn interval_status(String) -> String
 
@@ -94,6 +104,8 @@ pub fn lookup_interval(String, Double, Sex) -> IntervalRow?
 pub fn osmolal_gap(Double, Double) -> Double?
 
 pub fn osmolarity_with_uncertainty(Double, Double, Double, Double, Double, Double) -> (Double, Double)?
+
+pub fn parse_audit_items(String) -> Array[(String, String, String, InstrumentFlag)]
 
 pub fn parse_items(String) -> Array[LabItem]
 
@@ -143,6 +155,26 @@ pub fn z_two_sided_95() -> Double
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) struct AuditReport {
+  rows : Array[AuditRow]
+  total : Int32
+  consistent : Int32
+  inconsistent : Int32
+  uncovered : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AuditRow {
+  name : String
+  value : String
+  unit : String
+  instrument : InstrumentFlag
+  ours : Level?
+  verdict : String
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct CriticalAssessment {
   hit : CriticalHit?
   verify : String?
@@ -181,6 +213,26 @@ pub(all) struct EgfrResult {
   egfr : Double
   stage : String
   note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum InstrumentFlag {
+  IHigh
+  ILow
+  INormal
+  IUnknown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IntervalDiff {
+  analyte : String
+  n : Int32
+  std_low : Double
+  std_high : Double
+  local_low : Double
+  local_high : Double
+  std_abnormal : Int32
+  local_abnormal : Int32
 }
 
 #derive(Eq, @debug.Debug)

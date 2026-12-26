@@ -26,6 +26,7 @@
 | `README.md` | 入口：功能、快速开始、CLI、规则表、目录结构 |
 | `docs/ARCHITECTURE.md` | 架构与扩展点 |
 | `docs/USE_CASES.md` | 5 个真实使用场景（可复制命令 + 真实输出） |
+| `docs/SCENARIOS.md` | **使用场景深度版：LIS/仪器 vs labguard 分工；audit/diff/儿童/RCV/CPS** |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
 | `docs/RULE_REFS.md` | 30 条规则 → PubMed 文献（人工审核 25/30） |

@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
 [![mooncakes](https://img.shields.io/badge/mooncakes-0.9.2-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
-[![tests](https://img.shields.io/badge/tests-231%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(1504%2F1504)-brightgreen)](#)
+[![tests](https://img.shields.io/badge/tests-240%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(1614%2F1614)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
 
-> **实测数字（可复现，脚本在 `scripts/`）**：231 测试 × 4 后端 · 库包覆盖率 **100%**（1504/1504）· 对拍 1000 组 **0 差异** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · 35 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> **实测数字（可复现，脚本在 `scripts/`）**：240 测试 × 4 后端 · 库包覆盖率 **100%**（1614/1614）· 对拍 1000 组 **0 差异** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · 35 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
 > 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
@@ -112,6 +112,8 @@ moon add CAlM123451/labguard
 > 退出码：`0` 无危急值 · `2` 发现危急值 · `1` 参数/读文件错误。
 
 ```
+labguard audit <文件> <年龄> <M|F>            仪器判定 vs 国标判定（5 列：名称|值|单位|仪器判定）
+labguard diff <项目> <年龄> <M|F> <本院低> <本院高> <值...>   国标 vs 本院 区间差异
 labguard check <file> [--json|--md] [--age N] [--sex M|F] [--ref]   判定报告
 labguard rules                     列出内置危急值规则（25 条）
 labguard rules-src                 列出规则 + 出处（每条 rule 的 source）
@@ -450,7 +452,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **231** 个测试，库包行覆盖率 **100%**（`moon coverage`：1504/1504），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **240** 个测试，库包行覆盖率 **100%**（`moon coverage`：1614/1614），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

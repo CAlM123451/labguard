@@ -138,6 +138,14 @@ fn main {
     run_validate(args)
     return
   }
+  if cmd == "audit" {
+    run_audit(args)
+    return
+  }
+  if cmd == "diff" {
+    run_diff(args)
+    return
+  }
   if cmd == "proximity" {
     run_proximity(args)
     return
@@ -654,6 +662,63 @@ fn run_proximity(args : Array[String]) -> Unit {
           println(
             "输入无效（值须 >0；CVa/CVi 不能同时为 0；k 须 ≥1）",
           )
+      }
+    }
+    _ => println("参数无效")
+  }
+}
+
+///|
+fn run_audit(args : Array[String]) -> Unit {
+  if args.length() < 5 {
+    println("用法：labguard audit <文件> <年龄> <M|F>")
+    println(
+      "      文件每行：名称 | 数值 | 单位 | 仪器判定（↑/↓/高/低/正常/空）",
+    )
+    return
+  }
+  let path = args[2]
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  match (@labguard.parse_number(args[3]), parse_sex(args[4])) {
+    (Some(age), Some(sex)) => {
+      let r = @labguard.audit_items(text, age, sex)
+      println(@labguard.audit_to_text(r))
+    }
+    _ => println("参数无效（年龄须为数字，性别须 M 或 F）")
+  }
+}
+
+///|
+fn run_diff(args : Array[String]) -> Unit {
+  if args.length() < 7 {
+    println(
+      "用法：labguard diff <项目> <年龄> <M|F> <本院低> <本院高> <值1> <值2> ...",
+    )
+    return
+  }
+  match
+    (
+      @labguard.parse_number(args[3]),
+      parse_sex(args[4]),
+      @labguard.parse_number(args[5]),
+      @labguard.parse_number(args[6]),
+    ) {
+    (Some(age), Some(sex), Some(lo), Some(hi)) => {
+      let samples : Array[Double] = []
+      for i in 7..<args.length() {
+        match @labguard.parse_number(args[i]) {
+          Some(v) => samples.push(v)
+          None => ()
+        }
+      }
+      match @labguard.diff_interval(args[2], age, sex, samples, lo, hi) {
+        Some(d) => println(@labguard.interval_diff_to_text(d))
+        None => println("该项目/人群未收录，或样本为空")
       }
     }
     _ => println("参数无效")

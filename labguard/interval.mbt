@@ -1179,3 +1179,79 @@ pub fn list_loinc() -> Array[String] {
   }
   out
 }
+
+///|
+/// 区间集差异对照：给出「国标」与「本院自定义」两组区间下，同一组样本的判定差异。
+/// 这是「本地化」最直接的证据：同一批数据，按国标 vs 本院区间，判为异常的比例不同。
+/// 用途：评审/质控时回答「本院区间和国标差多少」；也用于验证 `--ref` 是否该用。
+#derive(Debug, Eq)
+pub(all) struct IntervalDiff {
+  analyte : String
+  n : Int32
+  std_low : Double
+  std_high : Double
+  local_low : Double
+  local_high : Double
+  std_abnormal : Int32 // 按国标判异常（不在区间内）的条数
+  local_abnormal : Int32 // 按本院区间判异常的条数
+}
+
+///|
+/// 对照「国标区间」与「本院区间」在样本上的异常计数差。
+/// samples 为已换算到标准单位的数值数组；local 为 (low, high)。国标未覆盖 → None。
+pub fn diff_interval(
+  analyte : String,
+  age : Double,
+  sex : Sex,
+  samples : Array[Double],
+  local_low : Double,
+  local_high : Double,
+) -> IntervalDiff? {
+  match lookup_interval(analyte, age, sex) {
+    None => None
+    Some(row) => {
+      let mut std_bad = 0
+      let mut local_bad = 0
+      for v in samples {
+        if v < row.low || v > row.high {
+          std_bad = std_bad + 1
+        }
+        if v < local_low || v > local_high {
+          local_bad = local_bad + 1
+        }
+      }
+      Some({
+        analyte: row.label,
+        n: samples.length(),
+        std_low: row.low,
+        std_high: row.high,
+        local_low,
+        local_high,
+        std_abnormal: std_bad,
+        local_abnormal: local_bad,
+      })
+    }
+  }
+}
+
+///|
+/// `diff_interval` 的文本输出。
+pub fn interval_diff_to_text(d : IntervalDiff) -> String {
+  "「" +
+  d.analyte +
+  "」n=" +
+  d.n.to_string() +
+  "：国标 " +
+  format_number(d.std_low) +
+  "-" +
+  format_number(d.std_high) +
+  "（异常 " +
+  d.std_abnormal.to_string() +
+  " 条） vs 本院 " +
+  format_number(d.local_low) +
+  "-" +
+  format_number(d.local_high) +
+  "（异常 " +
+  d.local_abnormal.to_string() +
+  " 条）"
+}

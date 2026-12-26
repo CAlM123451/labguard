@@ -35,6 +35,9 @@
 - 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
 - 危急值规则 30 → **35 条**：新增 总蛋白(≤30/≥100)、白蛋白(≤20/≥80)、尿素(≤1.1/≥28.6)、尿酸(≥900)、胆碱酯酶(≤2500)，出处《2023 检验科危急值速查表》。
 - CPS 接入 check 报告（text/JSON/Markdown 三格式）；修 urea/uric_acid matches 的误排除 bug；修 bunmg/dl 归一化。
+- **audit 复核模式**（`audit.mbt`）：仪器判定（↑↓/正常/空） vs 国标判定 逐条对照；`labguard audit <文件> <年龄> <M|F>`；**抓「仪器正常、国标高」**。
+- **diff 区间差异**（interval.mbt）：国标 vs 本院 区间 → 异常计数差；`labguard diff`。
+- docs/SCENARIOS.md：LIS/仪器 vs labguard 的分工 + 5 场景 + 推陈出新表。
 - **CPS 危急值临近评分**（原创组合模型）：`proximity.mbt`（fluctuation_scale / proximity_steps / crossing_probability（反射原理）/ proximity_grade / proximity_assess）+ CLI `proximity` + `docs/CPS.md`。
 - 新增 `CITATION.cff`、`docs/RELEASE_NOTES_0.9.0.md`、仓库 topics（moonbit/clinical/laboratory/reference-range/critical-value/ws-t-404/egfr/rcv）。
 - **参考区间原始文献**（B）：`scripts/ref_interval_lit.py` → `docs/REF_INTERVAL_LIT.md`（12 篇，含 WS/T 402 验证 29729142、CALIPER 29017389）。
