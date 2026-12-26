@@ -38,7 +38,7 @@
 | `docs/ML.md` | 小而有意义的 ML：CKD 400 例 逻辑回归 + 特征重要性（AUC 0.987） |
 | `docs/GPU_BATCH2.md` | **4090 大炮第二轮**：bootstrap 100 万 / 置换检验 / 敏感性网格 |
 | `docs/GPU_BATCH3.md` | **4090 大炮第三轮**：MAS 理论分布 + 多规则联合暴露率（≥2 条 8 人） |
-| `docs/GPU_BATCH4.md` | **4090 大炮第四轮**：边界扫描 / 参考区间 CI / MAS-AUC（0.337） |
+| `docs/GPU_BATCH4.md` | **4090 大炮第四轮**：A 联合调参 / B 边界扫描 / C 参考区间 CI / D MAS-AUC（0.337） |
 | `docs/BOUNDARY_SCAN.md` | 边界扫描：16 阈值 ±1e-6 正确 + 开闭约定不一致 |
 | `docs/ALGORITHMS.md` | **5 个自研算法 + 3 次 GPU 校准 一页汇总** |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
