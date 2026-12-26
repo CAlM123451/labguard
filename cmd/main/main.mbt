@@ -1634,6 +1634,7 @@ fn read_col_nums(path : String) -> Array[Double]? {
     }
   }
   let xs : Array[Double] = []
+  let mut first = true
   for line in text.split("\n") {
     let t = line.trim()
     if t.is_empty() || t.has_prefix("#") {
@@ -1641,8 +1642,17 @@ fn read_col_nums(path : String) -> Array[Double]? {
     }
     let parts = t.split(",").map(fn(x) { x.trim().to_owned() }).collect()
     match @labguard.parse_number(parts[0]) {
-      Some(v) => xs.push(v)
-      None => xs.push(0.0 / 0.0) // 缺失 → NaN（表头等非数字行忽略：第一行除外）
+      Some(v) => {
+        xs.push(v)
+        first = false
+      }
+      None =>
+        if first {
+          // 首行非数字 → 当表头跳过（不混进数据）
+          first = false
+        } else {
+          xs.push(0.0 / 0.0) // 后续非数字 → 缺失（NaN）
+        }
     }
   }
   Some(xs)
@@ -1692,10 +1702,8 @@ fn run_impute(args : Array[String]) -> Unit {
       match @clean.impute_median(xs) {
         Some(out) => {
           let mut filled = 0
-          for i, v in out {
-            if v != v {
-              ()
-            } else if xs[i] != xs[i] {
+          for i, _ in out {
+            if xs[i].is_nan() {
               filled = filled + 1
             }
           }
