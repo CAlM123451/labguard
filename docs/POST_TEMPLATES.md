@@ -33,7 +33,7 @@
 - **不猜**：单位不匹配 / 缺参考上限 / 非数字 → 「需核实」/「无法判定」；
 - 临床计算：eGFR（CKD-EPI 2021）、校正钙、阴离子间隙、渗透压、A-a、HCO3⁻、SBE；
 - **RCV** 连续结果判断 + **CPS 危急值临近评分**（RCV 步距 + 反射原理越线概率，本库设计的组合模型）；
-- **在线试**：[demo/site/index.html](https://github.com/CAlM123451/labguard/blob/main/demo/site/index.html)（本地打开、无网络请求；也可 `python -m http.server` 后看）
+- **在线试**：[demo/site/index.html](https://github.com/CAlM123451/labguard/blob/main/demo/site/index.html)**在线试**：https://calm123451.github.io/labguard/demo/
 
 **安装**
 
