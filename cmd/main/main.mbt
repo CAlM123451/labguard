@@ -941,7 +941,7 @@ fn run_trend(args : Array[String]) -> Unit {
       println(
         "趋势评分 TrendScore = " +
         @labguard.format_number(score) +
-        " / 100（0=无趋势，100=强单向变化；≥60 建议关注）",
+        " / 100（0=无趋势，100=强单向变化；≥95 才建议关注——稳态 P95 校准，见 docs/TREND_CALIBRATION.md）",
       )
     None => println("需要至少 3 个数值（且 >0、CVa/CVi 合法）")
   }
