@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## Harrell-Davis 分位数估计（比次序统计量更平滑）
+
+`labguard hd --file`：n=29 → p=0.025 HD=8.37（次序 8）、p=0.975 HD=240（次序 260）→ 尾部「拉回」；与 scipy 对拍一致。详见 [docs/HARRELL_DAVIS.md](docs/HARRELL_DAVIS.md)。
+
 ## 不确定度感知的 RCV（Rigo-Bonnin 2020）
 
 `labguard rcv-u 4.8 1.0 10` → u=U_rel/k=5%、**RCV_u = 19.41%（经典 13.59%，+43%）**；不确定度让「变化显著」的门槛更高（更保守）。详见 [docs/RCV_UNCERTAINTY.md](docs/RCV_UNCERTAINTY.md)。

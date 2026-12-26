@@ -79,6 +79,8 @@ pub fn format_number(Double) -> String
 
 pub fn hco3_from_ph_paco2(Double, Double) -> Double?
 
+pub fn hd_quantile(Array[Double], Double) -> Double?
+
 pub fn import_lis_text(String) -> (Array[LabItem], String)
 
 pub fn instrument_flag(String) -> InstrumentFlag
@@ -124,6 +126,8 @@ pub fn multi_abnormality_score(Report) -> MasResult
 pub fn normal_interval(Array[Double]) -> (Double, Double)?
 
 pub fn normalize_loinc_names(Array[LabItem]) -> Array[LabItem]
+
+pub fn order_quantile(Array[Double], Double) -> Double?
 
 pub fn osmolal_gap(Double, Double) -> Double?
 

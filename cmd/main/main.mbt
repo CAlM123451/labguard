@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "hd" {
+    run_hd(args)
+    return
+  }
   if cmd == "rcv-u" {
     run_rcv_u(args)
     return
@@ -1363,5 +1367,57 @@ fn parse_or(s : String, d : Double) -> Double {
   match @labguard.parse_number(s) {
     Some(v) => v
     None => d
+  }
+}
+
+///|
+/// hd：Harrell-Davis 分位数 —— 读 CSV 一列数值 → 输出 p=2.5%/50%/97.5% 的 HD 估计（对照次序统计量）。
+fn run_hd(args : Array[String]) -> Unit {
+  let mut path = ""
+  for i in 2..<args.length() {
+    if args[i] == "--file" && i + 1 < args.length() {
+      path = args[i + 1]
+    }
+  }
+  if path.is_empty() {
+    println("用法：labguard hd --file <csv 文件>（第一列为数值）")
+    return
+  }
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  let xs : Array[Double] = []
+  for line in text.split("\n") {
+    let t = line.trim()
+    if t.is_empty() || t.has_prefix("#") {
+      continue
+    }
+    let parts = t.split(",").map(fn(x) { x.trim().to_owned() }).collect()
+    match @labguard.parse_number(parts[0]) {
+      Some(v) => xs.push(v)
+      None => ()
+    }
+  }
+  xs.sort()
+  let n = xs.length()
+  println("n=" + n.to_string())
+  for p in [0.025, 0.5, 0.975] {
+    let hd = @labguard.hd_quantile(xs, p)
+    let oq = @labguard.order_quantile(xs, p)
+    match (hd, oq) {
+      (Some(h), Some(o)) =>
+        println(
+          "  p=" +
+          @labguard.format_number(p) +
+          "  HD=" +
+          @labguard.format_number(h) +
+          "  次序统计量=" +
+          @labguard.format_number(o),
+        )
+      _ => println("  p=" + @labguard.format_number(p) + " → 样本不足")
+    }
   }
 }
