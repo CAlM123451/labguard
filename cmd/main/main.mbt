@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "lms" {
+    run_lms(args)
+    return
+  }
   if cmd == "cooccur" {
     run_cooccur(args)
     return
@@ -1172,4 +1176,63 @@ fn run_cooccur(args : Array[String]) -> Unit {
   }
   let rows = @labguard.cooccur_suggest(abnormal, 5, 2.0)
   println(@labguard.cooccur_text(abnormal, rows))
+}
+
+///|
+/// lms：LMS 法（Cole 1992）—— 读 CSV 一列数值 → 拟合 L/M/S → 输出 2.5%–97.5% + 对照（均值±SD）。
+fn run_lms(args : Array[String]) -> Unit {
+  // 用法：labguard lms --file <csv>   （CSV 第一列为数值；跳过表头）
+  let mut path = ""
+  for i in 2..<args.length() {
+    if args[i] == "--file" && i + 1 < args.length() {
+      path = args[i + 1]
+    }
+  }
+  if path.is_empty() {
+    println(
+      "用法：labguard lms --file <csv 文件>（第一列为数值，跳过表头）",
+    )
+    return
+  }
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  let xs : Array[Double] = []
+  for line in text.split("\n") {
+    let t = line.trim()
+    if t.is_empty() || t.has_prefix("#") {
+      continue
+    }
+    let parts = t.split(",").map(fn(x) { x.trim().to_owned() }).collect()
+    let first = parts[0]
+    match @labguard.parse_number(first) {
+      Some(v) => xs.push(v)
+      None => () // 表头或非数字 → 跳过
+    }
+  }
+  match @labguard.lms_fit(xs) {
+    Some(r) => {
+      println(r.note)
+      match @labguard.normal_interval(xs) {
+        Some((lo, hi)) =>
+          println(
+            "对照 均值±1.96SD：[" +
+            @labguard.format_number(lo) +
+            ", " +
+            @labguard.format_number(hi) +
+            "]" +
+            (if lo < 0.0 {
+              "  ← 下界为负（偏态指标不适合正态区间）"
+            } else {
+              ""
+            }),
+          )
+        None => ()
+      }
+    }
+    None => println("样本不足（需 ≥20 个正数）")
+  }
 }

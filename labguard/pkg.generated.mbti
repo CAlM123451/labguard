@@ -109,6 +109,8 @@ pub fn list_interval_analytes() -> Array[String]
 
 pub fn list_loinc() -> Array[String]
 
+pub fn lms_fit(Array[Double]) -> LmsResult?
+
 pub fn loinc_of(String) -> String
 
 pub fn loinc_to_name(String) -> String?
@@ -116,6 +118,8 @@ pub fn loinc_to_name(String) -> String?
 pub fn lookup_interval(String, Double, Sex) -> IntervalRow?
 
 pub fn multi_abnormality_score(Report) -> MasResult
+
+pub fn normal_interval(Array[Double]) -> (Double, Double)?
 
 pub fn normalize_loinc_names(Array[LabItem]) -> Array[LabItem]
 
@@ -337,6 +341,16 @@ pub(all) enum Level {
   LowN
   NormalN
   HighN
+}
+
+#derive(Eq, @debug.Debug)
+pub struct LmsResult {
+  l : Double
+  m : Double
+  s : Double
+  lo : Double
+  hi : Double
+  note : String
 }
 
 #derive(Eq, @debug.Debug)
