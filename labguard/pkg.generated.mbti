@@ -159,6 +159,8 @@ pub fn rcv_percent(Double, Double, Double) -> Double?
 
 pub fn rcv_sensitivity(Double, Array[Double], Double) -> Array[(Double, Double)]?
 
+pub fn ref_limit_ci(Array[Double], Double, Double) -> RefCi?
+
 pub fn report_to_json(Report) -> String
 
 pub fn report_to_json_with_derived(Report, Array[DerivedNote]) -> String
@@ -397,6 +399,18 @@ pub(all) struct RcvInput {
   cva : Double
   cvi : Double
   z : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub struct RefCi {
+  p : Double
+  n : Int32
+  r_low : Int32
+  r_high : Int32
+  low_val : Double
+  high_val : Double
+  max_prob : Double
+  note : String
 }
 
 #derive(Eq, @debug.Debug)

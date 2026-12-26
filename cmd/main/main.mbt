@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "refci" {
+    run_refci(args)
+    return
+  }
   if cmd == "lms" {
     run_lms(args)
     return
@@ -1234,5 +1238,53 @@ fn run_lms(args : Array[String]) -> Unit {
       }
     }
     None => println("样本不足（需 ≥20 个正数）")
+  }
+}
+
+///|
+/// refci：参考限的置信区间（二项秩法）—— 读 CSV 一列数值 → 输出 2.5%/97.5% 的 95% CI。
+fn run_refci(args : Array[String]) -> Unit {
+  let mut path = ""
+  for i in 2..<args.length() {
+    if args[i] == "--file" && i + 1 < args.length() {
+      path = args[i + 1]
+    }
+  }
+  if path.is_empty() {
+    println(
+      "用法：labguard refci --file <csv 文件>（第一列为数值）",
+    )
+    return
+  }
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  let xs : Array[Double] = []
+  for line in text.split("\n") {
+    let t = line.trim()
+    if t.is_empty() || t.has_prefix("#") {
+      continue
+    }
+    let parts = t.split(",").map(fn(x) { x.trim().to_owned() }).collect()
+    match @labguard.parse_number(parts[0]) {
+      Some(v) => xs.push(v)
+      None => ()
+    }
+  }
+  xs.sort()
+  println("n=" + xs.length().to_string() + "（排序后）")
+  for p in [0.025, 0.975] {
+    match @labguard.ref_limit_ci(xs, p, 0.05) {
+      Some(ci) => println("  p=" + @labguard.format_number(p) + " " + ci.note)
+      None =>
+        println(
+          "  p=" +
+          @labguard.format_number(p) +
+          " → 样本不足，95% 秩区间不存在",
+        )
+    }
   }
 }

@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 参考限的 90% 置信区间（二项秩法，CLSI EP28-A3c）
+
+`labguard refci --file`：n=120、p=0.025 的 95% CI = **秩区间 [1,7]**（覆盖 96.8%）；n=20 时**不存在**；n=400 → [6,18]。详见 [docs/REF_CI.md](docs/REF_CI.md)。
+
 ## 参考区间「样本量要多少」— GPU 实验（Wellek 2014 / CLSI n≥120）
 
 NHANES 26,673 人当总体 × 9 种 n × 2000 次抽样：**n=20 覆盖率仅 90.8~92.6%**（不够）；**n=120 → 94.5~95.6%**（够，支持 CLSI）；偏态指标（GGT）需更多样本（hi SD 52→9.95）。详见 [docs/SAMPLE_SIZE.md](docs/SAMPLE_SIZE.md)。
