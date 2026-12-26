@@ -59,6 +59,8 @@ pub fn corrected_calcium(Double, Double) -> Double?
 
 pub fn crossing_probability(Double, Double, Double, Double, Int32) -> Double?
 
+pub fn cvge_from_sd(Double, Double, Double) -> Double?
+
 pub fn cvi_of(String) -> Double?
 
 pub fn delta_check(Double, Double, Double, Double, Double) -> DeltaResult?
@@ -92,6 +94,8 @@ pub fn hco3_from_ph_paco2(Double, Double) -> Double?
 pub fn hd_quantile(Array[Double], Double) -> Double?
 
 pub fn import_lis_text(String) -> (Array[LabItem], String)
+
+pub fn index_of_individuality(Double, Double) -> IiResult?
 
 pub fn instrument_flag(String) -> InstrumentFlag
 
@@ -331,6 +335,15 @@ pub(all) struct DistFitResult {
 pub(all) struct EgfrResult {
   egfr : Double
   stage : String
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct IiResult {
+  ii : Double
+  cvi : Double
+  cvge : Double
+  level : String
   note : String
 }
 

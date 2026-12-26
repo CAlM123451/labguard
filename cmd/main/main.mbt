@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "ii" {
+    run_ii(args)
+    return
+  }
   if cmd == "youden" || cmd == "dca" {
     run_threshold_eval(cmd, args)
     return
@@ -1697,5 +1701,22 @@ fn run_impute(args : Array[String]) -> Unit {
         }
         None => println("全缺失，无法插补")
       }
+  }
+}
+
+///|
+/// ii：个体性指数 —— 给定 CVi% 与 CVtot% → II = CVi/CVg + 判读。
+fn run_ii(args : Array[String]) -> Unit {
+  if args.length() < 4 {
+    println(
+      "用法：labguard ii <CVi%> <CVtot%>（如 labguard ii 4.8 12.7）",
+    )
+    return
+  }
+  let cvi = parse_or(args[2], -1.0)
+  let cvtot = parse_or(args[3], -1.0)
+  match @labguard.index_of_individuality(cvi, cvtot) {
+    Some(r) => println(r.note)
+    None => println("参数无效（需 CVi>0、CVtot>CVi）")
   }
 }
