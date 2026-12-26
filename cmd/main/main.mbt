@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "rcv-u" {
+    run_rcv_u(args)
+    return
+  }
   if cmd == "trans" {
     run_trans(args)
     return
@@ -1316,5 +1320,48 @@ fn run_trans(args : Array[String]) -> Unit {
         @labguard.trans_text(v),
       )
     None => println("参数无效（需 0 ≤ e ≤ n 且 n > 0）")
+  }
+}
+
+///|
+/// rcv-u：不确定度感知的 RCV —— 经典 RCV + 测量不确定度 u（U_rel/k）。
+fn run_rcv_u(args : Array[String]) -> Unit {
+  if args.length() < 5 {
+    println("用法：labguard rcv-u <CVi%> <CVa%> <U_rel%> [k=2]")
+    return
+  }
+  let cvi = parse_or(args[2], -1.0)
+  let cva = parse_or(args[3], -1.0)
+  let u_rel = parse_or(args[4], -1.0)
+  let k = if args.length() >= 6 { parse_or(args[5], 2.0) } else { 2.0 }
+  match @labguard.standard_uncertainty(u_rel, k) {
+    None => println("参数无效")
+    Some(u) =>
+      match
+        (
+          @labguard.rcv_uncertainty(cvi, cva, u, 1.96),
+          @labguard.rcv_uncertainty(cvi, cva, 0.0, 1.96),
+        ) {
+        (Some(ru), Some(rc)) =>
+          println(
+            "u = U_rel/k = " +
+            @labguard.format_number(u) +
+            "%；RCV_u = " +
+            @labguard.format_number(ru) +
+            "%（经典 RCV = " +
+            @labguard.format_number(rc) +
+            "%）",
+          )
+        _ => println("参数无效")
+      }
+  }
+}
+
+///|
+/// 字符串 → Double（解析失败 → 默认值 d）。
+fn parse_or(s : String, d : Double) -> Double {
+  match @labguard.parse_number(s) {
+    Some(v) => v
+    None => d
   }
 }

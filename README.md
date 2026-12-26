@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 不确定度感知的 RCV（Rigo-Bonnin 2020）
+
+`labguard rcv-u 4.8 1.0 10` → u=U_rel/k=5%、**RCV_u = 19.41%（经典 13.59%，+43%）**；不确定度让「变化显著」的门槛更高（更保守）。详见 [docs/RCV_UNCERTAINTY.md](docs/RCV_UNCERTAINTY.md)。
+
 ## 参考区间的转应用验证（CLSI EP28-A3c 的 20 人规则）
 
 `labguard trans <e> <n>`：e≤2 接受 / 3-4 再测 / >4 拒绝；**接受概率**（真实超出率 5%→92.5%，10%→67.7%，20%→20.6%）→ 「20 人验证通过 ≠ 区间一定对」。详见 [docs/TRANSFERENCE.md](docs/TRANSFERENCE.md)。

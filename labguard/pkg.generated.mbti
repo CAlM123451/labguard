@@ -157,9 +157,13 @@ pub fn proximity_steps(Double, Double, Double, Double) -> Double?
 
 pub fn range_to_text(RangeForm) -> String
 
+pub fn rcv_inflation(Double, Double, Double, Double) -> Double?
+
 pub fn rcv_percent(Double, Double, Double) -> Double?
 
 pub fn rcv_sensitivity(Double, Array[Double], Double) -> Array[(Double, Double)]?
+
+pub fn rcv_uncertainty(Double, Double, Double, Double) -> Double?
 
 pub fn ref_limit_ci(Array[Double], Double, Double) -> RefCi?
 
@@ -178,6 +182,8 @@ pub fn rule_id_for(LabItem) -> String?
 pub fn rule_threshold(String, Double) -> (Double, String)?
 
 pub fn standard_base_excess(Double, Double) -> Double?
+
+pub fn standard_uncertainty(Double, Double) -> Double?
 
 pub fn trans_text(TransVerdict) -> String
 
