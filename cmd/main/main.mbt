@@ -181,6 +181,14 @@ fn main {
     run_validate(args)
     return
   }
+  if cmd == "mas" {
+    run_mas(args)
+    return
+  }
+  if cmd == "distfit" {
+    run_distfit(args)
+    return
+  }
   if cmd == "pri" {
     run_pri(args)
     return
@@ -936,5 +944,50 @@ fn run_trend(args : Array[String]) -> Unit {
         " / 100（0=无趋势，100=强单向变化；≥60 建议关注）",
       )
     None => println("需要至少 3 个数值（且 >0、CVa/CVi 合法）")
+  }
+}
+
+///|
+fn run_mas(args : Array[String]) -> Unit {
+  if args.length() < 3 {
+    println(
+      "用法：labguard mas <检验结果文件>（4 列：名称|值|单位|参考范围）",
+    )
+    return
+  }
+  let path = args[2]
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  let r = @labguard.multi_abnormality_score(
+    @labguard.analyze(@labguard.parse_items(text)),
+  )
+  println(r.note)
+  if r.top.length() > 0 {
+    for t in r.top {
+      println("  · " + t)
+    }
+  }
+}
+
+///|
+fn run_distfit(args : Array[String]) -> Unit {
+  if args.length() < 4 {
+    println("用法：labguard distfit <值1> <值2> ...（≥8 个）")
+    return
+  }
+  let xs : Array[Double] = []
+  for i in 2..<args.length() {
+    match @labguard.parse_number(args[i]) {
+      Some(v) => xs.push(v)
+      None => ()
+    }
+  }
+  match @labguard.distribution_fit(xs) {
+    Some(r) => println(r.note)
+    None => println("需要 ≥8 个数值（且不全相等）")
   }
 }

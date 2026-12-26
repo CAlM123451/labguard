@@ -125,6 +125,8 @@ labguard audit <文件> <年龄> <M|F>            仪器判定 vs 国标判定�
 labguard import <hl7|csv 文件> [--age N --sex M|F]   LIS/仪器数据导入（HL7 v2 ORU / CSV）
 labguard pri <当前值> <历史值...> [--cvi --cva]     个体化参考区间 PRI
 labguard trend <值1> <值2> ... [--cvi --cva]        趋势评分 TrendScore
+labguard mas <文件>                                  多指标联合异常评分 MAS
+labguard distfit <值1> <值2> ...                    分布拟合 → 推荐参考区间方法
 labguard check <文件> --audit --age N --sex M|F   判定 + 复核 一次输出（5 列输入）
 labguard diff <项目> <年龄> <M|F> <本院低> <本院高> <值...>   国标 vs 本院 区间差异
 labguard check <file> [--json|--md|--slip] [--age N] [--sex M|F] [--ref] [--audit]   判定报告
