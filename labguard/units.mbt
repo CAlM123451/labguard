@@ -325,6 +325,9 @@ pub fn convert_to_standard(
         Some({ value, converted: false, unit: "10^12/L", })
       } else if u == "10^6/ul" || u == "x10^6/ul" || u == "/ul" {
         Some({ value: value / 1000000.0, converted: true, unit: "10^12/L", })
+      } else if u == "million/ul" || u == "millions/cmm" || u == "million/mm3" {
+        // 1 million/uL = 10^12/L（CKD 数据集用 millions/cmm）
+        Some({ value, converted: false, unit: "10^12/L", })
       } else {
         None
       }

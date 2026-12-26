@@ -409,6 +409,10 @@ test "快速上手-验证区间" {
 
 `scripts/ref_interval_ref.py`（CLSI C28-A3 建区间）→ `validate`（WS/T 402 验证）→ `lookup_interval`/`judge_item`（用）+ NHANES 对照。详见 [docs/CLOSED_LOOP.md](docs/CLOSED_LOOP.md)。
 
+## 第三份真实数据：UCI CKD（400 例）
+
+400 例 × 9 项（肌酐/尿素/血糖/钠/钾/血红蛋白/压积/白细胞/红细胞）= 2,985 条 → 危急值 96；**抓到 `million/uL` 单位坑**（需核实 269 → 0）。详见 [docs/CKD_SCREEN.md](docs/CKD_SCREEN.md)。
+
 ## 第二份真实数据：UCI HCV（615 例）
 
 615 人 × 9 项（ALB/ALP/ALT/AST/BIL/CHE/CREA/GGT/PROT）→ 危急值 620 条；**CHE 是 kU/L**（抓到单位坑：错按 U/L 会 615/615 全命中，修后 14）。详见 [docs/HCV_SCREEN.md](docs/HCV_SCREEN.md)。

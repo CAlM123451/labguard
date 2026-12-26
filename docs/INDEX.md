@@ -46,6 +46,7 @@
 | `docs/BIG_MC.md` | 1000 万次蒙特卡洛（4090 服务器） |
 | `docs/NHANES_REAL_DATA.md` | 真实公开数据（NHANES）vs WS/T 404 区间 |
 | `docs/HCV_SCREEN.md` | 第二份真实数据：UCI HCV 615 例筛查（抓到 kU/L 单位坑） |
+| `docs/CKD_SCREEN.md` | 第三份真实数据：UCI CKD 400 例筛查（抓到 million/uL 单位坑） |
 | `docs/CLOSED_LOOP.md` | 参考区间闭环：建(CLSI C28-A3) → 验(WS/T 402) → 用 |
 | `docs/DELTA.md` | RCV / Δ差异检查（公式、CVi 表） |
 | `docs/CPS.md` | **CPS 危急值临近评分（原创组合模型）** |

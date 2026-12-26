@@ -489,3 +489,9 @@ test "units：胆碱酯酶 kU/L → U/L（×1000）—— HCV 数据抓出的单
   // 默认 U/L 不变
   assert_eq(u_of("cholinesterase", 8260.0, "U/L"), Some((8260.0, false, "U/L")))
 }
+
+///|
+test "units：红细胞 million/uL（millions/cmm）= 10^12/L —— CKD 数据集抓出的单位" {
+  assert_eq(u_of("rbc", 5.2, "million/uL"), Some((5.2, false, "10^12/L")))
+  assert_eq(u_of("rbc", 4.8, "millions/cmm"), Some((4.8, false, "10^12/L")))
+}

@@ -1,0 +1,63 @@
+{
+  "source": "UCI CKD (id=336, CC BY 4.0)",
+  "n_rows": 400,
+  "n_items": 2985,
+  "n_critical": 96,
+  "n_verify": 0,
+  "per_analyte": {
+    "肌酐": {
+      "n": 383,
+      "critical": 29,
+      "high": 0,
+      "low": 0
+    },
+    "尿素": {
+      "n": 381,
+      "critical": 16,
+      "high": 0,
+      "low": 0
+    },
+    "血糖": {
+      "n": 356,
+      "critical": 11,
+      "high": 0,
+      "low": 0
+    },
+    "血红蛋白": {
+      "n": 348,
+      "critical": 5,
+      "high": 0,
+      "low": 0
+    },
+    "红细胞压积": {
+      "n": 329,
+      "critical": 8,
+      "high": 0,
+      "low": 0
+    },
+    "白细胞": {
+      "n": 294,
+      "critical": 0,
+      "high": 0,
+      "low": 0
+    },
+    "红细胞": {
+      "n": 269,
+      "critical": 1,
+      "high": 0,
+      "low": 0
+    },
+    "血清钠": {
+      "n": 313,
+      "critical": 9,
+      "high": 0,
+      "low": 0
+    },
+    "血清钾": {
+      "n": 312,
+      "critical": 17,
+      "high": 0,
+      "low": 0
+    }
+  }
+}
