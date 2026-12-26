@@ -1,0 +1,659 @@
+{
+  "source": "NHANES 2011-2018",
+  "B": 2000,
+  "ns": [
+    20,
+    30,
+    50,
+    80,
+    120,
+    200,
+    400,
+    800,
+    2000
+  ],
+  "analytes": [
+    {
+      "label": "血清钾",
+      "N": 24681,
+      "true_lo": 3.39,
+      "true_hi": 4.8,
+      "rows": [
+        {
+          "n": 20,
+          "lo_mean": 3.38,
+          "lo_sd": 0.19,
+          "hi_mean": 4.76,
+          "hi_sd": 0.31,
+          "lo_bias": -0.01,
+          "hi_bias": -0.04,
+          "coverage_mean": 91.83,
+          "coverage_min": 54.64
+        },
+        {
+          "n": 30,
+          "lo_mean": 3.32,
+          "lo_sd": 0.18,
+          "hi_mean": 4.86,
+          "hi_sd": 0.35,
+          "lo_bias": -0.07,
+          "hi_bias": 0.06,
+          "coverage_mean": 94.51,
+          "coverage_min": 76.16
+        },
+        {
+          "n": 50,
+          "lo_mean": 3.4,
+          "lo_sd": 0.12,
+          "hi_mean": 4.74,
+          "hi_sd": 0.2,
+          "lo_bias": 0.01,
+          "hi_bias": -0.06,
+          "coverage_mean": 93.28,
+          "coverage_min": 76.37
+        },
+        {
+          "n": 80,
+          "lo_mean": 3.4,
+          "lo_sd": 0.1,
+          "hi_mean": 4.84,
+          "hi_sd": 0.19,
+          "lo_bias": 0.01,
+          "hi_bias": 0.04,
+          "coverage_mean": 94.75,
+          "coverage_min": 85.04
+        },
+        {
+          "n": 120,
+          "lo_mean": 3.39,
+          "lo_sd": 0.08,
+          "hi_mean": 4.82,
+          "hi_sd": 0.15,
+          "lo_bias": -0.0,
+          "hi_bias": 0.02,
+          "coverage_mean": 95.09,
+          "coverage_min": 88.01
+        },
+        {
+          "n": 200,
+          "lo_mean": 3.38,
+          "lo_sd": 0.07,
+          "hi_mean": 4.8,
+          "hi_sd": 0.12,
+          "lo_bias": -0.01,
+          "hi_bias": 0.0,
+          "coverage_mean": 95.34,
+          "coverage_min": 89.04
+        },
+        {
+          "n": 400,
+          "lo_mean": 3.38,
+          "lo_sd": 0.05,
+          "hi_mean": 4.79,
+          "hi_sd": 0.08,
+          "lo_bias": -0.01,
+          "hi_bias": -0.01,
+          "coverage_mean": 95.45,
+          "coverage_min": 90.94
+        },
+        {
+          "n": 800,
+          "lo_mean": 3.37,
+          "lo_sd": 0.04,
+          "hi_mean": 4.78,
+          "hi_sd": 0.06,
+          "lo_bias": -0.02,
+          "hi_bias": -0.02,
+          "coverage_mean": 95.55,
+          "coverage_min": 92.7
+        },
+        {
+          "n": 2000,
+          "lo_mean": 3.38,
+          "lo_sd": 0.03,
+          "hi_mean": 4.78,
+          "hi_sd": 0.04,
+          "lo_bias": -0.01,
+          "hi_bias": -0.02,
+          "coverage_mean": 95.48,
+          "coverage_min": 94.68
+        }
+      ]
+    },
+    {
+      "label": "肌酐",
+      "N": 24687,
+      "true_lo": 42.43,
+      "true_hi": 130.7,
+      "rows": [
+        {
+          "n": 20,
+          "lo_mean": 44.15,
+          "lo_sd": 6.08,
+          "hi_mean": 154.73,
+          "hi_sd": 123.03,
+          "lo_bias": 1.72,
+          "hi_bias": 24.03,
+          "coverage_mean": 90.79,
+          "coverage_min": 59.65
+        },
+        {
+          "n": 30,
+          "lo_mean": 41.88,
+          "lo_sd": 5.7,
+          "hi_mean": 178.77,
+          "hi_sd": 147.17,
+          "lo_bias": -0.55,
+          "hi_bias": 48.07,
+          "coverage_mean": 93.9,
+          "coverage_min": 71.56
+        },
+        {
+          "n": 50,
+          "lo_mean": 44.17,
+          "lo_sd": 3.92,
+          "hi_mean": 132.49,
+          "hi_sd": 39.09,
+          "lo_bias": 1.74,
+          "hi_bias": 1.79,
+          "coverage_mean": 92.42,
+          "coverage_min": 75.28
+        },
+        {
+          "n": 80,
+          "lo_mean": 44.11,
+          "lo_sd": 3.23,
+          "hi_mean": 150.57,
+          "hi_sd": 55.69,
+          "lo_bias": 1.68,
+          "hi_bias": 19.87,
+          "coverage_mean": 94.11,
+          "coverage_min": 83.09
+        },
+        {
+          "n": 120,
+          "lo_mean": 43.84,
+          "lo_sd": 2.56,
+          "hi_mean": 143.15,
+          "hi_sd": 32.13,
+          "lo_bias": 1.41,
+          "hi_bias": 12.45,
+          "coverage_mean": 94.49,
+          "coverage_min": 85.29
+        },
+        {
+          "n": 200,
+          "lo_mean": 43.37,
+          "lo_sd": 1.98,
+          "hi_mean": 137.36,
+          "hi_sd": 19.02,
+          "lo_bias": 0.94,
+          "hi_bias": 6.66,
+          "coverage_mean": 94.82,
+          "coverage_min": 88.37
+        },
+        {
+          "n": 400,
+          "lo_mean": 43.04,
+          "lo_sd": 1.45,
+          "hi_mean": 133.6,
+          "hi_sd": 10.76,
+          "lo_bias": 0.61,
+          "hi_bias": 2.9,
+          "coverage_mean": 95.04,
+          "coverage_min": 90.7
+        },
+        {
+          "n": 800,
+          "lo_mean": 42.95,
+          "lo_sd": 1.06,
+          "hi_mean": 132.24,
+          "hi_sd": 7.57,
+          "lo_bias": 0.52,
+          "hi_bias": 1.54,
+          "coverage_mean": 95.12,
+          "coverage_min": 92.11
+        },
+        {
+          "n": 2000,
+          "lo_mean": 42.84,
+          "lo_sd": 0.72,
+          "hi_mean": 131.4,
+          "hi_sd": 4.6,
+          "lo_bias": 0.4,
+          "hi_bias": 0.7,
+          "coverage_mean": 95.22,
+          "coverage_min": 93.49
+        }
+      ]
+    },
+    {
+      "label": "总钙",
+      "N": 24643,
+      "true_lo": 2.17,
+      "true_hi": 2.52,
+      "rows": [
+        {
+          "n": 20,
+          "lo_mean": 2.18,
+          "lo_sd": 0.06,
+          "hi_mean": 2.53,
+          "hi_sd": 0.08,
+          "lo_bias": 0.01,
+          "hi_bias": 0.01,
+          "coverage_mean": 92.6,
+          "coverage_min": 66.02
+        },
+        {
+          "n": 30,
+          "lo_mean": 2.16,
+          "lo_sd": 0.06,
+          "hi_mean": 2.55,
+          "hi_sd": 0.08,
+          "lo_bias": -0.01,
+          "hi_bias": 0.03,
+          "coverage_mean": 95.01,
+          "coverage_min": 75.25
+        },
+        {
+          "n": 50,
+          "lo_mean": 2.18,
+          "lo_sd": 0.03,
+          "hi_mean": 2.52,
+          "hi_sd": 0.04,
+          "lo_bias": 0.01,
+          "hi_bias": 0.0,
+          "coverage_mean": 93.93,
+          "coverage_min": 68.7
+        },
+        {
+          "n": 80,
+          "lo_mean": 2.18,
+          "lo_sd": 0.03,
+          "hi_mean": 2.54,
+          "hi_sd": 0.04,
+          "lo_bias": 0.01,
+          "hi_bias": 0.02,
+          "coverage_mean": 95.29,
+          "coverage_min": 83.44
+        },
+        {
+          "n": 120,
+          "lo_mean": 2.18,
+          "lo_sd": 0.02,
+          "hi_mean": 2.54,
+          "hi_sd": 0.03,
+          "lo_bias": 0.01,
+          "hi_bias": 0.02,
+          "coverage_mean": 95.55,
+          "coverage_min": 86.53
+        },
+        {
+          "n": 200,
+          "lo_mean": 2.18,
+          "lo_sd": 0.02,
+          "hi_mean": 2.53,
+          "hi_sd": 0.02,
+          "lo_bias": 0.01,
+          "hi_bias": 0.01,
+          "coverage_mean": 95.89,
+          "coverage_min": 90.57
+        },
+        {
+          "n": 400,
+          "lo_mean": 2.18,
+          "lo_sd": 0.01,
+          "hi_mean": 2.53,
+          "hi_sd": 0.02,
+          "lo_bias": 0.01,
+          "hi_bias": 0.01,
+          "coverage_mean": 96.07,
+          "coverage_min": 90.61
+        },
+        {
+          "n": 800,
+          "lo_mean": 2.18,
+          "lo_sd": 0.01,
+          "hi_mean": 2.53,
+          "hi_sd": 0.01,
+          "lo_bias": 0.0,
+          "hi_bias": 0.01,
+          "coverage_mean": 96.14,
+          "coverage_min": 93.16
+        },
+        {
+          "n": 2000,
+          "lo_mean": 2.17,
+          "lo_sd": 0.01,
+          "hi_mean": 2.53,
+          "hi_sd": 0.01,
+          "lo_bias": 0.0,
+          "hi_bias": 0.01,
+          "coverage_mean": 96.29,
+          "coverage_min": 94.58
+        }
+      ]
+    },
+    {
+      "label": "白蛋白",
+      "N": 24690,
+      "true_lo": 35.0,
+      "true_hi": 49.0,
+      "rows": [
+        {
+          "n": 20,
+          "lo_mean": 35.15,
+          "lo_sd": 3.0,
+          "hi_mean": 48.96,
+          "hi_sd": 1.81,
+          "lo_bias": 0.15,
+          "hi_bias": -0.04,
+          "coverage_mean": 92.57,
+          "coverage_min": 61.34
+        },
+        {
+          "n": 30,
+          "lo_mean": 34.12,
+          "lo_sd": 3.11,
+          "hi_mean": 49.49,
+          "hi_sd": 1.67,
+          "lo_bias": -0.88,
+          "hi_bias": 0.49,
+          "coverage_mean": 95.02,
+          "coverage_min": 74.46
+        },
+        {
+          "n": 50,
+          "lo_mean": 35.49,
+          "lo_sd": 1.86,
+          "hi_mean": 48.85,
+          "hi_sd": 1.18,
+          "lo_bias": 0.49,
+          "hi_bias": -0.15,
+          "coverage_mean": 93.83,
+          "coverage_min": 82.49
+        },
+        {
+          "n": 80,
+          "lo_mean": 35.5,
+          "lo_sd": 1.44,
+          "hi_mean": 49.53,
+          "hi_sd": 1.11,
+          "lo_bias": 0.5,
+          "hi_bias": 0.53,
+          "coverage_mean": 95.25,
+          "coverage_min": 84.94
+        },
+        {
+          "n": 120,
+          "lo_mean": 35.33,
+          "lo_sd": 1.29,
+          "hi_mean": 49.44,
+          "hi_sd": 0.94,
+          "lo_bias": 0.33,
+          "hi_bias": 0.44,
+          "coverage_mean": 95.53,
+          "coverage_min": 84.94
+        },
+        {
+          "n": 200,
+          "lo_mean": 35.23,
+          "lo_sd": 1.01,
+          "hi_mean": 49.33,
+          "hi_sd": 0.72,
+          "lo_bias": 0.23,
+          "hi_bias": 0.33,
+          "coverage_mean": 95.79,
+          "coverage_min": 90.27
+        },
+        {
+          "n": 400,
+          "lo_mean": 35.16,
+          "lo_sd": 0.77,
+          "hi_mean": 49.29,
+          "hi_sd": 0.55,
+          "lo_bias": 0.16,
+          "hi_bias": 0.29,
+          "coverage_mean": 95.97,
+          "coverage_min": 92.97
+        },
+        {
+          "n": 800,
+          "lo_mean": 35.09,
+          "lo_sd": 0.6,
+          "hi_mean": 49.21,
+          "hi_sd": 0.43,
+          "lo_bias": 0.09,
+          "hi_bias": 0.21,
+          "coverage_mean": 96.03,
+          "coverage_min": 92.97
+        },
+        {
+          "n": 2000,
+          "lo_mean": 35.04,
+          "lo_sd": 0.39,
+          "hi_mean": 49.1,
+          "hi_sd": 0.3,
+          "lo_bias": 0.04,
+          "hi_bias": 0.1,
+          "coverage_mean": 95.99,
+          "coverage_min": 94.92
+        }
+      ]
+    },
+    {
+      "label": "尿酸",
+      "N": 24680,
+      "true_lo": 178.44,
+      "true_hi": 505.58,
+      "rows": [
+        {
+          "n": 20,
+          "lo_mean": 183.21,
+          "lo_sd": 30.11,
+          "hi_mean": 496.11,
+          "hi_sd": 64.87,
+          "lo_bias": 4.77,
+          "hi_bias": -9.47,
+          "coverage_mean": 91.05,
+          "coverage_min": 58.38
+        },
+        {
+          "n": 30,
+          "lo_mean": 173.57,
+          "lo_sd": 27.93,
+          "hi_mean": 521.25,
+          "hi_sd": 67.18,
+          "lo_bias": -4.87,
+          "hi_bias": 15.67,
+          "coverage_mean": 94.04,
+          "coverage_min": 68.57
+        },
+        {
+          "n": 50,
+          "lo_mean": 182.96,
+          "lo_sd": 19.24,
+          "hi_mean": 495.49,
+          "hi_sd": 41.39,
+          "lo_bias": 4.52,
+          "hi_bias": -10.09,
+          "coverage_mean": 92.85,
+          "coverage_min": 76.52
+        },
+        {
+          "n": 80,
+          "lo_mean": 184.28,
+          "lo_sd": 15.23,
+          "hi_mean": 519.43,
+          "hi_sd": 39.58,
+          "lo_bias": 5.84,
+          "hi_bias": 13.85,
+          "coverage_mean": 94.3,
+          "coverage_min": 84.28
+        },
+        {
+          "n": 120,
+          "lo_mean": 181.76,
+          "lo_sd": 12.6,
+          "hi_mean": 514.74,
+          "hi_sd": 31.7,
+          "lo_bias": 3.32,
+          "hi_bias": 9.16,
+          "coverage_mean": 94.71,
+          "coverage_min": 87.08
+        },
+        {
+          "n": 200,
+          "lo_mean": 180.09,
+          "lo_sd": 10.16,
+          "hi_mean": 511.41,
+          "hi_sd": 23.77,
+          "lo_bias": 1.65,
+          "hi_bias": 5.83,
+          "coverage_mean": 95.0,
+          "coverage_min": 87.34
+        },
+        {
+          "n": 400,
+          "lo_mean": 178.52,
+          "lo_sd": 7.51,
+          "hi_mean": 507.72,
+          "hi_sd": 16.7,
+          "lo_bias": 0.08,
+          "hi_bias": 2.14,
+          "coverage_mean": 95.18,
+          "coverage_min": 89.58
+        },
+        {
+          "n": 800,
+          "lo_mean": 177.39,
+          "lo_sd": 5.32,
+          "hi_mean": 506.82,
+          "hi_sd": 12.12,
+          "lo_bias": -1.05,
+          "hi_bias": 1.24,
+          "coverage_mean": 95.35,
+          "coverage_min": 92.02
+        },
+        {
+          "n": 2000,
+          "lo_mean": 176.92,
+          "lo_sd": 3.64,
+          "hi_mean": 505.86,
+          "hi_sd": 7.78,
+          "lo_bias": -1.52,
+          "hi_bias": 0.28,
+          "coverage_mean": 95.4,
+          "coverage_min": 93.21
+        }
+      ]
+    },
+    {
+      "label": "GGT",
+      "N": 24684,
+      "true_lo": 8.0,
+      "true_hi": 103.0,
+      "rows": [
+        {
+          "n": 20,
+          "lo_mean": 7.99,
+          "lo_sd": 1.68,
+          "hi_mean": 123.9,
+          "hi_sd": 138.39,
+          "lo_bias": -0.01,
+          "hi_bias": 20.9,
+          "coverage_mean": 91.53,
+          "coverage_min": 62.12
+        },
+        {
+          "n": 30,
+          "lo_mean": 7.38,
+          "lo_sd": 1.52,
+          "hi_mean": 151.03,
+          "hi_sd": 150.22,
+          "lo_bias": -0.62,
+          "hi_bias": 48.03,
+          "coverage_mean": 94.4,
+          "coverage_min": 74.35
+        },
+        {
+          "n": 50,
+          "lo_mean": 7.95,
+          "lo_sd": 1.14,
+          "hi_mean": 102.05,
+          "hi_sd": 56.1,
+          "lo_bias": -0.05,
+          "hi_bias": -0.95,
+          "coverage_mean": 93.22,
+          "coverage_min": 78.14
+        },
+        {
+          "n": 80,
+          "lo_mean": 7.89,
+          "lo_sd": 0.91,
+          "hi_mean": 132.5,
+          "hi_sd": 65.34,
+          "lo_bias": -0.11,
+          "hi_bias": 29.5,
+          "coverage_mean": 94.96,
+          "coverage_min": 81.59
+        },
+        {
+          "n": 120,
+          "lo_mean": 7.83,
+          "lo_sd": 0.77,
+          "hi_mean": 120.82,
+          "hi_sd": 52.26,
+          "lo_bias": -0.17,
+          "hi_bias": 17.82,
+          "coverage_mean": 95.06,
+          "coverage_min": 85.15
+        },
+        {
+          "n": 200,
+          "lo_mean": 7.69,
+          "lo_sd": 0.65,
+          "hi_mean": 113.69,
+          "hi_sd": 33.76,
+          "lo_bias": -0.31,
+          "hi_bias": 10.69,
+          "coverage_mean": 95.45,
+          "coverage_min": 89.14
+        },
+        {
+          "n": 400,
+          "lo_mean": 7.63,
+          "lo_sd": 0.51,
+          "hi_mean": 107.52,
+          "hi_sd": 21.25,
+          "lo_bias": -0.37,
+          "hi_bias": 4.52,
+          "coverage_mean": 95.6,
+          "coverage_min": 91.69
+        },
+        {
+          "n": 800,
+          "lo_mean": 7.59,
+          "lo_sd": 0.49,
+          "hi_mean": 104.57,
+          "hi_sd": 14.96,
+          "lo_bias": -0.41,
+          "hi_bias": 1.57,
+          "coverage_mean": 95.63,
+          "coverage_min": 93.02
+        },
+        {
+          "n": 2000,
+          "lo_mean": 7.59,
+          "lo_sd": 0.49,
+          "hi_mean": 103.44,
+          "hi_sd": 9.95,
+          "lo_bias": -0.41,
+          "hi_bias": 0.44,
+          "coverage_mean": 95.65,
+          "coverage_min": 93.9
+        }
+      ]
+    }
+  ]
+}
