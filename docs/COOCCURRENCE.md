@@ -47,3 +47,12 @@ $ labguard cooccur ALT
 - **共现 ≠ 因果**；lift 高只说明「同时出现」，不说明「A 导致 B」；
 - 数据是 NHANES（普通人群），**不是临床队列** → 结论是「人群共现」；
 - 表里只收 **lift ≥ 2** 的强关联（17 分析物里 16 条）；弱关联（lift<2）已过滤。
+
+## GPU 验证（4090）
+
+- **`scripts/cooccurrence_bayes_gpu.py`**（cupy）：`A^T·A` 一次算 17×17 共现矩阵 → 结果与 CPU 版**完全一致**（ALT→AST 58.81、lift 6.22）。
+- **`scripts/cooccur_permutation_gpu.py`**（cupy，**10000 次置换**）：对每列独立打乱（保持边缘分布）→ 得到 P(B|A) 的 null 分布 →
+  **14 对强关联（lift≥2）全部显著（p = 0.0001 = 1/10001 下限，0/10000 次更极端）**。
+  → 共现不是偶然（随机打乱后没有任何一次能达到真实的共现强度）。
+
+> 结果：`docs/cooccurrence_bayes_gpu.json`、`docs/cooccur_permutation_gpu.json`
