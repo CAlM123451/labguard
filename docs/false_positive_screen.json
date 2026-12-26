@@ -1,10 +1,10 @@
 {
   "source": "NHANES 2011-2018 (26,673 rows)",
   "n_rows": 26673,
-  "n_items": 148061,
-  "n_critical": 131,
+  "n_items": 419378,
+  "n_critical": 384,
   "n_verify": 0,
-  "critical_rate_pct": 0.088,
+  "critical_rate_pct": 0.092,
   "verify_rate_pct": 0.0,
   "per_analyte": [
     {
@@ -42,6 +42,72 @@
       "n": 24687,
       "critical": 70,
       "rate_pct": 0.284
+    },
+    {
+      "analyte": "ALT",
+      "n": 24681,
+      "critical": 1,
+      "rate_pct": 0.004
+    },
+    {
+      "analyte": "AST",
+      "n": 24658,
+      "critical": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "analyte": "碱性磷酸酶",
+      "n": 24684,
+      "critical": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "analyte": "GGT",
+      "n": 24684,
+      "critical": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "analyte": "肌酸激酶",
+      "n": 24657,
+      "critical": 184,
+      "rate_pct": 0.746
+    },
+    {
+      "analyte": "乳酸脱氢酶",
+      "n": 24549,
+      "critical": 0,
+      "rate_pct": 0.0
+    },
+    {
+      "analyte": "总蛋白",
+      "n": 24665,
+      "critical": 3,
+      "rate_pct": 0.012
+    },
+    {
+      "analyte": "白蛋白",
+      "n": 24690,
+      "critical": 1,
+      "rate_pct": 0.004
+    },
+    {
+      "analyte": "尿酸",
+      "n": 24680,
+      "critical": 1,
+      "rate_pct": 0.004
+    },
+    {
+      "analyte": "尿素",
+      "n": 24684,
+      "critical": 58,
+      "rate_pct": 0.235
+    },
+    {
+      "analyte": "磷",
+      "n": 24685,
+      "critical": 5,
+      "rate_pct": 0.02
     }
   ],
   "note": "NHANES 为全年龄全人群（含病人）数据；此比例为真实人群暴露率，非严格误报率"

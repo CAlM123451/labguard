@@ -34,6 +34,16 @@
 | nt_probnp | Natriuretic peptides for acute heart failure: meta-analysis | 35697365 |
 | phosphorus | Hypophosphatemia in critically ill patients | 23265292 |
 
+## 第七批（40 条）新增文献
+
+| 规则 | 选中文献 | PMID |
+|---|---|---|
+| myoglobin | Acute kidney injury due to rhabdomyolysis and renal replacement therapy | 25043142 |
+| ckmb | A Case of Pseudo-Elevation of CK-MB without Myocardial Infarction | 39506575 |
+| hematocrit | Transfusion thresholds for guiding red blood cell transfusion (Cochrane) | 34932836 |
+| rbc | ICSH Recommendations for identification, diagnostic value, … | 34431220 |
+| pt | Prothrombin Time | 31334989 |
+
 ## 未找到合适文献的 5 条（如实留空，不硬凑）
 
 `sodium`、`glucose`、`ph`、`fibrinogen`、`bicarbonate` —— 自动检索返回的 top 结果与规则不相关

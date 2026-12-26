@@ -298,6 +298,10 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "乳酸",
       desc: ">4.0 mmol/L",
       matches: fn(key) {
+        // 排除「乳酸脱氢酶」(LDH)——它含「乳酸」但不该按乳酸规则判（LDH 有自己的语义）
+        if key.contains("脱氢酶") || key.contains("ldh") {
+          return false
+        }
         key.contains("乳酸") || key == "lac" || key == "lactate"
       },
       check: fn(val, _) {

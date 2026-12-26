@@ -30,6 +30,18 @@ COLS = [
     ("LBXSCA", "总钙", 0.2495),       # mg/dL → mmol/L
     ("LBXSTB", "总胆红素", 17.1),     # mg/dL → μmol/L
     ("LBXSGL", "血糖", 0.05551),      # mg/dL → mmol/L
+    # —— 扩展：NHANES 里还有 13 个与我们规则/区间相关的指标 ——
+    ("LBXSATSI", "ALT", 1.0),
+    ("LBXSASSI", "AST", 1.0),
+    ("LBXSAPSI", "碱性磷酸酶", 1.0),
+    ("LBXSGTSI", "GGT", 1.0),
+    ("LBXSCK", "肌酸激酶", 1.0),
+    ("LBXSLDSI", "乳酸脱氢酶", 1.0),
+    ("LBXSTP", "总蛋白", 10.0),       # g/dL → g/L
+    ("LBXSAL", "白蛋白", 10.0),       # g/dL → g/L
+    ("LBXSUA", "尿酸", 59.48),        # mg/dL → μmol/L
+    ("LBXSBU", "尿素", 1.0 / 2.8),    # mg/dL(BUN) → mmol/L
+    ("LBXSPH", "磷", 0.3229),        # NHANES LBXSPH 是 mg/dL → mmol/L ×0.3229
 ]
 
 

@@ -1230,3 +1230,26 @@ test "凝血酶原时间危急值：≤8 或 ≥30 s" {
     Some("inr"),
   )
 }
+
+///|
+test "乳酸规则不误吃「乳酸脱氢酶」(LDH)——NHANES 筛查抓出的 bug" {
+  // 乳酸脱氢酶 150 U/L（正常）→ 不应按乳酸规则（>4.0）判危急
+  assert_eq(
+    hit_of({
+      name: "乳酸脱氢酶",
+      value: "150",
+      unit: "U/L",
+      range: "120-250",
+    }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "LDH", value: "150", unit: "U/L", range: "120-250", }),
+    None,
+  )
+  // 真「乳酸」仍命中
+  assert_eq(
+    hit_of({ name: "乳酸", value: "5.0", unit: "mmol/L", range: "0.5-2.2", }),
+    Some("lactate"),
+  )
+}
