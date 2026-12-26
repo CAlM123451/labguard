@@ -32,6 +32,7 @@
 | `docs/DISTFIT.md` | 新算法：分布拟合 DistributionFit + 多指标联合评分 MAS |
 | `docs/TREND_CALIBRATION.md` | **GPU（4090）校准 TrendScore 阈值**（2000 万次：≥60 假阳性 31.88%） |
 | `docs/CPS_CALIBRATION.md` | **GPU 校准 CPS 分级阈值**（A 16~50% / B 2~16% / C / D） |
+| `docs/MAS_CALIBRATION.md` | **GPU 校准 MAS 分界**（NHANES 26,673 人：P95 75.5 / P99 91.5） |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
 | `docs/RULE_REFS.md` | 30 条规则 → PubMed 文献（人工审核 25/30） |
