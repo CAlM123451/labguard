@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use labguard in teaching / research, please cite it as below."
 title: "labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）"
 abstract: >-
-  解析参考范围文本、判定低/正常/高、识别 30 条危急值规则（每条带出处）、
+  解析参考范围文本、判定低/正常/高、识别 40 条危急值规则（每条带出处）、
   WS/T 404/780 中国参考区间表（34 分析物 / 70 条 + LOINC 码）、
   eGFR / 校正钙 / 阴离子间隙 / 渗透压 / A-a / HCO3 / SBE 与 RCV 连续结果判断、
-  CPS 危急值临近评分；207 测试、100% 覆盖率、对拍与真实公开数据验证。
+  CPS 危急值临近评分；三包 323 测试、100% 覆盖率、对拍与真实公开数据验证。
 type: software
 authors:
   - family-names: "刘"
@@ -15,7 +15,7 @@ authors:
 repository-code: "https://github.com/CAlM123451/labguard"
 url: "https://mooncakes.io/docs/CAlM123451/labguard"
 license: Apache-2.0
-version: 0.9.0
+version: 0.10.0
 date-released: "2026-12-26"
 keywords:
   - moonbit

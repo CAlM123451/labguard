@@ -1,7 +1,7 @@
 # labguard
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
-[![mooncakes](https://img.shields.io/badge/mooncakes-0.9.3-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
+[![mooncakes](https://img.shields.io/badge/mooncakes-0.10.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
 [![tests](https://img.shields.io/badge/tests-323%20%C3%97%204%20backends-brightgreen)](#)
 [![coverage](https://img.shields.io/badge/coverage-100%25%20(2383%2F2383)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -49,7 +49,7 @@
 
 如果 labguard 对你的教学/研究有帮助，请引用（`CITATION.cff`）：
 
-> 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.9.0. 2026. https://github.com/CAlM123451/labguard
+> 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.10.0. 2026. https://github.com/CAlM123451/labguard
 
 发布说明见 [docs/RELEASE_NOTES_0.9.0.md](docs/RELEASE_NOTES_0.9.0.md)。
 
@@ -62,6 +62,8 @@
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
 ## 三线架构：通用 mc × 清洗 clean × 医疗 labguard
+
+![labguard 三线架构](docs/images/architecture.svg)
 
 同一 module 下三个子包（**不是三个项目，是一个方法论的三层**）：
 

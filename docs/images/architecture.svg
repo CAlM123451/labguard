@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .t  { fill:#1f2328; }
+      .m  { fill:#57606a; }
+      .box { fill:#ffffff; stroke:#d0d7de; stroke-width:1.5; rx:10; }
+      .core { fill:#dafbe1; stroke:#2da44e; stroke-width:2; rx:10; }
+      .gpu { fill:#fbefff; stroke:#8250df; stroke-width:1.5; rx:10; }
+      .title { font-size:15px; font-weight:700; }
+      .sub { font-size:11px; }
+      .tag { font-size:10px; fill:#57606a; }
+    </style>
+  </defs>
+
+  <text x="20" y="26" class="t title">labguard — 一个 module 三子包（通用 mc × 清洗 clean × 医疗 labguard）</text>
+  <text x="20" y="44" class="m sub">不是三个项目，是一个方法论的三层：数据清洗/校验 → 统计学底座 → 医疗判定；每层独立可 moon add，全 100% 覆盖</text>
+
+  <!-- 医疗层（核心，最大） -->
+  <rect x="300" y="60" width="540" height="128" class="core"/>
+  <text x="318" y="84" class="t title">labguard（医疗判定 · 主项目）</text>
+  <text x="318" y="102" class="m sub">40 条危急值规则（每条带 source）· 34 分析物 / 70 条 WS/T 404/780 区间 + LOINC</text>
+  <text x="318" y="118" class="m sub">10 个自研算法：CPS / PRI / TrendScore / DistributionFit / MAS / RCV / 贝叶斯…</text>
+  <text x="318" y="134" class="m sub">audit 复核（仪器 vs 国标）· LIS 导入（HL7 v2 / CSV）· WS/T 402 验证</text>
+  <text x="318" y="156" class="tag">2043/2043 覆盖 · 292 测试</text>
+  <text x="318" y="174" class="tag">CLI: check / audit / delta / proximity / pri / trend / distfit / mas / loinc / import …</text>
+
+  <!-- 通用层 mc -->
+  <rect x="300" y="200" width="260" height="118" class="box"/>
+  <text x="316" y="224" class="t title">mc（通用统计底座）</text>
+  <text x="316" y="242" class="m sub">PCG32 可复现随机数</text>
+  <text x="316" y="258" class="m sub">6 个分布采样 + normal_cdf/ppf</text>
+  <text x="316" y="274" class="m sub">蒙特卡洛 π / 积分</text>
+  <text x="316" y="290" class="m sub">bootstrap / 分位 / 置换检验</text>
+  <text x="316" y="308" class="tag">134/134 覆盖 · 20 测试</text>
+
+  <!-- 清洗层 clean -->
+  <rect x="580" y="200" width="260" height="118" class="box"/>
+  <text x="596" y="224" class="t title">clean（通用清洗底座）</text>
+  <text x="596" y="242" class="m sub">parse_csv（RFC4180：引号/换行/BOM）</text>
+  <text x="596" y="258" class="m sub">is_missing / column_stats</text>
+  <text x="596" y="274" class="m sub">离群(|z|&gt;3) / clean_report</text>
+  <text x="596" y="290" class="m sub">validate 规则校验（必填/范围/枚举/唯一/非负）</text>
+  <text x="596" y="308" class="tag">206/206 覆盖 · 31 测试</text>
+
+  <!-- GPU 校准层 -->
+  <rect x="300" y="332" width="540" height="56" class="gpu"/>
+  <text x="316" y="352" class="t title">4090 GPU 校准 / 验证（离线，不进运行时）</text>
+  <text x="316" y="370" class="m sub">10 项：阈值网格 · MAS 分界 · CPS 分级 · bootstrap 100 万 · 置换检验 · 敏感性网格 · 阈值联合调参 · 边界扫描 …</text>
+  <text x="316" y="384" class="tag">cupy-cuda12x · 结果在 docs/GPU_BATCH2/3/4.md、TREND/CPS/MAS_CALIBRATION.md</text>
+
+  <!-- 左侧：用途 -->
+  <rect x="20" y="60" width="250" height="128" class="box"/>
+  <text x="36" y="84" class="t title">谁在用</text>
+  <text x="36" y="104" class="m sub">临床/教学：判定 + 复核 + 解释</text>
+  <text x="36" y="122" class="m sub">检验科：规则本地化 + 区间验证</text>
+  <text x="36" y="140" class="m sub">开发者：CSV 清洗 / 统计模拟</text>
+  <text x="36" y="158" class="m sub">研究者：bootstrap / 置换 / 校验</text>
+  <text x="36" y="176" class="tag">在线 demo: calm123451.github.io/labguard/demo/</text>
+
+  <!-- 箭头 -->
+  <line x1="145" y1="188" x2="300" y2="124" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="430" y1="200" x2="430" y2="190" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="710" y1="200" x2="710" y2="190" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

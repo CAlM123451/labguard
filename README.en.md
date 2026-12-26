@@ -12,7 +12,7 @@ Given lab result lines `name | value | unit | reference range`, labguard:
    negative ranges (`-1.0-2.0`, `-5--1`), thousands separators (`1,200`), full-width symbols;
 2. **Judges low / normal / high** with an auditable note; open/closed bounds are strictly distinguished
    (`<5.0` vs `<=5.0` differ exactly at 5.0);
-3. **Detects critical values** — **30 rules**, each with a `source` reference
+3. **Detects critical values** — **40 rules**, each with a `source` reference
    (Chongqing consensus 2018, 2023 critical-value quick table, OHSU ionized-calcium values, ...);
    unit conversion (`mg/dL`, `mEq/L`, `kPa`, `/uL`, `×10⁹/L`, ...) with a "converted to ..." note;
    when unsure (unit mismatch / missing upper limit / non-numeric value) it says **"verify"** or
@@ -36,7 +36,7 @@ Given lab result lines `name | value | unit | reference range`, labguard:
 | Item | Result |
 |---|---|
 | Tests | **225** × 4 backends (wasm / wasm-gc / js / native) |
-| Coverage | **100%** (1446/1446, `moon coverage`) |
+| Coverage | **100%** (2383/2383, `moon coverage`) |
 | Cross-check | 1,000 random cases vs an independent Python reference: 0 diffs |
 | Monte Carlo | 10,000,000 runs on a 4090 server: false-positive rate matches theory (max 0.023 pp) |
 | Real public data | NHANES 2011-2018 (26,673 rows) + bootstrap 10,000; 148,061 results screened → 0.088% critical |

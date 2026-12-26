@@ -1,11 +1,11 @@
 # 提交前自查报告（ACCEPTANCE）
 
 > 依据：官网验收标准 + 《选手指南》（mooncakes `Milky2018/osc2026-guide`）自查清单。
-> 日期：2026-12-26 ｜ 仓库：`CAlM123451/labguard` @ v0.9.1（mooncakes 已发布）
+> 日期：2026-12-26 ｜ 仓库：`CAlM123451/labguard` @ v0.10.0（mooncakes 已发布）
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 9,773 行、292 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 9,748 行、323 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -27,7 +27,7 @@
 
 | 要求 | 状态 | 证据 |
 |---|---|---|
-| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 9,773 行 | 非空非注释行统计 |
+| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 9,748 行 | 非空非注释行统计 |
 | `moon check --deny-warn` / `moon fmt --check` | ✅ | CI 执行 |
 | `moon info` 接口差异 | ✅ | `pkg.generated.mbti` 已更新 |
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
