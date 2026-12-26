@@ -1,0 +1,463 @@
+{
+  "source": "NHANES 2011-2018",
+  "n": 26673,
+  "rules": [
+    {
+      "id": "potassium",
+      "label": "血清钾",
+      "n": 24681,
+      "lo": 3.0,
+      "hi": 6.0,
+      "current_hit_pct": 0.1702,
+      "lo_grid": [
+        {
+          "t": 2.5,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 2.8,
+          "rate_pct": 0.0243
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.1621
+        },
+        {
+          "t": 3.5,
+          "rate_pct": 4.7121
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 5.5,
+          "rate_pct": 0.0891
+        },
+        {
+          "t": 6.0,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 6.5,
+          "rate_pct": 0.0081
+        }
+      ]
+    },
+    {
+      "id": "sodium",
+      "label": "血清钠",
+      "n": 24688,
+      "lo": 120.0,
+      "hi": 160.0,
+      "current_hit_pct": 0.0122,
+      "lo_grid": [
+        {
+          "t": 115,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 120,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 125,
+          "rate_pct": 0.0284
+        },
+        {
+          "t": 130,
+          "rate_pct": 0.1661
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 150,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 155,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 160,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 165,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "calcium",
+      "label": "总钙",
+      "n": 24643,
+      "lo": 1.5,
+      "hi": 3.5,
+      "current_hit_pct": 0.0041,
+      "lo_grid": [
+        {
+          "t": 1.5,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 1.75,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 2.0,
+          "rate_pct": 0.0893
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 2.75,
+          "rate_pct": 0.0528
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 3.5,
+          "rate_pct": 0.0041
+        }
+      ]
+    },
+    {
+      "id": "creatinine",
+      "label": "肌酐",
+      "n": 24687,
+      "lo": null,
+      "hi": 707.0,
+      "current_hit_pct": 0.0608,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 450,
+          "rate_pct": 0.2066
+        },
+        {
+          "t": 530,
+          "rate_pct": 0.1377
+        },
+        {
+          "t": 650,
+          "rate_pct": 0.0729
+        },
+        {
+          "t": 707,
+          "rate_pct": 0.0608
+        },
+        {
+          "t": 900,
+          "rate_pct": 0.0365
+        }
+      ]
+    },
+    {
+      "id": "phosphorus",
+      "label": "磷",
+      "n": 24685,
+      "lo": 0.3,
+      "hi": 2.58,
+      "current_hit_pct": 0.0203,
+      "lo_grid": [
+        {
+          "t": 0.2,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 0.3,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 0.4,
+          "rate_pct": 0.0041
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 2.0,
+          "rate_pct": 0.162
+        },
+        {
+          "t": 2.58,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.0122
+        }
+      ]
+    },
+    {
+      "id": "alt",
+      "label": "谷丙转氨酶",
+      "n": 24681,
+      "lo": null,
+      "hi": 1000.0,
+      "current_hit_pct": 0.0041,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 100,
+          "rate_pct": 0.8063
+        },
+        {
+          "t": 200,
+          "rate_pct": 0.081
+        },
+        {
+          "t": 500,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 2000,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ast",
+      "label": "谷草转氨酶",
+      "n": 24658,
+      "lo": null,
+      "hi": 1000.0,
+      "current_hit_pct": 0.0,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 100,
+          "rate_pct": 0.5394
+        },
+        {
+          "t": 200,
+          "rate_pct": 0.0852
+        },
+        {
+          "t": 500,
+          "rate_pct": 0.0122
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 2000,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ggt",
+      "label": "γ-谷氨酰基转移酶",
+      "n": 24684,
+      "lo": null,
+      "hi": null,
+      "current_hit_pct": 0.0,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 100,
+          "rate_pct": 2.5968
+        },
+        {
+          "t": 200,
+          "rate_pct": 0.7333
+        },
+        {
+          "t": 300,
+          "rate_pct": 0.3322
+        },
+        {
+          "t": 500,
+          "rate_pct": 0.0932
+        }
+      ]
+    },
+    {
+      "id": "total_protein",
+      "label": "总蛋白",
+      "n": 24665,
+      "lo": 30.0,
+      "hi": 100.0,
+      "current_hit_pct": 0.0081,
+      "lo_grid": [
+        {
+          "t": 25,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 30,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 40,
+          "rate_pct": 0.0
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 90,
+          "rate_pct": 0.073
+        },
+        {
+          "t": 100,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 110,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "albumin",
+      "label": "白蛋白",
+      "n": 24690,
+      "lo": 20.0,
+      "hi": 80.0,
+      "current_hit_pct": 0.0,
+      "lo_grid": [
+        {
+          "t": 15,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 20,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 25,
+          "rate_pct": 0.0284
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 70,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 80,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 90,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "uric_acid",
+      "label": "尿酸",
+      "n": 24680,
+      "lo": null,
+      "hi": 900.0,
+      "current_hit_pct": 0.0041,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 600,
+          "rate_pct": 0.3525
+        },
+        {
+          "t": 750,
+          "rate_pct": 0.0243
+        },
+        {
+          "t": 900,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.0041
+        }
+      ]
+    },
+    {
+      "id": "urea",
+      "label": "尿素",
+      "n": 24684,
+      "lo": 1.1,
+      "hi": 28.6,
+      "current_hit_pct": 0.235,
+      "lo_grid": [
+        {
+          "t": 0.8,
+          "rate_pct": 0.0324
+        },
+        {
+          "t": 1.1,
+          "rate_pct": 0.2147
+        },
+        {
+          "t": 1.5,
+          "rate_pct": 0.6847
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 20,
+          "rate_pct": 0.1418
+        },
+        {
+          "t": 28.6,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 35,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ck",
+      "label": "肌酸激酶",
+      "n": 24657,
+      "lo": null,
+      "hi": 1000.0,
+      "current_hit_pct": 0.7462,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 500,
+          "rate_pct": 3.3175
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.7462
+        },
+        {
+          "t": 2000,
+          "rate_pct": 0.2231
+        }
+      ]
+    },
+    {
+      "id": "ldh",
+      "label": "乳酸脱氢酶",
+      "n": 24549,
+      "lo": null,
+      "hi": null,
+      "current_hit_pct": 0.0,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 300,
+          "rate_pct": 0.2077
+        },
+        {
+          "t": 500,
+          "rate_pct": 0.0367
+        },
+        {
+          "t": 800,
+          "rate_pct": 0.0041
+        }
+      ]
+    }
+  ]
+}
