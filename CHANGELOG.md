@@ -33,6 +33,8 @@
 - 新增 **真实公开数据验证**：CDC/NCHS NHANES 2017-2018（公共领域）5896 行生化数据 vs WS/T 404 区间（`scripts/nhanes_analysis.py`、`docs/NHANES_REAL_DATA.md`、`examples/nhanes_2017_2018_lab.csv`）；钾 96.7% / 钙 97.6% / 胆红素 98.0%，肌酐 77.2% 印证「需 ID-MS 溯源 + 本地化」。
 - 新增 **蒙特卡洛验证**（`scripts/rCV_monte_carlo.py` + `docs/MONTE_CARLO.md`）：RCV 假阳性率 Z=1.96≈5%、Z=1.65≈10%；CI（ubuntu）跑该脚本。
 - 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
+- 危急值规则 30 → **35 条**：新增 总蛋白(≤30/≥100)、白蛋白(≤20/≥80)、尿素(≤1.1/≥28.6)、尿酸(≥900)、胆碱酯酶(≤2500)，出处《2023 检验科危急值速查表》。
+- CPS 接入 check 报告（text/JSON/Markdown 三格式）；修 urea/uric_acid matches 的误排除 bug；修 bunmg/dl 归一化。
 - **CPS 危急值临近评分**（原创组合模型）：`proximity.mbt`（fluctuation_scale / proximity_steps / crossing_probability（反射原理）/ proximity_grade / proximity_assess）+ CLI `proximity` + `docs/CPS.md`。
 - 新增 `CITATION.cff`、`docs/RELEASE_NOTES_0.9.0.md`、仓库 topics（moonbit/clinical/laboratory/reference-range/critical-value/ws-t-404/egfr/rcv）。
 - **参考区间原始文献**（B）：`scripts/ref_interval_lit.py` → `docs/REF_INTERVAL_LIT.md`（12 篇，含 WS/T 402 验证 29729142、CALIPER 29017389）。

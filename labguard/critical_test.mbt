@@ -279,8 +279,8 @@ test "未知项目与非法数值不误判" {
 }
 
 ///|
-test "规则清单有 30 条" {
-  assert_eq(@labguard.list_critical_rules().length(), 30)
+test "规则清单有 35 条" {
+  assert_eq(@labguard.list_critical_rules().length(), 35)
 }
 
 ///|
@@ -659,7 +659,7 @@ test "APTT 危急值：>150 命中" {
 ///|
 test "规则出处清单：21 条且每条都有来源" {
   let srcs = @labguard.list_critical_rule_sources()
-  assert_eq(srcs.length(), 30)
+  assert_eq(srcs.length(), 35)
   for s in srcs {
     let parts = s.split("\t").collect()
     assert_true(parts.length() == 4)
@@ -1028,4 +1028,96 @@ test "单位为空（未填）命中规则 → verify「未填」提示" {
   // 「未填」分支在 unit.trim().is_empty() 时出现——需要命中规则但单位转换返回 None 且 unit 为空
   // 现实中：规则允许空单位 → 不触发。改为验证「带空格的空单位」也不命中。
   assert_true(r.hit is Some(_))
+}
+
+// ===== 第六批规则：总蛋白 / 白蛋白 / 尿素 / 尿酸 / 胆碱酯酶 =====
+
+///|
+test "总蛋白危急值：≤30 或 ≥100 g/L" {
+  assert_eq(
+    hit_of({ name: "总蛋白", value: "25", unit: "g/L", range: "65-85", }),
+    Some("total_protein"),
+  )
+  assert_eq(
+    hit_of({ name: "TP", value: "110", unit: "g/L", range: "65-85", }),
+    Some("total_protein"),
+  )
+  assert_eq(
+    hit_of({ name: "总蛋白", value: "70", unit: "g/L", range: "65-85", }),
+    None,
+  )
+}
+
+///|
+test "白蛋白危急值：≤20 或 ≥80 g/L" {
+  assert_eq(
+    hit_of({ name: "白蛋白", value: "15", unit: "g/L", range: "40-55", }),
+    Some("albumin"),
+  )
+  assert_eq(
+    hit_of({ name: "ALB", value: "85", unit: "g/L", range: "40-55", }),
+    Some("albumin"),
+  )
+  assert_eq(
+    hit_of({ name: "白蛋白", value: "40", unit: "g/L", range: "40-55", }),
+    None,
+  )
+}
+
+///|
+test "尿素危急值：≤1.1 或 ≥28.6 mmol/L" {
+  assert_eq(
+    hit_of({ name: "尿素", value: "0.8", unit: "mmol/L", range: "3.1-8.0", }),
+    Some("urea"),
+  )
+  assert_eq(
+    hit_of({ name: "尿素", value: "35", unit: "mmol/L", range: "3.1-8.0", }),
+    Some("urea"),
+  )
+  assert_eq(
+    hit_of({ name: "尿素", value: "5", unit: "mmol/L", range: "3.1-8.0", }),
+    None,
+  )
+}
+
+///|
+test "尿酸危急值：≥900 μmol/L" {
+  assert_eq(
+    hit_of({ name: "尿酸", value: "1000", unit: "μmol/L", range: "150-420", }),
+    Some("uric_acid"),
+  )
+  assert_eq(
+    hit_of({ name: "UA", value: "900", unit: "μmol/L", range: "150-420", }),
+    Some("uric_acid"),
+  )
+  assert_eq(
+    hit_of({ name: "尿酸", value: "400", unit: "μmol/L", range: "150-420", }),
+    None,
+  )
+}
+
+///|
+test "胆碱酯酶危急值：≤2500 U/L" {
+  assert_eq(
+    hit_of({
+      name: "胆碱酯酶",
+      value: "800",
+      unit: "U/L",
+      range: "4000-12000",
+    }),
+    Some("cholinesterase"),
+  )
+  assert_eq(
+    hit_of({ name: "CHE", value: "2500", unit: "U/L", range: "4000-12000", }),
+    Some("cholinesterase"),
+  )
+  assert_eq(
+    hit_of({
+      name: "胆碱酯酶",
+      value: "6000",
+      unit: "U/L",
+      range: "4000-12000",
+    }),
+    None,
+  )
 }

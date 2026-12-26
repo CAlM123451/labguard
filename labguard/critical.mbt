@@ -653,6 +653,105 @@ fn critical_rules() -> Array[CriticalRule] {
         }
       },
     },
+    {
+      id: "total_protein",
+      source: "《2023 检验科危急值速查表》：总蛋白 TP ≤30 或 ≥100 g/L",
+      label: "总蛋白",
+      desc: "≤30 或 ≥100 g/L",
+      matches: fn(key) {
+        !key.contains("尿") &&
+        (key.contains("总蛋白") || key == "tp" || key == "total protein")
+      },
+      check: fn(val, _) {
+        if val <= 30.0 {
+          Some("≤30 g/L")
+        } else if val >= 100.0 {
+          Some("≥100 g/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "albumin",
+      source: "《2023 检验科危急值速查表》：白蛋白 ALB ≤20 或 ≥80 g/L",
+      label: "白蛋白",
+      desc: "≤20 或 ≥80 g/L",
+      matches: fn(key) {
+        !key.contains("尿") &&
+        (
+          key.contains("白蛋白") ||
+          key == "alb" ||
+          key == "albumin" ||
+          key == "albin"
+        )
+      },
+      check: fn(val, _) {
+        if val <= 20.0 {
+          Some("≤20 g/L")
+        } else if val >= 80.0 {
+          Some("≥80 g/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "urea",
+      source: "《2023 检验科危急值速查表》：尿素 BU ≤1.1 或 ≥28.6 mmol/L",
+      label: "尿素",
+      desc: "≤1.1 或 ≥28.6 mmol/L",
+      matches: fn(key) {
+        key.contains("尿素") || key == "urea" || key == "bun"
+      },
+      check: fn(val, _) {
+        if val <= 1.1 {
+          Some("≤1.1 mmol/L")
+        } else if val >= 28.6 {
+          Some("≥28.6 mmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "uric_acid",
+      source: "《2023 检验科危急值速查表》：尿酸 UA ≥900 μmol/L",
+      label: "尿酸",
+      desc: "≥900 μmol/L",
+      matches: fn(key) {
+        key.contains("尿酸") ||
+        key == "ua" ||
+        key == "uric" ||
+        key == "uric acid"
+      },
+      check: fn(val, _) {
+        if val >= 900.0 {
+          Some("≥900 μmol/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "cholinesterase",
+      source: "《2023 检验科危急值速查表》：胆碱酯酶 CHE ≤2500 U/L（有机磷中毒）",
+      label: "胆碱酯酶",
+      desc: "≤2500 U/L",
+      matches: fn(key) {
+        key.contains("胆碱酯酶") ||
+        key == "che" ||
+        key == "che" ||
+        key == "cholinesterase"
+      },
+      check: fn(val, _) {
+        if val <= 2500.0 {
+          Some("≤2500 U/L")
+        } else {
+          None
+        }
+      },
+    },
   ]
 }
 

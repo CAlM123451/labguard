@@ -301,6 +301,46 @@ pub fn convert_to_standard(
       } else {
         None
       }
+    "total_protein" =>
+      if u == "" || u == "g/l" {
+        Some({ value, converted: false, unit: "g/L", })
+      } else if u == "g/dl" {
+        Some({ value: value * 10.0, converted: true, unit: "g/L", })
+      } else {
+        None
+      }
+    "albumin" =>
+      if u == "" || u == "g/l" {
+        Some({ value, converted: false, unit: "g/L", })
+      } else if u == "g/dl" {
+        Some({ value: value * 10.0, converted: true, unit: "g/L", })
+      } else {
+        None
+      }
+    "urea" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value / 6.0, converted: true, unit: "mmol/L", })
+      } else if u == "bunmg/dl" {
+        Some({ value: value / 2.8, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "uric_acid" =>
+      if u == "" || u == "umol/l" || u == "μmol/l" {
+        Some({ value, converted: false, unit: "μmol/L", })
+      } else if u == "mg/dl" {
+        Some({ value: value * 59.48, converted: true, unit: "μmol/L", })
+      } else {
+        None
+      }
+    "cholinesterase" =>
+      if u == "" || u == "u/l" || u == "iu/l" {
+        Some({ value, converted: false, unit: "U/L", })
+      } else {
+        None
+      }
     _ => None
   }
 }

@@ -379,3 +379,60 @@ test "units：单位归一化（³ ² ／ ）与 PaO2/PaCO2 不识别、ALT/AST/
   }
   assert_true(u_of("phosphorus", 1.0, "g/L") is None)
 }
+
+///|
+test "units：5 条新规则的单位换算与不识别" {
+  // 总蛋白 g/L / g/dL / 其他
+  assert_eq(u_of("total_protein", 70.0, "g/L"), Some((70.0, false, "g/L")))
+  match u_of("total_protein", 7.0, "g/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 69.0 && v < 71.0)
+    }
+    None => fail("g/dL 应可换算")
+  }
+  assert_true(u_of("total_protein", 70.0, "mmol/L") is None)
+  // 白蛋白
+  assert_eq(u_of("albumin", 45.0, "g/L"), Some((45.0, false, "g/L")))
+  match u_of("albumin", 4.5, "g/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 44.0 && v < 46.0)
+    }
+    None => fail("g/dL 应可换算")
+  }
+  assert_true(u_of("albumin", 45.0, "mmol/L") is None)
+  // 尿素（mg/dL ÷6；BUN mg/dL ÷2.8）
+  assert_eq(u_of("urea", 5.0, "mmol/L"), Some((5.0, false, "mmol/L")))
+  match u_of("urea", 30.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 4.9 && v < 5.1)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  match u_of("urea", 14.0, "bun mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 4.9 && v < 5.1)
+    }
+    None => fail("bun mg/dL 应可换算")
+  }
+  assert_true(u_of("urea", 5.0, "g/L") is None)
+  // 尿酸（mg/dL ×59.48）
+  assert_eq(
+    u_of("uric_acid", 400.0, "μmol/L"),
+    Some((400.0, false, "μmol/L")),
+  )
+  match u_of("uric_acid", 10.0, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 590.0 && v < 600.0)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("uric_acid", 400.0, "g/L") is None)
+  // 胆碱酯酶 U/L
+  assert_eq(u_of("cholinesterase", 5000.0, "U/L"), Some((5000.0, false, "U/L")))
+  assert_true(u_of("cholinesterase", 5000.0, "mmol/L") is None)
+}
