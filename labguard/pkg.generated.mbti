@@ -35,6 +35,10 @@ pub fn audit_to_text(AuditReport) -> String
 
 pub fn bayesian_rcv_probability(Double, Double, Double) -> Double?
 
+pub fn bh_adjust(Array[Double]) -> Array[Double]
+
+pub fn bonferroni_threshold(Double, Int32) -> Double?
+
 pub fn calcium_level(Double) -> String
 
 pub fn check_proximity(String, Double, Double, Int32) -> String?
@@ -166,6 +170,8 @@ pub fn pf_ratio(Double, Double) -> Double?
 pub fn plasma_osmolarity(Double, Double, Double) -> Double?
 
 pub fn pri_verdict(Double, Array[Double], Double, Double, Double) -> String?
+
+pub fn prob_any_abnormal(Int32, Double) -> Double?
 
 pub fn proximity_assess(Double, Double, Double, Double, Int32) -> ProximityResult?
 

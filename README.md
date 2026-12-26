@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 多重检验：查 10 项化验，至少 1 项异常的概率 = 40.1%
+
+`labguard mtest 10` → **40.13%**（k=20 → 64.2%）；Bonferroni α/k + BH-FDR（`bh_adjust`）。详见 [docs/MULTIPLE_TESTING.md](docs/MULTIPLE_TESTING.md)。
+
 ## 多变量参考区域（Mahalanobis + χ²）
 
 `labguard mv 6 150 4 140 1 1 0.5` → **D²=112（阈值 5.94）→ 超出多变量参考区域**；`mv_ref_2`/`mv_ref_3`（2/3 变量）。详见 [docs/MVREF.md](docs/MVREF.md)。

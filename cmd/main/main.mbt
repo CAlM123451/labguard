@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "mtest" {
+    run_mtest(args)
+    return
+  }
   if cmd == "mv" {
     run_mv(args)
     return
@@ -1480,5 +1484,39 @@ fn run_mv(args : Array[String]) -> Unit {
     Some(r) => println(r.note)
     None =>
       println("协方差矩阵奇异（v1·v2 ≤ cov²）或参数无效")
+  }
+}
+
+///|
+/// mtest：多重检验 —— k 项化验「至少 1 项异常」的概率 + Bonferroni 阈值。
+fn run_mtest(args : Array[String]) -> Unit {
+  if args.length() < 3 {
+    println("用法：labguard mtest <k项> [α=0.05]")
+    return
+  }
+  let k = int_of(args[2])
+  let alpha = if args.length() >= 4 { parse_or(args[3], 0.05) } else { 0.05 }
+  match @labguard.prob_any_abnormal(k, alpha) {
+    Some(p) => {
+      println(
+        "k=" +
+        k.to_string() +
+        " 项（每项假阳性 " +
+        @labguard.format_number(alpha * 100.0) +
+        "%）→ 至少 1 项异常概率 = " +
+        @labguard.format_number(p * 100.0) +
+        "%",
+      )
+      match @labguard.bonferroni_threshold(alpha, k) {
+        Some(t) =>
+          println(
+            "Bonferroni 校正阈值 = " +
+            @labguard.format_number(t) +
+            "（α/k）",
+          )
+        None => ()
+      }
+    }
+    None => println("参数无效")
   }
 }
