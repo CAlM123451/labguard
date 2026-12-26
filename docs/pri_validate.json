@@ -1,0 +1,48 @@
+{
+  "N": 1000000,
+  "cva": 1.0,
+  "cvi": 4.8,
+  "group_interval": [
+    3.5,
+    5.3
+  ],
+  "results": [
+    {
+      "set_point": 4.0,
+      "pri": [
+        3.616,
+        4.384
+      ],
+      "pri_coverage_pct": 95.01,
+      "group_coverage_pct": 99.47
+    },
+    {
+      "set_point": 4.3,
+      "pri": [
+        3.887,
+        4.713
+      ],
+      "pri_coverage_pct": 94.98,
+      "group_coverage_pct": 99.99
+    },
+    {
+      "set_point": 4.6,
+      "pri": [
+        4.158,
+        5.042
+      ],
+      "pri_coverage_pct": 95.01,
+      "group_coverage_pct": 99.9
+    },
+    {
+      "set_point": 5.0,
+      "pri": [
+        4.52,
+        5.48
+      ],
+      "pri_coverage_pct": 95.01,
+      "group_coverage_pct": 88.98
+    }
+  ],
+  "ok": true
+}

@@ -38,6 +38,7 @@
 - 危急值规则 35 → **40 条**：肌红蛋白(≥500 ng/mL)、CK-MB(≥100 U/L)、红细胞压积(≤20/≥60%)、红细胞(≤2.0/≥6.6×10¹²/L)、凝血酶原时间(≤8/≥30 s)，出处《2023 检验科危急值速查表》。
 - 新增 POSITIONING.md（定位）；README 顶部「一句话定位 + audit 示例」+ demo 截图。
 - **CPS 公式修正**（`scripts/cps_validate.py` 1e7 模拟驱动）：旧版误用「连续监测反射原理 2·Φ̄(RD/√k)」偏高一倍 → 改为「k 次离散复查独立」`P = 1−(1−Φ̄(RD))^k`；RD=0 特判 P=1；测试/文档同步（5.5→6.0: 3.19%/6.27%/12.15%；5.9→6.0: 36.48%）。
+- **PRI 覆盖率验证**（`scripts/pri_validate.py`，1e6 模拟）：PRI 覆盖 ≈95.01%；群体区间对 sp=4.0 为 99.5%、sp=5.0 为 89.0%（差 10pp → 个体化意义）；加入 CI。
 - **PRI + TrendScore**（`personal.mbt`）：individualized reference interval（均值±Z·√(CVi²+CVa²)·均值）、EWMA 设定点、pri_verdict；Mann-Kendall 趋势分 0~100；CLI `pri`/`trend`；`docs/PRI_TREND.md`。
 - **LIS 导入**（`lis_import.mbt`）：HL7 v2 ORU / CSV 导出 → LabItem；LOINC→中文名 43 码；CLI `import`；`docs/LIS_IMPORT.md`。
 - **NHANES 17 分析物 bootstrap + WS/T 402 演示**；**1e7 CPS 验证**（4090）；**对照文献**（NEWS/Δ检查，5 篇）。

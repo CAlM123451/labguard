@@ -86,3 +86,9 @@ jobs:
         run: |
           python3 -m pip install --quiet numpy
           python3 scripts/cps_validate.py 1000000
+
+      - name: pri coverage validation (1e6 sim, ubuntu only)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 -m pip install --quiet numpy
+          python3 scripts/pri_validate.py 1000000
