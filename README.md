@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## Harrell-Davis vs 次序统计量 — GPU 验证（**HD 不是万灵药**）
+
+NHANES 当总体 × n=20..200 × 2000 次：**HD 小样本 SD 略小、但覆盖率更差**（白蛋白 n=20：HD 87.55% vs 次序 92.45%）→ **不能靠 HD 把 n 降到 60**；n≥80 后趋同。详见 [docs/HD_VS_ORDER.md](docs/HD_VS_ORDER.md)。
+
 ## Harrell-Davis 分位数估计（比次序统计量更平滑）
 
 `labguard hd --file`：n=29 → p=0.025 HD=8.37（次序 8）、p=0.975 HD=240（次序 260）→ 尾部「拉回」；与 scipy 对拍一致。详见 [docs/HARRELL_DAVIS.md](docs/HARRELL_DAVIS.md)。

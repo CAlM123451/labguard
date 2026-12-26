@@ -1,0 +1,262 @@
+{
+  "source": "NHANES 2011-2018",
+  "B": 2000,
+  "analytes": [
+    {
+      "label": "血清钾",
+      "N": 24681,
+      "true": [
+        3.39,
+        4.8
+      ],
+      "rows": [
+        {
+          "n": 20,
+          "hd_lo_sd": 0.17,
+          "hd_hi_sd": 0.28,
+          "ord_lo_sd": 0.19,
+          "ord_hi_sd": 0.32,
+          "hd_cov": 88.39,
+          "ord_cov": 91.74
+        },
+        {
+          "n": 40,
+          "hd_lo_sd": 0.14,
+          "hd_hi_sd": 0.24,
+          "ord_lo_sd": 0.12,
+          "ord_hi_sd": 0.31,
+          "hd_cov": 93.25,
+          "ord_cov": 93.62
+        },
+        {
+          "n": 60,
+          "hd_lo_sd": 0.12,
+          "hd_hi_sd": 0.2,
+          "ord_lo_sd": 0.13,
+          "ord_hi_sd": 0.19,
+          "hd_cov": 94.63,
+          "ord_cov": 94.32
+        },
+        {
+          "n": 80,
+          "hd_lo_sd": 0.1,
+          "hd_hi_sd": 0.17,
+          "ord_lo_sd": 0.1,
+          "ord_hi_sd": 0.19,
+          "hd_cov": 95.04,
+          "ord_cov": 94.7
+        },
+        {
+          "n": 120,
+          "hd_lo_sd": 0.08,
+          "hd_hi_sd": 0.13,
+          "ord_lo_sd": 0.08,
+          "ord_hi_sd": 0.15,
+          "hd_cov": 95.17,
+          "ord_cov": 95.06
+        },
+        {
+          "n": 200,
+          "hd_lo_sd": 0.06,
+          "hd_hi_sd": 0.1,
+          "ord_lo_sd": 0.07,
+          "ord_hi_sd": 0.11,
+          "hd_cov": 95.03,
+          "ord_cov": 95.29
+        }
+      ]
+    },
+    {
+      "label": "肌酐",
+      "N": 24687,
+      "true": [
+        42.43,
+        130.7
+      ],
+      "rows": [
+        {
+          "n": 20,
+          "hd_lo_sd": 5.7,
+          "hd_hi_sd": 89.56,
+          "ord_lo_sd": 6.16,
+          "ord_hi_sd": 105.26,
+          "hd_cov": 89.17,
+          "ord_cov": 90.69
+        },
+        {
+          "n": 40,
+          "hd_lo_sd": 4.39,
+          "hd_hi_sd": 102.89,
+          "ord_lo_sd": 4.13,
+          "ord_hi_sd": 154.97,
+          "hd_cov": 93.6,
+          "ord_cov": 93.08
+        },
+        {
+          "n": 60,
+          "hd_lo_sd": 3.7,
+          "hd_hi_sd": 92.32,
+          "ord_lo_sd": 3.8,
+          "ord_hi_sd": 55.82,
+          "hd_cov": 94.83,
+          "ord_cov": 93.81
+        },
+        {
+          "n": 80,
+          "hd_lo_sd": 3.11,
+          "hd_hi_sd": 64.03,
+          "ord_lo_sd": 3.08,
+          "ord_hi_sd": 52.87,
+          "hd_cov": 95.27,
+          "ord_cov": 94.12
+        },
+        {
+          "n": 120,
+          "hd_lo_sd": 2.48,
+          "hd_hi_sd": 45.34,
+          "ord_lo_sd": 2.6,
+          "ord_hi_sd": 38.12,
+          "hd_cov": 95.45,
+          "ord_cov": 94.53
+        },
+        {
+          "n": 200,
+          "hd_lo_sd": 1.96,
+          "hd_hi_sd": 21.54,
+          "ord_lo_sd": 2.06,
+          "ord_hi_sd": 17.8,
+          "hd_cov": 95.24,
+          "ord_cov": 94.78
+        }
+      ]
+    },
+    {
+      "label": "白蛋白",
+      "N": 24690,
+      "true": [
+        35.0,
+        49.0
+      ],
+      "rows": [
+        {
+          "n": 20,
+          "hd_lo_sd": 2.67,
+          "hd_hi_sd": 1.62,
+          "ord_lo_sd": 3.0,
+          "ord_hi_sd": 1.78,
+          "hd_cov": 87.55,
+          "ord_cov": 92.45
+        },
+        {
+          "n": 40,
+          "hd_lo_sd": 2.27,
+          "hd_hi_sd": 1.31,
+          "ord_lo_sd": 1.84,
+          "ord_hi_sd": 1.65,
+          "hd_cov": 93.23,
+          "ord_cov": 94.35
+        },
+        {
+          "n": 60,
+          "hd_lo_sd": 1.97,
+          "hd_hi_sd": 1.11,
+          "ord_lo_sd": 1.92,
+          "ord_hi_sd": 1.17,
+          "hd_cov": 94.39,
+          "ord_cov": 94.86
+        },
+        {
+          "n": 80,
+          "hd_lo_sd": 1.67,
+          "hd_hi_sd": 0.94,
+          "ord_lo_sd": 1.47,
+          "ord_hi_sd": 1.12,
+          "hd_cov": 94.95,
+          "ord_cov": 95.18
+        },
+        {
+          "n": 120,
+          "hd_lo_sd": 1.34,
+          "hd_hi_sd": 0.77,
+          "ord_lo_sd": 1.24,
+          "ord_hi_sd": 0.92,
+          "hd_cov": 95.06,
+          "ord_cov": 95.52
+        },
+        {
+          "n": 200,
+          "hd_lo_sd": 1.0,
+          "hd_hi_sd": 0.61,
+          "ord_lo_sd": 0.98,
+          "ord_hi_sd": 0.73,
+          "hd_cov": 94.98,
+          "ord_cov": 95.79
+        }
+      ]
+    },
+    {
+      "label": "尿酸",
+      "N": 24680,
+      "true": [
+        178.44,
+        505.58
+      ],
+      "rows": [
+        {
+          "n": 20,
+          "hd_lo_sd": 28.23,
+          "hd_hi_sd": 59.69,
+          "ord_lo_sd": 30.69,
+          "ord_hi_sd": 66.06,
+          "hd_cov": 89.39,
+          "ord_cov": 91.28
+        },
+        {
+          "n": 40,
+          "hd_lo_sd": 22.87,
+          "hd_hi_sd": 52.81,
+          "ord_lo_sd": 20.91,
+          "ord_hi_sd": 69.97,
+          "hd_cov": 93.48,
+          "ord_cov": 93.29
+        },
+        {
+          "n": 60,
+          "hd_lo_sd": 18.75,
+          "hd_hi_sd": 43.78,
+          "ord_lo_sd": 19.21,
+          "ord_hi_sd": 41.48,
+          "hd_cov": 94.53,
+          "ord_cov": 93.85
+        },
+        {
+          "n": 80,
+          "hd_lo_sd": 15.76,
+          "hd_hi_sd": 37.01,
+          "ord_lo_sd": 15.52,
+          "ord_hi_sd": 40.64,
+          "hd_cov": 94.97,
+          "ord_cov": 94.41
+        },
+        {
+          "n": 120,
+          "hd_lo_sd": 12.79,
+          "hd_hi_sd": 28.0,
+          "ord_lo_sd": 13.1,
+          "ord_hi_sd": 30.8,
+          "hd_cov": 95.07,
+          "ord_cov": 94.73
+        },
+        {
+          "n": 200,
+          "hd_lo_sd": 9.44,
+          "hd_hi_sd": 21.61,
+          "ord_lo_sd": 10.01,
+          "ord_hi_sd": 24.15,
+          "hd_cov": 95.03,
+          "ord_cov": 95.04
+        }
+      ]
+    }
+  ]
+}
