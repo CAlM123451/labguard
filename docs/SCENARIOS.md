@@ -56,8 +56,8 @@ $ labguard interval 肌酐 17 F
 ```
 $ labguard delta 血钾 4.0 4.5      → 变化 12.5% ≤ RCV 14.41% → 不显著（生理波动内）
 $ labguard delta 肌酐 80 100       → 变化 25% > RCV 17.27% → 显著
-$ labguard proximity 5.9 6.0      → CPS A：RD=0.35 步，k=1 越线 72.96%
-$ labguard proximity 5.5 6.0      → CPS B：RD=1.85 步，k=1 越线 6.37%
+$ labguard proximity 5.9 6.0      → CPS A：RD=0.35 步，k=1 越线 36.48%
+$ labguard proximity 5.5 6.0      → CPS B：RD=1.85 步，k=1 越线 3.19%
 ```
 **为什么有用**：LIS 只说"这次在正常范围"；它不说"这次比上次变化是否超出生物变异"（RCV），
 也不说"离危急值还有几个波动步"（CPS）。血钾 5.9→6.0 差 0.1 是 0.35 步（A 级），

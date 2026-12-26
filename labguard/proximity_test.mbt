@@ -42,17 +42,17 @@ test "proximity_grade：A/B/C/D 四档边界" {
 }
 
 ///|
-test "crossing_probability：血钾 5.5 → 6.0，k=1/2/4 概率 ≈ 6.37%/18.98%/35.39%" {
+test "crossing_probability：血钾 5.5 → 6.0，k=1/2/4 概率 ≈ 3.19%/6.27%/12.15%（独立模型）" {
   match @labguard.crossing_probability(5.5, 6.0, 1.0, 4.8, 1) {
-    Some(p) => assert_true(p > 0.06 && p < 0.067)
+    Some(p) => assert_true(p > 0.030 && p < 0.034)
     None => fail("应返回 Some")
   }
   match @labguard.crossing_probability(5.5, 6.0, 1.0, 4.8, 2) {
-    Some(p) => assert_true(p > 0.185 && p < 0.195)
+    Some(p) => assert_true(p > 0.060 && p < 0.065)
     None => fail("应返回 Some")
   }
   match @labguard.crossing_probability(5.5, 6.0, 1.0, 4.8, 4) {
-    Some(p) => assert_true(p > 0.348 && p < 0.36)
+    Some(p) => assert_true(p > 0.118 && p < 0.125)
     None => fail("应返回 Some")
   }
 }
@@ -63,7 +63,7 @@ test "crossing_probability：k<=0 → None；k 越大越接近 1" {
   let a = @labguard.crossing_probability(5.5, 6.0, 1.0, 4.8, 1)
   let b = @labguard.crossing_probability(5.5, 6.0, 1.0, 4.8, 100)
   match (a, b) {
-    (Some(x), Some(y)) => assert_true(y > x && y > 0.8)
+    (Some(x), Some(y)) => assert_true(y > x && y > 0.95)
     _ => fail("应返回 Some")
   }
 }
@@ -77,11 +77,11 @@ test "crossing_probability：已在阈值上（RD=0）→ 概率 1" {
 }
 
 ///|
-test "proximity_assess：血钾 5.5 → 6.0（k=1）→ grade B、越线概率约 6.4%" {
+test "proximity_assess：血钾 5.5 → 6.0（k=1）→ grade B、越线概率约 3.2%" {
   match @labguard.proximity_assess(5.5, 6.0, 1.0, 4.8, 1) {
     Some(r) => {
       assert_true(r.grade.has_prefix("B"))
-      assert_true(r.p_cross > 0.06 && r.p_cross < 0.067)
+      assert_true(r.p_cross > 0.030 && r.p_cross < 0.034)
       assert_true(r.note.contains("RCV 步距"))
     }
     None => fail("应返回 Some")
@@ -111,7 +111,7 @@ test "check_proximity：blood钾 5.9 → 返回含「RCV 步距」的说明" {
   match @labguard.check_proximity("potassium", 5.9, 1.0, 1) {
     Some(note) => {
       assert_true(note.contains("RCV 步距"))
-      assert_true(note.contains("72.96") || note.contains("72.9"))
+      assert_true(note.contains("36.48") || note.contains("36.4"))
     }
     None => fail("应返回 Some")
   }

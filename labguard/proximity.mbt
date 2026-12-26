@@ -66,11 +66,8 @@ pub fn proximity_steps(
 /// 标准正态上尾：Φ̄(x) = 1 − Φ(x) = 0.5·erfc(x/√2)。
 /// 复用 delta.mbt 的 erf_approx（Abramowitz-Stegun 7.1.26，误差 <1.5e-7）。
 fn upper_tail(x : Double) -> Double {
-  if x <= 0.0 {
-    1.0 - 0.5 * (1.0 - erf_approx(-x / 1.4142135623730951))
-  } else {
-    0.5 * (1.0 - erf_approx(x / 1.4142135623730951))
-  }
+  // 只被 crossing_probability 以 x = RD >= 0 调用（RD=0 已在调用处特判为 1.0）
+  0.5 * (1.0 - erf_approx(x / 1.4142135623730951))
 }
 
 ///|
@@ -89,13 +86,21 @@ pub fn crossing_probability(
   }
   match proximity_steps(value, threshold, cva, cvi) {
     None => None
-    Some(rd) => {
-      let x = rd / @math.pow(k.to_double(), 0.5)
-      let p = 2.0 * upper_tail(x)
-      // 数学上上界 1；但 erf 近似（A&S 7.1.26）在 x=0 处有 ~1e-9 正误差（实测 1.000000001）
-      // → 钳到 [0,1]，保证概率语义严格成立
-      Some(if p > 1.0 { 1.0 } else { p })
-    }
+    Some(rd) =>
+      // 已在阈值上（RD=0）→ 必然越线（定义：P=1）
+      if rd <= 0.0 {
+        Some(1.0)
+      } else {
+        // k 次「离散复查」各自独立围绕当前值波动 → 至少一次越线的概率：
+        //   p1 = Φ̄(RD)（单次越线概率，方向无关：高/低阈值都取尾部）
+        //   P = 1 − (1 − p1)^k
+        // 验证：`scripts/cps_validate.py`（1e7 次模拟，独立模型与 sim 吻合到 4 位；
+        //   旧版误用「连续监测反射原理 2·Φ̄(RD/√k)」→ 偏高一倍：5.5→6.0 k=1 给 6.37%，
+        //   实际 3.18%）。
+        let p1 = upper_tail(rd)
+        // p1 = Φ̄(RD) ∈ (0, 0.5]（RD>0）；p = 1−(1−p1)^k ∈ (0,1) —— 无需钳位
+        Some(1.0 - @math.pow(1.0 - p1, k.to_double()))
+      }
   }
 }
 
