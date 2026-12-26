@@ -26,6 +26,11 @@ pub fn bland_altman(a : Array[Double], b : Array[Double]) -> BaResult? {
   if n < 2 || b.length() != n {
     return None
   }
+  for i in 0..<n {
+    if !a[i].is_finite() || !b[i].is_finite() {
+      return None
+    }
+  }
   let ds : Array[Double] = []
   let mut s = 0.0
   for i in 0..<n {
@@ -79,6 +84,11 @@ pub fn icc_approx(a : Array[Double], b : Array[Double]) -> Double? {
   let n = a.length()
   if n < 2 || b.length() != n {
     return None
+  }
+  for i in 0..<n {
+    if !a[i].is_finite() || !b[i].is_finite() {
+      return None
+    }
   }
   let means : Array[Double] = []
   let diffs : Array[Double] = []

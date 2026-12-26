@@ -81,6 +81,11 @@ pub fn distribution_fit(xs : Array[Double]) -> DistFitResult? {
   if n < 8 {
     return None
   }
+  for x in xs {
+    if !x.is_finite() {
+      return None
+    }
+  }
   let (m, sd) = mean_sd(xs)
   if sd <= 0.0 {
     return None

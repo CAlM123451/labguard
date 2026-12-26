@@ -23,6 +23,9 @@ pub struct IiResult {
 /// 个体性指数：给定「个体内变异 CVi」与「总变异 CVtot」（都用百分比，如 4.8 与 12.7）。
 /// CVtot <= CVi 或非法 → None（无法算出个体间变异）。
 pub fn index_of_individuality(cvi : Double, cvtot : Double) -> IiResult? {
+  if !cvi.is_finite() || !cvtot.is_finite() {
+    return None
+  }
   if cvi <= 0.0 || cvtot <= 0.0 {
     return None
   }
@@ -61,6 +64,9 @@ pub fn index_of_individuality(cvi : Double, cvtot : Double) -> IiResult? {
 /// 从「总变异 SD」与「CVi%」算 CVg（%）—— CVg = √(CVtot² − CVi²)，其中 CVtot 用 SD/mean×100。
 /// 输入：mean、sd（算术）、cvi（%）。非法 → None。
 pub fn cvge_from_sd(mean : Double, sd : Double, cvi : Double) -> Double? {
+  if !mean.is_finite() || !sd.is_finite() || !cvi.is_finite() {
+    return None
+  }
   if mean <= 0.0 || sd < 0.0 || cvi < 0.0 {
     return None
   }

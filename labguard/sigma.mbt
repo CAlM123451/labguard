@@ -22,6 +22,10 @@ pub struct SigmaResult {
 ///|
 /// 六西格玛度量：Σ = (TEa − |bias|) / CV。CV<=0 或 TEa<=0 → None。
 pub fn sigma_metric(tea : Double, bias : Double, cv : Double) -> SigmaResult? {
+  // 非有限（NaN/Inf）→ None（否则 NaN 会传播、Inf 会给出错误级别）
+  if !tea.is_finite() || !bias.is_finite() || !cv.is_finite() {
+    return None
+  }
   if tea <= 0.0 || cv <= 0.0 {
     return None
   }

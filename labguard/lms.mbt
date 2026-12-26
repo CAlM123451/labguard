@@ -28,7 +28,7 @@ pub fn lms_fit(xs : Array[Double]) -> LmsResult? {
   }
   let mut s = 0.0
   for x in xs {
-    if x <= 0.0 {
+    if !x.is_finite() || x <= 0.0 {
       return None
     }
     s = s + x

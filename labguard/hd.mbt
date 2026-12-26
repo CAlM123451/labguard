@@ -85,8 +85,13 @@ fn betai(a : Double, b : Double, x : Double) -> Double {
 /// Harrell-Davis 分位数估计：p∈(0,1)；sorted 升序；n>=2。
 pub fn hd_quantile(sorted : Array[Double], p : Double) -> Double? {
   let n = sorted.length()
-  if n < 2 || p <= 0.0 || p >= 1.0 {
+  if n < 2 || !p.is_finite() || p <= 0.0 || p >= 1.0 {
     return None
+  }
+  for x in sorted {
+    if !x.is_finite() {
+      return None
+    }
   }
   let a = p * (n.to_double() + 1.0)
   let b = (1.0 - p) * (n.to_double() + 1.0)

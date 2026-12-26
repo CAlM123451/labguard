@@ -111,6 +111,15 @@ pub fn mv_ref_2(
   v2 : Double,
   cov : Double,
 ) -> MvResult? {
+  if !x1.is_finite() ||
+    !x2.is_finite() ||
+    !m1.is_finite() ||
+    !m2.is_finite() ||
+    !v1.is_finite() ||
+    !v2.is_finite() ||
+    !cov.is_finite() {
+    return None
+  }
   match inv2(v1, cov, v2) {
     None => None
     Some(((i11, i12), (i21, i22))) => {
@@ -148,6 +157,21 @@ pub fn mv_ref_3(
   m3 : Double,
   cov : Array[Array[Double]],
 ) -> MvResult? {
+  if !x1.is_finite() ||
+    !x2.is_finite() ||
+    !x3.is_finite() ||
+    !m1.is_finite() ||
+    !m2.is_finite() ||
+    !m3.is_finite() {
+    return None
+  }
+  for i in 0..<3 {
+    for j in 0..<3 {
+      if !cov[i][j].is_finite() {
+        return None
+      }
+    }
+  }
   match inv3(cov) {
     None => None
     Some(inv) => {

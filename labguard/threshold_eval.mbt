@@ -83,7 +83,7 @@ pub fn net_benefit(
   pt : Double,
 ) -> Double? {
   let n = cases.length() + controls.length()
-  if n == 0 || pt <= 0.0 || pt >= 1.0 {
+  if n == 0 || !pt.is_finite() || pt <= 0.0 || pt >= 1.0 {
     return None
   }
   let mut tp = 0
@@ -111,7 +111,7 @@ pub fn net_benefit_all(
   pt : Double,
 ) -> Double? {
   let n = cases_n + controls_n
-  if n == 0 || pt <= 0.0 || pt >= 1.0 {
+  if n == 0 || !pt.is_finite() || pt <= 0.0 || pt >= 1.0 {
     return None
   }
   let prev = cases_n.to_double() / n.to_double()
