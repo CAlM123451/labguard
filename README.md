@@ -2,20 +2,29 @@
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
 [![mooncakes](https://img.shields.io/badge/mooncakes-0.9.2-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
-[![tests](https://img.shields.io/badge/tests-243%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(1653%2F1653)-brightgreen)](#)
+[![tests](https://img.shields.io/badge/tests-249%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(1719%2F1719)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
 
-> **实测数字（可复现，脚本在 `scripts/`）**：243 测试 × 4 后端 · 库包覆盖率 **100%**（1653/1653）· 对拍 1000 组 **0 差异** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · 35 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> **一句话定位**：**LIS/仪器做「测量 + 报箭头」（执行层）；labguard 做「依据 / 复核 / 特殊人群 / 变化 / 预警」（规则层）** —— 不替代仪器。
+> 最能说明差异的一个例子（`labguard audit`）：
+> ```
+> 复核 4 条：一致 2，不一致 1，未覆盖 1
+>   ! 血清钾 5.4 mmol/L：仪器 正常 vs 国标 高（3.5-5.3 mmol/L，WS/T 404.3-2012）
+> ```
+> 同一份血、两套标准、两个结论 —— 仪器按本院 3.5-5.5 判「正常」，按国标 WS/T 404 是「高」。这种「仪器 vs 国标」的对照，LIS 不会做。
+> 详见 [docs/POSITIONING.md](docs/POSITIONING.md) 与 [docs/SCENARIOS.md](docs/SCENARIOS.md)。
+
+> **实测数字（可复现，脚本在 `scripts/`）**：249 测试 × 4 后端 · 库包覆盖率 **100%**（1719/1719）· 对拍 1000 组 **0 差异** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · 40 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
 > 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
 
 1. **解析参考范围** —— 支持 `3.5-5.5`、`3.5~5.5`、`<5.0`、`<=5.0`、`≤5.0`、`>1.0`、`≥1.0`、负数区间（`-1.0-2.0`）；
 2. **判定低 / 正常 / 高** —— 给出等级与可复核的依据（区间、边界、开闭性）；
-3. **识别危急值** —— **35 条**常用危急值规则（基础 8 + 血气/血钙 4 + 乳酸/血氨/胆红素/CK/淀粉酶/D-二聚体/纤维蛋白原/WBC/APTT 9 + 离子钙/碳酸氢盐/血氯/血镁 4 + ALT/AST/降钙素原/NT-proBNP/无机磷 5），每条规则带 **出处**（`labguard rules-src`）；遇到**单位不匹配**或**缺参考上限**时输出「需核实」提示，而不是猜测或误报。
+3. **识别危急值** —— **40 条**常用危急值规则（基础 8 + 血气/血钙 4 + 乳酸/血氨/胆红素/CK/淀粉酶/D-二聚体/纤维蛋白原/WBC/APTT 9 + 离子钙/碳酸氢盐/血氯/血镁 4 + ALT/AST/降钙素原/NT-proBNP/无机磷 5），每条规则带 **出处**（`labguard rules-src`）；遇到**单位不匹配**或**缺参考上限**时输出「需核实」提示，而不是猜测或误报。
 4. **中国参考区间表**（按年龄/性别查询）—— **34 个分析物 / 70 条分层记录**：K/Na/Cl/尿素/肌酐/钙/磷/镁/铁/CK/LDH/CRP/前白蛋白/转铁蛋白/β2-微球蛋白 + ALT/AST/ALP/GGT/总蛋白/白蛋白/总胆红素/淀粉酶（WS/T 404 全系列 + WS/T 780-2021 儿童档）+ 血气 pH/PaCO2/PaO2/HCO3/BE + 血糖/HbA1c + 凝血 INR/APTT/PT/纤维蛋白原：`labguard interval ALT 30 M`；`check --ref --age 30 --sex M` 可给空参考范围的条目**自动补全**。
 5. **RCV / Δ差异检查** —— 连续结果显著性：`RCV = √2·Z·√(CVa²+CVi²)`，判断「这次 vs 上次」变化是否超出生物+分析波动（`labguard delta 血钾 4.0 4.5`）；内置 16 个项目的文献 CVi 近似值。详见 [docs/DELTA.md](docs/DELTA.md)。
 6. **临床派生计算** —— CKD-EPI 2021 eGFR、Payne 校正钙、阴离子间隙、血浆渗透压、A-a 梯度、PaO2/FiO2 氧合指数、HCO3⁻ 推算（Henderson-Hasselbalch）、标准碱剩余 SBE；`check --age 40 --sex M` 会在报告中自动派生（缺项标「未计算：缺 X」）。
@@ -325,7 +334,7 @@ test "快速上手-验证区间" {
 
 全角 `＜＞．` 与 `～ — – −` 会先归一化；上下限写反（`5.5-3.5`）、空串、`abc` 等返回 `None`，判定结果为「无法判定」。
 
-## 危急值规则（35 条）
+## 危急值规则（40 条）
 
 | 规则 ID | 项目 | 阈值（标准单位） | 名称匹配（去空白、转小写后） |
 |---|---|---|---|
@@ -364,6 +373,11 @@ test "快速上手-验证区间" {
 | `urea` | 尿素 | `≤1.1` 或 `≥28.6 mmol/L` | 含「尿素」或 `urea`/`BUN` |
 | `uric_acid` | 尿酸 | `≥900 μmol/L` | 含「尿酸」或 `UA`/`uric` |
 | `cholinesterase` | 胆碱酯酶 | `≤2500 U/L` | 含「胆碱酯酶」或 `CHE` |
+| `myoglobin` | 肌红蛋白 | `≥500 ng/mL` | 含「肌红蛋白」或 `Myo`；排除含「尿」 |
+| `ckmb` | 肌酸激酶同工酶 | `≥100 U/L` | 含「肌酸激酶同工酶」或 `CK-MB`/`CKMB` |
+| `hematocrit` | 红细胞压积 | `≤20%` 或 `≥60%` | 含「红细胞压积」「红细胞比容」「血细胞比容」或 `HCT` |
+| `rbc` | 红细胞 | `≤2.0` 或 `≥6.6 ×10¹²/L` | 含「红细胞」或 `RBC`；排除「压积/比容/尿」 |
+| `pt` | 凝血酶原时间 | `≤8` 或 `≥30 s` | 含「凝血酶原时间」或 `PT`；排除 `INR`/「国际标准化」 |
 
 每条规则都有 `source`（出处，见 `labguard rules-src`）；阈值条款见 `docs/CLINICAL.md`。
 **重要**：危急值没有全国统一数值标准（《重庆市临床检验危急值管理共识》/DB11 T 3024 规定的是项目框架与通报要求），
@@ -453,7 +467,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **243** 个测试，库包行覆盖率 **100%**（`moon coverage`：1653/1653），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **249** 个测试，库包行覆盖率 **100%**（`moon coverage`：1719/1719），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

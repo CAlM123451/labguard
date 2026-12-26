@@ -279,8 +279,8 @@ test "未知项目与非法数值不误判" {
 }
 
 ///|
-test "规则清单有 35 条" {
-  assert_eq(@labguard.list_critical_rules().length(), 35)
+test "规则清单有 40 条" {
+  assert_eq(@labguard.list_critical_rules().length(), 40)
 }
 
 ///|
@@ -549,9 +549,10 @@ test "肌酸激酶危急值：>1000 命中，排除 CK-MB" {
     }),
     None,
   )
+  // CK-MB 现在有自己的规则（ckmb，≥100）→ 2000 命中 ckmb，而不是 ck
   assert_eq(
     hit_of({ name: "CK-MB", value: "2000", unit: "U/L", range: "0-25", }),
-    None,
+    Some("ckmb"),
   )
 }
 
@@ -659,7 +660,7 @@ test "APTT 危急值：>150 命中" {
 ///|
 test "规则出处清单：21 条且每条都有来源" {
   let srcs = @labguard.list_critical_rule_sources()
-  assert_eq(srcs.length(), 35)
+  assert_eq(srcs.length(), 40)
   for s in srcs {
     let parts = s.split("\t").collect()
     assert_true(parts.length() == 4)
@@ -1119,5 +1120,113 @@ test "胆碱酯酶危急值：≤2500 U/L" {
       range: "4000-12000",
     }),
     None,
+  )
+}
+
+// ===== 第七批规则：肌红蛋白 / CK-MB / 红细胞压积 / 红细胞 / 凝血酶原时间 =====
+
+///|
+test "肌红蛋白危急值：≥500 ng/mL" {
+  assert_eq(
+    hit_of({ name: "肌红蛋白", value: "600", unit: "ng/mL", range: "0-70", }),
+    Some("myoglobin"),
+  )
+  assert_eq(
+    hit_of({ name: "Myo", value: "500", unit: "ng/mL", range: "0-70", }),
+    Some("myoglobin"),
+  )
+  assert_eq(
+    hit_of({ name: "肌红蛋白", value: "100", unit: "ng/mL", range: "0-70", }),
+    None,
+  )
+}
+
+///|
+test "CK-MB 危急值：≥100 U/L（不被 ck 规则误吃）" {
+  assert_eq(
+    hit_of({ name: "CK-MB", value: "150", unit: "U/L", range: "0-25", }),
+    Some("ckmb"),
+  )
+  assert_eq(
+    hit_of({ name: "CKMB", value: "50", unit: "U/L", range: "0-25", }),
+    None,
+  )
+  // 同工酶写法
+  assert_eq(
+    hit_of({
+      name: "肌酸激酶同工酶",
+      value: "120",
+      unit: "U/L",
+      range: "0-25",
+    }),
+    Some("ckmb"),
+  )
+}
+
+///|
+test "红细胞压积危急值：≤20% 或 ≥60%" {
+  assert_eq(
+    hit_of({ name: "红细胞压积", value: "15", unit: "%", range: "40-50", }),
+    Some("hematocrit"),
+  )
+  assert_eq(
+    hit_of({ name: "HCT", value: "65", unit: "%", range: "40-50", }),
+    Some("hematocrit"),
+  )
+  assert_eq(
+    hit_of({ name: "红细胞压积", value: "45", unit: "%", range: "40-50", }),
+    None,
+  )
+}
+
+///|
+test "红细胞危急值：≤2.0 或 ≥6.6 ×10¹²/L" {
+  assert_eq(
+    hit_of({
+      name: "红细胞",
+      value: "1.5",
+      unit: "×10^12/L",
+      range: "4.3-5.8",
+    }),
+    Some("rbc"),
+  )
+  assert_eq(
+    hit_of({ name: "RBC", value: "7.0", unit: "×10^12/L", range: "4.3-5.8", }),
+    Some("rbc"),
+  )
+  assert_eq(
+    hit_of({
+      name: "红细胞",
+      value: "5.0",
+      unit: "×10^12/L",
+      range: "4.3-5.8",
+    }),
+    None,
+  )
+}
+
+///|
+test "凝血酶原时间危急值：≤8 或 ≥30 s" {
+  assert_eq(
+    hit_of({
+      name: "凝血酶原时间",
+      value: "35",
+      unit: "s",
+      range: "11-14",
+    }),
+    Some("pt"),
+  )
+  assert_eq(
+    hit_of({ name: "PT", value: "5", unit: "s", range: "11-14", }),
+    Some("pt"),
+  )
+  assert_eq(
+    hit_of({ name: "PT", value: "12", unit: "s", range: "11-14", }),
+    None,
+  )
+  // INR 不应被 PT 规则吃
+  assert_eq(
+    hit_of({ name: "INR", value: "35", unit: "", range: "0.8-1.2", }),
+    Some("inr"),
   )
 }

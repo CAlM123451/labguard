@@ -436,3 +436,43 @@ test "units：5 条新规则的单位换算与不识别" {
   assert_eq(u_of("cholinesterase", 5000.0, "U/L"), Some((5000.0, false, "U/L")))
   assert_true(u_of("cholinesterase", 5000.0, "mmol/L") is None)
 }
+
+///|
+test "units：肌红蛋白 / CK-MB / 红细胞压积 / 红细胞 / PT 的换算与不识别" {
+  // 肌红蛋白 ng/mL、ng/L、μg/L、不识别
+  assert_eq(u_of("myoglobin", 100.0, "ng/mL"), Some((100.0, false, "ng/mL")))
+  match u_of("myoglobin", 500.0, "ng/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.49 && v < 0.51)
+    }
+    None => fail("ng/L 应可换算")
+  }
+  match u_of("myoglobin", 500.0, "μg/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.49 && v < 0.51)
+    }
+    None => fail("μg/L 应可换算")
+  }
+  assert_true(u_of("myoglobin", 100.0, "mmol/L") is None)
+  // CK-MB U/L 与不识别
+  assert_eq(u_of("ckmb", 50.0, "U/L"), Some((50.0, false, "U/L")))
+  assert_true(u_of("ckmb", 50.0, "mmol/L") is None)
+  // 红细胞压积 % 与不识别
+  assert_eq(u_of("hematocrit", 45.0, "%"), Some((45.0, false, "%")))
+  assert_true(u_of("hematocrit", 45.0, "s") is None)
+  // 红细胞 10^12/L 与 /uL（÷1e6）
+  assert_eq(u_of("rbc", 5.0, "×10^12/L"), Some((5.0, false, "10^12/L")))
+  match u_of("rbc", 5000000.0, "/uL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 4.99 && v < 5.01)
+    }
+    None => fail("/uL 应可换算")
+  }
+  assert_true(u_of("rbc", 5.0, "g/L") is None)
+  // PT 秒与不识别
+  assert_eq(u_of("pt", 12.0, "s"), Some((12.0, false, "s")))
+  assert_true(u_of("pt", 12.0, "mmol/L") is None)
+}

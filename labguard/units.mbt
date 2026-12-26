@@ -293,6 +293,47 @@ pub fn convert_to_standard(
       } else {
         None
       }
+    "myoglobin" =>
+      if u == "" || u == "ng/ml" {
+        Some({ value, converted: false, unit: "ng/mL", })
+      } else if u == "ng/l" {
+        Some({ value: value / 1000.0, converted: true, unit: "ng/mL", })
+      } else if u == "ug/l" || u == "μg/l" {
+        Some({ value: value / 1000.0, converted: true, unit: "ng/mL", })
+      } else {
+        None
+      }
+    "ckmb" =>
+      if u == "" || u == "u/l" || u == "iu/l" {
+        Some({ value, converted: false, unit: "U/L", })
+      } else {
+        None
+      }
+    "hematocrit" =>
+      if u == "" || u == "%" {
+        Some({ value, converted: false, unit: "%", })
+      } else {
+        None
+      }
+    "rbc" =>
+      if u == "" ||
+        u == "10^12/l" ||
+        u == "x10^12/l" ||
+        u == "10*12/l" ||
+        u == "10e12/l" ||
+        u == "x10e12/l" {
+        Some({ value, converted: false, unit: "10^12/L", })
+      } else if u == "10^6/ul" || u == "x10^6/ul" || u == "/ul" {
+        Some({ value: value / 1000000.0, converted: true, unit: "10^12/L", })
+      } else {
+        None
+      }
+    "pt" =>
+      if u == "" || u == "s" || u == "秒" {
+        Some({ value, converted: false, unit: "s", })
+      } else {
+        None
+      }
     "phosphorus" =>
       if u == "" || u == "mmol/l" {
         Some({ value, converted: false, unit: "mmol/L", })

@@ -752,6 +752,107 @@ fn critical_rules() -> Array[CriticalRule] {
         }
       },
     },
+    {
+      id: "myoglobin",
+      source: "《2023 检验科危急值速查表》：肌红蛋白 Myo ≥500 或 ≥110 ng/mL（两版并存，本库取 500 更保守）",
+      label: "肌红蛋白",
+      desc: "≥500 ng/mL",
+      matches: fn(key) {
+        if key.contains("尿") {
+          return false
+        }
+        key.contains("肌红蛋白") || key == "myo" || key == "myoglobin"
+      },
+      check: fn(val, _) {
+        if val >= 500.0 {
+          Some("≥500 ng/mL")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "ckmb",
+      source: "《2023 检验科危急值速查表》：肌酸激酶同工酶 CK-MB ≥100 U/L",
+      label: "肌酸激酶同工酶",
+      desc: "≥100 U/L",
+      matches: fn(key) {
+        key.contains("肌酸激酶同工酶") ||
+        key == "ck-mb" ||
+        key == "ckmb" ||
+        key == "ck_mb"
+      },
+      check: fn(val, _) { if val >= 100.0 { Some("≥100 U/L") } else { None } },
+    },
+    {
+      id: "hematocrit",
+      source: "《2023 检验科危急值速查表》：红细胞压积 HCT ≤20% 或 ≥60%",
+      label: "红细胞压积",
+      desc: "≤20% 或 ≥60%",
+      matches: fn(key) {
+        key.contains("红细胞压积") ||
+        key.contains("红细胞比容") ||
+        key.contains("血细胞比容") ||
+        key.contains("hct") ||
+        key == "pcv"
+      },
+      check: fn(val, _) {
+        if val < 20.0 {
+          Some("≤20%")
+        } else if val >= 60.0 {
+          Some("≥60%")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "rbc",
+      source: "《2023 检验科危急值速查表》：红细胞 RBC ≤2.0 或 ≥6.6 ×10¹²/L",
+      label: "红细胞",
+      desc: "≤2.0 或 ≥6.6 ×10¹²/L",
+      matches: fn(key) {
+        if key.contains("压积") ||
+          key.contains("比容") ||
+          key.contains("尿") {
+          return false
+        }
+        key.contains("红细胞") || key == "rbc"
+      },
+      check: fn(val, _) {
+        if val < 2.0 {
+          Some("≤2.0×10¹²/L")
+        } else if val >= 6.6 {
+          Some("≥6.6×10¹²/L")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "pt",
+      source: "《2023 检验科危急值速查表》：凝血酶原时间 PT ≥30 s（大多）或 ≤8 s",
+      label: "凝血酶原时间",
+      desc: "≤8 或 ≥30 s",
+      matches: fn(key) {
+        if key.contains("inr") ||
+          key.contains("国际标准化") ||
+          key.contains("活动度") ||
+          key.contains("尿") {
+          return false
+        }
+        key.contains("凝血酶原时间") || key == "pt"
+      },
+      check: fn(val, _) {
+        if val < 8.0 {
+          Some("≤8 s")
+        } else if val >= 30.0 {
+          Some("≥30 s")
+        } else {
+          None
+        }
+      },
+    },
   ]
 }
 

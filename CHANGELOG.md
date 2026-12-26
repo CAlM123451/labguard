@@ -35,6 +35,8 @@
 - 新增 **参考区间计算**（`scripts/ref_interval_ref.py`，CLSI C28-A3 非参数/参数法 + Tukey 异常值）+ `examples/reference_sample_synthetic.csv`（合成数据）。
 - 危急值规则 30 → **35 条**：新增 总蛋白(≤30/≥100)、白蛋白(≤20/≥80)、尿素(≤1.1/≥28.6)、尿酸(≥900)、胆碱酯酶(≤2500)，出处《2023 检验科危急值速查表》。
 - CPS 接入 check 报告（text/JSON/Markdown 三格式）；修 urea/uric_acid matches 的误排除 bug；修 bunmg/dl 归一化。
+- 危急值规则 35 → **40 条**：肌红蛋白(≥500 ng/mL)、CK-MB(≥100 U/L)、红细胞压积(≤20/≥60%)、红细胞(≤2.0/≥6.6×10¹²/L)、凝血酶原时间(≤8/≥30 s)，出处《2023 检验科危急值速查表》。
+- 新增 POSITIONING.md（定位）；README 顶部「一句话定位 + audit 示例」+ demo 截图。
 - **↑↓ 标记补齐**：JSON items 加 `arrow` 字段（↑/↓/空/?）· `item_arrow(j)` 函数 · demo 判定列显示箭头。
 - **report_to_slip**（化验单样式：项目/结果/单位/参考范围/标记，`!!` 危急值、`↑↓`、`?`）+ CLI `--slip`。
 - **check --audit**：5 列输入（仪器判定）→ 判定（按国标区间）+ 复核 一次输出；demo 页面加 audit 区块（`labguard_audit` 导出）。
