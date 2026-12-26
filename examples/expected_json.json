@@ -5,63 +5,72 @@
       "value": "6.8",
       "unit": "mmol/L",
       "range": "3.5-5.5",
-      "level": "high"
+      "level": "high",
+      "arrow": "↑"
     },
     {
       "name": "血钠",
       "value": "140",
       "unit": "mmol/L",
       "range": "137-147",
-      "level": "normal"
+      "level": "normal",
+      "arrow": ""
     },
     {
       "name": "血红蛋白",
       "value": "92",
       "unit": "g/L",
       "range": "130-175",
-      "level": "low"
+      "level": "low",
+      "arrow": "↓"
     },
     {
       "name": "血糖",
       "value": "500",
       "unit": "mg/dL",
       "range": "70-99",
-      "level": "high"
+      "level": "high",
+      "arrow": "↑"
     },
     {
       "name": "肌钙蛋白I",
       "value": "0.6",
       "unit": "ng/mL",
       "range": "<0.04",
-      "level": "high"
+      "level": "high",
+      "arrow": "↑"
     },
     {
       "name": "肌钙蛋白I",
       "value": "0.2",
       "unit": "ng/mL",
       "range": "",
-      "level": null
+      "level": null,
+      "arrow": "?"
     },
     {
       "name": "肌酐",
       "value": "850",
       "unit": "μmol/L",
       "range": "57-111",
-      "level": "high"
+      "level": "high",
+      "arrow": "↑"
     },
     {
       "name": "C反应蛋白",
       "value": "待复查",
       "unit": "mg/L",
       "range": "0-10",
-      "level": null
+      "level": null,
+      "arrow": "?"
     },
     {
       "name": "血钾",
       "value": "2.5",
       "unit": "g/dL",
       "range": "3.5-5.5",
-      "level": "low"
+      "level": "low",
+      "arrow": "↓"
     }
   ],
   "summary": {
@@ -109,5 +118,22 @@
   "verifies": [
     "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值",
     "单位「g/dL」与血钾不匹配，请核实后判定危急值"
+  ],
+  "proximities": [],
+  "derived": [
+    {
+      "id": "egfr",
+      "label": "eGFR（CKD-EPI 2021）",
+      "value": "—",
+      "unit": "mL/min/1.73m²",
+      "note": "未计算：缺年龄、性别"
+    },
+    {
+      "id": "corrected_calcium",
+      "label": "白蛋白校正钙（Payne）",
+      "value": "—",
+      "unit": "mmol/L",
+      "note": "未计算：缺总钙"
+    }
   ]
 }
