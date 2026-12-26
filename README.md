@@ -1,9 +1,9 @@
 # labguard
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
-[![mooncakes](https://img.shields.io/badge/mooncakes-0.10.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
-[![tests](https://img.shields.io/badge/tests-323%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(2383%2F2383)-brightgreen)](#)
+[![mooncakes](https://img.shields.io/badge/mooncakes-0.10.1-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
+[![tests](https://img.shields.io/badge/tests-390%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(2935%2F2935)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
