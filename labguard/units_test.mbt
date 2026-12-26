@@ -476,3 +476,16 @@ test "units：肌红蛋白 / CK-MB / 红细胞压积 / 红细胞 / PT 的换算�
   assert_eq(u_of("pt", 12.0, "s"), Some((12.0, false, "s")))
   assert_true(u_of("pt", 12.0, "mmol/L") is None)
 }
+
+///|
+test "units：胆碱酯酶 kU/L → U/L（×1000）—— HCV 数据抓出的单位坑" {
+  match u_of("cholinesterase", 8.26, "kU/L") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 8259.0 && v < 8261.0)
+    }
+    None => fail("kU/L 应可换算")
+  }
+  // 默认 U/L 不变
+  assert_eq(u_of("cholinesterase", 8260.0, "U/L"), Some((8260.0, false, "U/L")))
+}

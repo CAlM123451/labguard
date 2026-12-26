@@ -379,6 +379,9 @@ pub fn convert_to_standard(
     "cholinesterase" =>
       if u == "" || u == "u/l" || u == "iu/l" {
         Some({ value, converted: false, unit: "U/L", })
+      } else if u == "ku/l" || u == "k u/l" {
+        // kU/L → U/L ×1000（HCV 数据集等常用 kU/L：8.26 kU/L = 8260 U/L）
+        Some({ value: value * 1000.0, converted: true, unit: "U/L", })
       } else {
         None
       }

@@ -1,0 +1,62 @@
+{
+  "source": "UCI HCV (id=571, CC BY 4.0)",
+  "n_patients": 615,
+  "n_items": 5514,
+  "n_critical": 19,
+  "per_analyte": {
+    "白蛋白": {
+      "n": 614,
+      "critical": 4,
+      "high": 5,
+      "low": 212
+    },
+    "碱性磷酸酶": {
+      "n": 597,
+      "critical": 0,
+      "high": 9,
+      "low": 78
+    },
+    "谷丙转氨酶": {
+      "n": 614,
+      "critical": 0,
+      "high": 50,
+      "low": 33
+    },
+    "谷草转氨酶": {
+      "n": 615,
+      "critical": 0,
+      "high": 95,
+      "low": 10
+    },
+    "总胆红素": {
+      "n": 615,
+      "critical": 0,
+      "high": 28,
+      "low": 0
+    },
+    "胆碱酯酶": {
+      "n": 615,
+      "critical": 14,
+      "high": 0,
+      "low": 0
+    },
+    "肌酐": {
+      "n": 615,
+      "critical": 1,
+      "high": 71,
+      "low": 38
+    },
+    "γ-谷氨酰基转移酶": {
+      "n": 615,
+      "critical": 0,
+      "high": 98,
+      "low": 25
+    },
+    "总蛋白": {
+      "n": 614,
+      "critical": 0,
+      "high": 3,
+      "low": 42
+    }
+  }
+}

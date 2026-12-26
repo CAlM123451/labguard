@@ -409,6 +409,10 @@ test "快速上手-验证区间" {
 
 `scripts/ref_interval_ref.py`（CLSI C28-A3 建区间）→ `validate`（WS/T 402 验证）→ `lookup_interval`/`judge_item`（用）+ NHANES 对照。详见 [docs/CLOSED_LOOP.md](docs/CLOSED_LOOP.md)。
 
+## 第二份真实数据：UCI HCV（615 例）
+
+615 人 × 9 项（ALB/ALP/ALT/AST/BIL/CHE/CREA/GGT/PROT）→ 危急值 620 条；**CHE 是 kU/L**（抓到单位坑：错按 U/L 会 615/615 全命中，修后 14）。详见 [docs/HCV_SCREEN.md](docs/HCV_SCREEN.md)。
+
 ## 真实公开数据验证（NHANES）
 
 用 CDC/NCHS **NHANES 2017-2018**（公共领域、去标识化）的 5896 行生化数据，对照 WS/T 404 区间的跨人群覆盖：
