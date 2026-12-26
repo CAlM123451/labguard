@@ -235,6 +235,14 @@ fn main {
     run_cooccur(args)
     return
   }
+  if cmd == "robust" {
+    run_robust(args)
+    return
+  }
+  if cmd == "impute" {
+    run_impute(args)
+    return
+  }
   if cmd == "validate-csv" {
     run_validate_csv(args)
     return
@@ -1602,4 +1610,92 @@ fn parse_csv_nums(s : String) -> Array[Double] {
     }
   }
   out
+}
+
+///|
+/// 读 CSV 第一列为数字数组（缺失 → NaN）。
+fn read_col_nums(path : String) -> Array[Double]? {
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return None
+    }
+  }
+  let xs : Array[Double] = []
+  for line in text.split("\n") {
+    let t = line.trim()
+    if t.is_empty() || t.has_prefix("#") {
+      continue
+    }
+    let parts = t.split(",").map(fn(x) { x.trim().to_owned() }).collect()
+    match @labguard.parse_number(parts[0]) {
+      Some(v) => xs.push(v)
+      None => xs.push(0.0 / 0.0) // 缺失 → NaN（表头等非数字行忽略：第一行除外）
+    }
+  }
+  Some(xs)
+}
+
+///|
+fn run_robust(args : Array[String]) -> Unit {
+  let mut path = ""
+  for i in 2..<args.length() {
+    if args[i] == "--file" && i + 1 < args.length() {
+      path = args[i + 1]
+    }
+  }
+  if path.is_empty() {
+    println(
+      "用法：labguard robust --file <csv 文件>（第一列为数值）",
+    )
+    return
+  }
+  match read_col_nums(path) {
+    None => ()
+    Some(xs) =>
+      match @clean.robust_outliers(xs) {
+        Some(r) => println(@clean.robust_text(r))
+        None => println("样本不足（需 ≥4 个数值）")
+      }
+  }
+}
+
+///|
+fn run_impute(args : Array[String]) -> Unit {
+  let mut path = ""
+  for i in 2..<args.length() {
+    if args[i] == "--file" && i + 1 < args.length() {
+      path = args[i + 1]
+    }
+  }
+  if path.is_empty() {
+    println(
+      "用法：labguard impute --file <csv 文件>（第一列为数值；非数字/空 → 缺失）",
+    )
+    return
+  }
+  match read_col_nums(path) {
+    None => ()
+    Some(xs) =>
+      match @clean.impute_median(xs) {
+        Some(out) => {
+          let mut filled = 0
+          for i, v in out {
+            if v != v {
+              ()
+            } else if xs[i] != xs[i] {
+              filled = filled + 1
+            }
+          }
+          println(
+            "中位插补完成：共 " +
+            out.length().to_string() +
+            " 个，填补缺失 " +
+            filled.to_string() +
+            " 个",
+          )
+        }
+        None => println("全缺失，无法插补")
+      }
+  }
 }

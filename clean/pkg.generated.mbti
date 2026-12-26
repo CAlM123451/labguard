@@ -10,9 +10,21 @@ pub fn clean_report(CsvTable) -> String
 
 pub fn column_stats(CsvTable, Int32) -> ColumnStats?
 
+pub fn impute_linear(Array[Double]) -> Array[Double]?
+
+pub fn impute_mean(Array[Double]) -> Array[Double]?
+
+pub fn impute_median(Array[Double]) -> Array[Double]?
+
 pub fn is_missing(String) -> Bool
 
+pub fn multiple_impute(Array[Double], Int32, Int64) -> (Array[Double], MiResult)?
+
 pub fn parse_csv(String) -> CsvTable
+
+pub fn robust_outliers(Array[Double]) -> RobustOutliers?
+
+pub fn robust_text(RobustOutliers) -> String
 
 pub fn validate(CsvTable, Array[Rule]) -> Array[Violation]
 
@@ -38,6 +50,27 @@ pub struct ColumnStats {
 pub struct CsvTable {
   header : Array[String]
   rows : Array[Array[String]]
+}
+
+#derive(Eq, @debug.Debug)
+pub struct MiResult {
+  m : Int32
+  mean : Double
+  total_sd : Double
+  within_var : Double
+  between_var : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub struct RobustOutliers {
+  median : Double
+  mad : Double
+  q1 : Double
+  q3 : Double
+  iqr : Double
+  outlier_idx : Array[Int32]
+  extreme_idx : Array[Int32]
+  mild_idx : Array[Int32]
 }
 
 #derive(Eq, @debug.Debug)

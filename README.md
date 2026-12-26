@@ -129,6 +129,10 @@ NHANES 26,673 人当总体 × 9 种 n × 2000 次抽样：**n=20 覆盖率仅 90
 
 看到某指标异常时「还该看哪些」：`labguard cooccur ALT` → **AST 58.81%（lift 6.22）**、GGT 38.31%。从 NHANES 26,673 人学得；详见 [docs/COOCCURRENCE.md](docs/COOCCURRENCE.md)。
 
+## 清洗 v2：稳健异常值（MAD/Tukey）+ 缺失插补（含多重插补）
+
+`labguard robust --file` → **MAD-z>3.5 判异常 1 个；Tukey 轻度 1 / 极端 1**；`labguard impute --file` → 中位插补；`multiple_impute`（MICE 简化 + Rubin 合并）。详见 [docs/CLEAN_V2.md](docs/CLEAN_V2.md)。
+
 ## 三线架构：通用 mc × 清洗 clean × 医疗 labguard
 
 ![labguard 三线架构](docs/images/architecture.svg)
