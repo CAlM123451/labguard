@@ -25,6 +25,8 @@ pub fn anion_gap(Double, Double, Double) -> Double?
 
 pub fn anion_gap_with_uncertainty(Double, Double, Double, Double, Double, Double) -> (Double, Double)?
 
+pub fn assess_cdl(String, Double, String) -> CdlHit?
+
 pub fn assess_critical(LabItem) -> CriticalAssessment
 
 pub fn audit_items(String, Double, Sex) -> AuditReport
@@ -104,6 +106,8 @@ pub fn judge_value(Double, RangeForm) -> Level
 pub fn level_arrow(Level) -> String
 
 pub fn level_text(Level) -> String
+
+pub fn list_cdl_rules() -> Array[String]
 
 pub fn list_critical_rule_sources() -> Array[String]
 
@@ -224,6 +228,22 @@ pub(all) struct AuditRow {
   ours : Level?
   verdict : String
   note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct CdlHit {
+  rule_id : String
+  label : String
+  message : String
+  source : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct CdlRule {
+  id : String
+  label : String
+  desc : String
+  source : String
 }
 
 #derive(Eq, @debug.Debug)

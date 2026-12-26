@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "cdl" {
+    run_cdl(args)
+    return
+  }
   if cmd == "hd" {
     run_hd(args)
     return
@@ -1419,5 +1423,34 @@ fn run_hd(args : Array[String]) -> Unit {
         )
       _ => println("  p=" + @labguard.format_number(p) + " → 样本不足")
     }
+  }
+}
+
+///|
+/// cdl：临床决策阈值（CDL）判定 —— 与 «参考区间» 不同层的「是否达标/有病」。
+fn run_cdl(args : Array[String]) -> Unit {
+  if args.length() >= 3 && args[2] == "--list" {
+    for r in @labguard.list_cdl_rules() {
+      println(r)
+    }
+    return
+  }
+  if args.length() < 5 {
+    println(
+      "用法：labguard cdl <名称> <数值> <单位>（或 labguard cdl --list）",
+    )
+    println("      例：labguard cdl 血糖 7.2 mmol/L")
+    return
+  }
+  let name = args[2]
+  let value = parse_or(args[3], -1.0)
+  let unit = args[4]
+  match @labguard.assess_cdl(name, value, unit) {
+    Some(h) => {
+      println("CDL 命中：" + h.label)
+      println("  " + h.message)
+      println("  出处：" + h.source)
+    }
+    None => println("未达到内置 CDL（或该项目不在 CDL 表内）")
   }
 }
