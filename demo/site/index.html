@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>labguard 在线试算 — 检验结果判定 / 危急值 / CPS</title>
+<style>
+  :root { --fg:#1f2328; --muted:#6e7781; --bg:#f6f8fa; --card:#fff; --line:#d0d7de; --hi:#d1242f; --lo:#0969da; --ok:#1a7f37; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--fg); background:var(--bg); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 20px; }
+  header h1 { margin:0; font-size:18px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 20px 60px; display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .card h2 { font-size:13px; margin:0 0 8px; color:var(--muted); font-weight:600; letter-spacing:.02em; }
+  textarea { width:100%; min-height:170px; font:13px/1.5 ui-monospace,Consolas,monospace; border:1px solid var(--line); border-radius:6px; padding:8px; resize:vertical; }
+  button { font:13px/1 inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:#1f883d; color:#fff; border-color:#1f883d; }
+  button:hover { filter: brightness(.97); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+  .row label { color:var(--muted); font-size:12px; }
+  input[type=number] { width:76px; padding:5px 6px; border:1px solid var(--line); border-radius:6px; font:13px/1 ui-monospace,Consolas,monospace; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  .tag { display:inline-block; padding:0 6px; border-radius:9px; font-size:12px; line-height:18px; }
+  .tag.high { color:var(--hi); background:#ffebe9; font-weight:600; }
+  .tag.low { color:var(--lo); background:#ddf4ff; font-weight:600; }
+  .tag.normal { color:var(--ok); background:#dafbe1; }
+  .tag.unknown { color:var(--muted); background:#eaeef2; }
+  .crit { border-left:3px solid var(--hi); background:#fff5f5; padding:6px 10px; margin:6px 0; border-radius:4px; }
+  .verify { border-left:3px solid #bf8700; background:#fff8c5; padding:6px 10px; margin:6px 0; border-radius:4px; }
+  .prox { border-left:3px solid #8250df; background:#fbefff; padding:6px 10px; margin:6px 0; border-radius:4px; }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  code { font:12px ui-monospace,Consolas,monospace; background:#f6f8fa; padding:1px 4px; border-radius:4px; }
+  .legend span { margin-right:10px; }
+  #status { color:var(--muted); font-size:12px; }
+  .err { color: var(--hi); }
+</style>
+</head>
+<body>
+<header>
+  <h1>labguard <span class="muted" style="font-weight:400;font-size:14px">— 检验结果判定 · 危急值 · CPS</span></h1>
+  <p>全部计算在浏览器本地完成（MoonBit → JS，无服务器、无网络请求）。<span id="status"></span></p>
+</header>
+<main>
+  <section class="card">
+    <h2>① 检验结果（每行：名称 | 数值 | 单位 | 参考范围）</h2>
+    <textarea id="input">血钾 | 5.9 | mmol/L | 3.5-5.3
+血钾 | 6.8 | mmol/L | 3.5-5.5
+血钠 | 140 | mmol/L | 137-147
+血糖 | 500 | mg/dL | 70-99
+肌钙蛋白I | 0.6 | ng/mL | &lt;0.04
+肌酐 | 850 | μmol/L | 57-111
+血钾 | 2.5 | g/dL | 3.5-5.5
+C反应蛋白 | 待复查 | mg/L | 0-10</textarea>
+    <div class="row">
+      <button class="primary" id="run">判定（Run）</button>
+      <button id="clear">清空</button>
+      <button id="fill">填示例</button>
+      <span class="muted small">试试把 5.9 改成 6.8，或把单位改成 g/dL</span>
+    </div>
+    <h2 style="margin-top:14px">② 危急值临近（CPS）单值试算</h2>
+    <div class="row">
+      <label>值 <input type="number" id="pv" value="5.5" step="0.1"></label>
+      <label>阈值 <input type="number" id="pt" value="6.0" step="0.1"></label>
+      <label>CVi% <input type="number" id="pcvi" value="4.8" step="0.1"></label>
+      <label>CVa% <input type="number" id="pcva" value="1.0" step="0.1"></label>
+      <label>k <input type="number" id="pk" value="1" step="1"></label>
+      <button id="prun">算 CPS</button>
+    </div>
+    <div id="presult" class="small muted"></div>
+  </section>
+
+  <section class="card">
+    <h2>结果</h2>
+    <div id="out" class="small muted">点击「判定」。</div>
+  </section>
+</main>
+
+<script type="module">
+import { labguard_demo, labguard_proximity } from './labguard_demo.js';
+
+const $ = id => document.getElementById(id);
+const SAMPLE = `血钾 | 5.9 | mmol/L | 3.5-5.3
+血钾 | 6.8 | mmol/L | 3.5-5.5
+血钠 | 140 | mmol/L | 137-147
+血糖 | 500 | mg/dL | 70-99
+肌钙蛋白I | 0.6 | ng/mL | <0.04
+肌酐 | 850 | μmol/L | 57-111
+血钾 | 2.5 | g/dL | 3.5-5.5
+C反应蛋白 | 待复查 | mg/L | 0-10`;
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(res) {
+  const out = [];
+  const lv = { high:['高↑','high'], low:['低↓','low'], normal:['正常','normal'], unknown:['无法判定','unknown'] };
+  out.push(`<table><thead><tr><th>项目</th><th>结果</th><th>单位</th><th>判定</th><th>依据</th></tr></thead><tbody>`);
+  for (const it of res.items) {
+    const [t, c] = lv[it.level] || lv.unknown;
+    out.push(`<tr><td>${esc(it.name)}</td><td>${esc(it.value)}</td><td>${esc(it.unit)}</td><td><span class="tag ${c}">${t}</span></td><td class="muted">${esc(it.note)}</td></tr>`);
+  }
+  out.push('</tbody></table>');
+
+  out.push(`<div class="row small" style="margin-top:10px"><span class="legend">
+    <span>共 ${res.items.length} 项</span>
+    <span>危急值 <b>${res.criticals.length}</b></span>
+    <span>需核实 <b>${res.verifies.length}</b></span>
+    <span>CPS 临近 <b>${res.proximities.length}</b></span>
+  </span></div>`);
+
+  if (res.criticals.length) {
+    out.push(`<h2 style="margin-top:12px;color:var(--hi)">危急值 ${res.criticals.length} 项</h2>`);
+    for (const c of res.criticals) out.push(`<div class="crit"><b>! ${esc(c.label)}</b>：${esc(c.name)} ${esc(c.value)} ${esc(c.unit)} —— ${esc(c.reason)}</div>`);
+  }
+  if (res.verifies.length) {
+    out.push(`<h2 style="margin-top:12px;color:#9a6700">需核实 ${res.verifies.length} 项</h2>`);
+    for (const v of res.verifies) out.push(`<div class="verify">? ${esc(v)}</div>`);
+  }
+  if (res.proximities.length) {
+    out.push(`<h2 style="margin-top:12px;color:#8250df">危急值临近（CPS）${res.proximities.length} 项</h2>`);
+    for (const p of res.proximities) out.push(`<div class="prox">~ ${esc(p)}</div>`);
+  }
+  $('out').innerHTML = out.join('');
+  $('out').classList.remove('muted');
+}
+
+$('run').onclick = () => {
+  try { render(JSON.parse(labguard_demo($('input').value))); }
+  catch (e) { $('out').textContent = '解析失败：' + e.message; $('out').classList.add('err'); }
+};
+$('clear').onclick = () => { $('input').value = ''; $('out').textContent = '点击「判定」。'; $('out').classList.add('muted'); };
+$('fill').onclick = () => { $('input').value = SAMPLE; };
+$('prun').onclick = () => {
+  try {
+    const r = JSON.parse(labguard_proximity($('pv').value, $('pt').value, $('pcvi').value, $('pcva').value, $('pk').value));
+    if (r.ok) $('presult').innerHTML = `<span class="tag high">${esc(r.grade.split('（')[0])}</span> RCV 步距 RD=<b>${esc(r.steps)}</b> 步 · k 次复查内越线概率 <b>${esc(r.p)}%</b><br><span class="muted">${esc(r.note)}</span>`;
+    else $('presult').textContent = '错误：' + r.error;
+  } catch (e) { $('presult').textContent = '错误：' + e.message; }
+};
+$('status').textContent = '（已加载 MoonBit 编译的 JS 模块）';
+$('run').click();
+</script>
+</body>
+</html>

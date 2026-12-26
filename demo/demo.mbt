@@ -1,0 +1,110 @@
+// 在线 demo 的 MoonBit 入口：把「检验文本 → 判定 + 危急值 + CPS」导出给浏览器（JS）。
+// 通过 #export_name 暴露到 JS 全局；HTML 页面直接调用 `labguard_demo(text)`。
+
+///|
+/// 供浏览器调用：输入四列文本，返回 JSON 字符串（items / criticals / verifies / proximities）。
+#export_name("labguard_demo")
+pub fn labguard_demo(text : String) -> String {
+  let items = @labguard.parse_items(text)
+  let report = @labguard.analyze(items)
+  let sb = StringBuilder()
+  sb.write_string("{")
+  // items
+  sb.write_string("\"items\":[")
+  for i, j in report.items {
+    if i > 0 {
+      sb.write_string(",")
+    }
+    let level = match j.judgement {
+      Some(x) =>
+        match x.level {
+          LowN => "low"
+          NormalN => "normal"
+          HighN => "high"
+        }
+      None => "unknown"
+    }
+    sb.write_string("{\"name\":\"" + escape(j.item.name) + "\",\"value\":\"" + escape(j.item.value) + "\",\"unit\":\"" + escape(j.item.unit) + "\",\"level\":\"" + level + "\",\"note\":\"" + escape(match j.judgement { Some(x) => x.note; None => "" }) + "\"}")
+  }
+  sb.write_string("],")
+  // criticals
+  sb.write_string("\"criticals\":[")
+  for i, c in report.criticals {
+    if i > 0 {
+      sb.write_string(",")
+    }
+    sb.write_string("{\"name\":\"" + escape(c.item.name) + "\",\"label\":\"" + escape(c.label) + "\",\"value\":\"" + escape(c.item.value) + "\",\"unit\":\"" + escape(c.item.unit) + "\",\"reason\":\"" + escape(c.reason) + "\"}")
+  }
+  sb.write_string("],")
+  // verifies
+  sb.write_string("\"verifies\":[")
+  for i, v in report.verifies {
+    if i > 0 {
+      sb.write_string(",")
+    }
+    sb.write_string("\"" + escape(v) + "\"")
+  }
+  sb.write_string("],")
+  // proximities
+  sb.write_string("\"proximities\":[")
+  for i, p in report.proximities {
+    if i > 0 {
+      sb.write_string(",")
+    }
+    sb.write_string("\"" + escape(p) + "\"")
+  }
+  sb.write_string("]}")
+  sb.to_string()
+}
+
+///|
+/// 简单 JSON 字符串转义（引号 / 反斜杠 / 控制字符）。
+fn escape(s : String) -> String {
+  let sb = StringBuilder()
+  for ch in s {
+    match ch {
+      '"' => sb.write_string("\\\"")
+      '\\' => sb.write_string("\\\\")
+      '\n' => sb.write_string("\\n")
+      '\r' => sb.write_string("\\r")
+      '\t' => sb.write_string("\\t")
+      _ => sb.write_char(ch)
+    }
+  }
+  sb.to_string()
+}
+
+///|
+/// 供浏览器调用：直接给数值 + 阈值 + CVi/CVa → CPS 的 JSON（演示「离阈值几个波动步」）。
+#export_name("labguard_proximity")
+pub fn labguard_proximity(
+  value : String,
+  threshold : String,
+  cvi : String,
+  cva : String,
+  k : String,
+) -> String {
+  match (
+    @labguard.parse_number(value),
+    @labguard.parse_number(threshold),
+    @labguard.parse_number(cvi),
+    @labguard.parse_number(cva),
+    @labguard.parse_number(k),
+  ) {
+    (Some(v), Some(t), Some(ci), Some(ca), Some(kk)) =>
+      match @labguard.proximity_assess(v, t, ca, ci, kk.to_int()) {
+        Some(r) =>
+          "{\"ok\":true,\"steps\":" +
+          @labguard.format_number(r.steps) +
+          ",\"grade\":\"" +
+          r.grade +
+          "\",\"p\":" +
+          @labguard.format_number(r.p_cross * 100.0) +
+          ",\"note\":\"" +
+          escape(r.note) +
+          "\"}"
+        None => "{\"ok\":false,\"error\":\"输入超出范围\"}"
+      }
+    _ => "{\"ok\":false,\"error\":\"请输入数字\"}"
+  }
+}

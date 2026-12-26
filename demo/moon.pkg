@@ -1,0 +1,5 @@
+import {
+  "CAlM123451/labguard/labguard",
+}
+
+pkgtype(kind: "foreign_library")

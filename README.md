@@ -1,12 +1,15 @@
 # labguard
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
-[![mooncakes](https://img.shields.io/badge/mooncakes-0.9.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
+[![mooncakes](https://img.shields.io/badge/mooncakes-0.9.2-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
 [![tests](https://img.shields.io/badge/tests-231%20%C3%97%204%20backends-brightgreen)](#)
 [![coverage](https://img.shields.io/badge/coverage-100%25%20(1504%2F1504)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
+
+> **实测数字（可复现，脚本在 `scripts/`）**：231 测试 × 4 后端 · 库包覆盖率 **100%**（1504/1504）· 对拍 1000 组 **0 差异** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · 35 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
 

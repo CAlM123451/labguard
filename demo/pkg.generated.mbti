@@ -1,0 +1,15 @@
+// Generated file, DON'T EDIT IT
+package "CAlM123451/labguard/demo"
+
+// Values
+pub fn labguard_demo(String) -> String
+
+pub fn labguard_proximity(String, String, String, String, String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
