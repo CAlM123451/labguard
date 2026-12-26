@@ -1,0 +1,33 @@
+{
+  "source": "UCI id=46 (CC BY 4.0)",
+  "n_rows": 155,
+  "n_items": 565,
+  "n_critical": 0,
+  "n_verify": 0,
+  "per_analyte": {
+    "总胆红素": {
+      "n": 149,
+      "critical": 0,
+      "high": 0,
+      "low": 0
+    },
+    "碱性磷酸酶": {
+      "n": 126,
+      "critical": 0,
+      "high": 0,
+      "low": 0
+    },
+    "谷草转氨酶": {
+      "n": 151,
+      "critical": 0,
+      "high": 0,
+      "low": 0
+    },
+    "白蛋白": {
+      "n": 139,
+      "critical": 0,
+      "high": 0,
+      "low": 0
+    }
+  }
+}

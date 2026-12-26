@@ -48,6 +48,7 @@
 | `docs/HCV_SCREEN.md` | 第二份真实数据：UCI HCV 615 例筛查（抓到 kU/L 单位坑） |
 | `docs/CKD_SCREEN.md` | 第三份真实数据：UCI CKD 400 例筛查（抓到 million/uL 单位坑） |
 | `docs/LIVER_SCREEN.md` | 第四、五份：UCI BUPA 345 + ILPD 583 肝病筛查 |
+| `docs/DATA_POLICY.md` | **数据准入标准 + 选择性吸收（已收 6 份 / 未选 7 个）** |
 | `docs/CLOSED_LOOP.md` | 参考区间闭环：建(CLSI C28-A3) → 验(WS/T 402) → 用 |
 | `docs/DELTA.md` | RCV / Δ差异检查（公式、CVi 表） |
 | `docs/CPS.md` | **CPS 危急值临近评分（原创组合模型）** |
