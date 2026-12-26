@@ -24,7 +24,24 @@ pub fn labguard_demo(text : String) -> String {
         }
       None => "unknown"
     }
-    sb.write_string("{\"name\":\"" + escape(j.item.name) + "\",\"value\":\"" + escape(j.item.value) + "\",\"unit\":\"" + escape(j.item.unit) + "\",\"level\":\"" + level + "\",\"note\":\"" + escape(match j.judgement { Some(x) => x.note; None => "" }) + "\"}")
+    sb.write_string(
+      "{\"name\":\"" +
+      escape(j.item.name) +
+      "\",\"value\":\"" +
+      escape(j.item.value) +
+      "\",\"unit\":\"" +
+      escape(j.item.unit) +
+      "\",\"level\":\"" +
+      level +
+      "\",\"note\":\"" +
+      escape(
+        match j.judgement {
+          Some(x) => x.note
+          None => ""
+        },
+      ) +
+      "\"}",
+    )
   }
   sb.write_string("],")
   // criticals
@@ -33,7 +50,19 @@ pub fn labguard_demo(text : String) -> String {
     if i > 0 {
       sb.write_string(",")
     }
-    sb.write_string("{\"name\":\"" + escape(c.item.name) + "\",\"label\":\"" + escape(c.label) + "\",\"value\":\"" + escape(c.item.value) + "\",\"unit\":\"" + escape(c.item.unit) + "\",\"reason\":\"" + escape(c.reason) + "\"}")
+    sb.write_string(
+      "{\"name\":\"" +
+      escape(c.item.name) +
+      "\",\"label\":\"" +
+      escape(c.label) +
+      "\",\"value\":\"" +
+      escape(c.item.value) +
+      "\",\"unit\":\"" +
+      escape(c.item.unit) +
+      "\",\"reason\":\"" +
+      escape(c.reason) +
+      "\"}",
+    )
   }
   sb.write_string("],")
   // verifies
@@ -84,13 +113,14 @@ pub fn labguard_proximity(
   cva : String,
   k : String,
 ) -> String {
-  match (
-    @labguard.parse_number(value),
-    @labguard.parse_number(threshold),
-    @labguard.parse_number(cvi),
-    @labguard.parse_number(cva),
-    @labguard.parse_number(k),
-  ) {
+  match
+    (
+      @labguard.parse_number(value),
+      @labguard.parse_number(threshold),
+      @labguard.parse_number(cvi),
+      @labguard.parse_number(cva),
+      @labguard.parse_number(k),
+    ) {
     (Some(v), Some(t), Some(ci), Some(ca), Some(kk)) =>
       match @labguard.proximity_assess(v, t, ca, ci, kk.to_int()) {
         Some(r) =>
