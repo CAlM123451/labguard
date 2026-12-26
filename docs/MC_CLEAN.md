@@ -43,6 +43,20 @@ $ labguard clean data.csv
   b	缺失=1	数值=0	离群(|z|>3)=0
 ```
 
+## 二·b 数据校验（`clean/validate.mbt`）
+
+| 规则 | 说明 |
+|---|---|
+| `Required(col)` | 该列不允许缺失（缺失 → 违反） |
+| `Range(col, lo, hi)` | 数值 ∈ [lo, hi]；非数字也报 |
+| `OneOf(col, [..])` | 取值 ∈ 枚举 |
+| `Unique(col)` | 非缺失值必须唯一 |
+| `NonNegative(col)` | 数值 ≥ 0 |
+
+`validate(table, rules) -> Array[Violation]`（行号/列/规则/信息）；`validate_report` 人读报告（>20 条省略）。
+缺列 → `missing_column`（行 0）。CLI：`labguard validate-csv <csv>`（示例规则）。
+**实测**：含 `?`/负数/重复/非法枚举的 CSV 能逐条报出 —— 和 `clean_report`（描述性）互补。
+
 ## 三、医疗层 `labguard/`（原有，未动）
 
 40 规则 / 34 分析物 70 条区间 / 10 个自研算法 / 10 项 GPU 验证 —— 见 `ALGORITHMS.md`。

@@ -14,6 +14,10 @@ pub fn is_missing(String) -> Bool
 
 pub fn parse_csv(String) -> CsvTable
 
+pub fn validate(CsvTable, Array[Rule]) -> Array[Violation]
+
+pub fn validate_report(CsvTable, Array[Rule]) -> String
+
 // Errors
 
 // Types and methods
@@ -34,6 +38,23 @@ pub struct ColumnStats {
 pub struct CsvTable {
   header : Array[String]
   rows : Array[Array[String]]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Rule {
+  Required(String)
+  Range(String, Double, Double)
+  OneOf(String, Array[String])
+  Unique(String)
+  NonNegative(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Violation {
+  row : Int32
+  column : String
+  rule : String
+  message : String
 }
 
 // Type aliases

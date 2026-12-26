@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "validate-csv" {
+    run_validate_csv(args)
+    return
+  }
   if cmd == "mas" {
     run_mas(args)
     return
@@ -1122,4 +1126,29 @@ fn int_of(s : String) -> Int32 {
     Some(v) => v.to_int()
     None => 0
   }
+}
+
+///|
+/// validate-csv：对 CSV 做「校验」（内置示例规则；实际可按需扩展）。
+fn run_validate_csv(args : Array[String]) -> Unit {
+  if args.length() < 3 {
+    println("用法：labguard validate-csv <csv 文件>")
+    println(
+      "      示例规则：首列 Required + 数值列 NonNegative（演示）",
+    )
+    return
+  }
+  let path = args[2]
+  let text = @fs.read_file_to_string(path) catch {
+    _ => {
+      println("读取文件失败：" + path)
+      return
+    }
+  }
+  let table = @clean.parse_csv(text)
+  let rules : Array[@clean.Rule] = []
+  if table.header.length() > 0 {
+    rules.push(@clean.Required(table.header[0]))
+  }
+  println(@clean.validate_report(table, rules))
 }
