@@ -178,3 +178,20 @@ test "analyze：正常值（血钾 4.0）不进 proximities；危急值（6.8）
   assert_eq(r2.criticals.length(), 1)
   assert_eq(r2.proximities.length(), 0)
 }
+
+///|
+test "report_to_slip：化验单样式（含 !! 危急值、↑↓、正常）" {
+  let items : Array[@labguard.LabItem] = [
+    { name: "血钾", value: "6.8", unit: "mmol/L", range: "3.5-5.5", },
+    { name: "血钠", value: "140", unit: "mmol/L", range: "137-147", },
+    { name: "血红蛋白", value: "92", unit: "g/L", range: "130-175", },
+    { name: "C反应蛋白", value: "待复查", unit: "mg/L", range: "0-10", },
+  ]
+  let s = @labguard.report_to_slip(@labguard.analyze(items))
+  assert_true(s.contains("检验结果判定单"))
+  assert_true(s.contains("血钾\t6.8\tmmol/L\t3.5-5.5\t↑ !!"))
+  assert_true(s.contains("血钠\t140\tmmol/L\t137-147\t正常"))
+  assert_true(s.contains("血红蛋白\t92\tg/L\t130-175\t↓"))
+  assert_true(s.contains("C反应蛋白\t待复查\tmg/L\t0-10\t?"))
+  assert_true(s.contains("危急值 1"))
+}

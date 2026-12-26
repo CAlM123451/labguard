@@ -138,3 +138,59 @@ pub fn labguard_proximity(
     _ => "{\"ok\":false,\"error\":\"请输入数字\"}"
   }
 }
+
+///|
+/// 供浏览器调用：复核（audit）—— 5 列输入「名称|值|单位|仪器判定」，返回对比 JSON。
+#export_name("labguard_audit")
+pub fn labguard_audit(text : String, age : String, sex : String) -> String {
+  match (@labguard.parse_number(age), parse_demo_sex(sex)) {
+    (Some(a), Some(s)) => {
+      let r = @labguard.audit_items(text, a, s)
+      let sb = StringBuilder()
+      sb.write_string(
+        "{\"total\":" +
+        r.total.to_string() +
+        ",\"consistent\":" +
+        r.consistent.to_string() +
+        ",\"inconsistent\":" +
+        r.inconsistent.to_string() +
+        ",\"uncovered\":" +
+        r.uncovered.to_string() +
+        ",\"rows\":[",
+      )
+      for i, row in r.rows {
+        if i > 0 {
+          sb.write_string(",")
+        }
+        sb.write_string(
+          "{\"name\":\"" +
+          escape(row.name) +
+          "\",\"value\":\"" +
+          escape(row.value) +
+          "\",\"unit\":\"" +
+          escape(row.unit) +
+          "\",\"verdict\":\"" +
+          escape(row.verdict) +
+          "\",\"note\":\"" +
+          escape(row.note) +
+          "\"}",
+        )
+      }
+      sb.write_string("]}")
+      sb.to_string()
+    }
+    _ => "{\"error\":\"年龄或性别无效\"}"
+  }
+}
+
+///|
+fn parse_demo_sex(s : String) -> @labguard.Sex? {
+  let t = s.trim().to_upper()
+  if t == "M" || t == "MALE" || t == "男" {
+    Some(@labguard.Male)
+  } else if t == "F" || t == "FEMALE" || t == "女" {
+    Some(@labguard.Female)
+  } else {
+    None
+  }
+}

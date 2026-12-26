@@ -331,3 +331,73 @@ pub fn fill_ranges_from_standard(
   }
   out
 }
+
+///|
+/// 「化验单」样式的文本：像检验报告单一样分列（项目 / 结果 / 单位 / 参考范围 / 标记），
+/// 并在危急值前打 `!!`、≥提示线前打 `!`。用于终端/PPT/教学——一屏看完。
+pub fn report_to_slip(report : Report) -> String {
+  let sb = StringBuilder()
+  sb.write_string("检验结果判定单\n")
+  sb.write_string("--------------------------------------------\n")
+  sb.write_string("项目\t结果\t单位\t参考范围\t标记\n")
+  for j in report.items {
+    let flag = match j.judgement {
+      Some(x) =>
+        match x.level {
+          LowN => "↓"
+          NormalN => "正常"
+          HighN => "↑"
+        }
+      None => "?"
+    }
+    // 危急值标 !!
+    let crit = report.criticals.any(fn(c) {
+      c.item.name == j.item.name && c.item.value == j.item.value
+    })
+    let mark = if crit { flag + " !!" } else { flag }
+    sb.write_string(
+      j.item.name +
+      "\t" +
+      j.item.value +
+      "\t" +
+      j.item.unit +
+      "\t" +
+      j.item.range +
+      "\t" +
+      mark +
+      "\n",
+    )
+  }
+  sb.write_string("--------------------------------------------\n")
+  sb.write_string(
+    "共 " +
+    report.total.to_string() +
+    " 项｜正常 " +
+    report.normal_count.to_string() +
+    "｜偏高 " +
+    report.high_count.to_string() +
+    "｜偏低 " +
+    report.low_count.to_string() +
+    "｜无法判定 " +
+    report.unknown_count.to_string() +
+    "｜危急值 " +
+    report.criticals.length().to_string() +
+    "\n",
+  )
+  for c in report.criticals {
+    sb.write_string(
+      "  !! " +
+      c.label +
+      "：" +
+      c.item.name +
+      " " +
+      c.item.value +
+      " " +
+      c.item.unit +
+      " —— " +
+      c.reason +
+      "\n",
+    )
+  }
+  sb.to_string()
+}

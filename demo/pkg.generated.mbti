@@ -2,6 +2,8 @@
 package "CAlM123451/labguard/demo"
 
 // Values
+pub fn labguard_audit(String, String, String) -> String
+
 pub fn labguard_demo(String) -> String
 
 pub fn labguard_proximity(String, String, String, String, String) -> String

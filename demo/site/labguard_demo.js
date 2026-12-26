@@ -15,6 +15,18 @@ function _M0DTPC16option6OptionGdE4Some(param0) {
   this._0 = param0;
 }
 _M0DTPC16option6OptionGdE4Some.prototype.$tag = 1;
+function _M0TP310CAlM1234518labguard8labguard11IntervalRow(param0, param1, param2, param3, param4, param5, param6, param7, param8, param9) {
+  this.analyte = param0;
+  this.label = param1;
+  this.unit = param2;
+  this.low = param3;
+  this.high = param4;
+  this.age_min = param5;
+  this.age_max = param6;
+  this.sex = param7;
+  this.source = param8;
+  this.loinc = param9;
+}
 function _M0TPC16string10StringView(param0, param1, param2) {
   this.str = param0;
   this.start = param1;
@@ -246,6 +258,10 @@ function _M0TP310CAlM1234518labguard8labguard6Report(param0, param1, param2, par
   this.unknown_count = param7;
   this.proximities = param8;
 }
+function _M0TPB5ArrayGRP310CAlM1234518labguard8labguard11IntervalRowE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
 function _M0TPB5ArrayGRP310CAlM1234518labguard8labguard7LabItemE(param0, param1) {
   this.buf = param0;
   this.len = param1;
@@ -256,16 +272,40 @@ function _M0TP310CAlM1234518labguard8labguard7LabItem(param0, param1, param2, pa
   this.unit = param2;
   this.range = param3;
 }
+function _M0TPB5ArrayGUsssRP310CAlM1234518labguard8labguard14InstrumentFlagEE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
+function _M0TPB5ArrayGRP310CAlM1234518labguard8labguard8AuditRowE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
+function _M0TP310CAlM1234518labguard8labguard8AuditRow(param0, param1, param2, param3, param4, param5, param6) {
+  this.name = param0;
+  this.value = param1;
+  this.unit = param2;
+  this.instrument = param3;
+  this.ours = param4;
+  this.verdict = param5;
+  this.note = param6;
+}
+function _M0TP310CAlM1234518labguard8labguard11AuditReport(param0, param1, param2, param3, param4) {
+  this.rows = param0;
+  this.total = param1;
+  this.consistent = param2;
+  this.inconsistent = param3;
+  this.uncovered = param4;
+}
 var _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger = { method_0: _M0IPB13StringBuilderPB6Logger13write__string, method_1: _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE, method_2: _M0IPB13StringBuilderPB6Logger11write__view, method_3: _M0IPB13StringBuilderPB6Logger11write__char, method_4: _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE, method_5: _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE };
 var _M0FPB18double__max__value = $i64_reinterpret_f64(9218868437227405311n);
 var _M0FPB18double__min__value = $i64_reinterpret_f64(18442240474082181119n);
-var _M0MPC16uint646UInt647mul__hiN4maskS187 = 4294967295n;
-var _M0MPB4Iter4nextN6constrS215GRPC16string10StringViewE = 0;
-var _M0MPB4Iter4nextN6constrS216GRPC16string10StringViewE = 0;
-var _M0MPB4Iter4nextN6constrS223GcE = 0;
-var _M0MPB4Iter4nextN6constrS224GcE = 0;
-var _M0MPB4Iter4IterN6constrS241GRPC16string10StringViewE = 0;
-var _M0MPB4Iter4IterN6constrS247GcE = 0;
+var _M0MPC16uint646UInt647mul__hiN4maskS245 = 4294967295n;
+var _M0MPB4Iter4nextN6constrS275GRPC16string10StringViewE = 0;
+var _M0MPB4Iter4nextN6constrS276GRPC16string10StringViewE = 0;
+var _M0MPB4Iter4nextN6constrS283GcE = 0;
+var _M0MPB4Iter4nextN6constrS284GcE = 0;
+var _M0MPB4Iter4IterN6constrS301GRPC16string10StringViewE = 0;
+var _M0MPB4Iter4IterN6constrS307GcE = 0;
 var _M0FPC16double14not__a__number = $i64_reinterpret_f64(9221120237041090561n);
 var _M0FPC16double8infinity = $i64_reinterpret_f64(9218868437227405312n);
 var _M0FPC16double13neg__infinity = $i64_reinterpret_f64(18442240474082181120n);
@@ -279,457 +319,548 @@ var _M0FPC28internal7strconv25max__exponent__fast__path = 22n;
 var _M0FPC28internal7strconv36max__exponent__disguised__fast__path = 37n;
 var _M0FPC28internal7strconv25max__mantissa__fast__path = 9007199254740992n;
 var _M0FPC28internal7strconv6powtab = [1, 3, 6, 9, 13, 16, 19, 23, 26, 29, 33, 36, 39, 43, 46, 49, 53, 56, 59];
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS734 = { _0: 0, _1: "" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS735 = { _0: 1, _1: "5" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS736 = { _0: 1, _1: "25" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS737 = { _0: 1, _1: "125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS738 = { _0: 2, _1: "625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS739 = { _0: 2, _1: "3125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS740 = { _0: 2, _1: "15625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS741 = { _0: 3, _1: "78125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS742 = { _0: 3, _1: "390625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS743 = { _0: 3, _1: "1953125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS744 = { _0: 4, _1: "9765625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS745 = { _0: 4, _1: "48828125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS746 = { _0: 4, _1: "244140625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS747 = { _0: 4, _1: "1220703125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS748 = { _0: 5, _1: "6103515625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS749 = { _0: 5, _1: "30517578125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS750 = { _0: 5, _1: "152587890625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS751 = { _0: 6, _1: "762939453125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS752 = { _0: 6, _1: "3814697265625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS753 = { _0: 6, _1: "19073486328125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS754 = { _0: 7, _1: "95367431640625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS755 = { _0: 7, _1: "476837158203125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS756 = { _0: 7, _1: "2384185791015625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS757 = { _0: 7, _1: "11920928955078125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS758 = { _0: 8, _1: "59604644775390625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS759 = { _0: 8, _1: "298023223876953125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS760 = { _0: 8, _1: "1490116119384765625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS761 = { _0: 9, _1: "7450580596923828125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS762 = { _0: 9, _1: "37252902984619140625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS763 = { _0: 9, _1: "186264514923095703125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS764 = { _0: 10, _1: "931322574615478515625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS765 = { _0: 10, _1: "4656612873077392578125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS766 = { _0: 10, _1: "23283064365386962890625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS767 = { _0: 10, _1: "116415321826934814453125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS768 = { _0: 11, _1: "582076609134674072265625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS769 = { _0: 11, _1: "2910383045673370361328125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS770 = { _0: 11, _1: "14551915228366851806640625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS771 = { _0: 12, _1: "72759576141834259033203125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS772 = { _0: 12, _1: "363797880709171295166015625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS773 = { _0: 12, _1: "1818989403545856475830078125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS774 = { _0: 13, _1: "9094947017729282379150390625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS775 = { _0: 13, _1: "45474735088646411895751953125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS776 = { _0: 13, _1: "227373675443232059478759765625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS777 = { _0: 13, _1: "1136868377216160297393798828125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS778 = { _0: 14, _1: "5684341886080801486968994140625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS779 = { _0: 14, _1: "28421709430404007434844970703125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS780 = { _0: 14, _1: "142108547152020037174224853515625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS781 = { _0: 15, _1: "710542735760100185871124267578125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS782 = { _0: 15, _1: "3552713678800500929355621337890625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS783 = { _0: 15, _1: "17763568394002504646778106689453125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS784 = { _0: 16, _1: "88817841970012523233890533447265625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS785 = { _0: 16, _1: "444089209850062616169452667236328125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS786 = { _0: 16, _1: "2220446049250313080847263336181640625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS787 = { _0: 16, _1: "11102230246251565404236316680908203125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS788 = { _0: 17, _1: "55511151231257827021181583404541015625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS789 = { _0: 17, _1: "277555756156289135105907917022705078125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS790 = { _0: 17, _1: "1387778780781445675529539585113525390625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS791 = { _0: 18, _1: "6938893903907228377647697925567626953125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS792 = { _0: 18, _1: "34694469519536141888238489627838134765625" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS793 = { _0: 18, _1: "173472347597680709441192448139190673828125" };
-var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS794 = { _0: 19, _1: "867361737988403547205962240695953369140625" };
-var _M0FPC28internal7strconv19left__shift__cheats = [_M0FPC28internal7strconv19left__shift__cheatsN5tupleS734, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS735, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS736, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS737, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS738, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS739, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS740, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS741, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS742, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS743, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS744, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS745, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS746, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS747, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS748, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS749, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS750, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS751, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS752, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS753, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS754, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS755, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS756, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS757, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS758, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS759, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS760, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS761, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS762, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS763, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS764, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS765, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS766, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS767, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS768, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS769, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS770, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS771, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS772, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS773, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS774, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS775, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS776, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS777, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS778, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS779, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS780, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS781, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS782, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS783, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS784, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS785, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS786, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS787, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS788, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS789, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS790, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS791, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS792, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS793, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS794];
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS879 = { _0: 0, _1: "" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS880 = { _0: 1, _1: "5" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS881 = { _0: 1, _1: "25" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS882 = { _0: 1, _1: "125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS883 = { _0: 2, _1: "625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS884 = { _0: 2, _1: "3125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS885 = { _0: 2, _1: "15625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS886 = { _0: 3, _1: "78125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS887 = { _0: 3, _1: "390625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS888 = { _0: 3, _1: "1953125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS889 = { _0: 4, _1: "9765625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS890 = { _0: 4, _1: "48828125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS891 = { _0: 4, _1: "244140625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS892 = { _0: 4, _1: "1220703125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS893 = { _0: 5, _1: "6103515625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS894 = { _0: 5, _1: "30517578125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS895 = { _0: 5, _1: "152587890625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS896 = { _0: 6, _1: "762939453125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS897 = { _0: 6, _1: "3814697265625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS898 = { _0: 6, _1: "19073486328125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS899 = { _0: 7, _1: "95367431640625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS900 = { _0: 7, _1: "476837158203125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS901 = { _0: 7, _1: "2384185791015625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS902 = { _0: 7, _1: "11920928955078125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS903 = { _0: 8, _1: "59604644775390625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS904 = { _0: 8, _1: "298023223876953125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS905 = { _0: 8, _1: "1490116119384765625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS906 = { _0: 9, _1: "7450580596923828125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS907 = { _0: 9, _1: "37252902984619140625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS908 = { _0: 9, _1: "186264514923095703125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS909 = { _0: 10, _1: "931322574615478515625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS910 = { _0: 10, _1: "4656612873077392578125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS911 = { _0: 10, _1: "23283064365386962890625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS912 = { _0: 10, _1: "116415321826934814453125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS913 = { _0: 11, _1: "582076609134674072265625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS914 = { _0: 11, _1: "2910383045673370361328125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS915 = { _0: 11, _1: "14551915228366851806640625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS916 = { _0: 12, _1: "72759576141834259033203125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS917 = { _0: 12, _1: "363797880709171295166015625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS918 = { _0: 12, _1: "1818989403545856475830078125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS919 = { _0: 13, _1: "9094947017729282379150390625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS920 = { _0: 13, _1: "45474735088646411895751953125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS921 = { _0: 13, _1: "227373675443232059478759765625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS922 = { _0: 13, _1: "1136868377216160297393798828125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS923 = { _0: 14, _1: "5684341886080801486968994140625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS924 = { _0: 14, _1: "28421709430404007434844970703125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS925 = { _0: 14, _1: "142108547152020037174224853515625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS926 = { _0: 15, _1: "710542735760100185871124267578125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS927 = { _0: 15, _1: "3552713678800500929355621337890625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS928 = { _0: 15, _1: "17763568394002504646778106689453125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS929 = { _0: 16, _1: "88817841970012523233890533447265625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS930 = { _0: 16, _1: "444089209850062616169452667236328125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS931 = { _0: 16, _1: "2220446049250313080847263336181640625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS932 = { _0: 16, _1: "11102230246251565404236316680908203125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS933 = { _0: 17, _1: "55511151231257827021181583404541015625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS934 = { _0: 17, _1: "277555756156289135105907917022705078125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS935 = { _0: 17, _1: "1387778780781445675529539585113525390625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS936 = { _0: 18, _1: "6938893903907228377647697925567626953125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS937 = { _0: 18, _1: "34694469519536141888238489627838134765625" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS938 = { _0: 18, _1: "173472347597680709441192448139190673828125" };
+var _M0FPC28internal7strconv19left__shift__cheatsN5tupleS939 = { _0: 19, _1: "867361737988403547205962240695953369140625" };
+var _M0FPC28internal7strconv19left__shift__cheats = [_M0FPC28internal7strconv19left__shift__cheatsN5tupleS879, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS880, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS881, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS882, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS883, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS884, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS885, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS886, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS887, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS888, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS889, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS890, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS891, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS892, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS893, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS894, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS895, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS896, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS897, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS898, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS899, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS900, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS901, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS902, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS903, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS904, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS905, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS906, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS907, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS908, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS909, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS910, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS911, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS912, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS913, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS914, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS915, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS916, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS917, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS918, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS919, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS920, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS921, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS922, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS923, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS924, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS925, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS926, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS927, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS928, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS929, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS930, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS931, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS932, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS933, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS934, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS935, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS936, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS937, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS938, _M0FPC28internal7strconv19left__shift__cheatsN5tupleS939];
 var _M0FPC28internal7strconv10int__pow10 = [1n, 10n, 100n, 1000n, 10000n, 100000n, 1000000n, 10000000n, 100000000n, 1000000000n, 10000000000n, 100000000000n, 1000000000000n, 10000000000000n, 100000000000000n, 1000000000000000n];
 var _M0FPC28internal7strconv5table = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000, 10000000000, 100000000000, 1e+012, 1e+013, 1e+014, 1e+015, 1e+016, 1e+017, 1e+018, 1e+019, 1e+020, 1e+021, 1e+022, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-var _M0FPC28internal7strconv12checked__mulN6constrS960 = 0n;
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1823 = new _M0DTPC16option6OptionGdE4Some(4.8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1824 = new _M0DTPC16option6OptionGdE4Some(1);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1825 = new _M0DTPC16option6OptionGdE4Some(6);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1826 = new _M0DTPC16option6OptionGdE4Some(2.3);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1827 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1828 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1829 = new _M0DTPC16option6OptionGdE4Some(19.3);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1830 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1831 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1832 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1833 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1834 = new _M0DTPC16option6OptionGdE4Some(11.1);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1835 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1836 = new _M0DTPC16option6OptionGdE4Some(2.3);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1837 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1838 = new _M0DTPC16option6OptionGdE4Some(1.5);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1839 = new _M0DTPC16option6OptionGdE4Some(2.3);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1840 = new _M0DTPC16option6OptionGdE4Some(15.3);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1841 = new _M0DTPC16option6OptionGdE4Some(12);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1842 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1843 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1844 = new _M0DTPC16option6OptionGdE4Some(8);
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1885 = { _0: 6, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1886 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1885;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1887 = { _0: 3, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1888 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1887;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1889 = { _0: 160, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1890 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1889;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1891 = { _0: 120, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1892 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1891;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1893 = { _0: 22.2, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1894 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1893;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1895 = { _0: 2.8, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1896 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1895;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1897 = { _0: 3.5, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1898 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1897;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1899 = { _0: 1.5, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1900 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1899;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1901 = { _0: 4, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1902 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1901;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1903 = { _0: 100, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1904 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1903;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1905 = { _0: 342, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1906 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1905;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1907 = { _0: 1000, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1908 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1907;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1909 = { _0: 1000, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1910 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1909;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1911 = { _0: 10, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1912 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1911;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1913 = { _0: 0.8, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1914 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1913;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1915 = { _0: 30, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1916 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1915;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1917 = { _0: 2, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1918 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1917;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1919 = { _0: 150, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1920 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1919;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1921 = { _0: 1.65, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1922 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1921;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1923 = { _0: 0.75, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1924 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1923;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1925 = { _0: 35, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1926 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1925;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1927 = { _0: 10, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1928 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1927;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1929 = { _0: 120, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1930 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1929;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1931 = { _0: 80, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1932 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1931;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1933 = { _0: 3, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1934 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1933;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1935 = { _0: 0.4, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1936 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1935;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1937 = { _0: 1000, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1938 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1937;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1939 = { _0: 1000, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1940 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1939;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1941 = { _0: 10, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1942 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1941;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1943 = { _0: 1000, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1944 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1943;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1945 = { _0: 2.58, _1: "high" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1946 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1945;
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1947 = { _0: 0.3, _1: "low" };
-var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1948 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS1947;
-var _M0MPC16string6String4trimN6recordS633 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
-var _M0MPC16string10StringView4findN6constrS409 = 0;
-var _M0FPC28internal7strconv17parse__scientificN8exp__numS832 = 0n;
-var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1228 = new _M0TPC16string10StringView(",", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1229 = new _M0TPC16string10StringView("-", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1230 = new _M0TPC16string10StringView("+", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1231 = new _M0TPC16string10StringView("-", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1232 = new _M0TPC16string10StringView("+", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1233 = new _M0TPC16string10StringView(".", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1234 = new _M0TPC16string10StringView(",", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1281 = new _M0TPC16string10StringView("<=", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1282 = "<=";
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1283 = new _M0TPC16string10StringView(">=", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1284 = ">=";
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1285 = new _M0TPC16string10StringView("<", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1286 = "<";
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1287 = new _M0TPC16string10StringView(">", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1288 = ">";
-var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1289 = new _M0TPC16string10StringView("-", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1407 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1408 = new _M0TPC16string10StringView("血钾", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1409 = new _M0TPC16string10StringView("血清钾", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1410 = "低于 3.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1411 = "高于 6.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1412 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1413 = new _M0TPC16string10StringView("血钠", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1414 = new _M0TPC16string10StringView("血清钠", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1415 = "低于 120 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1416 = "高于 160 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1417 = new _M0TPC16string10StringView("血糖", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1418 = new _M0TPC16string10StringView("葡萄糖", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1419 = "低于 2.8 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1420 = "高于 22.2 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1421 = new _M0TPC16string10StringView("肌钙蛋白i", 0, 5);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1422 = new _M0TPC16string10StringView("inr", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1423 = new _M0TPC16string10StringView("国际标准化比值", 0, 7);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1424 = "高于 3.0";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1425 = new _M0TPC16string10StringView("糖化", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1426 = new _M0TPC16string10StringView("血红蛋白", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1427 = "低于 60 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1428 = new _M0TPC16string10StringView("血小板", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1429 = "低于 30×10⁹/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1430 = new _M0TPC16string10StringView("清除率", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1431 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1432 = new _M0TPC16string10StringView("肌酐", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1433 = "高于 707 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1434 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1435 = new _M0TPC16string10StringView("血气ph", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1436 = "低于 7.20（酸血症）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1437 = "高于 7.60（碱血症）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1438 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1439 = new _M0TPC16string10StringView("呼末", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1440 = new _M0TPC16string10StringView("etco2", 0, 5);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1441 = new _M0TPC16string10StringView("二氧化碳分压", 0, 6);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1442 = "低于 20 mmHg";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1443 = "高于 70 mmHg";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1444 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1445 = new _M0TPC16string10StringView("肺泡", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1446 = new _M0TPC16string10StringView("氧分压", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1447 = "低于 40 mmHg";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1448 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1449 = new _M0TPC16string10StringView("离子", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1450 = new _M0TPC16string10StringView("游离", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1451 = new _M0TPC16string10StringView("血钙", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1452 = new _M0TPC16string10StringView("血清钙", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1453 = new _M0TPC16string10StringView("总钙", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1454 = "低于 1.5 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1455 = "高于 3.5 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1456 = new _M0TPC16string10StringView("乳酸", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1457 = "高于 4.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1458 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1459 = new _M0TPC16string10StringView("血氨", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1460 = new _M0TPC16string10StringView("血清氨", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1461 = "高于 100 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1462 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1463 = new _M0TPC16string10StringView("直接", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1464 = new _M0TPC16string10StringView("结合", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1465 = new _M0TPC16string10StringView("总胆红素", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1466 = "高于 342 μmol/L（婴儿）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1467 = new _M0TPC16string10StringView("同工酶", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1468 = new _M0TPC16string10StringView("mb", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1469 = new _M0TPC16string10StringView("肌酸激酶", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1470 = "高于 1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1471 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1472 = new _M0TPC16string10StringView("淀粉酶", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1473 = "高于 1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1474 = new _M0TPC16string10StringView("d-二聚体", 0, 5);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1475 = new _M0TPC16string10StringView("d二聚体", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1476 = "高于 10 mg/L FEU";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1477 = new _M0TPC16string10StringView("纤维蛋白原", 0, 5);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1478 = "低于 0.8 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1479 = new _M0TPC16string10StringView("白细胞", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1480 = "低于 2.0×10⁹/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1481 = "高于 30×10⁹/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1482 = new _M0TPC16string10StringView("活化部分凝血活酶时间", 0, 10);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1483 = new _M0TPC16string10StringView("部分凝血活酶时间", 0, 8);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1484 = "高于 150 s";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1485 = new _M0TPC16string10StringView("游离钙", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1486 = new _M0TPC16string10StringView("离子钙", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1487 = "≤0.75 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1488 = "≥1.65 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1489 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1490 = new _M0TPC16string10StringView("hco3", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1491 = new _M0TPC16string10StringView("碳酸氢", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1492 = new _M0TPC16string10StringView("二氧化碳结合力", 0, 7);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1493 = "≤10.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1494 = "≥35.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1495 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1496 = new _M0TPC16string10StringView("血氯", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1497 = new _M0TPC16string10StringView("血清氯", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1498 = "≤80 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1499 = "≥120 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1500 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1501 = new _M0TPC16string10StringView("血镁", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1502 = new _M0TPC16string10StringView("血清镁", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1503 = "≤0.4 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1504 = "≥3.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1505 = new _M0TPC16string10StringView("谷丙转氨酶", 0, 5);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1506 = new _M0TPC16string10StringView("丙氨酸氨基转移酶", 0, 8);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1507 = "≥1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1508 = new _M0TPC16string10StringView("谷草转氨酶", 0, 5);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1509 = new _M0TPC16string10StringView("天门冬氨酸氨基转移酶", 0, 10);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1510 = new _M0TPC16string10StringView("天冬氨酸氨基转移酶", 0, 9);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1511 = "≥1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1512 = new _M0TPC16string10StringView("降钙素原", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1513 = "≥10 ng/mL";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1514 = new _M0TPC16string10StringView("nt-probnp", 0, 9);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1515 = new _M0TPC16string10StringView("ntprobnp", 0, 8);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1516 = new _M0TPC16string10StringView("n端脑利肽", 0, 5);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1517 = new _M0TPC16string10StringView("n末端脑利肽", 0, 6);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1518 = new _M0TPC16string10StringView("probnp", 0, 6);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1519 = "≥1000 pg/mL";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1520 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1521 = new _M0TPC16string10StringView("无机磷", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1522 = new _M0TPC16string10StringView("血清磷", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1523 = "≤0.3 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1524 = "≥2.58 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1525 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1526 = new _M0TPC16string10StringView("总蛋白", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1527 = "≤30 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1528 = "≥100 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1529 = new _M0TPC16string10StringView("尿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1530 = new _M0TPC16string10StringView("白蛋白", 0, 3);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1531 = "≤20 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1532 = "≥80 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1533 = new _M0TPC16string10StringView("尿素", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1534 = "≤1.1 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1535 = "≥28.6 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1536 = new _M0TPC16string10StringView("尿酸", 0, 2);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1537 = "≥900 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1538 = new _M0TPC16string10StringView("胆碱酯酶", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1539 = "≤2500 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1540 = "potassium";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1541 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.8 或 ≥6.0 mmol/L；本院可本地化";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1542 = "血钾";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1543 = "<3.0 或 >6.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1544 = "sodium";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1545 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤120 或 ≥160 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1546 = "血钠";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1547 = "<120 或 >160 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1548 = "glucose";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1549 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.5 或 ≥25 mmol/L（新生儿 <2.2）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1550 = "血糖";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1551 = "<2.8 或 >22.2 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1552 = "troponin";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1553 = "超参考上限 5 倍以上（本库约定；肌钙蛋白I 需可解析参考上限）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1554 = "肌钙蛋白I";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1555 = "超参考上限 5 倍以上";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1556 = "inr";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1557 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≥4.0（ACCP8 出血风险）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1558 = "INR";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1559 = ">3.0";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1560 = "hemoglobin";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1561 = "《重庆市临床检验危急值管理共识》(2018) 参考表：成人 ≤50 或 ≥200 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1562 = "血红蛋白";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1563 = "<60 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1564 = "platelet";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1565 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤20×10⁹/L 或 ≥1000×10⁹/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1566 = "血小板";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1567 = "<30×10⁹/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1568 = "creatinine";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1569 = "常用机构参考：>707 μmol/L（DB11/T 3024-2020 列为「建议」项目，需本院自定）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1570 = "肌酐";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1571 = ">707 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1572 = "ph";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1573 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤7.20 或 ≥7.55（本库取 >7.60 更保守）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1574 = "动脉血气 pH";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1575 = "<7.20 或 >7.60";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1576 = "paco2";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1577 = "常用危急值参考：<20 或 >70 mmHg";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1578 = "PaCO2（二氧化碳分压）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1579 = "<20 或 >70 mmHg";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1580 = "pao2";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1581 = "常用危急值参考：<40 mmHg";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1582 = "PaO2（氧分压）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1583 = "<40 mmHg";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1584 = "calcium";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1585 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤1.5 或 ≥3.4 mmol/L（本库取 >3.5 更保守）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1586 = "血钙";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1587 = "<1.5 或 >3.5 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1588 = "lactate";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1589 = "《重庆市临床检验危急值管理共识》(2018)/常用参考：>4.0 mmol/L（乳酸酸中毒）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1590 = "乳酸";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1591 = ">4.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1592 = "ammonia";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1593 = "常用危急值参考：>100 μmol/L（肝性脑病风险）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1594 = "血氨";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1595 = ">100 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1596 = "bilirubin";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1597 = "《重庆市临床检验危急值管理共识》(2018) 参考表：婴儿总胆红素 ≥342 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1598 = "总胆红素";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1599 = ">342 μmol/L（婴儿）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1600 = "ck";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1601 = "常用危急值参考：>1000 U/L（横纹肌溶解/心肌损伤风险）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1602 = "肌酸激酶";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1603 = ">1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1604 = "amylase";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1605 = "DB11/T 3024-2020 列为「建议」项目；常用参考：>1000 U/L 或 >正常上限 3 倍";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1606 = "淀粉酶";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1607 = ">1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1608 = "d_dimer";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1609 = "常用危急值参考：>10 mg/L FEU（肺栓塞/深静脉血栓风险）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1610 = "D-二聚体";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1611 = ">10 mg/L FEU";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1612 = "fibrinogen";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1613 = "《重庆市临床检验危急值管理共识》(2018) 参考表：纤维蛋白原 ≤0.8 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1614 = "纤维蛋白原";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1615 = "<0.8 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1616 = "wbc";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1617 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.0 或 ≥30×10⁹/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1618 = "白细胞";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1619 = "<2.0 或 >30×10⁹/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1620 = "aptt";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1621 = "《重庆市临床检验危急值管理共识》(2018) 参考表：APTT ≥150 s";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1622 = "APTT";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1623 = ">150 s";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1624 = "ionized_calcium";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1625 = "OHSU 实验室危急值：Measured ICA ≤0.75 或 ≥1.62 mmol/L；台中医师离子钙警示值 ≤0.75 / ≥1.65 mmol/L（本库取 ≤0.75 / ≥1.65）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1626 = "离子钙（游离钙）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1627 = "≤0.75 或 ≥1.65 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1628 = "bicarbonate";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1629 = "三甲妇幼保健院《检验科危急值速查表》：二氧化碳结合力（CO2）≤10.0 或 ≥35.0 mmol/L（本库按 HCO3⁻ 同阈值）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1630 = "碳酸氢盐 HCO3⁻";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1631 = "≤10.0 或 ≥35.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1632 = "chloride";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1633 = "三甲妇幼保健院《检验科危急值速查表》：血氯 ≤80 或 ≥120 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1634 = "血氯";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1635 = "≤80 或 ≥120 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1636 = "magnesium";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1637 = "三甲妇幼保健院《检验科危急值速查表》：血镁（产科）≤0.4 或 ≥3.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1638 = "血镁";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1639 = "≤0.4 或 ≥3.0 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1640 = "alt";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1641 = "《2023 检验科危急值速查表》（好医师/论坛报汇总）：谷丙转氨酶 ALT ≥1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1642 = "谷丙转氨酶";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1643 = "≥1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1644 = "ast";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1645 = "《2023 检验科危急值速查表》：谷草转氨酶 AST ≥1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1646 = "谷草转氨酶";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1647 = "≥1000 U/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1648 = "procalcitonin";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1649 = "《2023 检验科危急值速查表》：降钙素原 PCT ≥10 ng/mL（新生儿除外）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1650 = "降钙素原";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1651 = "≥10 ng/mL";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1652 = "nt_probnp";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1653 = "《2023 检验科危急值速查表》：NT-proBNP ≥1000 pg/mL（心衰风险）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1654 = "NT-proBNP";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1655 = "≥1000 pg/mL";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1656 = "phosphorus";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1657 = "《2023 检验科危急值速查表》：无机磷 ≤0.3 或 ≥2.58 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1658 = "无机磷";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1659 = "≤0.3 或 ≥2.58 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1660 = "total_protein";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1661 = "《2023 检验科危急值速查表》：总蛋白 TP ≤30 或 ≥100 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1662 = "总蛋白";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1663 = "≤30 或 ≥100 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1664 = "albumin";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1665 = "《2023 检验科危急值速查表》：白蛋白 ALB ≤20 或 ≥80 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1666 = "白蛋白";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1667 = "≤20 或 ≥80 g/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1668 = "urea";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1669 = "《2023 检验科危急值速查表》：尿素 BU ≤1.1 或 ≥28.6 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1670 = "尿素";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1671 = "≤1.1 或 ≥28.6 mmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1672 = "uric_acid";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1673 = "《2023 检验科危急值速查表》：尿酸 UA ≥900 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1674 = "尿酸";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1675 = "≥900 μmol/L";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1676 = "cholinesterase";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1677 = "《2023 检验科危急值速查表》：胆碱酯酶 CHE ≤2500 U/L（有机磷中毒）";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1678 = "胆碱酯酶";
-var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1679 = "≤2500 U/L";
-var _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1797 = "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值";
-var _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1798 = "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值";
-var _M0MPC16string10StringView4trimN6recordS626 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
-var _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2045 = new _M0TPC16string10StringView("|", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2046 = new _M0TPC16string10StringView("\t", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2050 = new _M0TPC16string10StringView("﻿", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2051 = new _M0TPC16string10StringView("\n", 0, 1);
-var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2052 = new _M0TPC16string10StringView("#", 0, 1);
+var _M0FPC28internal7strconv12checked__mulN6constrS1105 = 0n;
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1968 = new _M0DTPC16option6OptionGdE4Some(4.8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1969 = new _M0DTPC16option6OptionGdE4Some(1);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1970 = new _M0DTPC16option6OptionGdE4Some(6);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1971 = new _M0DTPC16option6OptionGdE4Some(2.3);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1972 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1973 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1974 = new _M0DTPC16option6OptionGdE4Some(19.3);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1975 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1976 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1977 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1978 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1979 = new _M0DTPC16option6OptionGdE4Some(11.1);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1980 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1981 = new _M0DTPC16option6OptionGdE4Some(2.3);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1982 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1983 = new _M0DTPC16option6OptionGdE4Some(1.5);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1984 = new _M0DTPC16option6OptionGdE4Some(2.3);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1985 = new _M0DTPC16option6OptionGdE4Some(15.3);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1986 = new _M0DTPC16option6OptionGdE4Some(12);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1987 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1988 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1989 = new _M0DTPC16option6OptionGdE4Some(8);
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2030 = { _0: 6, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2031 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2030;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2032 = { _0: 3, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2033 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2032;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2034 = { _0: 160, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2035 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2034;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2036 = { _0: 120, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2037 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2036;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2038 = { _0: 22.2, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2039 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2038;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2040 = { _0: 2.8, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2041 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2040;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2042 = { _0: 3.5, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2043 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2042;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2044 = { _0: 1.5, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2045 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2044;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2046 = { _0: 4, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2047 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2046;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2048 = { _0: 100, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2049 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2048;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2050 = { _0: 342, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2051 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2050;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2052 = { _0: 1000, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2053 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2052;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2054 = { _0: 1000, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2055 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2054;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2056 = { _0: 10, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2057 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2056;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2058 = { _0: 0.8, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2059 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2058;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2060 = { _0: 30, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2061 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2060;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2062 = { _0: 2, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2063 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2062;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2064 = { _0: 150, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2065 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2064;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2066 = { _0: 1.65, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2067 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2066;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2068 = { _0: 0.75, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2069 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2068;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2070 = { _0: 35, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2071 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2070;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2072 = { _0: 10, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2073 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2072;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2074 = { _0: 120, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2075 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2074;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2076 = { _0: 80, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2077 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2076;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2078 = { _0: 3, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2079 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2078;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2080 = { _0: 0.4, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2081 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2080;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2082 = { _0: 1000, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2083 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2082;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2084 = { _0: 1000, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2085 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2084;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2086 = { _0: 10, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2087 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2086;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2088 = { _0: 1000, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2089 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2088;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2090 = { _0: 2.58, _1: "high" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2091 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2090;
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2092 = { _0: 0.3, _1: "low" };
+var _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2093 = _M0FP310CAlM1234518labguard8labguard15rule__thresholdN5tupleS2092;
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2198 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("potassium", "血清钾", "mmol/L", 3.5, 5.3, 18, 130, "any", "WS/T 404.3-2012", "2823-3");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2199 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("potassium", "血清钾", "mmol/L", 3.5, 4.9, 16, 18, "any", "WS/T 780-2021", "2823-3");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2200 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("potassium", "血清钾", "mmol/L", 3.7, 5.2, 3, 16, "any", "WS/T 780-2021", "2823-3");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2201 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("potassium", "血清钾", "mmol/L", 3.9, 5.4, 2, 3, "any", "WS/T 780-2021", "2823-3");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2202 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("potassium", "血清钾", "mmol/L", 4.2, 5.9, 0.077, 2, "any", "WS/T 780-2021", "2823-3");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2203 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("sodium", "血清钠", "mmol/L", 137, 147, 18, 130, "any", "WS/T 404.3-2012", "2951-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2204 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("sodium", "血清钠", "mmol/L", 135, 145, 1, 18, "any", "WS/T 780-2021", "2951-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2205 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("sodium", "血清钠", "mmol/L", 134, 143, 0.5, 1, "any", "WS/T 780-2021", "2951-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2206 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("sodium", "血清钠", "mmol/L", 135, 150, 0.077, 0.5, "any", "WS/T 780-2021", "2951-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2207 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("chloride", "血清氯", "mmol/L", 99, 110, 18, 130, "any", "WS/T 404.3-2012", "2075-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2208 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("chloride", "血清氯", "mmol/L", 98, 110, 0.5, 18, "any", "WS/T 780-2021", "2075-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2209 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("chloride", "血清氯", "mmol/L", 100, 116, 0.077, 0.5, "any", "WS/T 780-2021", "2075-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2210 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("urea", "血清尿素", "mmol/L", 3.1, 8, 20, 60, "M", "WS/T 404.5-2015", "3094-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2211 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("urea", "血清尿素", "mmol/L", 3.6, 9.5, 60, 80, "M", "WS/T 404.5-2015", "3094-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2212 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("urea", "血清尿素", "mmol/L", 2.6, 7.5, 20, 60, "F", "WS/T 404.5-2015", "3094-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2213 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("urea", "血清尿素", "mmol/L", 3.1, 8.8, 60, 80, "F", "WS/T 404.5-2015", "3094-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2214 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("urea", "血清尿素", "mmol/L", 2.7, 7, 2, 18, "M", "WS/T 780-2021", "3094-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2215 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("urea", "血清尿素", "mmol/L", 2.5, 6.5, 2, 18, "F", "WS/T 780-2021", "3094-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2216 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 57, 97, 20, 60, "M", "WS/T 404.5-2015", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2217 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 57, 111, 60, 80, "M", "WS/T 404.5-2015", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2218 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 41, 73, 20, 60, "F", "WS/T 404.5-2015", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2219 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 41, 81, 60, 80, "F", "WS/T 404.5-2015", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2220 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 52, 101, 16, 18, "M", "WS/T 780-2021", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2221 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 39, 76, 16, 18, "F", "WS/T 780-2021", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2222 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 37, 93, 13, 16, "M", "WS/T 780-2021", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2223 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("creatinine", "血清肌酐", "μmol/L", 33, 75, 13, 16, "F", "WS/T 780-2021", "2160-0");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2224 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("calcium", "血清总钙", "mmol/L", 2.11, 2.52, 18, 130, "any", "WS/T 404.6-2015", "17861-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2225 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("calcium", "血清总钙", "mmol/L", 2.1, 2.8, 0.077, 18, "any", "WS/T 780-2021", "17861-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2226 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("phosphate", "血清无机磷", "mmol/L", 0.85, 1.51, 18, 130, "any", "WS/T 404.6-2015", "2777-1");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2227 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("magnesium", "血清镁", "mmol/L", 0.75, 1.02, 18, 130, "any", "WS/T 404.6-2015", "2601-3");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2228 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ck", "肌酸激酶", "U/L", 50, 310, 18, 130, "M", "WS/T 404.7-2015", "2157-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2229 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ck", "肌酸激酶", "U/L", 40, 200, 18, 130, "F", "WS/T 404.7-2015", "2157-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2230 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ldh", "乳酸脱氢酶", "U/L", 120, 250, 18, 130, "any", "WS/T 404.7-2015", "14804-9");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2231 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("crp", "C反应蛋白", "mg/L", 0, 6, 18, 80, "any", "WS/T 404.9-2026", "1988-5");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2232 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ph", "动脉血 pH", "", 7.35, 7.45, 18, 130, "any", "常用血气参考（各院略有差异）", "2744-1");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2233 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("paco2", "PaCO2", "mmHg", 35, 45, 18, 130, "any", "常用血气参考（各院略有差异）", "2019-8");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2234 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("pao2", "PaO2", "mmHg", 80, 100, 18, 130, "any", "常用血气参考（各院略有差异）", "2703-7");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2235 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("hco3", "碳酸氢盐 HCO3-", "mmol/L", 22, 27, 18, 130, "any", "常用血气参考（各院略有差异）", "1963-8");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2236 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("be", "碱剩余 BE", "mmol/L", -3, 3, 18, 130, "any", "常用血气参考（各院略有差异）", "1960-4");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2237 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("glucose", "空腹血糖", "mmol/L", 3.9, 6.1, 18, 130, "any", "《中国2型糖尿病防治指南》空腹血糖正常 3.9~6.1（非 WS/T 404 范围）", "2345-7");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2238 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("hba1c", "糖化血红蛋白", "%", 4, 6, 18, 130, "any", "常用参考；ADA/中国指南诊断切点 ≥6.5%（非参考区间）", "4548-4");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2239 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("inr", "INR", "", 0.8, 1.2, 18, 130, "any", "常用凝血参考（各院试剂略有差异）", "6301-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2240 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("aptt", "APTT", "s", 25, 38, 18, 130, "any", "常用凝血参考（各院试剂略有差异）", "3173-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2241 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("pt", "PT", "s", 11, 14, 18, 130, "any", "常用凝血参考（各院试剂略有差异）", "5902-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2242 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("fibrinogen", "纤维蛋白原", "g/L", 2, 4, 18, 130, "any", "常用凝血参考（各院试剂略有差异）", "3255-7");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2243 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("iron", "血清铁", "μmol/L", 10.6, 36.7, 20, 80, "M", "WS/T 404.6-2015", "2498-4");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2244 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("iron", "血清铁", "μmol/L", 7.8, 32.2, 20, 80, "F", "WS/T 404.6-2015", "2498-4");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2245 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("prealbumin", "前白蛋白", "mg/L", 200, 430, 18, 79, "M", "WS/T 404.9-2026", "4843-1");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2246 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("prealbumin", "前白蛋白", "mg/L", 180, 350, 18, 79, "F", "WS/T 404.9-2026", "4843-1");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2247 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("transferrin", "转铁蛋白", "g/L", 2, 3.6, 18, 79, "any", "WS/T 404.9-2026", "3034-3");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2248 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("beta2_microglobulin", "β2-微球蛋白", "mg/L", 1, 2.3, 18, 60, "any", "WS/T 404.9-2026", "1959-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2249 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("beta2_microglobulin", "β2-微球蛋白", "mg/L", 1.3, 3, 60, 79, "any", "WS/T 404.9-2026", "1959-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2250 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("alt", "丙氨酸氨基转移酶", "U/L", 9, 50, 18, 130, "M", "WS/T 404.1-2012", "1742-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2251 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("alt", "丙氨酸氨基转移酶", "U/L", 7, 40, 18, 130, "F", "WS/T 404.1-2012", "1742-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2252 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ast", "天门冬氨酸氨基转移酶", "U/L", 15, 40, 18, 130, "M", "WS/T 404.1-2012", "1920-8");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2253 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ast", "天门冬氨酸氨基转移酶", "U/L", 13, 35, 18, 130, "F", "WS/T 404.1-2012", "1920-8");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2254 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("alp", "碱性磷酸酶", "U/L", 45, 125, 18, 130, "M", "WS/T 404.1-2012", "6768-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2255 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("alp", "碱性磷酸酶", "U/L", 35, 100, 20, 50, "F", "WS/T 404.1-2012", "6768-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2256 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("alp", "碱性磷酸酶", "U/L", 50, 135, 50, 80, "F", "WS/T 404.1-2012", "6768-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2257 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ggt", "γ-谷氨酰基转移酶", "U/L", 10, 60, 18, 130, "M", "WS/T 404.1-2012", "2324-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2258 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ggt", "γ-谷氨酰基转移酶", "U/L", 7, 45, 18, 130, "F", "WS/T 404.1-2012", "2324-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2259 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("total_protein", "血清总蛋白", "g/L", 65, 85, 18, 130, "any", "WS/T 404.2-2012", "2885-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2260 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("albumin", "血清白蛋白", "g/L", 40, 55, 18, 130, "any", "WS/T 404.2-2012", "1751-7");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2261 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("total_bilirubin", "血清总胆红素", "μmol/L", 0, 26, 20, 80, "M", "WS/T 404.4-2018", "1975-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2262 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("total_bilirubin", "血清总胆红素", "μmol/L", 0, 21, 20, 80, "F", "WS/T 404.4-2018", "1975-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2263 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("amylase", "血清淀粉酶", "U/L", 35, 135, 20, 80, "any", "WS/T 404.8-2015", "2313-9");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2264 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("alt", "丙氨酸氨基转移酶", "U/L", 7, 30, 2, 13, "any", "WS/T 780-2021", "1742-6");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2265 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("ast", "天门冬氨酸氨基转移酶", "U/L", 14, 44, 2, 13, "any", "WS/T 780-2021", "1920-8");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2266 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("total_protein", "血清总蛋白", "g/L", 65, 84, 6, 13, "any", "WS/T 780-2021", "2885-2");
+var _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2267 = new _M0TP310CAlM1234518labguard8labguard11IntervalRow("albumin", "血清白蛋白", "g/L", 39, 54, 0.5, 13, "any", "WS/T 780-2021", "1751-7");
+var _M0MPC16string6String4trimN6recordS732 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
+var _M0MPC16string10StringView4findN6constrS478 = 0;
+var _M0FPC28internal7strconv17parse__scientificN8exp__numS977 = 0n;
+var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1373 = new _M0TPC16string10StringView(",", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1374 = new _M0TPC16string10StringView("-", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1375 = new _M0TPC16string10StringView("+", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1376 = new _M0TPC16string10StringView("-", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1377 = new _M0TPC16string10StringView("+", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1378 = new _M0TPC16string10StringView(".", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1379 = new _M0TPC16string10StringView(",", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1426 = new _M0TPC16string10StringView("<=", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1427 = "<=";
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1428 = new _M0TPC16string10StringView(">=", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1429 = ">=";
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1430 = new _M0TPC16string10StringView("<", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1431 = "<";
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1432 = new _M0TPC16string10StringView(">", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1433 = ">";
+var _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1434 = new _M0TPC16string10StringView("-", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1552 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1553 = new _M0TPC16string10StringView("血钾", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1554 = new _M0TPC16string10StringView("血清钾", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1555 = "低于 3.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1556 = "高于 6.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1557 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1558 = new _M0TPC16string10StringView("血钠", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1559 = new _M0TPC16string10StringView("血清钠", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1560 = "低于 120 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1561 = "高于 160 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1562 = new _M0TPC16string10StringView("血糖", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1563 = new _M0TPC16string10StringView("葡萄糖", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1564 = "低于 2.8 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1565 = "高于 22.2 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1566 = new _M0TPC16string10StringView("肌钙蛋白i", 0, 5);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1567 = new _M0TPC16string10StringView("inr", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1568 = new _M0TPC16string10StringView("国际标准化比值", 0, 7);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1569 = "高于 3.0";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1570 = new _M0TPC16string10StringView("糖化", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1571 = new _M0TPC16string10StringView("血红蛋白", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1572 = "低于 60 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1573 = new _M0TPC16string10StringView("血小板", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1574 = "低于 30×10⁹/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1575 = new _M0TPC16string10StringView("清除率", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1576 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1577 = new _M0TPC16string10StringView("肌酐", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1578 = "高于 707 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1579 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1580 = new _M0TPC16string10StringView("血气ph", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1581 = "低于 7.20（酸血症）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1582 = "高于 7.60（碱血症）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1583 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1584 = new _M0TPC16string10StringView("呼末", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1585 = new _M0TPC16string10StringView("etco2", 0, 5);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1586 = new _M0TPC16string10StringView("二氧化碳分压", 0, 6);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1587 = "低于 20 mmHg";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1588 = "高于 70 mmHg";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1589 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1590 = new _M0TPC16string10StringView("肺泡", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1591 = new _M0TPC16string10StringView("氧分压", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1592 = "低于 40 mmHg";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1593 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1594 = new _M0TPC16string10StringView("离子", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1595 = new _M0TPC16string10StringView("游离", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1596 = new _M0TPC16string10StringView("血钙", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1597 = new _M0TPC16string10StringView("血清钙", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1598 = new _M0TPC16string10StringView("总钙", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1599 = "低于 1.5 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1600 = "高于 3.5 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1601 = new _M0TPC16string10StringView("乳酸", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1602 = "高于 4.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1603 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1604 = new _M0TPC16string10StringView("血氨", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1605 = new _M0TPC16string10StringView("血清氨", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1606 = "高于 100 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1607 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1608 = new _M0TPC16string10StringView("直接", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1609 = new _M0TPC16string10StringView("结合", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1610 = new _M0TPC16string10StringView("总胆红素", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1611 = "高于 342 μmol/L（婴儿）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1612 = new _M0TPC16string10StringView("同工酶", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1613 = new _M0TPC16string10StringView("mb", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1614 = new _M0TPC16string10StringView("肌酸激酶", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1615 = "高于 1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1616 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1617 = new _M0TPC16string10StringView("淀粉酶", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1618 = "高于 1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1619 = new _M0TPC16string10StringView("d-二聚体", 0, 5);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1620 = new _M0TPC16string10StringView("d二聚体", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1621 = "高于 10 mg/L FEU";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1622 = new _M0TPC16string10StringView("纤维蛋白原", 0, 5);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1623 = "低于 0.8 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1624 = new _M0TPC16string10StringView("白细胞", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1625 = "低于 2.0×10⁹/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1626 = "高于 30×10⁹/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1627 = new _M0TPC16string10StringView("活化部分凝血活酶时间", 0, 10);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1628 = new _M0TPC16string10StringView("部分凝血活酶时间", 0, 8);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1629 = "高于 150 s";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1630 = new _M0TPC16string10StringView("游离钙", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1631 = new _M0TPC16string10StringView("离子钙", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1632 = "≤0.75 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1633 = "≥1.65 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1634 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1635 = new _M0TPC16string10StringView("hco3", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1636 = new _M0TPC16string10StringView("碳酸氢", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1637 = new _M0TPC16string10StringView("二氧化碳结合力", 0, 7);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1638 = "≤10.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1639 = "≥35.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1640 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1641 = new _M0TPC16string10StringView("血氯", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1642 = new _M0TPC16string10StringView("血清氯", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1643 = "≤80 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1644 = "≥120 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1645 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1646 = new _M0TPC16string10StringView("血镁", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1647 = new _M0TPC16string10StringView("血清镁", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1648 = "≤0.4 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1649 = "≥3.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1650 = new _M0TPC16string10StringView("谷丙转氨酶", 0, 5);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1651 = new _M0TPC16string10StringView("丙氨酸氨基转移酶", 0, 8);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1652 = "≥1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1653 = new _M0TPC16string10StringView("谷草转氨酶", 0, 5);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1654 = new _M0TPC16string10StringView("天门冬氨酸氨基转移酶", 0, 10);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1655 = new _M0TPC16string10StringView("天冬氨酸氨基转移酶", 0, 9);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1656 = "≥1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1657 = new _M0TPC16string10StringView("降钙素原", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1658 = "≥10 ng/mL";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1659 = new _M0TPC16string10StringView("nt-probnp", 0, 9);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1660 = new _M0TPC16string10StringView("ntprobnp", 0, 8);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1661 = new _M0TPC16string10StringView("n端脑利肽", 0, 5);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1662 = new _M0TPC16string10StringView("n末端脑利肽", 0, 6);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1663 = new _M0TPC16string10StringView("probnp", 0, 6);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1664 = "≥1000 pg/mL";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1665 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1666 = new _M0TPC16string10StringView("无机磷", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1667 = new _M0TPC16string10StringView("血清磷", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1668 = "≤0.3 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1669 = "≥2.58 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1670 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1671 = new _M0TPC16string10StringView("总蛋白", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1672 = "≤30 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1673 = "≥100 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1674 = new _M0TPC16string10StringView("尿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1675 = new _M0TPC16string10StringView("白蛋白", 0, 3);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1676 = "≤20 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1677 = "≥80 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1678 = new _M0TPC16string10StringView("尿素", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1679 = "≤1.1 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1680 = "≥28.6 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1681 = new _M0TPC16string10StringView("尿酸", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1682 = "≥900 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1683 = new _M0TPC16string10StringView("胆碱酯酶", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1684 = "≤2500 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1685 = "potassium";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1686 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.8 或 ≥6.0 mmol/L；本院可本地化";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1687 = "血钾";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1688 = "<3.0 或 >6.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1689 = "sodium";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1690 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤120 或 ≥160 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1691 = "血钠";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1692 = "<120 或 >160 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1693 = "glucose";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1694 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.5 或 ≥25 mmol/L（新生儿 <2.2）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1695 = "血糖";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1696 = "<2.8 或 >22.2 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1697 = "troponin";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1698 = "超参考上限 5 倍以上（本库约定；肌钙蛋白I 需可解析参考上限）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1699 = "肌钙蛋白I";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1700 = "超参考上限 5 倍以上";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1701 = "inr";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1702 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≥4.0（ACCP8 出血风险）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1703 = "INR";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1704 = ">3.0";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1705 = "hemoglobin";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1706 = "《重庆市临床检验危急值管理共识》(2018) 参考表：成人 ≤50 或 ≥200 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1707 = "血红蛋白";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1708 = "<60 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1709 = "platelet";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1710 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤20×10⁹/L 或 ≥1000×10⁹/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1711 = "血小板";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1712 = "<30×10⁹/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1713 = "creatinine";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1714 = "常用机构参考：>707 μmol/L（DB11/T 3024-2020 列为「建议」项目，需本院自定）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1715 = "肌酐";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1716 = ">707 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1717 = "ph";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1718 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤7.20 或 ≥7.55（本库取 >7.60 更保守）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1719 = "动脉血气 pH";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1720 = "<7.20 或 >7.60";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1721 = "paco2";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1722 = "常用危急值参考：<20 或 >70 mmHg";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1723 = "PaCO2（二氧化碳分压）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1724 = "<20 或 >70 mmHg";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1725 = "pao2";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1726 = "常用危急值参考：<40 mmHg";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1727 = "PaO2（氧分压）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1728 = "<40 mmHg";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1729 = "calcium";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1730 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤1.5 或 ≥3.4 mmol/L（本库取 >3.5 更保守）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1731 = "血钙";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1732 = "<1.5 或 >3.5 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1733 = "lactate";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1734 = "《重庆市临床检验危急值管理共识》(2018)/常用参考：>4.0 mmol/L（乳酸酸中毒）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1735 = "乳酸";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1736 = ">4.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1737 = "ammonia";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1738 = "常用危急值参考：>100 μmol/L（肝性脑病风险）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1739 = "血氨";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1740 = ">100 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1741 = "bilirubin";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1742 = "《重庆市临床检验危急值管理共识》(2018) 参考表：婴儿总胆红素 ≥342 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1743 = "总胆红素";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1744 = ">342 μmol/L（婴儿）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1745 = "ck";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1746 = "常用危急值参考：>1000 U/L（横纹肌溶解/心肌损伤风险）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1747 = "肌酸激酶";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1748 = ">1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1749 = "amylase";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1750 = "DB11/T 3024-2020 列为「建议」项目；常用参考：>1000 U/L 或 >正常上限 3 倍";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1751 = "淀粉酶";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1752 = ">1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1753 = "d_dimer";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1754 = "常用危急值参考：>10 mg/L FEU（肺栓塞/深静脉血栓风险）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1755 = "D-二聚体";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1756 = ">10 mg/L FEU";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1757 = "fibrinogen";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1758 = "《重庆市临床检验危急值管理共识》(2018) 参考表：纤维蛋白原 ≤0.8 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1759 = "纤维蛋白原";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1760 = "<0.8 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1761 = "wbc";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1762 = "《重庆市临床检验危急值管理共识》(2018) 参考表：≤2.0 或 ≥30×10⁹/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1763 = "白细胞";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1764 = "<2.0 或 >30×10⁹/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1765 = "aptt";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1766 = "《重庆市临床检验危急值管理共识》(2018) 参考表：APTT ≥150 s";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1767 = "APTT";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1768 = ">150 s";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1769 = "ionized_calcium";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1770 = "OHSU 实验室危急值：Measured ICA ≤0.75 或 ≥1.62 mmol/L；台中医师离子钙警示值 ≤0.75 / ≥1.65 mmol/L（本库取 ≤0.75 / ≥1.65）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1771 = "离子钙（游离钙）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1772 = "≤0.75 或 ≥1.65 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1773 = "bicarbonate";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1774 = "三甲妇幼保健院《检验科危急值速查表》：二氧化碳结合力（CO2）≤10.0 或 ≥35.0 mmol/L（本库按 HCO3⁻ 同阈值）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1775 = "碳酸氢盐 HCO3⁻";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1776 = "≤10.0 或 ≥35.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1777 = "chloride";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1778 = "三甲妇幼保健院《检验科危急值速查表》：血氯 ≤80 或 ≥120 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1779 = "血氯";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1780 = "≤80 或 ≥120 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1781 = "magnesium";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1782 = "三甲妇幼保健院《检验科危急值速查表》：血镁（产科）≤0.4 或 ≥3.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1783 = "血镁";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1784 = "≤0.4 或 ≥3.0 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1785 = "alt";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1786 = "《2023 检验科危急值速查表》（好医师/论坛报汇总）：谷丙转氨酶 ALT ≥1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1787 = "谷丙转氨酶";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1788 = "≥1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1789 = "ast";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1790 = "《2023 检验科危急值速查表》：谷草转氨酶 AST ≥1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1791 = "谷草转氨酶";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1792 = "≥1000 U/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1793 = "procalcitonin";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1794 = "《2023 检验科危急值速查表》：降钙素原 PCT ≥10 ng/mL（新生儿除外）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1795 = "降钙素原";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1796 = "≥10 ng/mL";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1797 = "nt_probnp";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1798 = "《2023 检验科危急值速查表》：NT-proBNP ≥1000 pg/mL（心衰风险）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1799 = "NT-proBNP";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1800 = "≥1000 pg/mL";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1801 = "phosphorus";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1802 = "《2023 检验科危急值速查表》：无机磷 ≤0.3 或 ≥2.58 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1803 = "无机磷";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1804 = "≤0.3 或 ≥2.58 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1805 = "total_protein";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1806 = "《2023 检验科危急值速查表》：总蛋白 TP ≤30 或 ≥100 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1807 = "总蛋白";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1808 = "≤30 或 ≥100 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1809 = "albumin";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1810 = "《2023 检验科危急值速查表》：白蛋白 ALB ≤20 或 ≥80 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1811 = "白蛋白";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1812 = "≤20 或 ≥80 g/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1813 = "urea";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1814 = "《2023 检验科危急值速查表》：尿素 BU ≤1.1 或 ≥28.6 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1815 = "尿素";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1816 = "≤1.1 或 ≥28.6 mmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1817 = "uric_acid";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1818 = "《2023 检验科危急值速查表》：尿酸 UA ≥900 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1819 = "尿酸";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1820 = "≥900 μmol/L";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1821 = "cholinesterase";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1822 = "《2023 检验科危急值速查表》：胆碱酯酶 CHE ≤2500 U/L（有机磷中毒）";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1823 = "胆碱酯酶";
+var _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1824 = "≤2500 U/L";
+var _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1942 = "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值";
+var _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1943 = "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值";
+var _M0MPC16string10StringView4trimN6recordS725 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
+var _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2281 = new _M0TPC16string10StringView("|", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2282 = new _M0TPC16string10StringView("\t", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2286 = new _M0TPC16string10StringView("﻿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2287 = new _M0TPC16string10StringView("\n", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2288 = new _M0TPC16string10StringView("#", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2428 = new _M0TPC16string10StringView("M", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2429 = new _M0TPC16string10StringView("MALE", 0, 4);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2430 = new _M0TPC16string10StringView("男", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2431 = 0;
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2432 = new _M0TPC16string10StringView("F", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2433 = new _M0TPC16string10StringView("FEMALE", 0, 6);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2434 = new _M0TPC16string10StringView("女", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2435 = 1;
+var _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2306 = new _M0TPC16string10StringView("↑", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2307 = new _M0TPC16string10StringView("高", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2308 = new _M0TPC16string10StringView("↓", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2309 = new _M0TPC16string10StringView("低", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2310 = new _M0TPC16string10StringView("正常", 0, 2);
+var _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2313 = new _M0TPC16string10StringView("﻿", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2314 = new _M0TPC16string10StringView("\n", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2315 = new _M0TPC16string10StringView("#", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2316 = new _M0TPC16string10StringView("|", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2191 = new _M0TPC16string10StringView(" ", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2192 = new _M0TPC16string10StringView("", 0, 0);
+var _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2193 = new _M0TPC16string10StringView("　", 0, 1);
+var _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2194 = new _M0TPC16string10StringView("", 0, 0);
 function _M0MPC16string10StringView12unsafe__view(self, start, end) {
   return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
 }
@@ -901,13 +1032,13 @@ function _M0MPC16string6String28unsafe__clamp__start__offset(self, base, end_bou
   }
 }
 function _M0MPC16uint646UInt647mul__hi(self, other) {
-  const a_lo = BigInt.asUintN(64, self & _M0MPC16uint646UInt647mul__hiN4maskS187);
+  const a_lo = BigInt.asUintN(64, self & _M0MPC16uint646UInt647mul__hiN4maskS245);
   const a_hi = BigInt.asUintN(64, BigInt.asUintN(64, self) >> BigInt(32 & 63));
-  const b_lo = BigInt.asUintN(64, other & _M0MPC16uint646UInt647mul__hiN4maskS187);
+  const b_lo = BigInt.asUintN(64, other & _M0MPC16uint646UInt647mul__hiN4maskS245);
   const b_hi = BigInt.asUintN(64, BigInt.asUintN(64, other) >> BigInt(32 & 63));
   const x = BigInt.asUintN(64, a_lo * b_lo);
   const y = BigInt.asUintN(64, BigInt.asUintN(64, a_hi * b_lo) + BigInt.asUintN(64, BigInt.asUintN(64, x) >> BigInt(32 & 63)));
-  const z = BigInt.asUintN(64, BigInt.asUintN(64, a_lo * b_hi) + BigInt.asUintN(64, y & _M0MPC16uint646UInt647mul__hiN4maskS187));
+  const z = BigInt.asUintN(64, BigInt.asUintN(64, a_lo * b_hi) + BigInt.asUintN(64, y & _M0MPC16uint646UInt647mul__hiN4maskS245));
   return BigInt.asUintN(64, BigInt.asUintN(64, BigInt.asUintN(64, a_hi * b_hi) + BigInt.asUintN(64, BigInt.asUintN(64, y) >> BigInt(32 & 63))) + BigInt.asUintN(64, BigInt.asUintN(64, z) >> BigInt(32 & 63)));
 }
 function _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE(self, show) {
@@ -931,13 +1062,13 @@ function _M0MPB4Iter4nextGRPC16string10StringViewE(self) {
   const result = _func();
   const _bind = self.size_hint;
   if (result === undefined) {
-    self.size_hint = _M0MPB4Iter4nextN6constrS216GRPC16string10StringViewE;
+    self.size_hint = _M0MPB4Iter4nextN6constrS276GRPC16string10StringViewE;
   } else {
     if (_bind === undefined) {
     } else {
       const _Some = _bind;
       const _n = _Some;
-      self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS215GRPC16string10StringViewE;
+      self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS275GRPC16string10StringViewE;
     }
   }
   return result;
@@ -947,13 +1078,13 @@ function _M0MPB4Iter4nextGcE(self) {
   const result = _func();
   const _bind = self.size_hint;
   if (result === -1) {
-    self.size_hint = _M0MPB4Iter4nextN6constrS224GcE;
+    self.size_hint = _M0MPB4Iter4nextN6constrS284GcE;
   } else {
     if (_bind === undefined) {
     } else {
       const _Some = _bind;
       const _n = _Some;
-      self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS223GcE;
+      self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS283GcE;
     }
   }
   return result;
@@ -968,7 +1099,7 @@ function _M0MPB4Iter4IterGRPC16string10StringViewE(f, size_hint) {
   } else {
     const _Some = size_hint;
     const _n = _Some;
-    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS241GRPC16string10StringViewE;
+    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS301GRPC16string10StringViewE;
   }
   return new _M0TPB4IterGRPC16string10StringViewE(f, size_hint$2);
 }
@@ -979,7 +1110,7 @@ function _M0MPB4Iter4IterGcE(f, size_hint) {
   } else {
     const _Some = size_hint;
     const _n = _Some;
-    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS247GcE;
+    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS307GcE;
   }
   return new _M0TPB4IterGcE(f, size_hint$2);
 }
@@ -1023,6 +1154,17 @@ function _M0MPC16string6String20unsafe__range__equal(self, start, other, other_s
     }
   }
   return true;
+}
+function _M0IPC16string10StringViewPB2Eq5equal(self, other) {
+  const len = self.end - self.start | 0;
+  if (len === (other.end - other.start | 0)) {
+    if (self.str === other.str && self.start === other.start) {
+      return true;
+    }
+    return _M0MPC16string6String20unsafe__range__equal(self.str, self.start, other.str, other.start, len);
+  } else {
+    return false;
+  }
 }
 function _M0MPC16string6String24char__length__ge_2einner(self, len, start, end) {
   let end$2;
@@ -1114,6 +1256,19 @@ function _M0MPC16string6String29offset__of__nth__char_2einner(self, i, start, en
     end$2 = _Some;
   }
   return i >= 0 ? _M0MPC16string6String30offset__of__nth__char__forward(self, i, start, end$2) : i < (start - end$2 | 0) ? undefined : _M0MPC16string6String31offset__of__nth__char__backward(self, -i | 0, start, end$2);
+}
+function _M0MPB13StringBuilder11write__iter(self, iter) {
+  while (true) {
+    const _bind = _M0MPB4Iter4nextGcE(iter);
+    if (_bind === -1) {
+      return;
+    } else {
+      const _Some = _bind;
+      const _ch = _Some;
+      _M0IPB13StringBuilderPB6Logger11write__char(self, _ch);
+      continue;
+    }
+  }
 }
 function _M0IPB13StringBuilderPB6Logger11write__view(self, str) {
   self.val = `${self.val}${_M0MPC16string10StringView9to__owned(str)}`;
@@ -1296,7 +1451,7 @@ function _M0MPC16string10StringView4find(self, str) {
   const pattern_len = str.end - str.start | 0;
   switch (pattern_len) {
     case 0: {
-      return _M0MPC16string10StringView4findN6constrS409;
+      return _M0MPC16string10StringView4findN6constrS478;
     }
     case 1: {
       return _M0MPC16string10StringView16find__code__unit(self, str.str.charCodeAt(str.start));
@@ -1305,6 +1460,9 @@ function _M0MPC16string10StringView4find(self, str) {
       return pattern_len > (self.end - self.start | 0) ? undefined : _M0FPB13find__pattern(self, str);
     }
   }
+}
+function _M0MPC16string6String4find(self, str) {
+  return _M0MPC16string10StringView4find(new _M0TPC16string10StringView(self, 0, self.length), str);
 }
 function _M0MPC16string6String8find__by(self, pred) {
   const _p = new _M0TPC16string10StringView(self, 0, self.length);
@@ -1697,7 +1855,7 @@ function _M0MPC16string10StringView12trim_2einner(self, chars) {
 function _M0MPC16string10StringView4trim(self, chars$46$opt) {
   let chars;
   if (chars$46$opt === undefined) {
-    chars = _M0MPC16string10StringView4trimN6recordS626;
+    chars = _M0MPC16string10StringView4trimN6recordS725;
   } else {
     const _Some = chars$46$opt;
     chars = _Some;
@@ -1710,7 +1868,7 @@ function _M0MPC16string6String12trim_2einner(self, chars) {
 function _M0MPC16string6String4trim(self, chars$46$opt) {
   let chars;
   if (chars$46$opt === undefined) {
-    chars = _M0MPC16string6String4trimN6recordS633;
+    chars = _M0MPC16string6String4trimN6recordS732;
   } else {
     const _Some = chars$46$opt;
     chars = _Some;
@@ -1799,8 +1957,132 @@ function _M0MPB4Iter9to__arrayGRPC16string10StringViewE(self) {
   }
   return result;
 }
+function _M0MPC16string6String7replace(self, old, new$$) {
+  const _bind = _M0MPC16string6String4find(self, old);
+  if (_bind === undefined) {
+    return self;
+  } else {
+    const _Some = _bind;
+    const _end = _Some;
+    const _self = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    _M0MPB13StringBuilder11write__iter(_self, _M0MPC16string10StringView4iter(new _M0TPC16string10StringView(self, 0, _end)));
+    _M0MPB13StringBuilder11write__iter(_self, _M0MPC16string10StringView4iter(new$$));
+    _M0MPB13StringBuilder11write__iter(_self, _M0MPC16string10StringView4iter(new _M0TPC16string10StringView(self, _end + (old.end - old.start | 0) | 0, self.length)));
+    const _p = _self;
+    return _p.val;
+  }
+}
 function _M0MPC14char4Char20is__ascii__uppercase(self) {
   return self >= 65 && self <= 90;
+}
+function _M0MPC16string10StringView9to__lower(self) {
+  const _p = self.str;
+  const _p$2 = self.start;
+  const _p$3 = self.end;
+  let _bind;
+  let _tmp = _p$2;
+  let _tmp$2 = 0;
+  while (true) {
+    const _p$4 = _tmp;
+    const _p$5 = _tmp$2;
+    if (_p$4 < _p$3) {
+      let _p$6;
+      let _p$7;
+      _L: {
+        const _p$8 = _p.charCodeAt(_p$4);
+        if (_p$8 >= 55296 && _p$8 <= 56319 && (_p$4 + 1 | 0) < _p$3) {
+          const _p$9 = _p.charCodeAt(_p$4 + 1 | 0);
+          if (_p$9 >= 56320 && _p$9 <= 57343) {
+            const _tmp$3 = _p$4 + 2 | 0;
+            const _p$10 = (((Math.imul(_p$8 - 55296 | 0, 1024) | 0) + _p$9 | 0) - 56320 | 0) + 65536 | 0;
+            _p$6 = _tmp$3;
+            _p$7 = _p$10;
+            break _L;
+          } else {
+            const _tmp$3 = _p$4 + 1 | 0;
+            const _p$10 = _p$8;
+            _p$6 = _tmp$3;
+            _p$7 = _p$10;
+            break _L;
+          }
+        } else {
+          const _tmp$3 = _p$4 + 1 | 0;
+          const _p$9 = _p$8;
+          _p$6 = _tmp$3;
+          _p$7 = _p$9;
+          break _L;
+        }
+      }
+      if (_M0MPC14char4Char20is__ascii__uppercase(_p$7)) {
+        _bind = _p$5;
+        break;
+      }
+      _tmp = _p$6;
+      const _p$8 = _p$7;
+      _tmp$2 = _p$5 + (_p$8 <= 65535 ? 1 : 2) | 0;
+      continue;
+    } else {
+      _bind = undefined;
+      break;
+    }
+  }
+  if (_bind === undefined) {
+    return self;
+  } else {
+    const _Some = _bind;
+    const _idx = _Some;
+    const buf = _M0MPB13StringBuilder21StringBuilder_2einner(self.end - self.start | 0);
+    const head = _M0MPC16string10StringView12unsafe__view(self, 0, _idx);
+    _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE(buf, head.str, head.start, head.end - head.start | 0);
+    const _bind$2 = _M0MPC16string10StringView12unsafe__view(self, _idx, self.end - self.start | 0);
+    const _bind$3 = _bind$2.str;
+    const _bind$4 = _bind$2.start;
+    const _bind$5 = _bind$2.end;
+    let _tmp$3 = _bind$4;
+    while (true) {
+      const _string_index = _tmp$3;
+      if (_string_index < _bind$5) {
+        let _decoded_next_string_index;
+        let _decoded_char;
+        _L: {
+          const _bind$6 = _bind$3.charCodeAt(_string_index);
+          if (_bind$6 >= 55296 && _bind$6 <= 56319 && (_string_index + 1 | 0) < _bind$5) {
+            const _bind$7 = _bind$3.charCodeAt(_string_index + 1 | 0);
+            if (_bind$7 >= 56320 && _bind$7 <= 57343) {
+              const _tmp$4 = _string_index + 2 | 0;
+              const _p$4 = (((Math.imul(_bind$6 - 55296 | 0, 1024) | 0) + _bind$7 | 0) - 56320 | 0) + 65536 | 0;
+              _decoded_next_string_index = _tmp$4;
+              _decoded_char = _p$4;
+              break _L;
+            } else {
+              const _tmp$4 = _string_index + 1 | 0;
+              const _p$4 = _bind$6;
+              _decoded_next_string_index = _tmp$4;
+              _decoded_char = _p$4;
+              break _L;
+            }
+          } else {
+            const _tmp$4 = _string_index + 1 | 0;
+            const _p$4 = _bind$6;
+            _decoded_next_string_index = _tmp$4;
+            _decoded_char = _p$4;
+            break _L;
+          }
+        }
+        if (_M0MPC14char4Char20is__ascii__uppercase(_decoded_char)) {
+          _M0IPB13StringBuilderPB6Logger11write__char(buf, _decoded_char + 32 | 0);
+        } else {
+          _M0IPB13StringBuilderPB6Logger11write__char(buf, _decoded_char);
+        }
+        _tmp$3 = _decoded_next_string_index;
+        continue;
+      } else {
+        break;
+      }
+    }
+    const _bind$6 = buf.val;
+    return new _M0TPC16string10StringView(_bind$6, 0, _bind$6.length);
+  }
 }
 function _M0MPC16string6String9to__lower(self) {
   const _bind = _M0MPC16string6String8find__by(self, (c) => _M0MPC14char4Char20is__ascii__uppercase(c));
@@ -1856,6 +2138,118 @@ function _M0MPC16string6String9to__lower(self) {
       }
     }
     return buf.val;
+  }
+}
+function _M0MPC14char4Char20is__ascii__lowercase(self) {
+  return self >= 97 && self <= 122;
+}
+function _M0MPC16string10StringView9to__upper(self) {
+  const _p = self.str;
+  const _p$2 = self.start;
+  const _p$3 = self.end;
+  let _bind;
+  let _tmp = _p$2;
+  let _tmp$2 = 0;
+  while (true) {
+    const _p$4 = _tmp;
+    const _p$5 = _tmp$2;
+    if (_p$4 < _p$3) {
+      let _p$6;
+      let _p$7;
+      _L: {
+        const _p$8 = _p.charCodeAt(_p$4);
+        if (_p$8 >= 55296 && _p$8 <= 56319 && (_p$4 + 1 | 0) < _p$3) {
+          const _p$9 = _p.charCodeAt(_p$4 + 1 | 0);
+          if (_p$9 >= 56320 && _p$9 <= 57343) {
+            const _tmp$3 = _p$4 + 2 | 0;
+            const _p$10 = (((Math.imul(_p$8 - 55296 | 0, 1024) | 0) + _p$9 | 0) - 56320 | 0) + 65536 | 0;
+            _p$6 = _tmp$3;
+            _p$7 = _p$10;
+            break _L;
+          } else {
+            const _tmp$3 = _p$4 + 1 | 0;
+            const _p$10 = _p$8;
+            _p$6 = _tmp$3;
+            _p$7 = _p$10;
+            break _L;
+          }
+        } else {
+          const _tmp$3 = _p$4 + 1 | 0;
+          const _p$9 = _p$8;
+          _p$6 = _tmp$3;
+          _p$7 = _p$9;
+          break _L;
+        }
+      }
+      if (_M0MPC14char4Char20is__ascii__lowercase(_p$7)) {
+        _bind = _p$5;
+        break;
+      }
+      _tmp = _p$6;
+      const _p$8 = _p$7;
+      _tmp$2 = _p$5 + (_p$8 <= 65535 ? 1 : 2) | 0;
+      continue;
+    } else {
+      _bind = undefined;
+      break;
+    }
+  }
+  if (_bind === undefined) {
+    return self;
+  } else {
+    const _Some = _bind;
+    const _idx = _Some;
+    const buf = _M0MPB13StringBuilder21StringBuilder_2einner(self.end - self.start | 0);
+    const head = _M0MPC16string10StringView12unsafe__view(self, 0, _idx);
+    _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE(buf, head.str, head.start, head.end - head.start | 0);
+    const _bind$2 = _M0MPC16string10StringView12unsafe__view(self, _idx, self.end - self.start | 0);
+    const _bind$3 = _bind$2.str;
+    const _bind$4 = _bind$2.start;
+    const _bind$5 = _bind$2.end;
+    let _tmp$3 = _bind$4;
+    while (true) {
+      const _string_index = _tmp$3;
+      if (_string_index < _bind$5) {
+        let _decoded_next_string_index;
+        let _decoded_char;
+        _L: {
+          const _bind$6 = _bind$3.charCodeAt(_string_index);
+          if (_bind$6 >= 55296 && _bind$6 <= 56319 && (_string_index + 1 | 0) < _bind$5) {
+            const _bind$7 = _bind$3.charCodeAt(_string_index + 1 | 0);
+            if (_bind$7 >= 56320 && _bind$7 <= 57343) {
+              const _tmp$4 = _string_index + 2 | 0;
+              const _p$4 = (((Math.imul(_bind$6 - 55296 | 0, 1024) | 0) + _bind$7 | 0) - 56320 | 0) + 65536 | 0;
+              _decoded_next_string_index = _tmp$4;
+              _decoded_char = _p$4;
+              break _L;
+            } else {
+              const _tmp$4 = _string_index + 1 | 0;
+              const _p$4 = _bind$6;
+              _decoded_next_string_index = _tmp$4;
+              _decoded_char = _p$4;
+              break _L;
+            }
+          } else {
+            const _tmp$4 = _string_index + 1 | 0;
+            const _p$4 = _bind$6;
+            _decoded_next_string_index = _tmp$4;
+            _decoded_char = _p$4;
+            break _L;
+          }
+        }
+        if (_M0MPC14char4Char20is__ascii__lowercase(_decoded_char)) {
+          _M0IPB13StringBuilderPB6Logger11write__char(buf, _decoded_char - 32 | 0);
+        } else {
+          _M0IPB13StringBuilderPB6Logger11write__char(buf, _decoded_char);
+        }
+        _tmp$3 = _decoded_next_string_index;
+        continue;
+      } else {
+        break;
+      }
+    }
+    const _bind$6 = buf.val;
+    return new _M0TPC16string10StringView(_bind$6, 0, _bind$6.length);
   }
 }
 function _M0IPC13int3IntPB4Show10to__string(self) {
@@ -2030,7 +2424,7 @@ function _M0FPC28internal7strconv17parse__scientific(s) {
     if ((_bind.end - _bind.start | 0) >= 1) {
       const _x = _bind.str.charCodeAt(_bind.start);
       if (_x >= 48 && _x <= 57) {
-        const _bind$2 = _M0EPC16string10StringViewPC28internal7strconv12fold__digitsGlE(s$2, _M0FPC28internal7strconv17parse__scientificN8exp__numS832, (digit, exp_num) => BigInt.asIntN(64, exp_num) < BigInt.asIntN(64, 65536n) ? BigInt.asUintN(64, BigInt.asUintN(64, 10n * exp_num) + BigInt.asUintN(64, BigInt(digit))) : exp_num);
+        const _bind$2 = _M0EPC16string10StringViewPC28internal7strconv12fold__digitsGlE(s$2, _M0FPC28internal7strconv17parse__scientificN8exp__numS977, (digit, exp_num) => BigInt.asIntN(64, exp_num) < BigInt.asIntN(64, 65536n) ? BigInt.asUintN(64, BigInt.asUintN(64, 10n * exp_num) + BigInt.asUintN(64, BigInt(digit))) : exp_num);
         const _s = _bind$2._0;
         const _exp_num = _bind$2._1;
         return neg_exp ? { _0: _s, _1: BigInt.asUintN(64, -_exp_num) } : { _0: _s, _1: _exp_num };
@@ -2621,7 +3015,7 @@ function _M0FPC28internal7strconv15parse__inf__nan(rest) {
 }
 function _M0FPC28internal7strconv12checked__mul(a, b) {
   if (BigInt.asUintN(64, a) === BigInt.asUintN(64, 0n) || BigInt.asUintN(64, b) === BigInt.asUintN(64, 0n)) {
-    return _M0FPC28internal7strconv12checked__mulN6constrS960;
+    return _M0FPC28internal7strconv12checked__mulN6constrS1105;
   }
   if (BigInt.asUintN(64, a) === BigInt.asUintN(64, 1n)) {
     return b;
@@ -4243,19 +4637,19 @@ function _M0FP310CAlM1234518labguard8labguard22normalize__range__text(raw) {
   return sb.val;
 }
 function _M0FP310CAlM1234518labguard8labguard16strip__thousands(s) {
-  if (!_M0MPC16string6String8contains(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1228)) {
+  if (!_M0MPC16string6String8contains(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1373)) {
     return s;
   }
   let body;
-  if (_M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1229) || _M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1230)) {
+  if (_M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1374) || _M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1375)) {
     const _bind = s.length;
     const _bind$2 = _M0MPC16string6String28unsafe__clamp__start__offset(s, 0, _bind, 1);
     body = _M0MPC16string10StringView9to__owned(new _M0TPC16string10StringView(s, _bind$2, _bind));
   } else {
     body = s;
   }
-  const sign = _M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1231) ? "-" : _M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1232) ? "+" : "";
-  const parts = _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string6String5split(body, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1233), (x) => _M0MPC16string10StringView9to__owned(x)));
+  const sign = _M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1376) ? "-" : _M0MPC16string6String11has__prefix(s, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1377) ? "+" : "";
+  const parts = _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string6String5split(body, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1378), (x) => _M0MPC16string10StringView9to__owned(x)));
   if (0 >= parts.len) {
     $panic();
   }
@@ -4269,7 +4663,7 @@ function _M0FP310CAlM1234518labguard8labguard16strip__thousands(s) {
   } else {
     tail = "";
   }
-  const groups = _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string6String5split(head, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1234), (x) => _M0MPC16string10StringView9to__owned(x)));
+  const groups = _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string6String5split(head, _M0FP310CAlM1234518labguard8labguard16strip__thousandsN6recordS1379), (x) => _M0MPC16string10StringView9to__owned(x)));
   if (0 >= groups.len) {
     $panic();
   }
@@ -4427,7 +4821,7 @@ function _M0FP310CAlM1234518labguard8labguard12parse__range(raw) {
   if (t === "") {
     return undefined;
   }
-  const cmp_op = _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1281) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1282 : _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1283) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1284 : _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1285) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1286 : _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1287) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1288 : undefined;
+  const cmp_op = _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1426) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1427 : _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1428) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1429 : _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1430) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1431 : _M0MPC16string6String11has__prefix(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1432) ? _M0FP310CAlM1234518labguard8labguard12parse__rangeN6constrS1433 : undefined;
   if (cmp_op === undefined) {
   } else {
     const _Some = cmp_op;
@@ -4447,7 +4841,7 @@ function _M0FP310CAlM1234518labguard8labguard12parse__range(raw) {
     }
     return _tmp;
   }
-  const parts = _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPC16string6String5split(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1289));
+  const parts = _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPC16string6String5split(t, _M0FP310CAlM1234518labguard8labguard12parse__rangeN6recordS1434));
   if (parts.len === 2) {
     let _tmp;
     _L: {
@@ -4605,252 +4999,252 @@ function _M0FP310CAlM1234518labguard8labguard21upper__limit__of__raw(range_raw) 
   }
   return _M0DTPC16option6OptionGdE4None__;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1337(key) {
-  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1407) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1408) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1409) || (key === "钾" || (key === "钾离子" || (key === "k" || key === "k+")))));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1482(key) {
+  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1552) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1553) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1554) || (key === "钾" || (key === "钾离子" || (key === "k" || key === "k+")))));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1338(val, _discard_) {
-  return val < 3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1410 : val > 6 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1411 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1483(val, _discard_) {
+  return val < 3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1555 : val > 6 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1556 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1339(key) {
-  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1412) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1413) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1414) || (key === "钠" || (key === "钠离子" || (key === "na" || key === "na+")))));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1484(key) {
+  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1557) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1558) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1559) || (key === "钠" || (key === "钠离子" || (key === "na" || key === "na+")))));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1340(val, _discard_) {
-  return val < 120 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1415 : val > 160 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1416 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1485(val, _discard_) {
+  return val < 120 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1560 : val > 160 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1561 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1341(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1417) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1418) || (key === "glu" || key === "bg"));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1486(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1562) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1563) || (key === "glu" || key === "bg"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1342(val, _discard_) {
-  return val < 2.8 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1419 : val > 22.2 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1420 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1487(val, _discard_) {
+  return val < 2.8 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1564 : val > 22.2 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1565 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1343(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1421) || (key === "tni" || (key === "ctni" || (key === "hstni" || key === "hsctni")));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1488(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1566) || (key === "tni" || (key === "ctni" || (key === "hstni" || key === "hsctni")));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1344(val, item) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1489(val, item) {
   const upper = _M0MPC16option6Option10unwrap__orGdE(_M0FP310CAlM1234518labguard8labguard21upper__limit__of__raw(item.range), 0);
   return upper > 0 && val >= upper * 5 ? `超参考上限 ${_M0FP310CAlM1234518labguard8labguard14format__number(val / upper)} 倍` : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1345(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1422) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1423);
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1490(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1567) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1568);
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1346(val, _discard_) {
-  return val > 3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1424 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1491(val, _discard_) {
+  return val > 3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1569 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1347(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1425)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1492(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1570)) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1426) || (key === "hgb" || key === "hb");
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1571) || (key === "hgb" || key === "hb");
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1348(val, _discard_) {
-  return val < 60 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1427 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1493(val, _discard_) {
+  return val < 60 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1572 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1349(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1428) || key === "plt";
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1494(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1573) || key === "plt";
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1350(val, _discard_) {
-  return val < 30 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1429 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1495(val, _discard_) {
+  return val < 30 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1574 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1351(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1430) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1431)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1496(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1575) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1576)) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1432) || (key === "crea" || (key === "cr" || key === "scr"));
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1577) || (key === "crea" || (key === "cr" || key === "scr"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1352(val, _discard_) {
-  return val > 707 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1433 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1497(val, _discard_) {
+  return val > 707 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1578 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1353(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1434)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1498(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1579)) {
     return false;
   }
-  return key === "ph" || (key === "ph值" || (key === "酸碱度" || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1435)));
+  return key === "ph" || (key === "ph值" || (key === "酸碱度" || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1580)));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1354(val, _discard_) {
-  return val < 7.2 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1436 : val > 7.6 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1437 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1499(val, _discard_) {
+  return val < 7.2 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1581 : val > 7.6 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1582 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1355(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1438) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1439) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1440))) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1500(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1583) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1584) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1585))) {
     return false;
   }
-  return key === "paco2" || (key === "pco2" || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1441));
+  return key === "paco2" || (key === "pco2" || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1586));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1356(val, _discard_) {
-  return val < 20 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1442 : val > 70 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1443 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1501(val, _discard_) {
+  return val < 20 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1587 : val > 70 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1588 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1357(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1444) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1445)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1502(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1589) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1590)) {
     return false;
   }
-  return key === "pao2" || (key === "po2" || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1446));
+  return key === "pao2" || (key === "po2" || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1591));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1358(val, _discard_) {
-  return val < 40 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1447 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1503(val, _discard_) {
+  return val < 40 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1592 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1359(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1448) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1449) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1450))) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1504(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1593) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1594) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1595))) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1451) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1452) || (key === "钙" || (key === "ca" || (key === "ca2+" || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1453) || key === "serum calcium")))));
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1596) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1597) || (key === "钙" || (key === "ca" || (key === "ca2+" || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1598) || key === "serum calcium")))));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1360(val, _discard_) {
-  return val < 1.5 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1454 : val > 3.5 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1455 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1505(val, _discard_) {
+  return val < 1.5 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1599 : val > 3.5 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1600 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1361(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1456) || (key === "lac" || key === "lactate");
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1506(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1601) || (key === "lac" || key === "lactate");
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1362(val, _discard_) {
-  return val > 4 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1457 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1507(val, _discard_) {
+  return val > 4 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1602 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1363(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1458)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1508(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1603)) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1459) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1460) || (key === "氨" || (key === "nh3" || key === "ammonia")));
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1604) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1605) || (key === "氨" || (key === "nh3" || key === "ammonia")));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1364(val, _discard_) {
-  return val > 100 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1461 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1509(val, _discard_) {
+  return val > 100 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1606 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1365(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1462) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1463) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1464))) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1510(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1607) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1608) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1609))) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1465) || (key === "tbil" || (key === "bil" || key === "tbili"));
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1610) || (key === "tbil" || (key === "bil" || key === "tbili"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1366(val, _discard_) {
-  return val > 342 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1466 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1511(val, _discard_) {
+  return val > 342 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1611 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1367(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1467) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1468)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1512(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1612) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1613)) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1469) || (key === "ck" || key === "cpk");
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1614) || (key === "ck" || key === "cpk");
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1368(val, _discard_) {
-  return val > 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1470 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1513(val, _discard_) {
+  return val > 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1615 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1369(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1471)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1514(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1616)) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1472) || (key === "amy" || key === "amylase");
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1617) || (key === "amy" || key === "amylase");
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1370(val, _discard_) {
-  return val > 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1473 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1515(val, _discard_) {
+  return val > 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1618 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1371(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1474) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1475) || (key === "ddimer" || key === "d-dimer"));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1516(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1619) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1620) || (key === "ddimer" || key === "d-dimer"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1372(val, _discard_) {
-  return val > 10 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1476 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1517(val, _discard_) {
+  return val > 10 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1621 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1373(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1477) || (key === "fib" || key === "fibrinogen");
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1518(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1622) || (key === "fib" || key === "fibrinogen");
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1374(val, _discard_) {
-  return val < 0.8 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1478 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1519(val, _discard_) {
+  return val < 0.8 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1623 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1375(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1479) || key === "wbc";
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1520(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1624) || key === "wbc";
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1376(val, _discard_) {
-  return val < 2 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1480 : val > 30 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1481 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1521(val, _discard_) {
+  return val < 2 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1625 : val > 30 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1626 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1377(key) {
-  return key === "aptt" || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1482) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1483));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1522(key) {
+  return key === "aptt" || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1627) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1628));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1378(val, _discard_) {
-  return val > 150 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1484 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1523(val, _discard_) {
+  return val > 150 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1629 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1379(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1485) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1486) || (key === "ica" || (key === "ionized calcium" || key === "free calcium")));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1524(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1630) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1631) || (key === "ica" || (key === "ionized calcium" || key === "free calcium")));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1380(val, _discard_) {
-  return val <= 0.75 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1487 : val >= 1.65 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1488 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1525(val, _discard_) {
+  return val <= 0.75 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1632 : val >= 1.65 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1633 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1381(key) {
-  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1489)) {
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1526(key) {
+  if (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1634)) {
     return false;
   }
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1490) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1491) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1492) || key === "co2cp"));
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1635) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1636) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1637) || key === "co2cp"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1382(val, _discard_) {
-  return val <= 10 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1493 : val >= 35 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1494 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1527(val, _discard_) {
+  return val <= 10 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1638 : val >= 35 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1639 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1383(key) {
-  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1495) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1496) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1497) || (key === "氯" || (key === "cl" || key === "cl-"))));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1528(key) {
+  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1640) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1641) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1642) || (key === "氯" || (key === "cl" || key === "cl-"))));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1384(val, _discard_) {
-  return val <= 80 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1498 : val >= 120 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1499 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1529(val, _discard_) {
+  return val <= 80 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1643 : val >= 120 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1644 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1385(key) {
-  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1500) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1501) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1502) || (key === "镁" || (key === "mg" || key === "mg2+"))));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1530(key) {
+  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1645) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1646) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1647) || (key === "镁" || (key === "mg" || key === "mg2+"))));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1386(val, _discard_) {
-  return val <= 0.4 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1503 : val >= 3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1504 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1531(val, _discard_) {
+  return val <= 0.4 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1648 : val >= 3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1649 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1387(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1505) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1506) || (key === "alt" || key === "gpt"));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1532(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1650) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1651) || (key === "alt" || key === "gpt"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1388(val, _discard_) {
-  return val >= 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1507 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1533(val, _discard_) {
+  return val >= 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1652 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1389(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1508) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1509) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1510) || (key === "ast" || key === "got")));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1534(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1653) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1654) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1655) || (key === "ast" || key === "got")));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1390(val, _discard_) {
-  return val >= 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1511 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1535(val, _discard_) {
+  return val >= 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1656 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1391(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1512) || (key === "pct" || key === "procalcitonin");
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1536(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1657) || (key === "pct" || key === "procalcitonin");
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1392(val, _discard_) {
-  return val >= 10 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1513 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1537(val, _discard_) {
+  return val >= 10 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1658 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1393(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1514) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1515) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1516) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1517) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1518))));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1538(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1659) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1660) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1661) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1662) || _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1663))));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1394(val, _discard_) {
-  return val >= 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1519 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1539(val, _discard_) {
+  return val >= 1000 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1664 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1395(key) {
-  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1520) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1521) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1522) || (key === "磷" || (key === "p" || (key === "ip" || key === "phosphate")))));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1540(key) {
+  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1665) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1666) || (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1667) || (key === "磷" || (key === "p" || (key === "ip" || key === "phosphate")))));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1396(val, _discard_) {
-  return val <= 0.3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1523 : val >= 2.58 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1524 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1541(val, _discard_) {
+  return val <= 0.3 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1668 : val >= 2.58 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1669 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1397(key) {
-  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1525) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1526) || (key === "tp" || key === "total protein"));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1542(key) {
+  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1670) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1671) || (key === "tp" || key === "total protein"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1398(val, _discard_) {
-  return val <= 30 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1527 : val >= 100 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1528 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1543(val, _discard_) {
+  return val <= 30 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1672 : val >= 100 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1673 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1399(key) {
-  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1529) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1530) || (key === "alb" || (key === "albumin" || key === "albin")));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1544(key) {
+  return !_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1674) && (_M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1675) || (key === "alb" || (key === "albumin" || key === "albin")));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1400(val, _discard_) {
-  return val <= 20 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1531 : val >= 80 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1532 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1545(val, _discard_) {
+  return val <= 20 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1676 : val >= 80 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1677 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1401(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1533) || (key === "urea" || key === "bun");
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1546(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1678) || (key === "urea" || key === "bun");
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1402(val, _discard_) {
-  return val <= 1.1 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1534 : val >= 28.6 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1535 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1547(val, _discard_) {
+  return val <= 1.1 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1679 : val >= 28.6 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1680 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1403(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1536) || (key === "ua" || (key === "uric" || key === "uric acid"));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1548(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1681) || (key === "ua" || (key === "uric" || key === "uric acid"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1404(val, _discard_) {
-  return val >= 900 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1537 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1549(val, _discard_) {
+  return val >= 900 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1682 : undefined;
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1405(key) {
-  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1538) || (key === "che" || (key === "che" || key === "cholinesterase"));
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1550(key) {
+  return _M0MPC16string6String8contains(key, _M0FP310CAlM1234518labguard8labguard15critical__rulesN6recordS1683) || (key === "che" || (key === "che" || key === "cholinesterase"));
 }
-function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1406(val, _discard_) {
-  return val <= 2500 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1539 : undefined;
+function _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1551(val, _discard_) {
+  return val <= 2500 ? _M0FP310CAlM1234518labguard8labguard15critical__rulesN6constrS1684 : undefined;
 }
 function _M0FP310CAlM1234518labguard8labguard15critical__rules() {
-  return new _M0TPB5ArrayGRP310CAlM1234518labguard8labguard12CriticalRuleE([new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1540, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1542, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1543, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1541, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1337, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1338), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1544, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1546, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1547, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1545, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1339, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1340), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1548, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1550, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1551, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1549, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1341, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1342), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1552, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1554, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1555, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1553, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1343, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1344), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1556, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1558, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1559, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1557, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1345, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1346), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1560, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1562, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1563, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1561, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1347, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1348), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1564, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1566, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1567, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1565, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1349, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1350), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1568, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1570, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1571, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1569, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1351, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1352), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1572, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1574, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1575, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1573, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1353, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1354), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1576, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1578, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1579, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1577, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1355, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1356), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1580, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1582, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1583, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1581, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1357, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1358), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1584, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1586, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1587, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1585, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1359, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1360), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1588, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1590, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1591, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1589, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1361, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1362), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1592, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1594, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1595, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1593, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1363, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1364), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1596, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1598, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1599, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1597, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1365, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1366), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1600, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1602, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1603, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1601, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1367, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1368), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1604, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1606, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1607, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1605, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1369, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1370), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1608, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1610, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1611, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1609, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1371, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1372), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1612, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1614, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1615, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1613, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1373, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1374), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1616, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1618, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1619, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1617, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1375, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1376), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1620, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1622, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1623, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1621, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1377, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1378), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1624, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1626, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1627, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1625, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1379, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1380), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1628, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1630, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1631, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1629, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1381, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1382), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1632, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1634, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1635, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1633, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1383, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1384), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1636, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1638, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1639, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1637, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1385, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1386), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1640, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1642, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1643, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1641, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1387, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1388), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1644, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1646, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1647, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1645, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1389, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1390), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1648, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1650, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1651, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1649, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1391, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1392), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1652, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1654, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1655, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1653, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1393, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1394), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1656, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1658, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1659, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1657, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1395, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1396), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1660, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1662, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1663, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1661, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1397, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1398), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1664, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1666, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1667, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1665, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1399, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1400), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1668, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1670, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1671, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1669, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1401, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1402), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1672, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1674, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1675, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1673, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1403, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1404), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1676, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1678, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1679, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1677, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1405, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1406)], 35);
+  return new _M0TPB5ArrayGRP310CAlM1234518labguard8labguard12CriticalRuleE([new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1685, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1687, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1688, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1686, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1482, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1483), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1689, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1691, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1692, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1690, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1484, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1485), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1693, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1695, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1696, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1694, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1486, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1487), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1697, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1699, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1700, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1698, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1488, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1489), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1701, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1703, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1704, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1702, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1490, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1491), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1705, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1707, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1708, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1706, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1492, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1493), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1709, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1711, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1712, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1710, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1494, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1495), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1713, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1715, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1716, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1714, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1496, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1497), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1717, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1719, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1720, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1718, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1498, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1499), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1721, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1723, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1724, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1722, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1500, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1501), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1725, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1727, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1728, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1726, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1502, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1503), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1729, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1731, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1732, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1730, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1504, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1505), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1733, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1735, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1736, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1734, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1506, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1507), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1737, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1739, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1740, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1738, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1508, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1509), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1741, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1743, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1744, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1742, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1510, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1511), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1745, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1747, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1748, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1746, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1512, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1513), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1749, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1751, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1752, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1750, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1514, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1515), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1753, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1755, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1756, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1754, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1516, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1517), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1757, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1759, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1760, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1758, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1518, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1519), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1761, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1763, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1764, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1762, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1520, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1521), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1765, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1767, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1768, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1766, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1522, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1523), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1769, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1771, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1772, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1770, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1524, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1525), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1773, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1775, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1776, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1774, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1526, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1527), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1777, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1779, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1780, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1778, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1528, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1529), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1781, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1783, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1784, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1782, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1530, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1531), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1785, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1787, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1788, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1786, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1532, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1533), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1789, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1791, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1792, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1790, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1534, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1535), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1793, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1795, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1796, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1794, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1536, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1537), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1797, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1799, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1800, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1798, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1538, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1539), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1801, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1803, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1804, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1802, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1540, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1541), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1805, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1807, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1808, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1806, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1542, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1543), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1809, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1811, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1812, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1810, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1544, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1545), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1813, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1815, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1816, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1814, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1546, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1547), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1817, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1819, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1820, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1818, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1548, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1549), new _M0TP310CAlM1234518labguard8labguard12CriticalRule(_M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1821, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1823, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1824, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1822, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1550, _M0FP310CAlM1234518labguard8labguard15critical__rulesN7_2abindS1551)], 35);
 }
 function _M0FP310CAlM1234518labguard8labguard9name__key(raw) {
   const t = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(raw, undefined));
@@ -4936,10 +5330,10 @@ function _M0FP310CAlM1234518labguard8labguard16assess__critical(item) {
               const _Some$2 = _bind$5;
               const _upper = _Some$2._0;
               if (_upper <= 0) {
-                return new _M0TP310CAlM1234518labguard8labguard18CriticalAssessment(undefined, _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1797);
+                return new _M0TP310CAlM1234518labguard8labguard18CriticalAssessment(undefined, _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1942);
               }
             } else {
-              return new _M0TP310CAlM1234518labguard8labguard18CriticalAssessment(undefined, _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1798);
+              return new _M0TP310CAlM1234518labguard8labguard18CriticalAssessment(undefined, _M0FP310CAlM1234518labguard8labguard16assess__criticalN6constrS1943);
             }
           }
           const _func$2 = rule.check;
@@ -4965,70 +5359,70 @@ function _M0FP310CAlM1234518labguard8labguard16assess__critical(item) {
 function _M0FP310CAlM1234518labguard8labguard12cvi__of__for(rule_id) {
   switch (rule_id) {
     case "potassium": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1823;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1968;
     }
     case "sodium": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1824;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1969;
     }
     case "glucose": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1825;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1970;
     }
     case "calcium": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1826;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1971;
     }
     case "lactate": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1827;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1972;
     }
     case "ammonia": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1828;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1973;
     }
     case "bilirubin": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1829;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1974;
     }
     case "ck": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1830;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1975;
     }
     case "amylase": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1831;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1976;
     }
     case "d_dimer": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1832;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1977;
     }
     case "fibrinogen": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1833;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1978;
     }
     case "wbc": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1834;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1979;
     }
     case "aptt": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1835;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1980;
     }
     case "ionized_calcium": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1836;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1981;
     }
     case "bicarbonate": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1837;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1982;
     }
     case "chloride": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1838;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1983;
     }
     case "magnesium": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1839;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1984;
     }
     case "alt": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1840;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1985;
     }
     case "ast": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1841;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1986;
     }
     case "procalcitonin": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1842;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1987;
     }
     case "nt_probnp": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1843;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1988;
     }
     case "phosphorus": {
-      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1844;
+      return _M0FP310CAlM1234518labguard8labguard12cvi__of__forN6constrS1989;
     }
     default: {
       return _M0DTPC16option6OptionGdE4None__;
@@ -5105,70 +5499,70 @@ function _M0FP310CAlM1234518labguard8labguard17proximity__assess(value, threshol
 function _M0FP310CAlM1234518labguard8labguard15rule__threshold(rule_id, value) {
   switch (rule_id) {
     case "potassium": {
-      return value < 3 ? undefined : value > 6 ? undefined : value >= 4.5 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1886 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1888;
+      return value < 3 ? undefined : value > 6 ? undefined : value >= 4.5 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2031 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2033;
     }
     case "sodium": {
-      return value < 120 ? undefined : value > 160 ? undefined : value >= 140 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1890 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1892;
+      return value < 120 ? undefined : value > 160 ? undefined : value >= 140 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2035 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2037;
     }
     case "glucose": {
-      return value < 2.8 ? undefined : value > 22.2 ? undefined : value >= 12 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1894 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1896;
+      return value < 2.8 ? undefined : value > 22.2 ? undefined : value >= 12 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2039 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2041;
     }
     case "calcium": {
-      return value < 1.5 ? undefined : value > 3.5 ? undefined : value >= 2.5 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1898 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1900;
+      return value < 1.5 ? undefined : value > 3.5 ? undefined : value >= 2.5 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2043 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2045;
     }
     case "lactate": {
-      return value > 4 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1902;
+      return value > 4 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2047;
     }
     case "ammonia": {
-      return value > 100 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1904;
+      return value > 100 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2049;
     }
     case "bilirubin": {
-      return value > 342 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1906;
+      return value > 342 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2051;
     }
     case "ck": {
-      return value > 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1908;
+      return value > 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2053;
     }
     case "amylase": {
-      return value > 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1910;
+      return value > 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2055;
     }
     case "d_dimer": {
-      return value > 10 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1912;
+      return value > 10 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2057;
     }
     case "fibrinogen": {
-      return value < 0.8 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1914;
+      return value < 0.8 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2059;
     }
     case "wbc": {
-      return value < 2 ? undefined : value > 30 ? undefined : value >= 16 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1916 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1918;
+      return value < 2 ? undefined : value > 30 ? undefined : value >= 16 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2061 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2063;
     }
     case "aptt": {
-      return value > 150 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1920;
+      return value > 150 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2065;
     }
     case "ionized_calcium": {
-      return value <= 0.75 ? undefined : value >= 1.65 ? undefined : value >= 1.2 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1922 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1924;
+      return value <= 0.75 ? undefined : value >= 1.65 ? undefined : value >= 1.2 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2067 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2069;
     }
     case "bicarbonate": {
-      return value <= 10 ? undefined : value >= 35 ? undefined : value >= 22.5 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1926 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1928;
+      return value <= 10 ? undefined : value >= 35 ? undefined : value >= 22.5 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2071 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2073;
     }
     case "chloride": {
-      return value <= 80 ? undefined : value >= 120 ? undefined : value >= 100 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1930 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1932;
+      return value <= 80 ? undefined : value >= 120 ? undefined : value >= 100 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2075 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2077;
     }
     case "magnesium": {
-      return value <= 0.4 ? undefined : value >= 3 ? undefined : value >= 1.7 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1934 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1936;
+      return value <= 0.4 ? undefined : value >= 3 ? undefined : value >= 1.7 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2079 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2081;
     }
     case "alt": {
-      return value >= 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1938;
+      return value >= 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2083;
     }
     case "ast": {
-      return value >= 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1940;
+      return value >= 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2085;
     }
     case "procalcitonin": {
-      return value >= 10 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1942;
+      return value >= 10 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2087;
     }
     case "nt_probnp": {
-      return value >= 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1944;
+      return value >= 1000 ? undefined : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2089;
     }
     case "phosphorus": {
-      return value <= 0.3 ? undefined : value >= 2.58 ? undefined : value >= 1.44 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1946 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS1948;
+      return value <= 0.3 ? undefined : value >= 2.58 ? undefined : value >= 1.44 ? _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2091 : _M0FP310CAlM1234518labguard8labguard15rule__thresholdN6constrS2093;
     }
     default: {
       return undefined;
@@ -5401,21 +5795,487 @@ function _M0FP310CAlM1234518labguard8labguard7analyze(items) {
   }
   return new _M0TP310CAlM1234518labguard8labguard6Report(judged, criticals, verifies, items.len, low, normal, high, unknown, proximities);
 }
+function _M0FP310CAlM1234518labguard8labguard11level__text(level) {
+  switch (level) {
+    case 0: {
+      return "低";
+    }
+    case 1: {
+      return "正常";
+    }
+    default: {
+      return "高";
+    }
+  }
+}
+function _M0FP310CAlM1234518labguard8labguard12analyte__key(raw) {
+  const k = _M0MPC16string10StringView9to__owned(_M0MPC16string10StringView9to__lower(_M0MPC16string6String4trim(raw, undefined)));
+  const compact = _M0MPC16string6String7replace(_M0MPC16string6String7replace(k, _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2191, _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2192), _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2193, _M0FP310CAlM1234518labguard8labguard12analyte__keyN6recordS2194);
+  switch (compact) {
+    case "血清钾": {
+      return "potassium";
+    }
+    case "血钾": {
+      return "potassium";
+    }
+    case "钾": {
+      return "potassium";
+    }
+    case "k": {
+      return "potassium";
+    }
+    case "k+": {
+      return "potassium";
+    }
+    case "血清钠": {
+      return "sodium";
+    }
+    case "血钠": {
+      return "sodium";
+    }
+    case "钠": {
+      return "sodium";
+    }
+    case "na": {
+      return "sodium";
+    }
+    case "na+": {
+      return "sodium";
+    }
+    case "血清氯": {
+      return "chloride";
+    }
+    case "血氯": {
+      return "chloride";
+    }
+    case "氯": {
+      return "chloride";
+    }
+    case "cl": {
+      return "chloride";
+    }
+    case "cl-": {
+      return "chloride";
+    }
+    case "血清尿素": {
+      return "urea";
+    }
+    case "尿素": {
+      return "urea";
+    }
+    case "尿素氮": {
+      return "urea";
+    }
+    case "bun": {
+      return "urea";
+    }
+    case "urea": {
+      return "urea";
+    }
+    case "血清肌酐": {
+      return "creatinine";
+    }
+    case "肌酐": {
+      return "creatinine";
+    }
+    case "crea": {
+      return "creatinine";
+    }
+    case "cr": {
+      return "creatinine";
+    }
+    case "scr": {
+      return "creatinine";
+    }
+    case "血清总钙": {
+      return "calcium";
+    }
+    case "血钙": {
+      return "calcium";
+    }
+    case "总钙": {
+      return "calcium";
+    }
+    case "钙": {
+      return "calcium";
+    }
+    case "ca": {
+      return "calcium";
+    }
+    case "ca2+": {
+      return "calcium";
+    }
+    case "无机磷": {
+      return "phosphate";
+    }
+    case "血清无机磷": {
+      return "phosphate";
+    }
+    case "磷": {
+      return "phosphate";
+    }
+    case "ip": {
+      return "phosphate";
+    }
+    case "p": {
+      return "phosphate";
+    }
+    case "镁": {
+      return "magnesium";
+    }
+    case "血清镁": {
+      return "magnesium";
+    }
+    case "mg": {
+      return "magnesium";
+    }
+    case "肌酸激酶": {
+      return "ck";
+    }
+    case "ck": {
+      return "ck";
+    }
+    case "cpk": {
+      return "ck";
+    }
+    case "乳酸脱氢酶": {
+      return "ldh";
+    }
+    case "ldh": {
+      return "ldh";
+    }
+    case "c反应蛋白": {
+      return "crp";
+    }
+    case "crp": {
+      return "crp";
+    }
+    case "丙氨酸氨基转移酶": {
+      return "alt";
+    }
+    case "谷丙转氨酶": {
+      return "alt";
+    }
+    case "alt": {
+      return "alt";
+    }
+    case "gpt": {
+      return "alt";
+    }
+    case "天门冬氨酸氨基转移酶": {
+      return "ast";
+    }
+    case "天冬氨酸氨基转移酶": {
+      return "ast";
+    }
+    case "谷草转氨酶": {
+      return "ast";
+    }
+    case "ast": {
+      return "ast";
+    }
+    case "got": {
+      return "ast";
+    }
+    case "碱性磷酸酶": {
+      return "alp";
+    }
+    case "alp": {
+      return "alp";
+    }
+    case "akp": {
+      return "alp";
+    }
+    case "γ-谷氨酰基转移酶": {
+      return "ggt";
+    }
+    case "γ-谷氨酰转肽酶": {
+      return "ggt";
+    }
+    case "谷氨酰转肽酶": {
+      return "ggt";
+    }
+    case "ggt": {
+      return "ggt";
+    }
+    case "γ-gt": {
+      return "ggt";
+    }
+    case "血清总蛋白": {
+      return "total_protein";
+    }
+    case "总蛋白": {
+      return "total_protein";
+    }
+    case "tp": {
+      return "total_protein";
+    }
+    case "血清白蛋白": {
+      return "albumin";
+    }
+    case "白蛋白": {
+      return "albumin";
+    }
+    case "alb": {
+      return "albumin";
+    }
+    case "albumin": {
+      return "albumin";
+    }
+    case "血清总胆红素": {
+      return "total_bilirubin";
+    }
+    case "总胆红素": {
+      return "total_bilirubin";
+    }
+    case "tbil": {
+      return "total_bilirubin";
+    }
+    case "bil": {
+      return "total_bilirubin";
+    }
+    case "tbili": {
+      return "total_bilirubin";
+    }
+    case "血清淀粉酶": {
+      return "amylase";
+    }
+    case "淀粉酶": {
+      return "amylase";
+    }
+    case "amy": {
+      return "amylase";
+    }
+    case "amylase": {
+      return "amylase";
+    }
+    case "血清铁": {
+      return "iron";
+    }
+    case "铁": {
+      return "iron";
+    }
+    case "iron": {
+      return "iron";
+    }
+    case "fe": {
+      return "iron";
+    }
+    case "si": {
+      return "iron";
+    }
+    case "前白蛋白": {
+      return "prealbumin";
+    }
+    case "prealbumin": {
+      return "prealbumin";
+    }
+    case "pa": {
+      return "prealbumin";
+    }
+    case "palb": {
+      return "prealbumin";
+    }
+    case "转铁蛋白": {
+      return "transferrin";
+    }
+    case "transferrin": {
+      return "transferrin";
+    }
+    case "trf": {
+      return "transferrin";
+    }
+    case "β2-微球蛋白": {
+      return "beta2_microglobulin";
+    }
+    case "β2微球蛋白": {
+      return "beta2_microglobulin";
+    }
+    case "b2微球蛋白": {
+      return "beta2_microglobulin";
+    }
+    case "β2-mg": {
+      return "beta2_microglobulin";
+    }
+    case "b2-mg": {
+      return "beta2_microglobulin";
+    }
+    case "beta2_microglobulin": {
+      return "beta2_microglobulin";
+    }
+    case "ph": {
+      return "ph";
+    }
+    case "ph值": {
+      return "ph";
+    }
+    case "酸碱度": {
+      return "ph";
+    }
+    case "动脉血ph": {
+      return "ph";
+    }
+    case "paco2": {
+      return "paco2";
+    }
+    case "pco2": {
+      return "paco2";
+    }
+    case "二氧化碳分压": {
+      return "paco2";
+    }
+    case "pao2": {
+      return "pao2";
+    }
+    case "po2": {
+      return "pao2";
+    }
+    case "氧分压": {
+      return "pao2";
+    }
+    case "hco3": {
+      return "hco3";
+    }
+    case "hco3-": {
+      return "hco3";
+    }
+    case "碳酸氢根": {
+      return "hco3";
+    }
+    case "碳酸氢盐": {
+      return "hco3";
+    }
+    case "co2结合力": {
+      return "hco3";
+    }
+    case "be": {
+      return "be";
+    }
+    case "碱剩余": {
+      return "be";
+    }
+    case "碱超": {
+      return "be";
+    }
+    case "空腹血糖": {
+      return "glucose";
+    }
+    case "血糖": {
+      return "glucose";
+    }
+    case "葡萄糖": {
+      return "glucose";
+    }
+    case "glu": {
+      return "glucose";
+    }
+    case "bg": {
+      return "glucose";
+    }
+    case "glucose": {
+      return "glucose";
+    }
+    case "糖化血红蛋白": {
+      return "hba1c";
+    }
+    case "hba1c": {
+      return "hba1c";
+    }
+    case "ghb": {
+      return "hba1c";
+    }
+    case "inr": {
+      return "inr";
+    }
+    case "国际标准化比值": {
+      return "inr";
+    }
+    case "aptt": {
+      return "aptt";
+    }
+    case "活化部分凝血活酶时间": {
+      return "aptt";
+    }
+    case "pt": {
+      return "pt";
+    }
+    case "凝血酶原时间": {
+      return "pt";
+    }
+    case "纤维蛋白原": {
+      return "fibrinogen";
+    }
+    case "fib": {
+      return "fibrinogen";
+    }
+    case "fibrinogen": {
+      return "fibrinogen";
+    }
+    default: {
+      return compact;
+    }
+  }
+}
+function _M0FP310CAlM1234518labguard8labguard15interval__table() {
+  return new _M0TPB5ArrayGRP310CAlM1234518labguard8labguard11IntervalRowE([_M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2198, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2199, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2200, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2201, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2202, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2203, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2204, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2205, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2206, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2207, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2208, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2209, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2210, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2211, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2212, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2213, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2214, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2215, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2216, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2217, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2218, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2219, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2220, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2221, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2222, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2223, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2224, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2225, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2226, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2227, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2228, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2229, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2230, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2231, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2232, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2233, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2234, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2235, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2236, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2237, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2238, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2239, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2240, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2241, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2242, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2243, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2244, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2245, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2246, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2247, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2248, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2249, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2250, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2251, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2252, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2253, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2254, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2255, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2256, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2257, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2258, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2259, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2260, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2261, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2262, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2263, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2264, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2265, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2266, _M0FP310CAlM1234518labguard8labguard15interval__tableN6recordS2267], 70);
+}
+function _M0FP310CAlM1234518labguard8labguard16lookup__interval(analyte, age, sex) {
+  const key = _M0FP310CAlM1234518labguard8labguard12analyte__key(analyte);
+  let sx;
+  if (sex === 0) {
+    sx = "M";
+  } else {
+    sx = "F";
+  }
+  const rows = _M0FP310CAlM1234518labguard8labguard15interval__table();
+  let any_hit = undefined;
+  const _bind = rows.len;
+  const _bind$2 = rows.buf;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind) {
+      const r = _bind$2[_];
+      _L: {
+        const _p = r.analyte;
+        if (!(_p === key)) {
+          break _L;
+        }
+        if (!(age >= r.age_min && age < r.age_max)) {
+          break _L;
+        }
+        if (r.sex === sx) {
+          return r;
+        } else {
+          if (r.sex === "any") {
+            any_hit = r;
+          }
+        }
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return any_hit;
+}
 function _M0FP310CAlM1234518labguard8labguard13split__fields(line) {
-  const delimiter = _M0MPC16string6String8contains(line, _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2045) ? "|" : _M0MPC16string6String8contains(line, _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2046) ? "\t" : ",";
+  const delimiter = _M0MPC16string6String8contains(line, _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2281) ? "|" : _M0MPC16string6String8contains(line, _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2282) ? "\t" : ",";
   return _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string6String5split(line, new _M0TPC16string10StringView(delimiter, 0, delimiter.length)), (s) => _M0MPC16string10StringView9to__owned(_M0MPC16string10StringView4trim(s, undefined))));
 }
 function _M0FP310CAlM1234518labguard8labguard12parse__items(text) {
   const items = new _M0TPB5ArrayGRP310CAlM1234518labguard8labguard7LabItemE([], 0);
   let body;
-  if (_M0MPC16string6String11has__prefix(text, _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2050)) {
+  if (_M0MPC16string6String11has__prefix(text, _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2286)) {
     const _bind = text.length;
     const _bind$2 = _M0MPC16string6String28unsafe__clamp__start__offset(text, 0, _bind, 1);
     body = _M0MPC16string10StringView9to__owned(new _M0TPC16string10StringView(text, _bind$2, _bind));
   } else {
     body = text;
   }
-  const _it = _M0MPC16string6String5split(body, _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2051);
+  const _it = _M0MPC16string6String5split(body, _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2287);
   while (true) {
     const _bind = _M0MPB4Iter4nextGRPC16string10StringViewE(_it);
     if (_bind === undefined) {
@@ -5424,7 +6284,7 @@ function _M0FP310CAlM1234518labguard8labguard12parse__items(text) {
       const _Some = _bind;
       const _raw_line = _Some;
       const line = _M0MPC16string10StringView9to__owned(_M0MPC16string10StringView4trim(_raw_line, undefined));
-      if (line === "" || _M0MPC16string6String11has__prefix(line, _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2052)) {
+      if (line === "" || _M0MPC16string6String11has__prefix(line, _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2288)) {
         continue;
       }
       const fields = _M0FP310CAlM1234518labguard8labguard13split__fields(line);
@@ -5462,6 +6322,176 @@ function _M0FP310CAlM1234518labguard8labguard12parse__items(text) {
     }
   }
   return items;
+}
+function _M0FP310CAlM1234518labguard8labguard16instrument__flag(raw) {
+  const t = _M0MPC16string10StringView9to__owned(_M0MPC16string6String4trim(raw, undefined));
+  return t === "" || (t === "-" || t === "—") ? 3 : _M0MPC16string6String8contains(t, _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2306) || (_M0MPC16string6String8contains(t, _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2307) || (t === "H" || t === "h")) ? 0 : _M0MPC16string6String8contains(t, _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2308) || (_M0MPC16string6String8contains(t, _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2309) || (t === "L" || t === "l")) ? 1 : _M0MPC16string6String8contains(t, _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2310) || (t === "N" || t === "n") ? 2 : 3;
+}
+function _M0FP310CAlM1234518labguard8labguard19parse__audit__items(text) {
+  const out = new _M0TPB5ArrayGUsssRP310CAlM1234518labguard8labguard14InstrumentFlagEE([], 0);
+  let body;
+  if (_M0MPC16string6String11has__prefix(text, _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2313)) {
+    const _bind = text.length;
+    const _bind$2 = _M0MPC16string6String28unsafe__clamp__start__offset(text, 0, _bind, 1);
+    body = _M0MPC16string10StringView9to__owned(new _M0TPC16string10StringView(text, _bind$2, _bind));
+  } else {
+    body = text;
+  }
+  const _it = _M0MPC16string6String5split(body, _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2314);
+  while (true) {
+    const _bind = _M0MPB4Iter4nextGRPC16string10StringViewE(_it);
+    if (_bind === undefined) {
+      break;
+    } else {
+      const _Some = _bind;
+      const _raw_line = _Some;
+      const line = _M0MPC16string10StringView9to__owned(_M0MPC16string10StringView4trim(_raw_line, undefined));
+      if (line === "" || _M0MPC16string6String11has__prefix(line, _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2315)) {
+        continue;
+      }
+      const delim = _M0MPC16string6String8contains(line, _M0FP310CAlM1234518labguard8labguard19parse__audit__itemsN6recordS2316) ? "|" : "\t";
+      const f = _M0MPB4Iter9to__arrayGRPC16string10StringViewE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string6String5split(line, new _M0TPC16string10StringView(delim, 0, delim.length)), (s) => _M0MPC16string10StringView9to__owned(_M0MPC16string10StringView4trim(s, undefined))));
+      if (f.len < 4) {
+        continue;
+      }
+      if (0 >= f.len) {
+        $panic();
+      }
+      const _tmp = f.buf[0];
+      if (1 >= f.len) {
+        $panic();
+      }
+      const _tmp$2 = f.buf[1];
+      if (2 >= f.len) {
+        $panic();
+      }
+      const _tmp$3 = f.buf[2];
+      if (3 >= f.len) {
+        $panic();
+      }
+      _M0MPC15array5Array4pushGRPC16string10StringViewE(out, { _0: _tmp, _1: _tmp$2, _2: _tmp$3, _3: _M0FP310CAlM1234518labguard8labguard16instrument__flag(f.buf[3]) });
+      continue;
+    }
+  }
+  return out;
+}
+function _M0FP310CAlM1234518labguard8labguard10flag__text(f) {
+  switch (f) {
+    case 0: {
+      return "↑";
+    }
+    case 1: {
+      return "↓";
+    }
+    case 2: {
+      return "正常";
+    }
+    default: {
+      return "未判";
+    }
+  }
+}
+function _M0FP310CAlM1234518labguard8labguard12audit__items(text, age, sex) {
+  const rows = new _M0TPB5ArrayGRP310CAlM1234518labguard8labguard8AuditRowE([], 0);
+  let consistent = 0;
+  let inconsistent = 0;
+  let uncovered = 0;
+  const _bind = _M0FP310CAlM1234518labguard8labguard19parse__audit__items(text);
+  const _bind$2 = _bind.len;
+  const _bind$3 = _bind.buf;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const it = _bind$3[_];
+      const _name = it._0;
+      const _value = it._1;
+      const _unit = it._2;
+      const _ins = it._3;
+      _L: {
+        _L$2: {
+          const _bind$4 = _M0FP310CAlM1234518labguard8labguard13parse__number(_value);
+          const _bind$5 = _M0FP310CAlM1234518labguard8labguard16lookup__interval(_name, age, sex);
+          if (_bind$4.$tag === 1) {
+            const _Some = _bind$4;
+            const _v = _Some._0;
+            if (_bind$5 === undefined) {
+              break _L$2;
+            } else {
+              const _Some$2 = _bind$5;
+              const _row = _Some$2;
+              const ours = _M0FP310CAlM1234518labguard8labguard12judge__value(_v, new _M0DTP310CAlM1234518labguard8labguard9RangeForm7Between(_row.low, _row.high));
+              let verdict;
+              switch (_ins) {
+                case 0: {
+                  switch (ours) {
+                    case 2: {
+                      verdict = "一致";
+                      break;
+                    }
+                    case 1: {
+                      verdict = "不一致";
+                      break;
+                    }
+                    default: {
+                      verdict = "不一致";
+                    }
+                  }
+                  break;
+                }
+                case 1: {
+                  switch (ours) {
+                    case 0: {
+                      verdict = "一致";
+                      break;
+                    }
+                    case 1: {
+                      verdict = "不一致";
+                      break;
+                    }
+                    default: {
+                      verdict = "不一致";
+                    }
+                  }
+                  break;
+                }
+                case 2: {
+                  if (ours === 1) {
+                    verdict = "一致";
+                  } else {
+                    verdict = "不一致";
+                  }
+                  break;
+                }
+                default: {
+                  verdict = "未判";
+                }
+              }
+              if (verdict === "一致") {
+                consistent = consistent + 1 | 0;
+              } else {
+                if (verdict === "不一致") {
+                  inconsistent = inconsistent + 1 | 0;
+                }
+              }
+              const note = `仪器 ${_M0FP310CAlM1234518labguard8labguard10flag__text(_ins)} vs 国标 ${_M0FP310CAlM1234518labguard8labguard11level__text(ours)}（${_M0FP310CAlM1234518labguard8labguard14format__number(_row.low)}-${_M0FP310CAlM1234518labguard8labguard14format__number(_row.high)} ${_row.unit}，${_row.source}）`;
+              _M0MPC15array5Array4pushGRPC16string10StringViewE(rows, new _M0TP310CAlM1234518labguard8labguard8AuditRow(_name, _value, _unit, _ins, ours, verdict, note));
+            }
+          } else {
+            break _L$2;
+          }
+          break _L;
+        }
+        uncovered = uncovered + 1 | 0;
+        _M0MPC15array5Array4pushGRPC16string10StringViewE(rows, new _M0TP310CAlM1234518labguard8labguard8AuditRow(_name, _value, _unit, _ins, undefined, "未覆盖", "国标区间表未收录该项目/人群（或数值无法解析）"));
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return new _M0TP310CAlM1234518labguard8labguard11AuditReport(rows, rows.len, consistent, inconsistent, uncovered);
 }
 function _M0FP310CAlM1234518labguard4demo6escape(s) {
   const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -5718,4 +6748,51 @@ function _M0FP310CAlM1234518labguard4demo19labguard__proximity(value, threshold,
     return "{\"ok\":false,\"error\":\"请输入数字\"}";
   }
 }
-export { _M0FP310CAlM1234518labguard4demo14labguard__demo as labguard_demo, _M0FP310CAlM1234518labguard4demo19labguard__proximity as labguard_proximity }
+function _M0FP310CAlM1234518labguard4demo16parse__demo__sex(s) {
+  const t = _M0MPC16string10StringView9to__upper(_M0MPC16string6String4trim(s, undefined));
+  return _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2428) || (_M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2429) || _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2430)) ? _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2431 : _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2432) || (_M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2433) || _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2434)) ? _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2435 : undefined;
+}
+function _M0FP310CAlM1234518labguard4demo15labguard__audit(text, age, sex) {
+  const _bind = _M0FP310CAlM1234518labguard8labguard13parse__number(age);
+  const _bind$2 = _M0FP310CAlM1234518labguard4demo16parse__demo__sex(sex);
+  if (_bind.$tag === 1) {
+    const _Some = _bind;
+    const _a = _Some._0;
+    if (_bind$2 === undefined) {
+      return "{\"error\":\"年龄或性别无效\"}";
+    } else {
+      const _Some$2 = _bind$2;
+      const _s = _Some$2;
+      const r = _M0FP310CAlM1234518labguard8labguard12audit__items(text, _a, _s);
+      const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = `{\"total\":${_M0MPC13int3Int18to__string_2einner(r.total, 10)},\"consistent\":${_M0MPC13int3Int18to__string_2einner(r.consistent, 10)},\"inconsistent\":${_M0MPC13int3Int18to__string_2einner(r.inconsistent, 10)},\"uncovered\":${_M0MPC13int3Int18to__string_2einner(r.uncovered, 10)},\"rows\":[`;
+      sb.val = `${sb.val}${_p}`;
+      const _bind$3 = r.rows;
+      const _bind$4 = _bind$3.len;
+      const _bind$5 = _bind$3.buf;
+      let _tmp = 0;
+      while (true) {
+        const i = _tmp;
+        if (i < _bind$4) {
+          const row = _bind$5[i];
+          if (i > 0) {
+            const _p$2 = ",";
+            sb.val = `${sb.val}${_p$2}`;
+          }
+          const _p$2 = `{\"name\":\"${_M0FP310CAlM1234518labguard4demo6escape(row.name)}\",\"value\":\"${_M0FP310CAlM1234518labguard4demo6escape(row.value)}\",\"unit\":\"${_M0FP310CAlM1234518labguard4demo6escape(row.unit)}\",\"verdict\":\"${_M0FP310CAlM1234518labguard4demo6escape(row.verdict)}\",\"note\":\"${_M0FP310CAlM1234518labguard4demo6escape(row.note)}\"}`;
+          sb.val = `${sb.val}${_p$2}`;
+          _tmp = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      const _p$2 = "]}";
+      sb.val = `${sb.val}${_p$2}`;
+      return sb.val;
+    }
+  } else {
+    return "{\"error\":\"年龄或性别无效\"}";
+  }
+}
+export { _M0FP310CAlM1234518labguard4demo14labguard__demo as labguard_demo, _M0FP310CAlM1234518labguard4demo19labguard__proximity as labguard_proximity, _M0FP310CAlM1234518labguard4demo15labguard__audit as labguard_audit }

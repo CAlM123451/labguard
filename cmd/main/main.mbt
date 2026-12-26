@@ -5,9 +5,11 @@ fn usage() -> Unit {
   println("labguard — 医学检验参考值与危急值判定")
   println("")
   println("用法：")
-  println("  labguard check <file> [--json|--md] [--age N] [--sex M|F] [--ref]")
   println(
-    "      --age/--sex 给定时自动派生 eGFR/校正钙/AG/渗透压；--ref 用国标区间补全空参考范围",
+    "  labguard check <file> [--json|--md|--slip] [--age N] [--sex M|F] [--ref] [--audit]",
+  )
+  println(
+    "      --age/--sex 派生 eGFR/校正钙/AG/渗透压；--ref 用国标补全空参考范围；--slip 化验单样式；--audit 复核（仪器判定 vs 国标）",
   )
   println(
     "  labguard rules                      列出内置危急值规则（含出处）",
@@ -47,6 +49,7 @@ fn run_check(
   age : Double?,
   sex : @labguard.Sex?,
   auto_ref : Bool,
+  audit : Bool,
 ) -> Int32 {
   let text = @fs.read_file_to_string(path) catch {
     _ => {
@@ -55,6 +58,30 @@ fn run_check(
     }
   }
   let raw_items = @labguard.parse_items(text)
+  // --audit 模式：输入是 5 列（名称|值|单位|仪器判定），不能按 4 列（第 4 列=参考范围）解析。
+  // 这里在 audit 模式下改用「国标区间」作为 range，这样判定/危急值仍能算（按国标）。
+  let raw_items = if audit {
+    match (age, sex) {
+      (Some(a), Some(sx)) => {
+        let out : Array[@labguard.LabItem] = []
+        for it in @labguard.parse_audit_items(text) {
+          let (name, value, unit, _ins) = it
+          let range = match @labguard.lookup_interval(name, a, sx) {
+            Some(row) =>
+              @labguard.format_number(row.low) +
+              "-" +
+              @labguard.format_number(row.high)
+            None => ""
+          }
+          out.push({ name, value, unit, range, })
+        }
+        out
+      }
+      _ => raw_items
+    }
+  } else {
+    raw_items
+  }
   let items = if auto_ref {
     match (age, sex) {
       (Some(a), Some(sx)) =>
@@ -80,6 +107,8 @@ fn run_check(
     } else {
       println(md)
     }
+  } else if format == "slip" {
+    println(@labguard.report_to_slip(report))
   } else {
     let txt = @labguard.report_to_text(report)
     let derived = @labguard.derive_notes(items, age, sex)
@@ -87,6 +116,20 @@ fn run_check(
       println(txt + "\n" + @labguard.derived_to_text(derived))
     } else {
       println(txt)
+    }
+  }
+  // --audit：复核（仪器判定 vs 国标判定）。需要 --age/--sex（国标按年龄性别）。
+  if audit {
+    match (age, sex) {
+      (Some(a), Some(sx)) => {
+        let r = @labguard.audit_items(text, a, sx)
+        println("\n--- 复核（仪器判定 vs 国标判定）---")
+        println(@labguard.audit_to_text(r))
+      }
+      _ =>
+        println(
+          "\n--audit 需要同时给 --age 与 --sex（国标区间按年龄性别）",
+        )
     }
   }
   // 有危急值 → 退出码 2，便于脚本/CI 据此告警；无危急值 → 0。
@@ -172,17 +215,23 @@ fn main {
       return
     }
     let path = args[2]
-    let format = if args.length() >= 4 && args[3] == "--json" {
-      "json"
-    } else if args.length() >= 4 && args[3] == "--md" {
-      "md"
+    let format = if args.length() >= 4 &&
+      (args[3] == "--json" || args[3] == "--md" || args[3] == "--slip") {
+      if args[3] == "--json" {
+        "json"
+      } else if args[3] == "--md" {
+        "md"
+      } else {
+        "slip"
+      }
     } else {
       "text"
     }
-    // 解析 --age <岁> 与 --sex <M|F>（任意顺序，可缺省）
+    // 解析 --age <岁>、--sex <M|F>、--ref、--audit（任意顺序，可缺省）
     let mut age : Double? = None
     let mut sex : @labguard.Sex? = None
     let mut auto_ref = false
+    let mut audit = false
     for i in 3..<args.length() {
       if args[i] == "--age" && i + 1 < args.length() {
         age = @labguard.parse_number(args[i + 1])
@@ -190,9 +239,17 @@ fn main {
         sex = parse_sex(args[i + 1])
       } else if args[i] == "--ref" {
         auto_ref = true
+      } else if args[i] == "--audit" {
+        audit = true
+      } else if args[i] == "--json" {
+        ()
+      } else if args[i] == "--md" {
+        ()
+      } else if args[i] == "--slip" {
+        ()
       }
     }
-    let code = run_check(path, format, age, sex, auto_ref)
+    let code = run_check(path, format, age, sex, auto_ref, audit)
     if code != 0 {
       @env.exit(code)
     }

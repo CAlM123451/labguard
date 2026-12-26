@@ -135,6 +135,8 @@ pub fn report_to_json_with_derived(Report, Array[DerivedNote]) -> String
 
 pub fn report_to_markdown(Report) -> String
 
+pub fn report_to_slip(Report) -> String
+
 pub fn report_to_text(Report) -> String
 
 pub fn rule_id_for(LabItem) -> String?

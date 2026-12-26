@@ -73,6 +73,18 @@ C反应蛋白 | 待复查 | mg/L | 0-10</textarea>
       <button id="prun">算 CPS</button>
     </div>
     <div id="presult" class="small muted"></div>
+    <h2 style="margin-top:14px">③ 复核：仪器判定 vs 国标判定（audit）</h2>
+    <textarea id="ainput" style="min-height:90px">血清钾 | 5.4 | mmol/L | 正常
+血清钾 | 6.2 | mmol/L | ↑
+血清钠 | 140 | mmol/L | 正常
+未知项目 | 1 | x | ↑</textarea>
+    <div class="row">
+      <label>年龄 <input type="number" id="aage" value="30"></label>
+      <label>性别 <select id="asex"><option value="M">M</option><option value="F">F</option></select></label>
+      <button id="arun">复核</button>
+      <span class="muted small">每行：名称 | 值 | 单位 | 仪器判定（↑/↓/正常/空）</span>
+    </div>
+    <div id="aresult" class="small muted"></div>
   </section>
 
   <section class="card">
@@ -82,7 +94,7 @@ C反应蛋白 | 待复查 | mg/L | 0-10</textarea>
 </main>
 
 <script type="module">
-import { labguard_demo, labguard_proximity } from './labguard_demo.js';
+import { labguard_demo, labguard_proximity, labguard_audit } from './labguard_demo.js';
 
 const $ = id => document.getElementById(id);
 const SAMPLE = `血钾 | 5.9 | mmol/L | 3.5-5.3
@@ -141,6 +153,20 @@ $('prun').onclick = () => {
     if (r.ok) $('presult').innerHTML = `<span class="tag high">${esc(r.grade.split('（')[0])}</span> RCV 步距 RD=<b>${esc(r.steps)}</b> 步 · k 次复查内越线概率 <b>${esc(r.p)}%</b><br><span class="muted">${esc(r.note)}</span>`;
     else $('presult').textContent = '错误：' + r.error;
   } catch (e) { $('presult').textContent = '错误：' + e.message; }
+};
+
+$('arun').onclick = () => {
+  try {
+    const r = JSON.parse(labguard_audit($('ainput').value, $('aage').value, $('asex').value));
+    if (r.error) { $('aresult').textContent = r.error; return; }
+    const out = [`<div class="row small" style="margin-bottom:6px"><span>共 <b>${r.total}</b></span><span>一致 <b>${r.consistent}</b></span><span>不一致 <b>${r.inconsistent}</b></span><span>未覆盖 <b>${r.uncovered}</b></span></div>`];
+    for (const row of r.rows) {
+      const cls = row.verdict === '不一致' ? 'crit' : (row.verdict === '未覆盖' ? 'verify' : '');
+      out.push(`<div class="${cls}" style="padding:4px 8px;margin:4px 0"><b>${esc(row.name)}</b> ${esc(row.value)} ${esc(row.unit)} <span class="muted">→ ${esc(row.verdict)}</span><br><span class="muted">${esc(row.note)}</span></div>`);
+    }
+    $('aresult').innerHTML = out.join('');
+    $('aresult').classList.remove('muted');
+  } catch (e) { $('aresult').textContent = '错误：' + e.message; }
 };
 $('status').textContent = '（已加载 MoonBit 编译的 JS 模块）';
 $('run').click();
