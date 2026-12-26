@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 临床决策阈值 vs 参考区间（CDL ≠ RI）—— IFCC 2018
+
+NHANES 空腹血糖（n=24,687）：**RI 异常 19.54% vs CDL（糖尿病）9.65%**；**RI 判异常的人里只有 49.4% 真的达 CDL**；RI 异常但未达 CDL 1,893 人（7.67%）→ **「异常」≠「得病」**。详见 [docs/CDL_VS_RI.md](docs/CDL_VS_RI.md)。
+
 ## Harrell-Davis vs 次序统计量 — GPU 验证（**HD 不是万灵药**）
 
 NHANES 当总体 × n=20..200 × 2000 次：**HD 小样本 SD 略小、但覆盖率更差**（白蛋白 n=20：HD 87.55% vs 次序 92.45%）→ **不能靠 HD 把 n 降到 60**；n≥80 后趋同。详见 [docs/HD_VS_ORDER.md](docs/HD_VS_ORDER.md)。

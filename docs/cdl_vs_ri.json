@@ -1,0 +1,17 @@
+{
+  "source": "NHANES 2011-2018",
+  "n": 24687,
+  "ri": [
+    3.9,
+    6.1
+  ],
+  "cdl_dm": 7.0,
+  "cdl_ifg_lo": 5.6,
+  "ri_abnormal_pct": 19.54,
+  "dm_pct": 9.65,
+  "ifg_pct": 18.74,
+  "fp_ri_abn_not_dm": 1893,
+  "tp_dm": 2383,
+  "pct_ri_abn_that_is_dm": 49.4,
+  "note": "RI=健康人群95%；CDL=疾病诊断阈值（ADA）。两者不能互替。"
+}
