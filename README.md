@@ -1,9 +1,9 @@
 # labguard
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
-[![mooncakes](https://img.shields.io/badge/mooncakes-0.9.2-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
-[![tests](https://img.shields.io/badge/tests-253%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(1729%2F1729)-brightgreen)](#)
+[![mooncakes](https://img.shields.io/badge/mooncakes-0.9.3-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
+[![tests](https://img.shields.io/badge/tests-323%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(2383%2F2383)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
@@ -60,6 +60,25 @@
 - 第一次看？→ [docs/INDEX.md](docs/INDEX.md)（按评审维度 01–04 的阅读路径 + 全部文档索引）
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
+
+## 三线架构：通用 mc × 清洗 clean × 医疗 labguard
+
+同一 module 下三个子包（**不是三个项目，是一个方法论的三层**）：
+
+| 层 | 包 | 内容 | 覆盖 |
+|---|---|---|---|
+| **通用** | `mc/` | PCG32 随机数、6 分布采样、normal_cdf/ppf、蒙特卡洛 π/积分、bootstrap、置换检验 | 134/134 |
+| **清洗** | `clean/` | CSV 健壮解析 + 缺失/离群 + 清洗报告 + **规则校验 validate**（必填/范围/枚举/唯一/非负） | 206/206 |
+| **医疗** | `labguard/` | 40 规则 / 34 分析物 70 条区间 / 10 自研算法 / 10 项 GPU 验证 | 2043/2043 |
+
+**三包全 100% 覆盖，323 测试 × 4 后端**。详见 [docs/MC_CLEAN.md](docs/MC_CLEAN.md)。
+
+```bash
+moon run cmd/main -- mc pi 200000          # 估计 π
+moon run cmd/main -- mc boot 500 1 2 3 4 5 # bootstrap 95% CI
+moon run cmd/main -- clean data.csv         # CSV 清洗报告
+moon run cmd/main -- validate-csv data.csv  # 数据校验
+```
 
 ## 为什么做这个
 
