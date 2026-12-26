@@ -35,6 +35,7 @@
 | `docs/MAS_CALIBRATION.md` | **GPU 校准 MAS 分界**（NHANES 26,673 人：P95 75.5 / P99 91.5） |
 | `docs/GPU_USES.md` | **4090 GPU 用途调研**（别人怎么用 + 我们能用的 4 类） |
 | `docs/THRESHOLD_GRID.md` | **GPU 规则阈值网格搜索**（14 规则 × 阈值 → 人群命中率） |
+| `docs/ML.md` | 小而有意义的 ML：CKD 400 例 逻辑回归 + 特征重要性（AUC 0.987） |
 | `docs/ALGORITHMS.md` | **5 个自研算法 + 3 次 GPU 校准 一页汇总** |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |

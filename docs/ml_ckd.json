@@ -1,0 +1,31 @@
+{
+  "source": "UCI CKD (id=336, 400 examples, CC BY 4.0)",
+  "n": 400,
+  "features": [
+    "age",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wbcc",
+    "rbcc"
+  ],
+  "cv_auc_mean": 0.987,
+  "cv_auc_std": 0.005,
+  "coef": {
+    "hemo": -2.254,
+    "sc": 2.189,
+    "bgr": 1.877,
+    "pcv": -1.46,
+    "sod": -1.409,
+    "rbcc": -0.907,
+    "pot": -0.443,
+    "wbcc": 0.337,
+    "bu": 0.226,
+    "age": -0.046
+  },
+  "note": "逻辑回归 + 5 折 CV；教学示范，非临床模型（单中心 400 例回顾性）"
+}
