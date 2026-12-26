@@ -1,0 +1,278 @@
+{
+  "B": 1000000,
+  "source": "NHANES 2011-2018",
+  "analytes": [
+    {
+      "label": "血清钾",
+      "n": 24681,
+      "ws_lo": 3.5,
+      "ws_hi": 5.3,
+      "lo_ci": [
+        3.36,
+        3.4
+      ],
+      "hi_ci": [
+        4.76,
+        4.8
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "血清钠",
+      "n": 24688,
+      "ws_lo": 137.0,
+      "ws_hi": 147.0,
+      "lo_ci": [
+        135.0,
+        135.0
+      ],
+      "hi_ci": [
+        144.0,
+        144.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "血清氯",
+      "n": 24688,
+      "ws_lo": 99.0,
+      "ws_hi": 110.0,
+      "lo_ci": [
+        97.0,
+        97.0
+      ],
+      "hi_ci": [
+        108.0,
+        109.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "肌酐",
+      "n": 24687,
+      "ws_lo": 57.0,
+      "ws_hi": 97.0,
+      "lo_ci": [
+        42.43,
+        43.32
+      ],
+      "hi_ci": [
+        128.18,
+        132.6
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "总钙",
+      "n": 24643,
+      "ws_lo": 2.11,
+      "ws_hi": 2.52,
+      "lo_ci": [
+        2.17,
+        2.17
+      ],
+      "hi_ci": [
+        2.52,
+        2.54
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": true
+    },
+    {
+      "label": "磷",
+      "n": 24685,
+      "ws_lo": 0.85,
+      "ws_hi": 1.51,
+      "lo_ci": [
+        0.87,
+        0.87
+      ],
+      "hi_ci": [
+        1.65,
+        1.68
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "肌酸激酶",
+      "n": 24657,
+      "ws_lo": 50.0,
+      "ws_hi": 310.0,
+      "lo_ci": [
+        38.0,
+        40.0
+      ],
+      "hi_ci": [
+        544.0,
+        585.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "乳酸脱氢酶",
+      "n": 24549,
+      "ws_lo": 120.0,
+      "ws_hi": 250.0,
+      "lo_ci": [
+        88.0,
+        89.0
+      ],
+      "hi_ci": [
+        209.0,
+        213.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "ALT",
+      "n": 24681,
+      "ws_lo": 9.0,
+      "ws_hi": 50.0,
+      "lo_ci": [
+        9.0,
+        9.0
+      ],
+      "hi_ci": [
+        62.0,
+        66.0
+      ],
+      "ws_lo_in_ci": true,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "AST",
+      "n": 24658,
+      "ws_lo": 15.0,
+      "ws_hi": 40.0,
+      "lo_ci": [
+        13.0,
+        13.0
+      ],
+      "hi_ci": [
+        49.0,
+        53.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "ALP",
+      "n": 24684,
+      "ws_lo": 45.0,
+      "ws_hi": 125.0,
+      "lo_ci": [
+        37.0,
+        38.0
+      ],
+      "hi_ci": [
+        242.0,
+        256.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "GGT",
+      "n": 24684,
+      "ws_lo": 10.0,
+      "ws_hi": 60.0,
+      "lo_ci": [
+        7.0,
+        8.0
+      ],
+      "hi_ci": [
+        96.0,
+        108.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "总蛋白",
+      "n": 24665,
+      "ws_lo": 65.0,
+      "ws_hi": 85.0,
+      "lo_ci": [
+        63.0,
+        63.0
+      ],
+      "hi_ci": [
+        81.0,
+        81.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "白蛋白",
+      "n": 24690,
+      "ws_lo": 40.0,
+      "ws_hi": 55.0,
+      "lo_ci": [
+        35.0,
+        35.0
+      ],
+      "hi_ci": [
+        49.0,
+        49.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "总胆红素",
+      "n": 24675,
+      "ws_lo": 0.0,
+      "ws_hi": 26.0,
+      "lo_ci": [
+        3.42,
+        3.42
+      ],
+      "hi_ci": [
+        22.23,
+        22.23
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "尿酸",
+      "n": 24680,
+      "ws_lo": 150.0,
+      "ws_hi": 420.0,
+      "lo_ci": [
+        172.49,
+        178.44
+      ],
+      "hi_ci": [
+        499.63,
+        511.53
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    },
+    {
+      "label": "尿素",
+      "n": 24684,
+      "ws_lo": 3.1,
+      "ws_hi": 8.0,
+      "lo_ci": [
+        2.14,
+        2.14
+      ],
+      "hi_ci": [
+        9.64,
+        10.0
+      ],
+      "ws_lo_in_ci": false,
+      "ws_hi_in_ci": false
+    }
+  ]
+}

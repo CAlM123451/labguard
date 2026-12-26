@@ -1,0 +1,20 @@
+{
+  "source": "UCI CKD (400)",
+  "n": 399,
+  "auc_single": {
+    "age": 0.669,
+    "bgr": 0.736,
+    "bu": 0.746,
+    "sc": 0.921,
+    "sod": 0.222,
+    "pot": 0.488,
+    "hemo": 0.033,
+    "pcv": 0.048,
+    "wbcc": 0.598,
+    "rbcc": 0.143
+  },
+  "auc_mas": 0.337,
+  "auc_logreg_cv_mean": 0.987,
+  "auc_logreg_cv_std": 0.005,
+  "note": "MAS 用本数据均值±2SD 近似参考区间（非 labguard 的 WS/T 区间）；仅比较判别力"
+}

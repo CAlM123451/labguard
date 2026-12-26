@@ -1,0 +1,700 @@
+{
+  "cases": [
+    [
+      "potassium",
+      "血钾",
+      "mmol/L",
+      3.0,
+      "lo"
+    ],
+    [
+      "potassium",
+      "血钾",
+      "mmol/L",
+      6.0,
+      "hi"
+    ],
+    [
+      "sodium",
+      "血钠",
+      "mmol/L",
+      120.0,
+      "lo"
+    ],
+    [
+      "sodium",
+      "血钠",
+      "mmol/L",
+      160.0,
+      "hi"
+    ],
+    [
+      "glucose",
+      "血糖",
+      "mmol/L",
+      2.8,
+      "lo"
+    ],
+    [
+      "glucose",
+      "血糖",
+      "mmol/L",
+      22.2,
+      "hi"
+    ],
+    [
+      "calcium",
+      "总钙",
+      "mmol/L",
+      1.5,
+      "lo"
+    ],
+    [
+      "calcium",
+      "总钙",
+      "mmol/L",
+      3.5,
+      "hi"
+    ],
+    [
+      "creatinine",
+      "肌酐",
+      "μmol/L",
+      707.0,
+      "hi"
+    ],
+    [
+      "alt",
+      "谷丙转氨酶",
+      "U/L",
+      1000.0,
+      "hi"
+    ],
+    [
+      "ast",
+      "谷草转氨酶",
+      "U/L",
+      1000.0,
+      "hi"
+    ],
+    [
+      "wbc",
+      "白细胞",
+      "10^9/L",
+      2.0,
+      "lo"
+    ],
+    [
+      "wbc",
+      "白细胞",
+      "10^9/L",
+      30.0,
+      "hi"
+    ],
+    [
+      "hemoglobin",
+      "血红蛋白",
+      "g/L",
+      60.0,
+      "lo"
+    ],
+    [
+      "platelet",
+      "血小板",
+      "10^9/L",
+      30.0,
+      "lo"
+    ],
+    [
+      "inr",
+      "INR",
+      "",
+      3.0,
+      "hi"
+    ]
+  ],
+  "deltas": [
+    1e-06,
+    0.0001,
+    0.01,
+    0.0
+  ],
+  "rows": [
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 3.0,
+      "dir": "lo",
+      "delta": 1e-06,
+      "value": 2.999999,
+      "hit": true
+    },
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 3.0,
+      "dir": "lo",
+      "delta": 0.0001,
+      "value": 2.9999,
+      "hit": true
+    },
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 3.0,
+      "dir": "lo",
+      "delta": 0.01,
+      "value": 2.99,
+      "hit": true
+    },
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 3.0,
+      "dir": "lo",
+      "delta": 0.0,
+      "value": 3.0,
+      "hit": false
+    },
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 6.0,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 6.000001,
+      "hit": true
+    },
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 6.0,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 6.0001,
+      "hit": true
+    },
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 6.0,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 6.01,
+      "hit": true
+    },
+    {
+      "rule": "potassium",
+      "name": "血钾",
+      "thr": 6.0,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 6.0,
+      "hit": false
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 120.0,
+      "dir": "lo",
+      "delta": 1e-06,
+      "value": 119.999999,
+      "hit": true
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 120.0,
+      "dir": "lo",
+      "delta": 0.0001,
+      "value": 119.9999,
+      "hit": true
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 120.0,
+      "dir": "lo",
+      "delta": 0.01,
+      "value": 119.99,
+      "hit": true
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 120.0,
+      "dir": "lo",
+      "delta": 0.0,
+      "value": 120.0,
+      "hit": false
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 160.0,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 160.000001,
+      "hit": true
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 160.0,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 160.0001,
+      "hit": true
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 160.0,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 160.01,
+      "hit": true
+    },
+    {
+      "rule": "sodium",
+      "name": "血钠",
+      "thr": 160.0,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 160.0,
+      "hit": false
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 2.8,
+      "dir": "lo",
+      "delta": 1e-06,
+      "value": 2.799999,
+      "hit": true
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 2.8,
+      "dir": "lo",
+      "delta": 0.0001,
+      "value": 2.7999,
+      "hit": true
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 2.8,
+      "dir": "lo",
+      "delta": 0.01,
+      "value": 2.79,
+      "hit": true
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 2.8,
+      "dir": "lo",
+      "delta": 0.0,
+      "value": 2.8,
+      "hit": false
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 22.2,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 22.200001,
+      "hit": true
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 22.2,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 22.2001,
+      "hit": true
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 22.2,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 22.21,
+      "hit": true
+    },
+    {
+      "rule": "glucose",
+      "name": "血糖",
+      "thr": 22.2,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 22.2,
+      "hit": false
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 1.5,
+      "dir": "lo",
+      "delta": 1e-06,
+      "value": 1.499999,
+      "hit": true
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 1.5,
+      "dir": "lo",
+      "delta": 0.0001,
+      "value": 1.4999,
+      "hit": true
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 1.5,
+      "dir": "lo",
+      "delta": 0.01,
+      "value": 1.49,
+      "hit": true
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 1.5,
+      "dir": "lo",
+      "delta": 0.0,
+      "value": 1.5,
+      "hit": false
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 3.5,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 3.500001,
+      "hit": true
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 3.5,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 3.5001,
+      "hit": true
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 3.5,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 3.51,
+      "hit": true
+    },
+    {
+      "rule": "calcium",
+      "name": "总钙",
+      "thr": 3.5,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 3.5,
+      "hit": false
+    },
+    {
+      "rule": "creatinine",
+      "name": "肌酐",
+      "thr": 707.0,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 707.000001,
+      "hit": true
+    },
+    {
+      "rule": "creatinine",
+      "name": "肌酐",
+      "thr": 707.0,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 707.0001,
+      "hit": true
+    },
+    {
+      "rule": "creatinine",
+      "name": "肌酐",
+      "thr": 707.0,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 707.01,
+      "hit": true
+    },
+    {
+      "rule": "creatinine",
+      "name": "肌酐",
+      "thr": 707.0,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 707.0,
+      "hit": false
+    },
+    {
+      "rule": "alt",
+      "name": "谷丙转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 1000.000001,
+      "hit": true
+    },
+    {
+      "rule": "alt",
+      "name": "谷丙转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 1000.0001,
+      "hit": true
+    },
+    {
+      "rule": "alt",
+      "name": "谷丙转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 1000.01,
+      "hit": true
+    },
+    {
+      "rule": "alt",
+      "name": "谷丙转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 1000.0,
+      "hit": true
+    },
+    {
+      "rule": "ast",
+      "name": "谷草转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 1000.000001,
+      "hit": true
+    },
+    {
+      "rule": "ast",
+      "name": "谷草转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 1000.0001,
+      "hit": true
+    },
+    {
+      "rule": "ast",
+      "name": "谷草转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 1000.01,
+      "hit": true
+    },
+    {
+      "rule": "ast",
+      "name": "谷草转氨酶",
+      "thr": 1000.0,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 1000.0,
+      "hit": true
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "delta": 1e-06,
+      "value": 1.999999,
+      "hit": true
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "delta": 0.0001,
+      "value": 1.9999,
+      "hit": true
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "delta": 0.01,
+      "value": 1.99,
+      "hit": true
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "delta": 0.0,
+      "value": 2.0,
+      "hit": false
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 30.0,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 30.000001,
+      "hit": true
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 30.0,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 30.0001,
+      "hit": true
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 30.0,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 30.01,
+      "hit": true
+    },
+    {
+      "rule": "wbc",
+      "name": "白细胞",
+      "thr": 30.0,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 30.0,
+      "hit": false
+    },
+    {
+      "rule": "hemoglobin",
+      "name": "血红蛋白",
+      "thr": 60.0,
+      "dir": "lo",
+      "delta": 1e-06,
+      "value": 59.999999,
+      "hit": true
+    },
+    {
+      "rule": "hemoglobin",
+      "name": "血红蛋白",
+      "thr": 60.0,
+      "dir": "lo",
+      "delta": 0.0001,
+      "value": 59.9999,
+      "hit": true
+    },
+    {
+      "rule": "hemoglobin",
+      "name": "血红蛋白",
+      "thr": 60.0,
+      "dir": "lo",
+      "delta": 0.01,
+      "value": 59.99,
+      "hit": true
+    },
+    {
+      "rule": "hemoglobin",
+      "name": "血红蛋白",
+      "thr": 60.0,
+      "dir": "lo",
+      "delta": 0.0,
+      "value": 60.0,
+      "hit": false
+    },
+    {
+      "rule": "platelet",
+      "name": "血小板",
+      "thr": 30.0,
+      "dir": "lo",
+      "delta": 1e-06,
+      "value": 29.999999,
+      "hit": true
+    },
+    {
+      "rule": "platelet",
+      "name": "血小板",
+      "thr": 30.0,
+      "dir": "lo",
+      "delta": 0.0001,
+      "value": 29.9999,
+      "hit": true
+    },
+    {
+      "rule": "platelet",
+      "name": "血小板",
+      "thr": 30.0,
+      "dir": "lo",
+      "delta": 0.01,
+      "value": 29.99,
+      "hit": true
+    },
+    {
+      "rule": "platelet",
+      "name": "血小板",
+      "thr": 30.0,
+      "dir": "lo",
+      "delta": 0.0,
+      "value": 30.0,
+      "hit": false
+    },
+    {
+      "rule": "inr",
+      "name": "INR",
+      "thr": 3.0,
+      "dir": "hi",
+      "delta": 1e-06,
+      "value": 3.000001,
+      "hit": true
+    },
+    {
+      "rule": "inr",
+      "name": "INR",
+      "thr": 3.0,
+      "dir": "hi",
+      "delta": 0.0001,
+      "value": 3.0001,
+      "hit": true
+    },
+    {
+      "rule": "inr",
+      "name": "INR",
+      "thr": 3.0,
+      "dir": "hi",
+      "delta": 0.01,
+      "value": 3.01,
+      "hit": true
+    },
+    {
+      "rule": "inr",
+      "name": "INR",
+      "thr": 3.0,
+      "dir": "hi",
+      "delta": 0.0,
+      "value": 3.0,
+      "hit": false
+    }
+  ]
+}
