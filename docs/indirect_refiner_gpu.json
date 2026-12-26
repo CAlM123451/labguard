@@ -1,0 +1,70 @@
+{
+  "source": "NHANES 2011-2018",
+  "method": "refineR-style indirect (Ammer 2021, PMID 34362961)",
+  "analytes": [
+    {
+      "label": "肌酐",
+      "direct_healthy": [
+        44.29,
+        142.76
+      ],
+      "direct_mixed": [
+        43.73,
+        168.36
+      ],
+      "indirect_mixed": [
+        46.17,
+        153.88
+      ],
+      "L_indirect": -0.65
+    },
+    {
+      "label": "GGT",
+      "direct_healthy": [
+        7.43,
+        91.65
+      ],
+      "direct_mixed": [
+        7.45,
+        98.9
+      ],
+      "indirect_mixed": [
+        7.88,
+        83.25
+      ],
+      "L_indirect": -0.45
+    },
+    {
+      "label": "白蛋白",
+      "direct_healthy": [
+        35.29,
+        49.32
+      ],
+      "direct_mixed": [
+        34.69,
+        66.98
+      ],
+      "indirect_mixed": [
+        37.08,
+        51.85
+      ],
+      "L_indirect": -1.4
+    },
+    {
+      "label": "尿酸",
+      "direct_healthy": [
+        172.71,
+        501.72
+      ],
+      "direct_mixed": [
+        177.7,
+        628.65
+      ],
+      "indirect_mixed": [
+        191.82,
+        591.17
+      ],
+      "L_indirect": -0.3
+    }
+  ]
+}

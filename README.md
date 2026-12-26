@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 间接法参考区间（refineR 思想，Ammer 2021）
+
+**用常规数据（健康+病理混合）估参考区间**：10% 病理时，间接法把「直接法被拉偏」的带回健康值（白蛋白 66.98→51.85 vs 健康 49.32）；**30% 病理时失效**（简化版）。详见 [docs/INDIRECT_REFINER.md](docs/INDIRECT_REFINER.md)。
+
 ## 连续 LMS 曲线（L(t)M(t)S(t)，GAMLSS 形态）+ MoonBit 版 LMS
 
 - 连续 LMS（GPU）：肌酐 L 0→−0.75、M 68.9→88.6；GGT 50 岁上界 388（固定 60 过窄）；
