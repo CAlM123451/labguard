@@ -14,10 +14,10 @@
 
 | 维度 | 看这里 |
 |---|---|
-| **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 5,400 行 / 154 测试） |
-| **02 技术贡献与攻关** | `docs/DESIGN.md`（取舍：不猜/开闭边界/负数区间/单位换算）、`docs/CLINICAL.md`（公式与争议）、`docs/BUGS_FOUND.md`（修过的 6 个真实缺陷） |
+| **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 9,773 行 / 292 测试） |
+| **02 技术贡献与攻关** | `docs/DESIGN.md`（取舍：不猜/开闭边界/负数区间/单位换算）、`docs/CLINICAL.md`（公式与争议）、`docs/BUGS_FOUND.md`（修过的 20 个真实缺陷） |
 | **03 生态增量** | `docs/ECOSYSTEM_REVIEW.md`（查重：mooncakes 无同款 + 价值 3 句话）、`docs/COMPARISON.md`（vs LIS/Python 对照） |
-| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 96.2% |
+| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2043/2043） |
 
 ## 全部文档
 
