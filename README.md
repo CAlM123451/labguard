@@ -61,6 +61,12 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 科研报告：BPRI（贝叶斯个体化区间）+ 年龄连续参考区间
+
+- **BPRI**：经验贝叶斯收缩 θ=(μ/τ²+nȳ/s²)/(1/τ²+n/s²) → 8 亚群（年龄×性别）参考区间；**发现 GGT 负下限 = 偏态指标不能套正态 BPRI**；
+- **年龄连续区间**（LOESS on GPU）：白蛋白 44.2→41.6、尿酸 290→339、GGT 峰 50 岁 → **固定区间对两端不准**；
+- 详见 [docs/RESEARCH_BPRI_AGE.md](docs/RESEARCH_BPRI_AGE.md)。
+
 ## 异常共现贝叶斯（COOCCURRENCE · 新算法）
 
 看到某指标异常时「还该看哪些」：`labguard cooccur ALT` → **AST 58.81%（lift 6.22）**、GGT 38.31%。从 NHANES 26,673 人学得；详见 [docs/COOCCURRENCE.md](docs/COOCCURRENCE.md)。
