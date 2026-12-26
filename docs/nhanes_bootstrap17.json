@@ -1,0 +1,195 @@
+{
+  "n_rows": 26673,
+  "B": 2000,
+  "seed": 20261226,
+  "source": "NHANES 2011-2018 (4 cycles)",
+  "analytes": [
+    {
+      "label": "血清钾",
+      "n": 24681,
+      "inside_pct": 95.08,
+      "ci95": [
+        94.8,
+        95.34
+      ],
+      "standard": "WS/T 404.3-2012",
+      "ws402_pass_rate_20subjects": 94.0
+    },
+    {
+      "label": "血清钠",
+      "n": 24688,
+      "inside_pct": 90.83,
+      "ci95": [
+        90.48,
+        91.18
+      ],
+      "standard": "WS/T 404.3-2012",
+      "ws402_pass_rate_20subjects": 66.0
+    },
+    {
+      "label": "血清氯",
+      "n": 24688,
+      "inside_pct": 93.21,
+      "ci95": [
+        92.91,
+        93.54
+      ],
+      "standard": "WS/T 404.3-2012",
+      "ws402_pass_rate_20subjects": 86.5
+    },
+    {
+      "label": "肌酐",
+      "n": 24687,
+      "inside_pct": 67.25,
+      "ci95": [
+        66.63,
+        67.81
+      ],
+      "standard": "WS/T 404.5-2015(男20-59)",
+      "ws402_pass_rate_20subjects": 2.5
+    },
+    {
+      "label": "总钙",
+      "n": 24643,
+      "inside_pct": 97.22,
+      "ci95": [
+        97.01,
+        97.42
+      ],
+      "standard": "WS/T 404.6-2015",
+      "ws402_pass_rate_20subjects": 100.0
+    },
+    {
+      "label": "磷",
+      "n": 24685,
+      "inside_pct": 88.73,
+      "ci95": [
+        88.32,
+        89.11
+      ],
+      "standard": "WS/T 404.6-2015",
+      "ws402_pass_rate_20subjects": 57.0
+    },
+    {
+      "label": "肌酸激酶",
+      "n": 24657,
+      "inside_pct": 84.63,
+      "ci95": [
+        84.17,
+        85.08
+      ],
+      "standard": "WS/T 404.7-2015(男)",
+      "ws402_pass_rate_20subjects": 42.5
+    },
+    {
+      "label": "乳酸脱氢酶",
+      "n": 24549,
+      "inside_pct": 66.75,
+      "ci95": [
+        66.17,
+        67.33
+      ],
+      "standard": "WS/T 404.7-2015",
+      "ws402_pass_rate_20subjects": 2.0
+    },
+    {
+      "label": "ALT",
+      "n": 24681,
+      "inside_pct": 93.68,
+      "ci95": [
+        93.36,
+        93.98
+      ],
+      "standard": "WS/T 404.1-2012(男)",
+      "ws402_pass_rate_20subjects": 88.0
+    },
+    {
+      "label": "AST",
+      "n": 24658,
+      "inside_pct": 89.78,
+      "ci95": [
+        89.39,
+        90.15
+      ],
+      "standard": "WS/T 404.1-2012(男)",
+      "ws402_pass_rate_20subjects": 68.0
+    },
+    {
+      "label": "ALP",
+      "n": 24684,
+      "inside_pct": 83.69,
+      "ci95": [
+        83.23,
+        84.17
+      ],
+      "standard": "WS/T 404.1-2012(男)",
+      "ws402_pass_rate_20subjects": 25.0
+    },
+    {
+      "label": "GGT",
+      "n": 24684,
+      "inside_pct": 85.66,
+      "ci95": [
+        85.24,
+        86.1
+      ],
+      "standard": "WS/T 404.1-2012(男)",
+      "ws402_pass_rate_20subjects": 40.5
+    },
+    {
+      "label": "总蛋白",
+      "n": 24665,
+      "inside_pct": 94.14,
+      "ci95": [
+        93.87,
+        94.43
+      ],
+      "standard": "WS/T 404.2-2012",
+      "ws402_pass_rate_20subjects": 89.5
+    },
+    {
+      "label": "白蛋白",
+      "n": 24690,
+      "inside_pct": 81.84,
+      "ci95": [
+        81.36,
+        82.3
+      ],
+      "standard": "WS/T 404.2-2012",
+      "ws402_pass_rate_20subjects": 28.5
+    },
+    {
+      "label": "总胆红素",
+      "n": 24675,
+      "inside_pct": 98.75,
+      "ci95": [
+        98.61,
+        98.88
+      ],
+      "standard": "WS/T 404.4-2018(男)",
+      "ws402_pass_rate_20subjects": 100.0
+    },
+    {
+      "label": "尿酸",
+      "n": 24680,
+      "inside_pct": 87.3,
+      "ci95": [
+        86.9,
+        87.73
+      ],
+      "standard": "常用参考",
+      "ws402_pass_rate_20subjects": 57.0
+    },
+    {
+      "label": "尿素",
+      "n": 24684,
+      "inside_pct": 80.48,
+      "ci95": [
+        79.98,
+        80.95
+      ],
+      "standard": "WS/T 404.5-2015(男20-59)",
+      "ws402_pass_rate_20subjects": 18.5
+    }
+  ]
+}

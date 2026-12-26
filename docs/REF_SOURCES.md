@@ -43,3 +43,17 @@ python scripts/pubmed_lookup.py          # 10 个主题 × top2 → docs/pubmed_
 python scripts/pubmed_lookup.py --query "reference change value biological variation"
 # 有 NCBI API key 更快：export NCBI_API_KEY=xxx（3 req/s → 10 req/s）
 ```
+
+## 6. 对照文献（预警评分 / Δ检查 / 趋势监测）
+
+| 主题 | 文献 | PMID |
+|---|---|---|
+| 早期预警评分（NEWS vs SIRS/SOFA/qSOFA） | Expert Rev Anti Infect Ther 2023 | 37450490 |
+| NEWS 在急诊识别脓毒症 | Am J Emerg Med 2019 | 30470600 |
+| 患者实时质控（PBRTQC）综述 | Clin Chem 2019 | 31263035 |
+| 单分析物 Δ 检查规则选择（logistic 回归） | J Appl Lab Med 2024 | 38959067 |
+| 生命体征趋势预测恶化（系统评价） | PLoS One 2019 | 30645637 |
+
+**读法**：NEWS/SOFA 是「多变量评分」（把生命体征+检验加权成一个总分），
+本库的 `CPS` 是「单分析物离阈值的统计学距离」（RD 步距 + k 次越线概率），
+**不替代 NEWS**——两者一个「综合评分」、一个「单项预警」，可互补。
