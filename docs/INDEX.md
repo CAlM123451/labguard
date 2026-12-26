@@ -74,7 +74,7 @@
 
 ```bash
 moon check --deny-warn                                    # 零警告
-moon test --deny-warn --target all                        # 154 测试 × 4 后端
+moon test --deny-warn --target all                        # 292 测试 × 4 后端
 moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M   # 综合病例
 moon run cmd/main -- rules-src                            # 25 条规则 + 出处
 moon run cmd/main -- validate 血清钾 30 M <20 个值...>    # WS/T 402 验证
