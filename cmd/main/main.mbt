@@ -181,6 +181,14 @@ fn main {
     run_validate(args)
     return
   }
+  if cmd == "pri" {
+    run_pri(args)
+    return
+  }
+  if cmd == "trend" {
+    run_trend(args)
+    return
+  }
   if cmd == "import" {
     run_import(args)
     return
@@ -819,5 +827,114 @@ fn run_import(args : Array[String]) -> Unit {
   let derived = @labguard.derive_notes(items, age, sex)
   if derived.length() > 0 {
     println("\n派生指标：\n" + @labguard.derived_to_text(derived))
+  }
+}
+
+///|
+fn run_pri(args : Array[String]) -> Unit {
+  if args.length() < 5 {
+    println(
+      "用法：labguard pri <当前值> <历史值1> <历史值2> ... [--cvi N --cva N]",
+    )
+    return
+  }
+  match @labguard.parse_number(args[2]) {
+    None => {
+      println("当前值须为数字")
+      return
+    }
+    Some(cur) => {
+      let hist : Array[Double] = []
+      let mut cvi = 4.8
+      let mut cva = 1.0
+      let mut i = 3
+      while i < args.length() {
+        if args[i] == "--cvi" && i + 1 < args.length() {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(x) => cvi = x
+            None => ()
+          }
+          i = i + 2
+        } else if args[i] == "--cva" && i + 1 < args.length() {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(x) => cva = x
+            None => ()
+          }
+          i = i + 2
+        } else {
+          match @labguard.parse_number(args[i]) {
+            Some(x) => hist.push(x)
+            None => ()
+          }
+          i = i + 1
+        }
+      }
+      match @labguard.personalized_interval(hist, cva, cvi, 1.96) {
+        Some(p) => {
+          println(p.note)
+          match @labguard.pri_verdict(cur, hist, cva, cvi, 1.96) {
+            Some(v) =>
+              println(
+                "当前值 " +
+                @labguard.format_number(cur) +
+                " → 个体化区间内：" +
+                (if v == "in" {
+                  "内"
+                } else if v == "high" {
+                  "高（超出 PRI 上界）"
+                } else {
+                  "低（低于 PRI 下界）"
+                }),
+              )
+            None => ()
+          }
+        }
+        None => println("需要至少 2 个历史值（且 >0）")
+      }
+    }
+  }
+}
+
+///|
+fn run_trend(args : Array[String]) -> Unit {
+  if args.length() < 4 {
+    println(
+      "用法：labguard trend <值1> <值2> <值3> ... [--cvi N --cva N]",
+    )
+    return
+  }
+  let series : Array[Double] = []
+  let mut cvi = 4.8
+  let mut cva = 1.0
+  let mut i = 2
+  while i < args.length() {
+    if args[i] == "--cvi" && i + 1 < args.length() {
+      match @labguard.parse_number(args[i + 1]) {
+        Some(x) => cvi = x
+        None => ()
+      }
+      i = i + 2
+    } else if args[i] == "--cva" && i + 1 < args.length() {
+      match @labguard.parse_number(args[i + 1]) {
+        Some(x) => cva = x
+        None => ()
+      }
+      i = i + 2
+    } else {
+      match @labguard.parse_number(args[i]) {
+        Some(x) => series.push(x)
+        None => ()
+      }
+      i = i + 1
+    }
+  }
+  match @labguard.trend_score(series, cva, cvi, 1.96) {
+    Some(score) =>
+      println(
+        "趋势评分 TrendScore = " +
+        @labguard.format_number(score) +
+        " / 100（0=无趋势，100=强单向变化；≥60 建议关注）",
+      )
+    None => println("需要至少 3 个数值（且 >0、CVa/CVi 合法）")
   }
 }

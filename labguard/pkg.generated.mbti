@@ -61,6 +61,8 @@ pub fn effective_osmolarity(Double, Double) -> Double?
 
 pub fn egfr_stage(Double) -> String
 
+pub fn ewma_setpoint(Array[Double], Double) -> Double?
+
 pub fn fill_ranges_from_standard(Array[LabItem], Double, Sex) -> Array[LabItem]
 
 pub fn fluctuation_scale(Double, Double, Double) -> Double?
@@ -125,9 +127,13 @@ pub fn parse_number(String) -> Double?
 
 pub fn parse_range(String) -> RangeForm?
 
+pub fn personalized_interval(Array[Double], Double, Double, Double) -> PriResult?
+
 pub fn pf_ratio(Double, Double) -> Double?
 
 pub fn plasma_osmolarity(Double, Double, Double) -> Double?
+
+pub fn pri_verdict(Double, Array[Double], Double, Double, Double) -> String?
 
 pub fn proximity_assess(Double, Double, Double, Double, Int32) -> ProximityResult?
 
@@ -156,6 +162,8 @@ pub fn rule_id_for(LabItem) -> String?
 pub fn rule_threshold(String, Double) -> (Double, String)?
 
 pub fn standard_base_excess(Double, Double) -> Double?
+
+pub fn trend_score(Array[Double], Double, Double, Double) -> Double?
 
 pub fn validate_interval(Array[Double], Double, Double) -> IntervalValidation
 
@@ -305,6 +313,15 @@ pub(all) struct NormalizedUnit {
   value : Double
   converted : Bool
   unit : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PriResult {
+  center : Double
+  low : Double
+  high : Double
+  n : Int32
+  note : String
 }
 
 #derive(Eq, @debug.Debug)

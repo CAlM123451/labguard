@@ -28,6 +28,7 @@
 | `docs/USE_CASES.md` | 5 个真实使用场景（可复制命令 + 真实输出） |
 | `docs/SCENARIOS.md` | **使用场景深度版：LIS/仪器 vs labguard 分工；audit/diff/儿童/RCV/CPS** |
 | `docs/LIS_IMPORT.md` | 接 LIS/仪器数据：HL7 v2 ORU / CSV / LOINC→中文名 |
+| `docs/PRI_TREND.md` | 新算法：个体化参考区间 PRI + 趋势评分 TrendScore |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
 | `docs/RULE_REFS.md` | 30 条规则 → PubMed 文献（人工审核 25/30） |
