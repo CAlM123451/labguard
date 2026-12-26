@@ -61,6 +61,10 @@
 - 验收自查 → [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) ｜ 架构 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 与替代方案对比 → [docs/COMPARISON.md](docs/COMPARISON.md) ｜ 验证闭环 → [docs/CROSSCHECK.md](docs/CROSSCHECK.md) / [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md)
 
+## 多变量参考区域（Mahalanobis + χ²）
+
+`labguard mv 6 150 4 140 1 1 0.5` → **D²=112（阈值 5.94）→ 超出多变量参考区域**；`mv_ref_2`/`mv_ref_3`（2/3 变量）。详见 [docs/MVREF.md](docs/MVREF.md)。
+
 ## CDL 层（临床决策阈值）— MoonBit 产品化
 
 `labguard cdl 血糖 7.2 mmol/L` → **空腹血糖·糖尿病（ADA 2024）**；内置 5 条带出处（血糖 7.0/IFG 5.6–6.9、HbA1c 6.5、尿酸 420、LDL 3.4）。详见 [docs/CDL_API.md](docs/CDL_API.md)。

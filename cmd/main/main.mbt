@@ -195,6 +195,10 @@ fn main {
     run_clean(args)
     return
   }
+  if cmd == "mv" {
+    run_mv(args)
+    return
+  }
   if cmd == "cdl" {
     run_cdl(args)
     return
@@ -1452,5 +1456,29 @@ fn run_cdl(args : Array[String]) -> Unit {
       println("  出处：" + h.source)
     }
     None => println("未达到内置 CDL（或该项目不在 CDL 表内）")
+  }
+}
+
+///|
+/// mv：多变量参考区域（2 变量）—— Mahalanobis D² vs χ²(2) 95%。
+fn run_mv(args : Array[String]) -> Unit {
+  if args.length() < 9 {
+    println("用法：labguard mv <x1> <x2> <m1> <m2> <v1> <v2> <cov>")
+    println(
+      "      例：labguard mv 6 150 4 140 1 1 0.5 → D²=112 → 超出",
+    )
+    return
+  }
+  let x1 = parse_or(args[2], 0.0)
+  let x2 = parse_or(args[3], 0.0)
+  let m1 = parse_or(args[4], 0.0)
+  let m2 = parse_or(args[5], 0.0)
+  let v1 = parse_or(args[6], 1.0)
+  let v2 = parse_or(args[7], 1.0)
+  let cov = parse_or(args[8], 0.0)
+  match @labguard.mv_ref_2(x1, x2, m1, m2, v1, v2, cov) {
+    Some(r) => println(r.note)
+    None =>
+      println("协方差矩阵奇异（v1·v2 ≤ cov²）或参数无效")
   }
 }

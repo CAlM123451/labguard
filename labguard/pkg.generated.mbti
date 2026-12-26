@@ -39,6 +39,8 @@ pub fn calcium_level(Double) -> String
 
 pub fn check_proximity(String, Double, Double, Int32) -> String?
 
+pub fn chi2_95(Int32) -> Double?
+
 pub fn ckd_epi_2021(Double, Double, Sex) -> EgfrResult?
 
 pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
@@ -95,6 +97,10 @@ pub fn interval_status_counts() -> Array[(String, Int32)]
 
 pub fn interval_to_range(IntervalRow) -> RangeForm
 
+pub fn inv2(Double, Double, Double) -> ((Double, Double), (Double, Double))?
+
+pub fn inv3(Array[Array[Double]]) -> Array[Array[Double]]?
+
 pub fn is_near_proximity(String, Double) -> Bool
 
 pub fn item_arrow(JudgedItem) -> String
@@ -126,6 +132,10 @@ pub fn loinc_to_name(String) -> String?
 pub fn lookup_interval(String, Double, Sex) -> IntervalRow?
 
 pub fn multi_abnormality_score(Report) -> MasResult
+
+pub fn mv_ref_2(Double, Double, Double, Double, Double, Double, Double) -> MvResult?
+
+pub fn mv_ref_3(Double, Double, Double, Double, Double, Double, Array[Array[Double]]) -> MvResult?
 
 pub fn normal_interval(Array[Double]) -> (Double, Double)?
 
@@ -396,6 +406,14 @@ pub(all) struct MasResult {
   score : Double
   n_abnormal : Int32
   top : Array[String]
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct MvResult {
+  d2 : Double
+  threshold : Double
+  outlier : Bool
   note : String
 }
 
