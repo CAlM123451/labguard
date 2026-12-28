@@ -44,6 +44,10 @@
 | **凭什么信** | 对拍 1000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **3.3 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · 27 个已修 bug → [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | **在线试** | https://calm123451.github.io/labguard/demo/ |
 
+![labguard 在线 demo](docs/images/demo.png)
+
+> 截图：左输入（检验结果 / CPS / 复核），右结果（4 张统计卡 + 逐条判定 + 危急值 / 需核实 / CPS 临近分区）。
+
 ## 外部标准与文献（LOINC / ICD-11 / PubMed）
 
 - **LOINC**：34 分析物全部带码（`labguard loinc`）；
