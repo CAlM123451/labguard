@@ -47,6 +47,20 @@ jobs:
       - name: cross-check (python reference, 200 cases)
         run: python3 scripts/cross_check.py 200
 
+      # 新增：把 MoonBit 编译成 JS，跑「模糊测试 + CLI↔JS 对拍」——防止 demo 的 JS 接口退化
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: build demo JS + fuzz + CLI↔JS parity
+        run: |
+          moon build --target js --release
+          JS_ART=_build/js/release/build/demo/demo.js
+          # 1) 模糊测试 33k 次（含随机字节 / 怪异输入）
+          LABGUARD_JS_MOD=$JS_ART node scripts/fuzz_js_api.mjs docs/fuzz_js_api.json
+          # 2) 用刚构建的 JS 与 CLI 对拍 300 行
+          LABGUARD_JS_MOD=$JS_ART python3 scripts/cross_check_js.py 300
+
       - name: bench regression
         run: python3 scripts/bench_regression.py
 

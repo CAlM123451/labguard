@@ -90,6 +90,8 @@ pub fn labguard_demo(text : String) -> String {
 
 ///|
 /// 简单 JSON 字符串转义（引号 / 反斜杠 / 控制字符）。
+/// RFC 8259 要求 U+0000–U+001F 全部转义，否则 JSON.parse 会抛
+/// "Bad control character in string literal"。这里统一转成 \u00XX。
 fn escape(s : String) -> String {
   let sb = StringBuilder()
   for ch in s {
@@ -99,7 +101,33 @@ fn escape(s : String) -> String {
       '\n' => sb.write_string("\\n")
       '\r' => sb.write_string("\\r")
       '\t' => sb.write_string("\\t")
-      _ => sb.write_char(ch)
+      _ =>
+        if ch.to_int() < 0x20 {
+          sb.write_string("\\u00" + hex2(ch.to_int()))
+        } else {
+          sb.write_char(ch)
+        }
+    }
+  }
+  sb.to_string()
+}
+
+///|
+/// 0–255 的两位小写十六进制（用于 \u00XX 转义）。
+/// 注意 hi 与 lo 可能相同（如 0x11），所以必须各查一遍，不能合并成一个条件。
+fn hex2(n : Int32) -> String {
+  let digits = "0123456789abcdef"
+  let hi = n / 16 % 16
+  let lo = n % 16
+  let sb = StringBuilder()
+  for i, c in digits {
+    if i == hi {
+      sb.write_char(c)
+    }
+  }
+  for i, c in digits {
+    if i == lo {
+      sb.write_char(c)
     }
   }
   sb.to_string()

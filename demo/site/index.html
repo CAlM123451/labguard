@@ -3,53 +3,220 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>labguard 在线试算 — 检验结果判定 / 危急值 / CPS</title>
+<title>labguard 在线试算 — 检验结果判定 · 危急值 · CPS</title>
 <style>
-  :root { --fg:#1f2328; --muted:#6e7781; --bg:#f6f8fa; --card:#fff; --line:#d0d7de; --hi:#d1242f; --lo:#0969da; --ok:#1a7f37; }
+  :root {
+    --bg: #0b0f14;
+    --bg2: #11161d;
+    --panel: #151b23;
+    --panel2: #1a222c;
+    --line: #263141;
+    --line2: #33465e;
+    --fg: #dbe4ef;
+    --muted: #8b9bb0;
+    --acc: #4fd1c5;
+    --acc2: #7dd3fc;
+    --hi: #fb7185;
+    --lo: #60a5fa;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--fg); background:var(--bg); }
-  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 20px; }
-  header h1 { margin:0; font-size:18px; }
-  header p { margin:4px 0 0; color:var(--muted); font-size:12px; }
-  main { max-width: 1100px; margin: 0 auto; padding: 18px 20px 60px; display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
-  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
-  .card h2 { font-size:13px; margin:0 0 8px; color:var(--muted); font-weight:600; letter-spacing:.02em; }
-  textarea { width:100%; min-height:170px; font:13px/1.5 ui-monospace,Consolas,monospace; border:1px solid var(--line); border-radius:6px; padding:8px; resize:vertical; }
-  button { font:13px/1 inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
-  button.primary { background:#1f883d; color:#fff; border-color:#1f883d; }
-  button:hover { filter: brightness(.97); }
-  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
-  .row label { color:var(--muted); font-size:12px; }
-  input[type=number] { width:76px; padding:5px 6px; border:1px solid var(--line); border-radius:6px; font:13px/1 ui-monospace,Consolas,monospace; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; font-size:12px; }
-  .tag { display:inline-block; padding:0 6px; border-radius:9px; font-size:12px; line-height:18px; }
-  .tag.high { color:var(--hi); background:#ffebe9; font-weight:600; }
-  .tag.low { color:var(--lo); background:#ddf4ff; font-weight:600; }
-  .tag.normal { color:var(--ok); background:#dafbe1; }
-  .tag.unknown { color:var(--muted); background:#eaeef2; }
-  .crit { border-left:3px solid var(--hi); background:#fff5f5; padding:6px 10px; margin:6px 0; border-radius:4px; }
-  .verify { border-left:3px solid #bf8700; background:#fff8c5; padding:6px 10px; margin:6px 0; border-radius:4px; }
-  .prox { border-left:3px solid #8250df; background:#fbefff; padding:6px 10px; margin:6px 0; border-radius:4px; }
-  .muted { color:var(--muted); }
-  .small { font-size:12px; }
-  code { font:12px ui-monospace,Consolas,monospace; background:#f6f8fa; padding:1px 4px; border-radius:4px; }
-  .legend span { margin-right:10px; }
-  #status { color:var(--muted); font-size:12px; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0; color: var(--fg); background: var(--bg);
+    font: 14px/1.65 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, rgba(79,209,197,.10), transparent 60%),
+      radial-gradient(800px 480px at 92% 0%, rgba(125,211,252,.09), transparent 60%);
+  }
+  a { color: var(--acc2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font: 12px ui-monospace, Consolas, monospace; background: rgba(255,255,255,.06); padding: 1px 5px; border-radius: 5px; }
+
+  /* ---------- header ---------- */
+  header { max-width: 1180px; margin: 0 auto; padding: 26px 22px 6px; }
+  .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+    font-weight: 800; font-size: 17px; color: #08131a;
+    background: linear-gradient(135deg, #4fd1c5, #7dd3fc);
+    box-shadow: 0 6px 18px rgba(79,209,197,.25);
+  }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: .3px; }
+  .brand .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line2); padding: 2px 8px; border-radius: 999px; }
+  .sub { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; max-width: 880px; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 22px 0; max-width: 1180px; margin: 0 auto; }
+  .pill {
+    font-size: 11.5px; color: var(--muted); border: 1px solid var(--line);
+    background: rgba(255,255,255,.02); padding: 4px 10px; border-radius: 999px;
+  }
+  .pill b { color: var(--fg); font-weight: 600; }
+
+  /* ---------- layout ---------- */
+  main { max-width: 1180px; margin: 0 auto; padding: 16px 22px 70px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+  .card {
+    background: linear-gradient(180deg, var(--panel) 0%, var(--bg2) 100%);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 16px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    position: relative;
+  }
+  .card.col { display: flex; flex-direction: column; gap: 14px; }
+  .card h2 { font-size: 13px; margin: 0 0 2px; color: var(--fg); font-weight: 650; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
+  .card h2 .num {
+    width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center;
+    font-size: 11px; color: #0b141a; background: linear-gradient(135deg, #4fd1c5, #7dd3fc);
+  }
+  .card h2 .hint { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .divider { height: 1px; background: linear-gradient(90deg, var(--line), transparent); margin: 2px 0 2px; }
+
+  textarea {
+    width: 100%; min-height: 148px; resize: vertical;
+    font: 12.5px/1.55 ui-monospace, Consolas, "Cascadia Mono", monospace;
+    color: var(--fg); background: #0e141b; border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px 12px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea:focus { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(79,209,197,.12); }
+  textarea.short { min-height: 92px; }
+
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row label { color: var(--muted); font-size: 11.5px; display: flex; align-items: center; gap: 6px; }
+  input[type=number], select {
+    font: 12.5px ui-monospace, Consolas, monospace; color: var(--fg);
+    background: #0e141b; border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 8px; width: 78px; outline: none;
+  }
+  select { width: auto; }
+  input[type=number]:focus, select:focus { border-color: var(--acc); }
+
+  button {
+    font: 13px/1 inherit; font-weight: 600; color: var(--fg);
+    background: var(--panel2); border: 1px solid var(--line2);
+    border-radius: 9px; padding: 9px 15px; cursor: pointer;
+    transition: transform .06s, background .15s, border-color .15s;
+  }
+  button:hover { background: #202b38; border-color: var(--acc); }
+  button:active { transform: translateY(1px); }
+  button.primary {
+    color: #08161b; background: linear-gradient(135deg, #4fd1c5, #7dd3fc);
+    border-color: transparent; box-shadow: 0 6px 16px rgba(79,209,197,.22);
+  }
+  button.primary:hover { filter: brightness(1.05); }
+  button.ghost { background: transparent; }
+  button.sm { padding: 6px 10px; font-size: 12px; font-weight: 500; border-radius: 8px; }
+
+  /* ---------- results ---------- */
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
   .err { color: var(--hi); }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 4px; }
+  @media (max-width: 480px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: rgba(255,255,255,.025); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 10px;
+  }
+  .stat .k { font-size: 11px; color: var(--muted); }
+  .stat .v { font-size: 19px; font-weight: 750; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .stat.crit .v { color: var(--hi); }
+  .stat.verify .v { color: var(--warn); }
+  .stat.prox .v { color: var(--violet); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; padding: 6px 6px; color: var(--muted); font-weight: 600; font-size: 11.5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,.045); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.note { color: var(--muted); font-size: 11.5px; }
+  td.val { font-variant-numeric: tabular-nums; font-weight: 650; white-space: nowrap; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 650; line-height: 19px; white-space: nowrap;
+  }
+  .tag.high { color: #ffd4d9; background: rgba(251,113,133,.16); border: 1px solid rgba(251,113,133,.35); }
+  .tag.low { color: #cfe3ff; background: rgba(96,165,250,.16); border: 1px solid rgba(96,165,250,.35); }
+  .tag.normal { color: #c7f5e3; background: rgba(52,211,153,.13); border: 1px solid rgba(52,211,153,.28); }
+  .tag.unknown { color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+
+  .box { border-left: 3px solid var(--line2); background: rgba(255,255,255,.025); padding: 9px 12px; border-radius: 8px; margin: 6px 0; font-size: 12.5px; }
+  .box.crit { border-left-color: var(--hi); background: rgba(251,113,133,.08); }
+  .box.verify { border-left-color: var(--warn); background: rgba(251,191,36,.07); }
+  .box.prox { border-left-color: var(--violet); background: rgba(167,139,250,.08); }
+  .box .t { font-weight: 650; }
+  .box .d { color: var(--muted); font-size: 11.5px; }
+
+  .sec-title { font-size: 12px; font-weight: 700; margin: 12px 0 4px; display: flex; align-items: center; gap: 7px; }
+  .sec-title.crit { color: var(--hi); }
+  .sec-title.verify { color: var(--warn); }
+  .sec-title.prox { color: var(--violet); }
+  .sec-title .dot { width: 7px; height: 7px; border-radius: 99px; background: currentColor; }
+
+  /* CPS meter */
+  .cps-meter { height: 8px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; margin: 8px 0 4px; }
+  .cps-meter > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34d399, #fbbf24, #fb7185); }
+  .cps-scale { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+
+  /* toast */
+  #toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+    background: #1c2532; border: 1px solid var(--line2); color: var(--fg);
+    padding: 8px 14px; border-radius: 10px; font-size: 12.5px; opacity: 0; pointer-events: none;
+    transition: opacity .18s, transform .18s; z-index: 99;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* 小屏：表格收成「项目 / 结果 / 判定」，单位并进结果、依据折到下一行 */
+  @media (max-width: 620px) {
+    table { font-size: 12px; }
+    th:nth-child(3), td:nth-child(3) { display: none; }
+    th:nth-child(5), td:nth-child(5) { display: none; }
+    td { padding: 8px 4px; }
+    td:first-child { max-width: 46vw; word-break: break-all; }
+    .card { padding: 13px 12px 12px; }
+    .card h2 .hint { display: none; }
+  }
+
+  /* 窄屏：CPS 输入一行放不下，允许折行更紧凑 */
+  @media (max-width: 420px) {
+    .row { gap: 6px; }
+    button { padding: 8px 12px; }
+    .stat .v { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>labguard <span class="muted" style="font-weight:400;font-size:14px">— 检验结果判定 · 危急值 · CPS</span></h1>
-  <p>全部计算在浏览器本地完成（MoonBit → JS，无服务器、无网络请求）。<span id="status"></span></p>
+  <div class="brand">
+    <span class="logo">LG</span>
+    <h1>labguard <span class="muted" style="font-weight:400;font-size:13px">在线试算</span></h1>
+    <span class="tag">MoonBit → JS · 零网络</span>
+  </div>
+  <p class="sub">检验结果判定 · 40 条危急值规则 · CPS 危急值临近评分 · 仪器/国标复核。全部计算在浏览器本地完成（MoonBit 编译为 JS，无服务器、无请求）。</p>
 </header>
+
+<div class="pills">
+  <span class="pill">40 条规则 / <b>34 分析物</b></span>
+  <span class="pill">70 条参考区间</span>
+  <span class="pill">测试 <b>396</b> 全绿</span>
+  <span class="pill">对拍 1000 组 <b>0 差异</b></span>
+  <span class="pill">1000 万次蒙特卡洛偏差 <b>0.023pp</b></span>
+</div>
+
 <main>
-  <section class="card">
-    <h2>① 检验结果（每行：名称 | 数值 | 单位 | 参考范围）</h2>
-    <textarea id="input">血钾 | 5.9 | mmol/L | 3.5-5.3
+  <!-- LEFT -->
+  <section class="card col">
+    <div>
+      <h2><span class="num">1</span>检验结果 <span class="hint">每行：名称 | 值 | 单位 | 参考范围</span></h2>
+      <div class="divider"></div>
+      <textarea id="input" spellcheck="false">血钾 | 5.9 | mmol/L | 3.5-5.3
 血钾 | 6.8 | mmol/L | 3.5-5.5
 血钠 | 140 | mmol/L | 137-147
 血糖 | 500 | mg/dL | 70-99
@@ -57,41 +224,66 @@
 肌酐 | 850 | μmol/L | 57-111
 血钾 | 2.5 | g/dL | 3.5-5.5
 C反应蛋白 | 待复查 | mg/L | 0-10</textarea>
-    <div class="row">
-      <button class="primary" id="run">判定（Run）</button>
-      <button id="clear">清空</button>
-      <button id="fill">填示例</button>
-      <span class="muted small">试试把 5.9 改成 6.8，或把单位改成 g/dL</span>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="run">判定（Run）</button>
+        <button class="ghost" id="fill">填示例</button>
+        <button class="ghost" id="clear">清空</button>
+        <span class="muted small" style="margin-left:auto">改个数字试试，如 5.9 → 6.8</span>
+      </div>
     </div>
-    <h2 style="margin-top:14px">② 危急值临近（CPS）单值试算</h2>
-    <div class="row">
-      <label>值 <input type="number" id="pv" value="5.5" step="0.1"></label>
-      <label>阈值 <input type="number" id="pt" value="6.0" step="0.1"></label>
-      <label>CVi% <input type="number" id="pcvi" value="4.8" step="0.1"></label>
-      <label>CVa% <input type="number" id="pcva" value="1.0" step="0.1"></label>
-      <label>k <input type="number" id="pk" value="1" step="1"></label>
-      <button id="prun">算 CPS</button>
+
+    <div class="divider"></div>
+
+    <div>
+      <h2><span class="num">2</span>CPS 危急值临近 <span class="hint">离阈值还有几个波动步？</span></h2>
+      <div class="divider"></div>
+      <div class="row">
+        <label>值 <input type="number" id="pv" value="5.5" step="0.1"></label>
+        <label>阈值 <input type="number" id="pt" value="6.0" step="0.1"></label>
+        <label>CVi% <input type="number" id="pcvi" value="4.8" step="0.1"></label>
+        <label>CVa% <input type="number" id="pcva" value="1.0" step="0.1"></label>
+        <label>k <input type="number" id="pk" value="1" step="1"></label>
+        <button class="primary sm" id="prun">算 CPS</button>
+      </div>
+      <div id="presult" class="small muted" style="margin-top:8px">点「算 CPS」。</div>
     </div>
-    <div id="presult" class="small muted"></div>
-    <h2 style="margin-top:14px">③ 复核：仪器判定 vs 国标判定（audit）</h2>
-    <textarea id="ainput" style="min-height:90px">血清钾 | 5.4 | mmol/L | 正常
+
+    <div class="divider"></div>
+
+    <div>
+      <h2><span class="num">3</span>复核（audit） <span class="hint">仪器判定 vs 国标判定</span></h2>
+      <div class="divider"></div>
+      <textarea id="ainput" class="short" spellcheck="false">血清钾 | 5.4 | mmol/L | 正常
 血清钾 | 6.2 | mmol/L | ↑
 血清钠 | 140 | mmol/L | 正常
 未知项目 | 1 | x | ↑</textarea>
-    <div class="row">
-      <label>年龄 <input type="number" id="aage" value="30"></label>
-      <label>性别 <select id="asex"><option value="M">M</option><option value="F">F</option></select></label>
-      <button id="arun">复核</button>
-      <span class="muted small">每行：名称 | 值 | 单位 | 仪器判定（↑/↓/正常/空）</span>
+      <div class="row" style="margin-top:10px">
+        <label>年龄 <input type="number" id="aage" value="30"></label>
+        <label>性别
+          <select id="asex"><option value="M">M</option><option value="F">F</option></select>
+        </label>
+        <button class="primary sm" id="arun">复核</button>
+        <span class="muted small" style="margin-left:auto">每行 4 列；↑/↓/正常/空</span>
+      </div>
+      <div id="aresult" class="small muted" style="margin-top:8px">点「复核」。</div>
     </div>
-    <div id="aresult" class="small muted"></div>
   </section>
 
-  <section class="card">
-    <h2>结果</h2>
-    <div id="out" class="small muted">点击「判定」。</div>
+  <!-- RIGHT -->
+  <section class="card col">
+    <div>
+      <h2><span class="num">4</span>判定结果</h2>
+      <div class="divider"></div>
+      <div id="out" class="small muted">点击「判定」。</div>
+    </div>
   </section>
 </main>
+
+<footer style="max-width:1180px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:11.5px">
+  labguard v0.10.2 · 库内全部计算 · 参考区间依据 WS/T 404 / WS/T 780 · 仅用于技术演示，不构成医疗建议
+</footer>
+
+<div id="toast"></div>
 
 <script type="module">
 import { labguard_demo, labguard_proximity, labguard_audit } from './labguard_demo.js';
@@ -108,68 +300,107 @@ C反应蛋白 | 待复查 | mg/L | 0-10`;
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
 function render(res) {
   const out = [];
-  const lv = { high:['高↑','high'], low:['低↓','low'], normal:['正常','normal'], unknown:['无法判定','unknown'] };
+  const lv = { high:['高','high'], low:['低','low'], normal:['正常','normal'], unknown:['无法判定','unknown'] };
+
+  out.push(`<div class="stat-row">
+    <div class="stat"><div class="k">共</div><div class="v">${res.items.length}</div></div>
+    <div class="stat crit"><div class="k">危急值</div><div class="v">${res.criticals.length}</div></div>
+    <div class="stat verify"><div class="k">需核实</div><div class="v">${res.verifies.length}</div></div>
+    <div class="stat prox"><div class="k">CPS 临近</div><div class="v">${res.proximities.length}</div></div>
+  </div>`);
+
   out.push(`<table><thead><tr><th>项目</th><th>结果</th><th>单位</th><th>判定</th><th>依据</th></tr></thead><tbody>`);
   for (const it of res.items) {
     const [t, c] = lv[it.level] || lv.unknown;
     const arrow = it.arrow || '';
-    out.push(`<tr><td>${esc(it.name)}</td><td>${esc(it.value)}</td><td>${esc(it.unit)}</td><td><span class="tag ${c}">${esc(arrow)} ${t}</span></td><td class="muted">${esc(it.note)}</td></tr>`);
+    out.push(`<tr>
+      <td>${esc(it.name)}</td>
+      <td class="val">${esc(it.value)}</td>
+      <td class="muted">${esc(it.unit)}</td>
+      <td><span class="tag ${c}">${esc(arrow)} ${t}</span></td>
+      <td class="note">${esc(it.note)}</td>
+    </tr>`);
   }
   out.push('</tbody></table>');
 
-  out.push(`<div class="row small" style="margin-top:10px"><span class="legend">
-    <span>共 ${res.items.length} 项</span>
-    <span>危急值 <b>${res.criticals.length}</b></span>
-    <span>需核实 <b>${res.verifies.length}</b></span>
-    <span>CPS 临近 <b>${res.proximities.length}</b></span>
-  </span></div>`);
-
   if (res.criticals.length) {
-    out.push(`<h2 style="margin-top:12px;color:var(--hi)">危急值 ${res.criticals.length} 项</h2>`);
-    for (const c of res.criticals) out.push(`<div class="crit"><b>! ${esc(c.label)}</b>：${esc(c.name)} ${esc(c.value)} ${esc(c.unit)} —— ${esc(c.reason)}</div>`);
+    out.push(`<div class="sec-title crit"><span class="dot"></span>危急值 ${res.criticals.length} 项</div>`);
+    for (const c of res.criticals)
+      out.push(`<div class="box crit"><span class="t">! ${esc(c.label)}</span> · ${esc(c.name)} <b>${esc(c.value)}</b> ${esc(c.unit)}<div class="d">${esc(c.reason)}</div></div>`);
   }
   if (res.verifies.length) {
-    out.push(`<h2 style="margin-top:12px;color:#9a6700">需核实 ${res.verifies.length} 项</h2>`);
-    for (const v of res.verifies) out.push(`<div class="verify">? ${esc(v)}</div>`);
+    out.push(`<div class="sec-title verify"><span class="dot"></span>需核实 ${res.verifies.length} 项</div>`);
+    for (const v of res.verifies) out.push(`<div class="box verify">? ${esc(v)}</div>`);
   }
   if (res.proximities.length) {
-    out.push(`<h2 style="margin-top:12px;color:#8250df">危急值临近（CPS）${res.proximities.length} 项</h2>`);
-    for (const p of res.proximities) out.push(`<div class="prox">~ ${esc(p)}</div>`);
+    out.push(`<div class="sec-title prox"><span class="dot"></span>危急值临近（CPS）${res.proximities.length} 项</div>`);
+    for (const p of res.proximities) out.push(`<div class="box prox">~ ${esc(p)}</div>`);
   }
   $('out').innerHTML = out.join('');
-  $('out').classList.remove('muted');
+  $('out').classList.remove('muted', 'err');
 }
 
 $('run').onclick = () => {
-  try { render(JSON.parse(labguard_demo($('input').value))); }
-  catch (e) { $('out').textContent = '解析失败：' + e.message; $('out').classList.add('err'); }
+  try {
+    render(JSON.parse(labguard_demo($('input').value)));
+    toast('已判定');
+  } catch (e) {
+    $('out').textContent = '解析失败：' + e.message;
+    $('out').classList.add('err');
+  }
 };
 $('clear').onclick = () => { $('input').value = ''; $('out').textContent = '点击「判定」。'; $('out').classList.add('muted'); };
-$('fill').onclick = () => { $('input').value = SAMPLE; };
+$('fill').onclick = () => { $('input').value = SAMPLE; toast('已填示例'); };
+
 $('prun').onclick = () => {
   try {
     const r = JSON.parse(labguard_proximity($('pv').value, $('pt').value, $('pcvi').value, $('pcva').value, $('pk').value));
-    if (r.ok) $('presult').innerHTML = `<span class="tag high">${esc(r.grade.split('（')[0])}</span> RCV 步距 RD=<b>${esc(r.steps)}</b> 步 · k 次复查内越线概率 <b>${esc(r.p)}%</b><br><span class="muted">${esc(r.note)}</span>`;
-    else $('presult').textContent = '错误：' + r.error;
-  } catch (e) { $('presult').textContent = '错误：' + e.message; }
+    if (r.ok) {
+      const pct = Math.max(0, Math.min(100, Number(r.p)));
+      $('presult').innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="tag high">${esc(String(r.grade).split('（')[0])}</span>
+          <span class="muted">RD = <b>${esc(r.steps)}</b> 步</span>
+          <span class="muted">k 次复查内越线概率 <b style="color:var(--fg)">${esc(r.p)}%</b></span>
+        </div>
+        <div class="cps-meter"><i style="width:${pct}%"></i></div>
+        <div class="cps-scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        <div class="muted" style="margin-top:4px">${esc(r.note)}</div>`;
+    } else {
+      $('presult').innerHTML = `<span class="err">错误：${esc(r.error)}</span>`;
+    }
+  } catch (e) { $('presult').innerHTML = `<span class="err">错误：${esc(e.message)}</span>`; }
 };
 
 $('arun').onclick = () => {
   try {
     const r = JSON.parse(labguard_audit($('ainput').value, $('aage').value, $('asex').value));
-    if (r.error) { $('aresult').textContent = r.error; return; }
-    const out = [`<div class="row small" style="margin-bottom:6px"><span>共 <b>${r.total}</b></span><span>一致 <b>${r.consistent}</b></span><span>不一致 <b>${r.inconsistent}</b></span><span>未覆盖 <b>${r.uncovered}</b></span></div>`];
+    if (r.error) { $('aresult').innerHTML = `<span class="err">${esc(r.error)}</span>`; return; }
+    const out = [`<div class="row small" style="margin-bottom:8px;gap:10px">
+      <span class="muted">共 <b style="color:var(--fg)">${r.total}</b></span>
+      <span class="muted">一致 <b style="color:var(--ok)">${r.consistent}</b></span>
+      <span class="muted">不一致 <b style="color:var(--hi)">${r.inconsistent}</b></span>
+      <span class="muted">未覆盖 <b style="color:var(--warn)">${r.uncovered}</b></span>
+    </div>`];
     for (const row of r.rows) {
       const cls = row.verdict === '不一致' ? 'crit' : (row.verdict === '未覆盖' ? 'verify' : '');
-      out.push(`<div class="${cls}" style="padding:4px 8px;margin:4px 0"><b>${esc(row.name)}</b> ${esc(row.value)} ${esc(row.unit)} <span class="muted">→ ${esc(row.verdict)}</span><br><span class="muted">${esc(row.note)}</span></div>`);
+      out.push(`<div class="box ${cls}"><b>${esc(row.name)}</b> ${esc(row.value)} ${esc(row.unit)} <span class="muted">→ ${esc(row.verdict)}</span><div class="d">${esc(row.note)}</div></div>`);
     }
     $('aresult').innerHTML = out.join('');
     $('aresult').classList.remove('muted');
-  } catch (e) { $('aresult').textContent = '错误：' + e.message; }
+  } catch (e) { $('aresult').innerHTML = `<span class="err">错误：${esc(e.message)}</span>`; }
 };
-$('status').textContent = '（已加载 MoonBit 编译的 JS 模块）';
+
+// 快捷键：Ctrl/Cmd+Enter 判定
+$('input').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') $('run').click(); });
+
 $('run').click();
 </script>
 </body>

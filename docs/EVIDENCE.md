@@ -1,7 +1,7 @@
-# EVIDENCE：10 条可复现证据（评审要的「凭什么信」）
+# EVIDENCE：13 条可复现证据（评审要的「凭什么信」）
 
 > 一页纸：**每条都给出「结论 + 怎么复现 + 结果文件」**。评审可逐条跑命令核验。
-> 复现前提：`moon test` / `moon coverage`（MoonBit 工具链）、`python scripts/*.py`（Python3 + numpy/pandas/sklearn）。
+> 复现前提：`moon test` / `moon coverage`（MoonBit 工具链）、`python scripts/*.py`（Python3 + numpy/pandas/sklearn）、`node scripts/*.mjs`（Node ≥ 20）。
 
 | # | 证据 | 结论（实测） | 复现命令 | 结果文件 |
 |---|---|---|---|---|
@@ -15,15 +15,18 @@
 | 8 | **LOINC 校验（公开 API）** | **34/34** 通过；**抓出并修正 5 个错码**（如 β2MG 1959-6→83078-6、BE 1960-4→19235-1） | `python scripts/loinc_verify.py` | `docs/LOINC_VERIFY.md` |
 | 9 | **文献出处（NCBI E-utilities）** | 30 规则 → 25 篇 PubMed 入选（人工审核，5 条留空）；参考区间 12 篇；RCV 原始文献 **PMID 6848276** | `python scripts/rule_refs_lookup.py`；`python scripts/ref_interval_lit.py` | `docs/RULE_REFS.md`、`REF_INTERVAL_LIT.md` |
 | 10 | **跨标准 / 多数据源** | LOINC 34/34、ICD-11 24/30、6 份公开数据 **43 万条**（NHANES/HCV/CKD/BUPA/ILPD/Hepatitis） | `python scripts/hcv_screen.py` 等 | `docs/DATA_POLICY.md`、`HCV_SCREEN.md` 等 |
+| 11 | **JS 接口模糊测试** | **33,074 次**调用（随机结构化 20k + 怪异输入 + 随机字节 3k + audit 5k + proximity 5k）→ **0 失败**；最慢 7.07 ms；抓到并修掉 **2 个 JSON 转义 bug** | `node scripts/fuzz_js_api.mjs docs/fuzz_js_api.json` | `docs/FUZZ_JS_API.md`、`docs/fuzz_js_api.json` |
+| 12 | **CLI ↔ JS 端到端对拍** | 同一份输入（**1,000 行 / 2,456 条**）→ CLI(native) 与浏览器端 JS 模块输出 **全一致**（`identical: true`） | `python scripts/cross_check_js.py 1000` | `docs/CROSSCHECK_JS.md`、`docs/cross_check_js.json` |
+| 13 | **真实人群 CPS 暴露率** | NHANES **5,896 人**：危急值 **28（0.47%）**、CPS 临近 **107（1.81%）**；90% 来自血钾；仅 1 人同时 2 项临近 | `node scripts/cps_real_world.mjs` | `docs/CPS_REAL_WORLD.md`、`docs/cps_real_world.json` |
 
 ## 额外（不是「声称」而是「修过的 bug」）
 
-- **BUGS_FOUND 20+ 条**：CPS 公式（反射原理→独立模型）、TrendScore 阈值证伪、LDH 被乳酸规则误吃、
-  next_f64 死循环、normal_cdf 忘 x/√2、CSV 解析 StringBuilder 不清空……都在 `docs/BUGS_FOUND.md`。
+- **BUGS_FOUND 27 条**：CPS 公式（反射原理→独立模型）、TrendScore 阈值证伪、LDH 被乳酸规则误吃、
+  next_f64 死循环、normal_cdf 忘 x/√2、CSV 解析 StringBuilder 不清空、**JSON 控制字符没转义 / `\u00XX` 丢位**……都在 `docs/BUGS_FOUND.md`。
 - **10 项 GPU 验证**：见 `docs/GPU_BATCH2/3/4.md`。
 
 ## 一句话
 
-> **没有「外部采用」（0 star）**，但**「凭什么信」有 10 条可复现证据**：
+> **没有「外部采用」（0 star）**，但**「凭什么信」有 13 条可复现证据**：
 > **323 测试 / 100% 覆盖 / 对拍 0 差异 / 1000 万次 MC / NHANES 419k 条 / GPU 校准（含证伪自己的阈值）/
-> LOINC 34/34（修 5 错码）/ PubMed 出处 / 6 份公开数据 / 20+ 个修过的 bug**。
+> LOINC 34/34（修 5 错码）/ PubMed 出处 / 6 份公开数据 / 3.3 万次模糊测试 / CLI↔JS 对拍 0 差异 / 27 个修过的 bug**。

@@ -54,6 +54,9 @@
 | `docs/ECOSYSTEM_REVIEW.md` | 生态查重 + 价值论证 |
 | `docs/COMPARISON.md` | 与 LIS 硬编码 / Python 手写的对比 |
 | `docs/CROSSCHECK.md` | 独立 Python 参考实现对拍 |
+| `docs/CROSSCHECK_JS.md` | **CLI ↔ 浏览器端 JS 模块端到端对拍**（1,000 行 / 2,456 条全一致） |
+| `docs/FUZZ_JS_API.md` | **JS 接口模糊测试 33,074 次**（抓到 2 个 JSON 转义 bug） |
+| `docs/CPS_REAL_WORLD.md` | 真实人群的 CPS 暴露率（NHANES 5,896 人：危急值 0.47% / 临近 1.81%） |
 | `docs/MONTE_CARLO.md` | RCV 假阳性率的蒙特卡洛验证（20 万次） |
 | `docs/BIG_MC.md` | 1000 万次蒙特卡洛（4090 服务器） |
 | `docs/NHANES_REAL_DATA.md` | 真实公开数据（NHANES）vs WS/T 404 区间 |
