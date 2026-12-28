@@ -1,6 +1,6 @@
 # labguard v0.11.0 发布说明
 
-> 2026-12-28 ｜ `moon add CAlM123451/labguard@0.11.0` ｜ 上一版：[v0.9.0](RELEASE_NOTES_0.9.0.md)
+> 2026-12-28 ｜ `moon add CAlM123451/labguard@0.11.0` ｜ 上一版：[v0.9.0](https://github.com/CAlM123451/labguard/blob/main/docs/RELEASE_NOTES_0.9.0.md)
 
 从 v0.9.0 到现在，除了 40 条危急值规则 / 34 分析物参考区间这些「主体」，
 补上了**一个通用的概率统计模拟包（`mc`）＋ 一个数据清洗校验包（`clean`）＋ 15 块方法学**，
@@ -16,10 +16,10 @@
 
 - 用 **RCV 步距（RD）** 回答「离阈值还有几个波动步」；
 - 用 **k 次复查越线概率** 回答「再复查两次会不会越线」：`P = 1 − (1 − Φ̄(RD))^k`；
-- 分级 **A / B / C / D**，阈值经 **1000 万次蒙特卡洛**校准（`docs/CPS_CALIBRATION.md`）。
+- 分级 **A / B / C / D**，阈值经 **1000 万次蒙特卡洛**校准（[docs/CPS_CALIBRATION.md](https://github.com/CAlM123451/labguard/blob/main/docs/CPS_CALIBRATION.md)）。
 
 > 修正记录：旧版曾用「连续监测反射原理 2·Φ̄(RD/√k)」，比「k 次离散复查」高一倍；
-> 用 1e7 次模拟证伪后改为独立模型（`docs/CPS_REAL_WORLD.md` 又验证了真实人群的告警率）。
+> 用 1e7 次模拟证伪后改为独立模型（[docs/CPS_REAL_WORLD.md](https://github.com/CAlM123451/labguard/blob/main/docs/CPS_REAL_WORLD.md) 又验证了真实人群的告警率）。
 
 ### 2. 个体化与趋势
 
@@ -74,9 +74,9 @@
 | 阈值网格 | 14 规则 × 阈值 → 命中率差 **10~100 倍**（钾 3.0→0.16% vs 3.5→4.71%） |
 | LOINC | 34/34 通过；修了 **5 个错码**（如 β2MG 1959-6→83078-6） |
 | 文献 | 30 规则 → PubMed 25 篇入选；参考区间 12 篇；RCV 原始文献 PMID 6848276 |
-| 修过的 bug | **27 条**（`docs/BUGS_FOUND.md`，含 CPS 公式、TrendScore 阈值证伪、子串误匹配 6 处…） |
+| 修过的 bug | **27 条**（[docs/BUGS_FOUND.md](https://github.com/CAlM123451/labguard/blob/main/docs/BUGS_FOUND.md)，含 CPS 公式、TrendScore 阈值证伪、子串误匹配 6 处…） |
 
-**证据汇总**：`docs/EVIDENCE.md`（13 条，每条都给了「结论 + 复现命令 + 结果文件」）
+**证据汇总**：[docs/EVIDENCE.md](https://github.com/CAlM123451/labguard/blob/main/docs/EVIDENCE.md)（13 条，每条都给了「结论 + 复现命令 + 结果文件」）
 
 ---
 
@@ -118,7 +118,7 @@ labguard audit examples/sample_audit.txt --age 30 --sex M
 
 ## 五、文档入口
 
-- 第一次看 → `docs/INDEX.md`（按评审维度 01–04 的阅读路径）
-- 方法学总览 → `docs/METHODS_OVERVIEW.md`（15 块方法学一页放完）
-- 证据 → `docs/EVIDENCE.md` ｜ 修过的 bug → `docs/BUGS_FOUND.md`
+- 第一次看 → [docs/INDEX.md](https://github.com/CAlM123451/labguard/blob/main/docs/INDEX.md)（按评审维度 01–04 的阅读路径）
+- 方法学总览 → [docs/METHODS_OVERVIEW.md](https://github.com/CAlM123451/labguard/blob/main/docs/METHODS_OVERVIEW.md)（15 块方法学一页放完）
+- 证据 → [docs/EVIDENCE.md](https://github.com/CAlM123451/labguard/blob/main/docs/EVIDENCE.md) ｜ 修过的 bug → [docs/BUGS_FOUND.md](https://github.com/CAlM123451/labguard/blob/main/docs/BUGS_FOUND.md)
 - 在线试 → https://calm123451.github.io/labguard/demo/
