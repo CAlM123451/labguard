@@ -5,112 +5,192 @@
       "血钾",
       "mmol/L",
       3.0,
-      "lo"
+      "lo",
+      "lt"
     ],
     [
       "potassium",
       "血钾",
       "mmol/L",
       6.0,
-      "hi"
+      "hi",
+      "gt"
     ],
     [
       "sodium",
       "血钠",
       "mmol/L",
       120.0,
-      "lo"
+      "lo",
+      "lt"
     ],
     [
       "sodium",
       "血钠",
       "mmol/L",
       160.0,
-      "hi"
+      "hi",
+      "gt"
     ],
     [
       "glucose",
       "血糖",
       "mmol/L",
       2.8,
-      "lo"
+      "lo",
+      "lt"
     ],
     [
       "glucose",
       "血糖",
       "mmol/L",
       22.2,
-      "hi"
+      "hi",
+      "gt"
     ],
     [
       "calcium",
       "总钙",
       "mmol/L",
       1.5,
-      "lo"
+      "lo",
+      "lt"
     ],
     [
       "calcium",
       "总钙",
       "mmol/L",
       3.5,
-      "hi"
+      "hi",
+      "gt"
     ],
     [
       "creatinine",
       "肌酐",
       "μmol/L",
       707.0,
-      "hi"
+      "hi",
+      "gt"
     ],
     [
       "alt",
       "谷丙转氨酶",
       "U/L",
       1000.0,
-      "hi"
+      "hi",
+      "ge"
     ],
     [
       "ast",
       "谷草转氨酶",
       "U/L",
       1000.0,
-      "hi"
+      "hi",
+      "ge"
     ],
     [
       "wbc",
       "白细胞",
       "10^9/L",
       2.0,
-      "lo"
+      "lo",
+      "lt"
     ],
     [
       "wbc",
       "白细胞",
       "10^9/L",
       30.0,
-      "hi"
+      "hi",
+      "gt"
     ],
     [
       "hemoglobin",
       "血红蛋白",
       "g/L",
       60.0,
-      "lo"
+      "lo",
+      "lt"
     ],
     [
       "platelet",
       "血小板",
       "10^9/L",
       30.0,
-      "lo"
+      "lo",
+      "lt"
     ],
     [
       "inr",
       "INR",
       "",
       3.0,
-      "hi"
+      "hi",
+      "gt"
+    ],
+    [
+      "triglyceride",
+      "甘油三酯",
+      "mmol/L",
+      11.3,
+      "hi",
+      "ge"
+    ],
+    [
+      "anc",
+      "中性粒细胞绝对值",
+      "10^9/L",
+      0.5,
+      "lo",
+      "lt"
+    ],
+    [
+      "hematocrit",
+      "红细胞压积",
+      "%",
+      20.0,
+      "lo",
+      "le"
+    ],
+    [
+      "hematocrit",
+      "红细胞压积",
+      "%",
+      60.0,
+      "hi",
+      "ge"
+    ],
+    [
+      "rbc",
+      "红细胞",
+      "10^12/L",
+      2.0,
+      "lo",
+      "le"
+    ],
+    [
+      "rbc",
+      "红细胞",
+      "10^12/L",
+      6.6,
+      "hi",
+      "ge"
+    ],
+    [
+      "pt",
+      "凝血酶原时间",
+      "s",
+      8.0,
+      "lo",
+      "le"
+    ],
+    [
+      "pt",
+      "凝血酶原时间",
+      "s",
+      30.0,
+      "hi",
+      "ge"
     ]
   ],
   "deltas": [
@@ -119,582 +199,1161 @@
     0.01,
     0.0
   ],
+  "n_thresholds": 24,
+  "n_points": 96,
+  "n_mismatch": 0,
   "rows": [
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 3.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 1e-06,
       "value": 2.999999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 3.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0001,
       "value": 2.9999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 3.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.01,
       "value": 2.99,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 3.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0,
       "value": 3.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 6.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 1e-06,
       "value": 6.000001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 6.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0001,
       "value": 6.0001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 6.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.01,
       "value": 6.01,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "potassium",
       "name": "血钾",
       "thr": 6.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0,
       "value": 6.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 120.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 1e-06,
       "value": 119.999999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 120.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0001,
       "value": 119.9999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 120.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.01,
       "value": 119.99,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 120.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0,
       "value": 120.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 160.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 1e-06,
       "value": 160.000001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 160.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0001,
       "value": 160.0001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 160.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.01,
       "value": 160.01,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "sodium",
       "name": "血钠",
       "thr": 160.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0,
       "value": 160.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 2.8,
       "dir": "lo",
+      "op": "lt",
       "delta": 1e-06,
       "value": 2.799999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 2.8,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0001,
       "value": 2.7999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 2.8,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.01,
       "value": 2.79,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 2.8,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0,
       "value": 2.8,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 22.2,
       "dir": "hi",
+      "op": "gt",
       "delta": 1e-06,
       "value": 22.200001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 22.2,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0001,
       "value": 22.2001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 22.2,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.01,
       "value": 22.21,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "glucose",
       "name": "血糖",
       "thr": 22.2,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0,
       "value": 22.2,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 1.5,
       "dir": "lo",
+      "op": "lt",
       "delta": 1e-06,
       "value": 1.499999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 1.5,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0001,
       "value": 1.4999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 1.5,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.01,
       "value": 1.49,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 1.5,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0,
       "value": 1.5,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 3.5,
       "dir": "hi",
+      "op": "gt",
       "delta": 1e-06,
       "value": 3.500001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 3.5,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0001,
       "value": 3.5001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 3.5,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.01,
       "value": 3.51,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "calcium",
       "name": "总钙",
       "thr": 3.5,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0,
       "value": 3.5,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "creatinine",
       "name": "肌酐",
       "thr": 707.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 1e-06,
       "value": 707.000001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "creatinine",
       "name": "肌酐",
       "thr": 707.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0001,
       "value": 707.0001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "creatinine",
       "name": "肌酐",
       "thr": 707.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.01,
       "value": 707.01,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "creatinine",
       "name": "肌酐",
       "thr": 707.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0,
       "value": 707.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "alt",
       "name": "谷丙转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 1e-06,
       "value": 1000.000001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "alt",
       "name": "谷丙转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 0.0001,
       "value": 1000.0001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "alt",
       "name": "谷丙转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 0.01,
       "value": 1000.01,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "alt",
       "name": "谷丙转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 0.0,
       "value": 1000.0,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "ast",
       "name": "谷草转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 1e-06,
       "value": 1000.000001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "ast",
       "name": "谷草转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 0.0001,
       "value": 1000.0001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "ast",
       "name": "谷草转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 0.01,
       "value": 1000.01,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "ast",
       "name": "谷草转氨酶",
       "thr": 1000.0,
       "dir": "hi",
+      "op": "ge",
       "delta": 0.0,
       "value": 1000.0,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 2.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 1e-06,
       "value": 1.999999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 2.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0001,
       "value": 1.9999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 2.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.01,
       "value": 1.99,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 2.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0,
       "value": 2.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 30.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 1e-06,
       "value": 30.000001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 30.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0001,
       "value": 30.0001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 30.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.01,
       "value": 30.01,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "wbc",
       "name": "白细胞",
       "thr": 30.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0,
       "value": 30.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "hemoglobin",
       "name": "血红蛋白",
       "thr": 60.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 1e-06,
       "value": 59.999999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "hemoglobin",
       "name": "血红蛋白",
       "thr": 60.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0001,
       "value": 59.9999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "hemoglobin",
       "name": "血红蛋白",
       "thr": 60.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.01,
       "value": 59.99,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "hemoglobin",
       "name": "血红蛋白",
       "thr": 60.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0,
       "value": 60.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "platelet",
       "name": "血小板",
       "thr": 30.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 1e-06,
       "value": 29.999999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "platelet",
       "name": "血小板",
       "thr": 30.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0001,
       "value": 29.9999,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "platelet",
       "name": "血小板",
       "thr": 30.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.01,
       "value": 29.99,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "platelet",
       "name": "血小板",
       "thr": 30.0,
       "dir": "lo",
+      "op": "lt",
       "delta": 0.0,
       "value": 30.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
     },
     {
       "rule": "inr",
       "name": "INR",
       "thr": 3.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 1e-06,
       "value": 3.000001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "inr",
       "name": "INR",
       "thr": 3.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0001,
       "value": 3.0001,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "inr",
       "name": "INR",
       "thr": 3.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.01,
       "value": 3.01,
-      "hit": true
+      "hit": true,
+      "expected": true,
+      "ok": true
     },
     {
       "rule": "inr",
       "name": "INR",
       "thr": 3.0,
       "dir": "hi",
+      "op": "gt",
       "delta": 0.0,
       "value": 3.0,
-      "hit": false
+      "hit": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "rule": "triglyceride",
+      "name": "甘油三酯",
+      "thr": 11.3,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 1e-06,
+      "value": 11.300001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "triglyceride",
+      "name": "甘油三酯",
+      "thr": 11.3,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0001,
+      "value": 11.3001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "triglyceride",
+      "name": "甘油三酯",
+      "thr": 11.3,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.01,
+      "value": 11.31,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "triglyceride",
+      "name": "甘油三酯",
+      "thr": 11.3,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0,
+      "value": 11.3,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "anc",
+      "name": "中性粒细胞绝对值",
+      "thr": 0.5,
+      "dir": "lo",
+      "op": "lt",
+      "delta": 1e-06,
+      "value": 0.499999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "anc",
+      "name": "中性粒细胞绝对值",
+      "thr": 0.5,
+      "dir": "lo",
+      "op": "lt",
+      "delta": 0.0001,
+      "value": 0.4999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "anc",
+      "name": "中性粒细胞绝对值",
+      "thr": 0.5,
+      "dir": "lo",
+      "op": "lt",
+      "delta": 0.01,
+      "value": 0.49,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "anc",
+      "name": "中性粒细胞绝对值",
+      "thr": 0.5,
+      "dir": "lo",
+      "op": "lt",
+      "delta": 0.0,
+      "value": 0.5,
+      "hit": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 20.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 1e-06,
+      "value": 19.999999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 20.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.0001,
+      "value": 19.9999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 20.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.01,
+      "value": 19.99,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 20.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.0,
+      "value": 20.0,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 60.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 1e-06,
+      "value": 60.000001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 60.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0001,
+      "value": 60.0001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 60.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.01,
+      "value": 60.01,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "hematocrit",
+      "name": "红细胞压积",
+      "thr": 60.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0,
+      "value": 60.0,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 1e-06,
+      "value": 1.999999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.0001,
+      "value": 1.9999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.01,
+      "value": 1.99,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 2.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.0,
+      "value": 2.0,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 6.6,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 1e-06,
+      "value": 6.600001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 6.6,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0001,
+      "value": 6.6001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 6.6,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.01,
+      "value": 6.61,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "rbc",
+      "name": "红细胞",
+      "thr": 6.6,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0,
+      "value": 6.6,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 8.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 1e-06,
+      "value": 7.999999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 8.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.0001,
+      "value": 7.9999,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 8.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.01,
+      "value": 7.99,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 8.0,
+      "dir": "lo",
+      "op": "le",
+      "delta": 0.0,
+      "value": 8.0,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 30.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 1e-06,
+      "value": 30.000001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 30.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0001,
+      "value": 30.0001,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 30.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.01,
+      "value": 30.01,
+      "hit": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "rule": "pt",
+      "name": "凝血酶原时间",
+      "thr": 30.0,
+      "dir": "hi",
+      "op": "ge",
+      "delta": 0.0,
+      "value": 30.0,
+      "hit": true,
+      "expected": true,
+      "ok": true
     }
   ]
 }

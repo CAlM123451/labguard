@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
 [![mooncakes](https://img.shields.io/badge/mooncakes-0.11.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
-[![tests](https://img.shields.io/badge/tests-396%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(2983%2F2983)-brightgreen)](#)
+[![tests](https://img.shields.io/badge/tests-420%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(3203%2F3203)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
@@ -17,14 +17,14 @@
 > 同一份血、两套标准、两个结论 —— 仪器按本院 3.5-5.5 判「正常」，按国标 WS/T 404 是「高」。这种「仪器 vs 国标」的对照，LIS 不会做。
 > 详见 [docs/POSITIONING.md](docs/POSITIONING.md) 与 [docs/SCENARIOS.md](docs/SCENARIOS.md)。
 
-> **实测数字（可复现，脚本在 `scripts/`）**：396 测试 × 4 后端 · 库包覆盖率 **100%**（2983/2983）· 对拍 1000 组 **0 差异** · **JS 接口模糊测试 33,074 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 40 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> **实测数字（可复现，脚本在 `scripts/`）**：420 测试 × 4 后端 · 库包覆盖率 **100%**（3203/3203）· 对拍 1000 组 **0 差异** · **JS 接口模糊测试 33,074 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 42 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
 > 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000` · `node scripts/fuzz_js_api.mjs` · `python scripts/cross_check_js.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
 
 1. **解析参考范围** —— 支持 `3.5-5.5`、`3.5~5.5`、`<5.0`、`<=5.0`、`≤5.0`、`>1.0`、`≥1.0`、负数区间（`-1.0-2.0`）；
 2. **判定低 / 正常 / 高** —— 给出等级与可复核的依据（区间、边界、开闭性）；
-3. **识别危急值** —— **40 条**常用危急值规则（基础 8 + 血气/血钙 4 + 乳酸/血氨/胆红素/CK/淀粉酶/D-二聚体/纤维蛋白原/WBC/APTT 9 + 离子钙/碳酸氢盐/血氯/血镁 4 + ALT/AST/降钙素原/NT-proBNP/无机磷 5），每条规则带 **出处**（`labguard rules-src`）；遇到**单位不匹配**或**缺参考上限**时输出「需核实」提示，而不是猜测或误报。
+3. **识别危急值** —— **42 条**常用危急值规则（基础 8 + 血气/血钙 4 + 乳酸/血氨/胆红素/CK/淀粉酶/D-二聚体/纤维蛋白原/WBC/APTT 9 + 离子钙/碳酸氢盐/血氯/血镁 4 + ALT/AST/降钙素原/NT-proBNP/无机磷 5 + 总蛋白/白蛋白/尿素/尿酸/胆碱酯酶 5 + 肌红蛋白/CK-MB/红细胞压积/红细胞/凝血酶原时间 5 + 甘油三酯/中性粒细胞绝对值 2），每条规则带 **出处**（`labguard rules-src`）；遇到**单位不匹配**或**缺参考上限**时输出「需核实」提示，而不是猜测或误报。
 4. **中国参考区间表**（按年龄/性别查询）—— **34 个分析物 / 70 条分层记录**：K/Na/Cl/尿素/肌酐/钙/磷/镁/铁/CK/LDH/CRP/前白蛋白/转铁蛋白/β2-微球蛋白 + ALT/AST/ALP/GGT/总蛋白/白蛋白/总胆红素/淀粉酶（WS/T 404 全系列 + WS/T 780-2021 儿童档）+ 血气 pH/PaCO2/PaO2/HCO3/BE + 血糖/HbA1c + 凝血 INR/APTT/PT/纤维蛋白原：`labguard interval ALT 30 M`；`check --ref --age 30 --sex M` 可给空参考范围的条目**自动补全**。
 5. **RCV / Δ差异检查** —— 连续结果显著性：`RCV = √2·Z·√(CVa²+CVi²)`，判断「这次 vs 上次」变化是否超出生物+分析波动（`labguard delta 血钾 4.0 4.5`）；内置 16 个项目的文献 CVi 近似值。详见 [docs/DELTA.md](docs/DELTA.md)。
 6. **临床派生计算** —— CKD-EPI 2021 eGFR、Payne 校正钙、阴离子间隙、血浆渗透压、A-a 梯度、PaO2/FiO2 氧合指数、HCO3⁻ 推算（Henderson-Hasselbalch）、标准碱剩余 SBE；`check --age 40 --sex M` 会在报告中自动派生（缺项标「未计算：缺 X」）。
@@ -38,10 +38,10 @@
 | | |
 |---|---|
 | **是什么** | 临床检验「参考区间 + 危急值」判定库（MoonBit 库 + CLI）：输入 `名称｜数值｜单位｜参考范围` → 低/正常/高 + 危急值 + 临近预警 |
-| **现在多大** | **396 测试 × 4 后端** · **三包 100% 覆盖**（2935/2935）· 40 规则 · 34 分析物 / 70 条区间 · 73 份文档 · 0.11.0 |
+| **现在多大** | **420 测试 × 4 后端** · **三包 100% 覆盖**（3203/3203）· 42 规则 · 34 分析物 / 70 条区间 · 74 份文档 · 0.11.0 |
 | **三线架构** | `labguard`（医疗）· `mc`（通用统计模拟）· `clean`（CSV 清洗/校验）—— 同一 module，三个 `moon add` 入口 |
 | **方法学 15 块** | LMS · BPRI · refineR · 样本量 · 置信区间 · 转应用 · 不确定度 RCV · HD 分位 · CDL vs RI · 多变量参考区域 · 多重检验 · Youden/DCA · 个体性指数 II · 六西格玛 Σ · Bland-Altman → [docs/METHODS_OVERVIEW.md](docs/METHODS_OVERVIEW.md) |
-| **凭什么信** | 对拍 1000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **3.3 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · 27 个已修 bug → [docs/EVIDENCE.md](docs/EVIDENCE.md) |
+| **凭什么信** | 对拍 1000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **3.3 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · 33 个已修 bug → [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | **在线试** | https://calm123451.github.io/labguard/demo/ |
 
 ![labguard 在线 demo](docs/images/demo.png)
@@ -165,10 +165,10 @@ NHANES 26,673 人当总体 × 9 种 n × 2000 次抽样：**n=20 覆盖率仅 90
 | 层 | 包 | 内容 | 覆盖 |
 |---|---|---|---|
 | **通用** | `mc/` | PCG32 随机数、6 分布采样、normal_cdf/ppf、蒙特卡洛 π/积分、bootstrap、置换检验 | 134/134 |
-| **清洗** | `clean/` | CSV 健壮解析 + 缺失/离群 + 清洗报告 + **规则校验 validate**（必填/范围/枚举/唯一/非负） | 206/206 |
-| **医疗** | `labguard/` | 40 规则 / 34 分析物 70 条区间 / 10 自研算法 / 10 项 GPU 验证 | 2043/2043 |
+| **清洗** | `clean/` | CSV 健壮解析 + 缺失/离群 + 清洗报告 + **规则校验 validate**（必填/范围/枚举/唯一/非负） | 329/329 |
+| **医疗** | `labguard/` | 42 规则 / 34 分析物 70 条区间 / 10 自研算法 / 10 项 GPU 验证 | 2740/2740 |
 
-**三包全 100% 覆盖，323 测试 × 4 后端**。详见 [docs/MC_CLEAN.md](docs/MC_CLEAN.md)。
+**三包全 100% 覆盖，420 测试 × 4 后端**。详见 [docs/MC_CLEAN.md](docs/MC_CLEAN.md)。
 
 ```bash
 moon run cmd/main -- mc pi 200000          # 估计 π
@@ -246,17 +246,20 @@ labguard distfit <值1> <值2> ...                    分布拟合 → 推荐参
 labguard check <文件> --audit --age N --sex M|F   判定 + 复核 一次输出（5 列输入）
 labguard diff <项目> <年龄> <M|F> <本院低> <本院高> <值...>   国标 vs 本院 区间差异
 labguard check <file> [--json|--md|--slip] [--age N] [--sex M|F] [--ref] [--audit]   判定报告
-labguard rules                     列出内置危急值规则（25 条）
+labguard rules                     列出内置危急值规则（42 条）
 labguard rules-src                 列出规则 + 出处（每条 rule 的 source）
 labguard calc egfr <肌酐 μmol/L> <年龄> <M|F>                       eGFR（CKD-EPI 2021）
 labguard calc corrected_calcium <总钙 mmol/L> <白蛋白 g/L>          校正钙（Payne）
 labguard calc anion_gap <Na> <Cl> <HCO3>                            阴离子间隙
 labguard calc osmolarity <Na> <血糖 mmol/L> <尿素 mmol/L>           血浆渗透压
+labguard calc ca_p_product <总钙 mmol/L> <无机磷 mmol/L>          钙磷乘积（CKD-MBD）
+labguard calc hba1c-ifcc <HbA1c %>                               NGSP(%) → IFCC(mmol/mol)
+labguard calc urine-protein <尿蛋白 mg/dL> <24h尿量 mL>          24h 尿蛋白定量 + 分层
 labguard interval <项目> <年龄> <M|F>                               按国标查参考区间（WS/T 404 / 780）
 labguard validate <项目> <年龄> <M|F> <值1> <值2> ...             按 WS/T 402 验证参考区间（≥20 个样本）
 labguard validate <项目> <年龄> <M|F> --file samples.csv        从 CSV 读样本值
 labguard delta <项目> <上次值> <本次值> [--cva N] [--z N]         RCV / Δ差异检查
-labguard --version                  显示版本
+labguard --version                  显示版本（0.11.0）
 labguard --help                     显示帮助
 ```
 
@@ -298,11 +301,11 @@ C反应蛋白 | 待复查 | mg/L | 0-10
 危急值 4 项：
   ! 血钾：血钾 6.8 mmol/L —— 高于 6.0 mmol/L
   ! 血糖：血糖 500 mg/dL —— 换算为 27.75 mmol/L，高于 22.2 mmol/L
-  ! 肌钙蛋白I：肌钙蛋白I 0.6 ng/mL —— 超参考上限 15 倍
+  ! 肌钙蛋白：肌钙蛋白I 0.6 ng/mL —— 超参考上限 15 倍
   ! 肌酐：肌酐 850 μmol/L —— 高于 707 μmol/L
 
 需核实 2 项：
-  ? 肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值
+  ? 肌钙蛋白 缺少可解析的参考上限，请补充参考范围后核实危急值
   ? 单位「g/dL」与血钾不匹配，请核实后判定危急值
 ```
 
@@ -317,7 +320,7 @@ C反应蛋白 | 待复查 | mg/L | 0-10
   "criticals": [
     { "rule_id": "potassium", "label": "血钾", "reason": "高于 6.0 mmol/L", "name": "血钾", "value": "6.8", "unit": "mmol/L" }
   ],
-  "verifies": [ "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值" ]
+  "verifies": [ "肌钙蛋白 缺少可解析的参考上限，请补充参考范围后核实危急值" ]
 }
 ```
 
@@ -455,14 +458,14 @@ test "快速上手-验证区间" {
 
 全角 `＜＞．` 与 `～ — – −` 会先归一化；上下限写反（`5.5-3.5`）、空串、`abc` 等返回 `None`，判定结果为「无法判定」。
 
-## 危急值规则（40 条）
+## 危急值规则（42 条）
 
 | 规则 ID | 项目 | 阈值（标准单位） | 名称匹配（去空白、转小写后） |
 |---|---|---|---|
 | `potassium` | 血钾 | `<3.0` 或 `>6.0 mmol/L` | 含「血钾」，或等于 `钾` / `K` / `K+`；排除含「尿」 |
 | `sodium` | 血钠 | `<120` 或 `>160 mmol/L` | 含「血钠」，或等于 `钠` / `Na` / `Na+`；排除含「尿」 |
 | `glucose` | 血糖 | `<2.8` 或 `>22.2 mmol/L` | 含「血糖」/「葡萄糖」，或等于 `GLU` / `BG` |
-| `troponin` | 肌钙蛋白I | 超参考上限 5 倍以上 | 含「肌钙蛋白i」，或等于 `TNI` / `cTnI` / `hsTNI` / `hs-cTnI` |
+| `troponin` | 肌钙蛋白 | 超参考上限 5 倍以上 | 含「肌钙蛋白i/t」，或等于 `TNI` / `cTnI` / `hs-cTnI` / `cTnT` / `hs-cTnT` 等（含连字符写法） |
 | `inr` | INR | `>3.0` | 含 `inr` 或「国际标准化比值」 |
 | `hemoglobin` | 血红蛋白 | `<60 g/L` | 含「血红蛋白」或等于 `HGB` / `HB`；排除「糖化」 |
 | `platelet` | 血小板 | `<30 ×10⁹/L` | 含「血小板」或等于 `PLT` |
@@ -499,6 +502,8 @@ test "快速上手-验证区间" {
 | `hematocrit` | 红细胞压积 | `≤20%` 或 `≥60%` | 含「红细胞压积」「红细胞比容」「血细胞比容」或 `HCT` |
 | `rbc` | 红细胞 | `≤2.0` 或 `≥6.6 ×10¹²/L` | 含「红细胞」或 `RBC`；排除「压积/比容/尿」 |
 | `pt` | 凝血酶原时间 | `≤8` 或 `≥30 s` | 含「凝血酶原时间」或 `PT`；排除 `INR`/「国际标准化」 |
+| `triglyceride` | 甘油三酯 | `≥11.3 mmol/L` | 含「甘油三酯/甘油三脂/三酰甘油」或 `TG` / `trig`；排除含「尿」「脂蛋白」「磷脂」 |
+| `anc` | 中性粒细胞绝对值 | `<0.5 ×10⁹/L` | 等于 `ANC` / `NEUT#` / `NEU#` / `中性粒细胞#`，或含「中性粒细胞」且含「绝对值/计数」；排除「百分/比率/比例/尿」 |
 
 每条规则都有 `source`（出处，见 `labguard rules-src`）；阈值条款见 `docs/CLINICAL.md`。
 **重要**：危急值没有全国统一数值标准（《重庆市临床检验危急值管理共识》/DB11 T 3024 规定的是项目框架与通报要求），
@@ -508,7 +513,8 @@ test "快速上手-验证区间" {
 
 - 血钾 `mg/dL` ÷ 3.91；血钠 `mg/dL` ÷ 2.3；
 - 血糖 `mg/dL` ÷ 18.018、`g/L` ÷ 0.18016；
-- 肌钙蛋白I `ng/L` / `pg/mL` ÷ 1000、`mg/L` × 1000；
+- 肌钙蛋白 `ng/L` / `pg/mL` ÷ 1000、`mg/L` × 1000（`μg/L` 与 `ng/mL` 数值相同，不换算）；
+- 甘油三酯 `mg/dL` ÷ 88.57；中性粒细胞绝对值 `/uL` ÷ 1000；
 - 血红蛋白 `g/dL` × 10、`mg/dL` ÷ 100；
 - 血小板 `/uL` ÷ 1000、`/L` 且值 > 1,000,000 时 ÷ 1000；
 - 肌酐 `mg/dL` × 88.4、`mmol/L` × 1000；
@@ -517,7 +523,8 @@ test "快速上手-验证区间" {
 - pH 无量纲，接受 `pH` / `pH值` / `酸碱度` 等写法。
 
 单位无法识别 → **不判危急值**，返回「单位「X」与项目不匹配，请核实后判定危急值」；
-肌钙蛋白I 缺可解析的参考上限 → 返回「需核实」而不是误报。
+肌钙蛋白 缺可解析的参考上限 → 返回「需核实」而不是误报。
+名称里带 `/` 的比值指标（如 `乳酸/丙酮酸`、`AST/ALT`、`白蛋白/球蛋白`）一律**不判危急值**（比值不是单项浓度）。
 
 ## 验证过程发现的真实问题
 
@@ -605,12 +612,12 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **249** 个测试，库包行覆盖率 **100%**（`moon coverage`：1716/1716），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **420** 个测试，库包行覆盖率 **100%**（`moon coverage`：2740/2740），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）
-- 危急值（35 条规则的低/高/边界/别名/排除项（含「血清钾/血清钠/血清钙/血清氨/钾离子/钠离子」）、单位换算、换算说明、单位不匹配需核实、未知项目不误判、出处清单）
-- 临床计算（eGFR CKD-EPI 2021 正常/女性/单调性/非法输入/分期边界；校正钙；阴离子间隙；渗透压；A-a 梯度；P/F 比值；酸碱状态）
+- 危急值（42 条规则的低/高/边界/别名/排除项（含「血清钾/血清钠/血清钙/血清氨/钾离子/钠离子/氯离子/镁离子」）、单位换算、换算说明、单位不匹配需核实、未知项目不误判、出处清单、比值指标不判危急、NaN/Inf 守卫）
+- 临床计算（eGFR CKD-EPI 2021 正常/女性/单调性/非法输入/分期边界；校正钙；阴离子间隙；渗透压；A-a 梯度；P/F 比值；酸碱状态；钙磷乘积；HbA1c NGSP↔IFCC；24h 尿蛋白定量与分层；NaN/Inf 守卫）
 - 中国参考区间表（WS/T 404 全系列 + 780、34 分析物 70 条、年龄 × 性别分层、别名归一化）
 - 派生指标（有输入才算、缺项标缺、不硬算）
 - 报告（汇总计数、空输入、JSON 结构与数值、文本关键行）
@@ -627,7 +634,7 @@ labguard/
 │   ├── range.mbt        # 参考范围与数值解析、格式化
 │   ├── judge.mbt        # 判定
 │   ├── units.mbt        # 单位归一化与换算
-│   ├── critical.mbt     # 危急值规则表（25 条，带 source）与评估；名称匹配含「血清X」国标用词
+│   ├── critical.mbt     # 危急值规则表（42 条，带 source）与评估；名称匹配含「血清X」国标用词、比值守卫
 │   ├── calc.mbt         # 临床计算：CKD-EPI 2021 eGFR / 校正钙 / 阴离子间隙 / 渗透压
 │   ├── interval.mbt     # 中国参考区间表（WS/T 404 / 780-2021）
 │   ├── derived.mbt      # 派生指标自动识别（eGFR / 校正钙 / AG / 渗透压）

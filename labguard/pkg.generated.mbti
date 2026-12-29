@@ -45,6 +45,8 @@ pub fn bonferroni_threshold(Double, Int32) -> Double?
 
 pub fn calcium_level(Double) -> String
 
+pub fn calcium_phosphate_product(Double, Double) -> Double?
+
 pub fn check_proximity(String, Double, Double, Int32) -> String?
 
 pub fn chi2_95(Int32) -> Double?
@@ -90,6 +92,10 @@ pub fn fill_ranges_from_standard(Array[LabItem], Double, Sex) -> Array[LabItem]
 pub fn fluctuation_scale(Double, Double, Double) -> Double?
 
 pub fn format_number(Double) -> String
+
+pub fn hba1c_ifcc_to_ngsp(Double) -> Double?
+
+pub fn hba1c_ngsp_to_ifcc(Double) -> Double?
 
 pub fn hco3_from_ph_paco2(Double, Double) -> Double?
 
@@ -232,6 +238,10 @@ pub fn trans_text(TransVerdict) -> String
 pub fn transference_verdict(Int32, Int32) -> TransVerdict?
 
 pub fn trend_score(Array[Double], Double, Double, Double) -> Double?
+
+pub fn urine_protein_24h(Double, Double) -> Double?
+
+pub fn urine_protein_grade(Double) -> String
 
 pub fn validate_interval(Array[Double], Double, Double) -> IntervalValidation
 

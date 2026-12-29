@@ -2,8 +2,8 @@
  "demo": {
   "n": 23040,
   "fail": 0,
-  "maxMs": 5.71,
-  "totalMs": 1778
+  "maxMs": 5.13,
+  "totalMs": 1821
  },
  "audit": {
   "n": 5000,

@@ -448,10 +448,11 @@ test "units：肌红蛋白 / CK-MB / 红细胞压积 / 红细胞 / PT 的换算�
     }
     None => fail("ng/L 应可换算")
   }
+  // 1 μg/L = 1 ng/mL（不是 ÷1000）：500 μg/L 仍是 500 ng/mL
   match u_of("myoglobin", 500.0, "μg/L") {
     Some((v, c, _)) => {
-      assert_true(c)
-      assert_true(v > 0.49 && v < 0.51)
+      assert_true(!c)
+      assert_true(v > 499.0 && v < 501.0)
     }
     None => fail("μg/L 应可换算")
   }
@@ -494,4 +495,27 @@ test "units：胆碱酯酶 kU/L → U/L（×1000）—— HCV 数据抓出的单
 test "units：红细胞 million/uL（millions/cmm）= 10^12/L —— CKD 数据集抓出的单位" {
   assert_eq(u_of("rbc", 5.2, "million/uL"), Some((5.2, false, "10^12/L")))
   assert_eq(u_of("rbc", 4.8, "millions/cmm"), Some((4.8, false, "10^12/L")))
+}
+
+///|
+test "units：甘油三酯 mg/dL → mmol/L 与不识别；ANC 单位换算与不识别" {
+  assert_eq(u_of("triglyceride", 2.0, "mmol/L"), Some((2.0, false, "mmol/L")))
+  match u_of("triglyceride", 885.7, "mg/dL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 9.99 && v < 10.01)
+    }
+    None => fail("mg/dL 应可换算")
+  }
+  assert_true(u_of("triglyceride", 2.0, "U/L") is None)
+  // ANC：×10^9/L 不变、/uL ÷1000、不识别 None
+  assert_eq(u_of("anc", 4.0, "×10^9/L"), Some((4.0, false, "*10^9/L")))
+  match u_of("anc", 300.0, "/uL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 0.29 && v < 0.31)
+    }
+    None => fail("/uL 应可换算")
+  }
+  assert_true(u_of("anc", 4.0, "mmol/L") is None)
 }

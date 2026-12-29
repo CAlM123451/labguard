@@ -120,6 +120,9 @@ test "delta_check：CVa 为负（非法）→ None" {
 test "cvi_of：血红蛋白 / 白细胞" {
   assert_eq(@labguard.cvi_of("血红蛋白"), Some(2.7))
   assert_eq(@labguard.cvi_of("白细胞"), Some(11.1))
+  assert_eq(@labguard.cvi_of("甘油三酯"), Some(12.0))
+  assert_eq(@labguard.cvi_of("中性粒细胞绝对值"), Some(14.0))
+  assert_eq(@labguard.cvi_of("ANC"), Some(14.0))
 }
 
 ///|

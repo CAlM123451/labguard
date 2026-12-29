@@ -256,3 +256,16 @@ test "critical.rule_id_for：空名 → None；正常名 → 规则 id" {
     is None,
   )
 }
+
+///|
+test "rule_threshold / check_proximity：甘油三酯与 ANC（第八批新规则）" {
+  // 甘油三酯 8.0 → 高侧阈值 11.3；已越线 → None
+  assert_eq(@labguard.rule_threshold("triglyceride", 8.0), Some((11.3, "high")))
+  assert_true(@labguard.rule_threshold("triglyceride", 11.5) is None)
+  // ANC 0.8 → 低侧阈值 0.5；已越线 → None
+  assert_eq(@labguard.rule_threshold("anc", 0.8), Some((0.5, "low")))
+  assert_true(@labguard.rule_threshold("anc", 0.3) is None)
+  // CVi 已收录（triglyceride 12% / anc 14%）→ check_proximity 能给出说明
+  assert_true(@labguard.check_proximity("triglyceride", 8.0, 1.0, 1) is Some(_))
+  assert_true(@labguard.check_proximity("anc", 0.8, 1.0, 1) is Some(_))
+}

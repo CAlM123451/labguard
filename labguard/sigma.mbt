@@ -66,6 +66,10 @@ pub fn sigma_metric(tea : Double, bias : Double, cv : Double) -> SigmaResult? {
 ///  ≥6 → 1_3s（单规则）；5-6 → 1_3s + 2_2s；4-5 → 多规则（1_3s/2_2s/R_4s/4_1s）；
 ///  3-4 → 多规则 + 更多；<3 → 不可接受（需改进方法）。
 pub fn sigma_qc_rule(sigma : Double) -> String {
+  // NaN/Inf 不进入阈值链：NaN 的比较恒为 false，不守卫会掉进「不可接受」被误判
+  if !sigma.is_finite() {
+    return "无法判定"
+  }
   if sigma >= 6.0 {
     "1_3s（单规则，最简）"
   } else if sigma >= 5.0 {

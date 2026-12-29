@@ -25,6 +25,14 @@ fn name_key(raw : String) -> String {
 }
 
 ///|
+/// 比值指标守卫：名称里含 `/`（如 乳酸/丙酮酸、AST/ALT、白蛋白/球蛋白、葡萄糖/胰岛素）
+/// 表示「两个项目之比」，不是单项浓度，不能套用任何单项的危急值阈值。
+/// 宁可不判（返回未命中），也不要把比值错报成危急值。
+fn is_ratio_name(key : String) -> Bool {
+  key.contains("/")
+}
+
+///|
 /// 取参考范围的可解析上限（区间取 high，上限型取值；下限型没有上限）。
 fn upper_limit_of_raw(range_raw : String) -> Double? {
   match parse_range(range_raw) {
@@ -97,6 +105,10 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "血糖",
       desc: "<2.8 或 >22.2 mmol/L",
       matches: fn(key) {
+        // 排除尿检（尿葡萄糖/尿糖）与脑脊液葡萄糖：都不是血糖，阈值不同
+        if key.contains("尿") || key.contains("脑脊液") {
+          return false
+        }
         key.contains("血糖") ||
         key.contains("葡萄糖") ||
         key == "glu" ||
@@ -114,15 +126,32 @@ fn critical_rules() -> Array[CriticalRule] {
     },
     {
       id: "troponin",
-      source: "超参考上限 5 倍以上（本库约定；肌钙蛋白I 需可解析参考上限）",
-      label: "肌钙蛋白I",
+      source: "超参考上限 5 倍以上（本库约定；需可解析参考上限）",
+      label: "肌钙蛋白",
       desc: "超参考上限 5 倍以上",
       matches: fn(key) {
+        // 肌钙蛋白 I 与 T 都是心肌标志物；本规则「超参考上限 5 倍」对两者同样适用
+        // （阈值依赖各自参考上限，由 check 里的 upper_limit_of_raw 处理）。
+        // 注意 name_key 只做「去空白 + 转小写」，连字符保留：hs-cTnI → hs-ctni，
+        // 所以带连字符的写法必须逐个列出（不能只写 hsctni）。
         key.contains("肌钙蛋白i") ||
+        key.contains("肌钙蛋白t") ||
         key == "tni" ||
         key == "ctni" ||
         key == "hstni" ||
-        key == "hsctni"
+        key == "hsctni" ||
+        key == "hs-ctni" ||
+        key == "hs-tni" ||
+        key == "c-tni" ||
+        key == "tn-i" ||
+        key == "tnt" ||
+        key == "ctnt" ||
+        key == "hstnt" ||
+        key == "hsctnt" ||
+        key == "hs-ctnt" ||
+        key == "hs-tnt" ||
+        key == "c-tnt" ||
+        key == "tn-t"
       },
       check: fn(val, item) {
         // 缺参考上限的情况已由 assess_critical 前置处理（返回 verify），此处只需按上限判定；
@@ -151,7 +180,23 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "血红蛋白",
       desc: "<60 g/L",
       matches: fn(key) {
-        if key.contains("糖化") {
+        // 排除 糖化血红蛋白 / 血红蛋白F / 血红蛋白A1c/A2 / HbH / 平均红细胞血红蛋白（MCH）
+        // / 胎儿血红蛋白 / 碳氧(高铁/硫化)血红蛋白 / 血红蛋白电泳 / 尿血红蛋白：
+        // 这些都不是「血红蛋白浓度」，按血红蛋白危急值阈值判会误报「需核实」。
+        if key.contains("糖化") ||
+          key.contains("血红蛋白f") ||
+          key.contains("血红蛋白a1c") ||
+          key.contains("血红蛋白a2") ||
+          key.contains("血红蛋白h") ||
+          key.contains("平均红细胞") ||
+          key.contains("红细胞平均") ||
+          key.contains("平均血红蛋白") ||
+          key.contains("胎儿") ||
+          key.contains("碳氧") ||
+          key.contains("高铁") ||
+          key.contains("硫化") ||
+          key.contains("电泳") ||
+          key.contains("尿") {
           return false
         }
         key.contains("血红蛋白") || key == "hgb" || key == "hb"
@@ -169,7 +214,24 @@ fn critical_rules() -> Array[CriticalRule] {
       source: "《重庆市临床检验危急值管理共识》(2018) 参考表：≤20×10⁹/L 或 ≥1000×10⁹/L",
       label: "血小板",
       desc: "<30×10⁹/L",
-      matches: fn(key) { key.contains("血小板") || key == "plt" },
+      matches: fn(key) {
+        // 排除 MPV/PDW/血小板压积/大血小板比率/网织血小板/血小板生成素/抗体/聚集率/功能：
+        // 这些都不是外周血小板计数（本规则阈值针对计数）。
+        if key.contains("压积") ||
+          key.contains("分布") ||
+          key.contains("平均") ||
+          key.contains("比率") ||
+          key.contains("体积") ||
+          key.contains("生成素") ||
+          key.contains("网织") ||
+          key.contains("抗体") ||
+          key.contains("聚集") ||
+          key.contains("功能") ||
+          key.contains("尿") {
+          return false
+        }
+        key.contains("血小板") || key == "plt"
+      },
       check: fn(val, _) {
         if val < 30.0 {
           Some("低于 30×10⁹/L")
@@ -299,8 +361,12 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "乳酸",
       desc: ">4.0 mmol/L",
       matches: fn(key) {
-        // 排除「乳酸脱氢酶」(LDH)——它含「乳酸」但不该按乳酸规则判（LDH 有自己的语义）
-        if key.contains("脱氢酶") || key.contains("ldh") {
+        // 排除「乳酸脱氢酶」(LDH)——它含「乳酸」但不该按乳酸规则判（LDH 有自己的语义）；
+        // 排除「尿乳酸」（尿液排泄量，不是血乳酸危急值）
+        if key.contains("脱氢酶") ||
+          key.contains("ldh") ||
+          key.contains("比值") ||
+          key.contains("尿") {
           return false
         }
         key.contains("乳酸") || key == "lac" || key == "lactate"
@@ -439,7 +505,12 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "白细胞",
       desc: "<2.0 或 >30×10⁹/L",
       matches: fn(key) {
-        if key.contains("介素") {
+        // 排除「白细胞介素」(细胞因子)、尿白细胞、脑脊液白细胞（都不是外周血 WBC）
+        if key.contains("介素") ||
+          key.contains("酯酶") ||
+          key.contains("分类") ||
+          key.contains("尿") ||
+          key.contains("脑脊液") {
           return false
         }
         key.contains("白细胞") || key == "wbc"
@@ -506,7 +577,8 @@ fn critical_rules() -> Array[CriticalRule] {
         key.contains("hco3") ||
         key.contains("碳酸氢") ||
         key.contains("二氧化碳结合力") ||
-        key == "co2cp"
+        key == "co2cp" ||
+        key.contains("co2-cp")
       },
       check: fn(val, _) {
         if val <= 10.0 {
@@ -529,6 +601,7 @@ fn critical_rules() -> Array[CriticalRule] {
           key.contains("血氯") ||
           key.contains("血清氯") ||
           key == "氯" ||
+          key == "氯离子" ||
           key == "cl" ||
           key == "cl-"
         )
@@ -554,6 +627,7 @@ fn critical_rules() -> Array[CriticalRule] {
           key.contains("血镁") ||
           key.contains("血清镁") ||
           key == "镁" ||
+          key == "镁离子" ||
           key == "mg" ||
           key == "mg2+"
         )
@@ -574,6 +648,10 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "谷丙转氨酶",
       desc: "≥1000 U/L",
       matches: fn(key) {
+        // 排除尿检与「谷丙/谷草比值（De Ritis）」类比值写法（含 / 或「比值」）
+        if key.contains("尿") || key.contains("比值") {
+          return false
+        }
         key.contains("谷丙转氨酶") ||
         key.contains("丙氨酸氨基转移酶") ||
         key == "alt" ||
@@ -593,6 +671,10 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "谷草转氨酶",
       desc: "≥1000 U/L",
       matches: fn(key) {
+        // 与 ALT 对齐：排除尿检（尿谷草转氨酶）与「谷草/谷丙比值」类名称
+        if key.contains("尿") || key.contains("比值") {
+          return false
+        }
         key.contains("谷草转氨酶") ||
         key.contains("天门冬氨酸氨基转移酶") ||
         key.contains("天冬氨酸氨基转移酶") ||
@@ -670,6 +752,8 @@ fn critical_rules() -> Array[CriticalRule] {
       desc: "≤30 或 ≥100 g/L",
       matches: fn(key) {
         !key.contains("尿") &&
+        !key.contains("脑脊液") &&
+        !key.contains("比值") &&
         (key.contains("总蛋白") || key == "tp" || key == "total protein")
       },
       check: fn(val, _) {
@@ -688,11 +772,20 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "白蛋白",
       desc: "≤20 或 ≥80 g/L",
       matches: fn(key) {
-        // 排除「前白蛋白」(prealbumin) 与含「尿」的写法
-        if key.contains("尿") || key.contains("前白蛋白") {
+        // 排除「前白蛋白」(prealbumin)、微量白蛋白（尿微量白蛋白）、脑脊液白蛋白、
+        // 「白蛋白/球蛋白比值」(A/G) 与「白蛋白/肌酐比值」(UACR) 这类比值指标
+        if key.contains("尿") ||
+          key.contains("前白蛋白") ||
+          key.contains("前清蛋白") ||
+          key.contains("糖化") ||
+          key.contains("微量") ||
+          key.contains("脑脊液") ||
+          key.contains("电泳") ||
+          key.contains("比值") {
           return false
         }
         key.contains("白蛋白") ||
+        key.contains("清蛋白") ||
         key == "alb" ||
         key == "albumin" ||
         key == "albin"
@@ -713,6 +806,19 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "尿素",
       desc: "≤1.1 或 ≥28.6 mmol/L",
       matches: fn(key) {
+        // 排除尿检（尿尿素/24h尿尿素/尿液尿素）：尿液尿素排泄量不是血尿素危急值。
+        // 注意「尿素」本身以「尿」开头，不能一律 contains("尿")——只排除「尿液标本」写法。
+        // 尿液标本写法：尿尿素 / 尿液 / 24h(尿) / 其它含「尿」但不含「尿素」的
+        // 把「尿素」两个词本身去掉，再看剩下的部分有没有「尿」：
+        // 这样 尿尿素 / 尿液尿素 / 24h尿尿素 / 晨尿尿素 都能抓到，而「尿素」「血尿素」不受影响。
+        let rest = key.replace(old="尿素", new="")
+        let is_urine = key.contains("尿液") ||
+          key.contains("24h") ||
+          key.contains("24小时") ||
+          rest.contains("尿")
+        if is_urine || key.contains("比值") {
+          return false
+        }
         key.contains("尿素") || key == "urea" || key == "bun"
       },
       check: fn(val, _) {
@@ -731,8 +837,16 @@ fn critical_rules() -> Array[CriticalRule] {
       label: "尿酸",
       desc: "≥900 μmol/L",
       matches: fn(key) {
-        // 排除「尿尿酸」（尿检）——「尿酸」本身以「尿」开头，不能用 has_prefix("尿")
-        if key.contains("尿尿酸") {
+        // 排除尿检写法——「尿酸」本身以「尿」开头，不能用 has_prefix("尿")；
+        // 尿液标本：尿尿酸 / 尿液尿酸 / 24h尿酸 / 尿酸(24h尿) / 尿酸碱度（= 尿 pH）
+        // 去掉「尿酸」两字后，剩下部分若仍含「尿」即为尿标本（尿尿酸 / 尿液尿酸 /
+        // 尿酸(晨尿) / 24h尿酸）；「尿酸碱度」（尿 pH）单独列出。
+        let rest = key.replace(old="尿酸", new="")
+        let is_urine = key.contains("24h") ||
+          key.contains("24小时") ||
+          key.contains("尿酸碱") ||
+          rest.contains("尿")
+        if is_urine || key.contains("比值") {
           return false
         }
         key.contains("尿酸") ||
@@ -812,7 +926,7 @@ fn critical_rules() -> Array[CriticalRule] {
         key == "pcv"
       },
       check: fn(val, _) {
-        if val < 20.0 {
+        if val <= 20.0 {
           Some("≤20%")
         } else if val >= 60.0 {
           Some("≥60%")
@@ -830,13 +944,21 @@ fn critical_rules() -> Array[CriticalRule] {
         if key.contains("压积") ||
           key.contains("比容") ||
           key.contains("网织") ||
+          key.contains("沉降") ||
+          key.contains("分布") ||
+          key.contains("平均") ||
+          key.contains("脆性") ||
+          key.contains("镁") ||
+          key.contains("钾") ||
+          key.contains("生成素") ||
+          key.contains("叶酸") ||
           key.contains("尿") {
           return false
         }
         key.contains("红细胞") || key == "rbc"
       },
       check: fn(val, _) {
-        if val < 2.0 {
+        if val <= 2.0 {
           Some("≤2.0×10¹²/L")
         } else if val >= 6.6 {
           Some("≥6.6×10¹²/L")
@@ -860,10 +982,66 @@ fn critical_rules() -> Array[CriticalRule] {
         key.contains("凝血酶原时间") || key == "pt"
       },
       check: fn(val, _) {
-        if val < 8.0 {
+        if val <= 8.0 {
           Some("≤8 s")
         } else if val >= 30.0 {
           Some("≥30 s")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "triglyceride",
+      source: "《体检科危急值》表：脂血 甘油三酯 TG ≥11.3 mmol/L；《中国血脂管理指南》(2023) 重度升高 ≥5.6 mmol/L 显著增加急性胰腺炎风险（本库取 11.3 为脂血级）",
+      label: "甘油三酯",
+      desc: "≥11.3 mmol/L",
+      matches: fn(key) {
+        if key.contains("尿") ||
+          key.contains("脂蛋白") ||
+          key.contains("磷脂") {
+          return false
+        }
+        key.contains("甘油三酯") ||
+        key.contains("甘油三脂") ||
+        key.contains("三酰甘油") ||
+        key == "tg" ||
+        key == "trig" ||
+        key == "triglyceride"
+      },
+      check: fn(val, _) {
+        if val >= 11.3 {
+          Some("≥11.3 mmol/L（脂血）")
+        } else {
+          None
+        }
+      },
+    },
+    {
+      id: "anc",
+      source: "常用危急值参考：中性粒细胞绝对值 ANC <0.5 ×10⁹/L（粒细胞缺乏，感染风险）",
+      label: "中性粒细胞绝对值",
+      desc: "<0.5 ×10⁹/L",
+      matches: fn(key) {
+        if key.contains("尿") ||
+          key.contains("百分") ||
+          key.contains("比率") ||
+          key.contains("比例") {
+          return false
+        }
+        key == "anc" ||
+        key == "neut#" ||
+        key == "neu#" ||
+        key == "中性粒细胞#" ||
+        key == "粒细胞#" ||
+        (
+          key.contains("中性粒细胞") &&
+          (key.contains("绝对值") || key.contains("计数"))
+        )
+      },
+      check: fn(val, _) {
+        if val < 0.5 {
+          Some("低于 0.5×10⁹/L（粒细胞缺乏）")
         } else {
           None
         }
@@ -880,7 +1058,7 @@ fn critical_rules() -> Array[CriticalRule] {
 /// - 两者皆空表示未命中。
 pub fn assess_critical(item : LabItem) -> CriticalAssessment {
   let key = name_key(item.name)
-  if key.is_empty() {
+  if key.is_empty() || is_ratio_name(key) {
     return { hit: None, verify: None, }
   }
   let val = match parse_number(item.value) {
@@ -913,7 +1091,7 @@ pub fn assess_critical(item : LabItem) -> CriticalAssessment {
                 return {
                   hit: None,
                   verify: Some(
-                    "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值",
+                    "肌钙蛋白 缺少可解析的参考上限，请补充参考范围后核实危急值",
                   ),
                 }
               }
@@ -921,7 +1099,7 @@ pub fn assess_critical(item : LabItem) -> CriticalAssessment {
               return {
                 hit: None,
                 verify: Some(
-                  "肌钙蛋白I 缺少可解析的参考上限，请补充参考范围后核实危急值",
+                  "肌钙蛋白 缺少可解析的参考上限，请补充参考范围后核实危急值",
                 ),
               }
           }
@@ -977,7 +1155,7 @@ pub fn list_critical_rule_sources() -> Array[String] {
 /// 按检验项目名称反查规则 id（用规则表的 matches 判定）；未命中任何规则 → None。
 pub fn rule_id_for(item : LabItem) -> String? {
   let key = name_key(item.name)
-  if key.is_empty() {
+  if key.is_empty() || is_ratio_name(key) {
     return None
   }
   for rule in critical_rules() {

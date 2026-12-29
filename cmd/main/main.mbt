@@ -23,6 +23,15 @@ fn usage() -> Unit {
     "  labguard calc osmolarity <Na> <血糖mmol/L> <尿素mmol/L>  血浆渗透压",
   )
   println(
+    "  labguard calc ca_p_product <总钙mmol/L> <无机磷mmol/L>  钙磷乘积",
+  )
+  println(
+    "  labguard calc hba1c-ifcc <HbA1c %>            NGSP(%) → IFCC(mmol/mol)",
+  )
+  println(
+    "  labguard calc urine-protein <尿蛋白mg/dL> <24h尿量mL>   24h 尿蛋白定量",
+  )
+  println(
     "  labguard interval <项目> <年龄> <M|F>        按中国标准（WS/T 404 / 780）查参考区间",
   )
   println("  labguard rules-src                  列出规则 + 出处")
@@ -160,7 +169,7 @@ fn main {
     return
   }
   if cmd == "--version" || cmd == "-V" {
-    println("labguard 0.1.0")
+    println("labguard 0.11.0")
     return
   }
   if cmd == "rules" {
@@ -523,6 +532,76 @@ fn run_calc(args : Array[String]) -> Unit {
     }
     return
   }
+  if op == "ca_p_product" {
+    if args.length() < 5 {
+      println(
+        "用法：labguard calc ca_p_product <总钙 mmol/L> <无机磷 mmol/L>",
+      )
+      return
+    }
+    match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+      (Some(ca), Some(p)) =>
+        match @labguard.calcium_phosphate_product(ca, p) {
+          Some(v) =>
+            println(
+              "钙磷乘积 Ca×P = " +
+              @labguard.format_number(v) +
+              " mmol²/L²（>4.5 提示转移性钙化风险）",
+            )
+          None => println("输入超出范围（总钙/无机磷须 >0）")
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
+  if op == "hba1c-ifcc" {
+    if args.length() < 4 {
+      println("用法：labguard calc hba1c-ifcc <HbA1c %>")
+      return
+    }
+    match @labguard.parse_number(args[3]) {
+      Some(ngsp) =>
+        match @labguard.hba1c_ngsp_to_ifcc(ngsp) {
+          Some(v) =>
+            println(
+              "IFCC = " +
+              @labguard.format_number(v) +
+              " mmol/mol（NGSP " +
+              @labguard.format_number(ngsp) +
+              "% → (NGSP − 2.15) × 10.929）",
+            )
+          None =>
+            println("输入超出范围（HbA1c 须 >0 且换算后非负）")
+        }
+      None => println("参数无效")
+    }
+    return
+  }
+  if op == "urine-protein" {
+    if args.length() < 5 {
+      println(
+        "用法：labguard calc urine-protein <尿蛋白 mg/dL> <24h 尿量 mL>",
+      )
+      return
+    }
+    match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+      (Some(c), Some(vol)) =>
+        match @labguard.urine_protein_24h(c, vol) {
+          Some(v) =>
+            println(
+              "24h 尿蛋白 = " +
+              @labguard.format_number(v) +
+              " mg/24h（" +
+              @labguard.urine_protein_grade(v) +
+              "）",
+            )
+          None =>
+            println("输入超出范围（浓度须 ≥0、尿量须 >0）")
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
   if op == "aa_gradient" {
     if args.length() < 6 {
       println(
@@ -573,7 +652,7 @@ fn run_calc(args : Array[String]) -> Unit {
   println(
     "未知操作：" +
     op +
-    "（支持 egfr / corrected_calcium / anion_gap / osmolarity / aa_gradient / pf_ratio）",
+    "（支持 egfr / corrected_calcium / anion_gap / osmolarity / aa_gradient / pf_ratio / ca_p_product / hba1c-ifcc / urine-protein）",
   )
 }
 

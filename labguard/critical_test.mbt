@@ -279,8 +279,8 @@ test "未知项目与非法数值不误判" {
 }
 
 ///|
-test "规则清单有 40 条" {
-  assert_eq(@labguard.list_critical_rules().length(), 40)
+test "规则清单有 42 条" {
+  assert_eq(@labguard.list_critical_rules().length(), 42)
 }
 
 ///|
@@ -658,9 +658,9 @@ test "APTT 危急值：>150 命中" {
 }
 
 ///|
-test "规则出处清单：21 条且每条都有来源" {
+test "规则出处清单：42 条且每条都有来源" {
   let srcs = @labguard.list_critical_rule_sources()
-  assert_eq(srcs.length(), 40)
+  assert_eq(srcs.length(), 42)
   for s in srcs {
     let parts = s.split("\t").collect()
     assert_true(parts.length() == 4)
@@ -1305,4 +1305,484 @@ test "子串陷阱：LDH / CK-MB / 直接胆红素 / 降钙素 仍按预期" {
   assert_eq(probe("CK-MB"), Some("ckmb"))
   assert_eq(probe("直接胆红素"), None)
   assert_eq(probe("降钙素"), None)
+}
+
+// ===== 第八批：甘油三酯 / 中性粒细胞绝对值（42 条）+ 尿检与易混名排除 =====
+
+///|
+test "甘油三酯危急值：≥11.3 mmol/L 命中；11.3 边界命中、11.29 不命中" {
+  assert_eq(
+    hit_of({
+      name: "甘油三酯",
+      value: "12",
+      unit: "mmol/L",
+      range: "0-1.7",
+    }),
+    Some("triglyceride"),
+  )
+  assert_eq(
+    hit_of({ name: "TG", value: "11.3", unit: "mmol/L", range: "0-1.7", }),
+    Some("triglyceride"),
+  )
+  assert_eq(
+    hit_of({
+      name: "甘油三酯",
+      value: "11.29",
+      unit: "mmol/L",
+      range: "0-1.7",
+    }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "甘油三酯", value: "6", unit: "mmol/L", range: "0-1.7", }),
+    None,
+  )
+  // 单位换算：1000 mg/dL ÷ 88.57 ≈ 11.29 → 不命中；1001 → 11.30 命中
+  assert_eq(
+    hit_of({
+      name: "甘油三酯",
+      value: "1001",
+      unit: "mg/dL",
+      range: "0-150",
+    }),
+    Some("triglyceride"),
+  )
+  // 对照：甘油三酯不误吃「磷脂」
+  assert_eq(
+    hit_of({ name: "磷脂", value: "20", unit: "mmol/L", range: "0-3", }),
+    None,
+  )
+}
+
+///|
+test "中性粒细胞绝对值危急值：ANC <0.5 命中；百分数/比率不误吃" {
+  assert_eq(
+    hit_of({
+      name: "中性粒细胞绝对值",
+      value: "0.3",
+      unit: "×10^9/L",
+      range: "1.8-6.3",
+    }),
+    Some("anc"),
+  )
+  assert_eq(
+    hit_of({ name: "ANC", value: "0.4", unit: "10^9/L", range: "1.8-6.3", }),
+    Some("anc"),
+  )
+  // 0.5 边界：不命中（< 才命中）
+  assert_eq(
+    hit_of({
+      name: "中性粒细胞绝对值",
+      value: "0.5",
+      unit: "×10^9/L",
+      range: "1.8-6.3",
+    }),
+    None,
+  )
+  assert_eq(
+    hit_of({
+      name: "中性粒细胞绝对值",
+      value: "4.0",
+      unit: "×10^9/L",
+      range: "1.8-6.3",
+    }),
+    None,
+  )
+  // 中性粒细胞百分比 / 比率 不是绝对值
+  assert_eq(
+    hit_of({
+      name: "中性粒细胞百分比",
+      value: "10",
+      unit: "%",
+      range: "40-75",
+    }),
+    None,
+  )
+  // 「中性粒细胞计数」也按绝对值规则走（含「计数」分支）
+  assert_eq(
+    hit_of({
+      name: "中性粒细胞计数",
+      value: "0.3",
+      unit: "×10^9/L",
+      range: "1.8-6.3",
+    }),
+    Some("anc"),
+  )
+  // /uL 换算：300 /uL = 0.3 ×10^9/L → 命中
+  assert_eq(
+    hit_of({ name: "ANC", value: "300", unit: "/uL", range: "1800-6300", }),
+    Some("anc"),
+  )
+}
+
+///|
+test "尿检不是危急值：尿葡萄糖 / 尿白细胞 / 尿尿素 / 尿乳酸 / 尿ALT 不误报" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "999", unit: "mmol/L", range: "", })
+  }
+  assert_eq(probe("尿葡萄糖"), None)
+  assert_eq(probe("尿糖"), None)
+  assert_eq(probe("尿白细胞"), None)
+  assert_eq(probe("尿尿素"), None)
+  assert_eq(probe("24h尿尿素"), None)
+  assert_eq(probe("尿液尿素"), None)
+  assert_eq(probe("尿乳酸"), None)
+  assert_eq(probe("尿谷丙转氨酶"), None)
+  // 对照：对应的血液项目仍命中
+  assert_eq(probe("血糖"), Some("glucose"))
+  assert_eq(probe("白细胞"), Some("wbc"))
+  assert_eq(probe("尿素"), Some("urea"))
+  assert_eq(probe("乳酸"), Some("lactate"))
+  assert_eq(probe("谷丙转氨酶"), Some("alt"))
+}
+
+///|
+test "易混名排除：血小板压积/MPV/PDW、血红蛋白F、红细胞沉降率、尿酸碱度、脑脊液" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "1", unit: "", range: "", })
+  }
+  assert_eq(probe("血小板压积"), None)
+  assert_eq(probe("平均血小板体积"), None)
+  assert_eq(probe("血小板分布宽度"), None)
+  assert_eq(probe("大血小板比率"), None)
+  assert_eq(probe("血红蛋白F"), None)
+  assert_eq(probe("平均红细胞血红蛋白"), None)
+  assert_eq(probe("平均红细胞血红蛋白浓度"), None)
+  assert_eq(probe("红细胞沉降率"), None)
+  assert_eq(probe("红细胞分布宽度"), None)
+  assert_eq(probe("尿酸碱度"), None)
+  assert_eq(probe("脑脊液葡萄糖"), None)
+  assert_eq(probe("脑脊液白细胞"), None)
+  assert_eq(probe("脑脊液总蛋白"), None)
+  assert_eq(probe("微量白蛋白"), None)
+  assert_eq(probe("红细胞镁"), None)
+  assert_eq(probe("尿血红蛋白"), None)
+  // 对照：这些名字对应的「正常项目」仍命中
+  assert_eq(probe("血小板"), Some("platelet"))
+  assert_eq(probe("血红蛋白"), Some("hemoglobin"))
+  assert_eq(probe("红细胞"), Some("rbc"))
+  assert_eq(probe("白蛋白"), Some("albumin"))
+  assert_eq(probe("血镁"), Some("magnesium"))
+  assert_eq(probe("pH"), Some("ph"))
+}
+
+///|
+test "≤ 边界修正：红细胞压积 20/60、红细胞 2.0/6.6、PT 8/30 恰好阈值应命中" {
+  // 规则 desc 写「≤20%」→ 20 恰好命中
+  assert_eq(
+    hit_of({ name: "红细胞压积", value: "20", unit: "%", range: "40-50", }),
+    Some("hematocrit"),
+  )
+  assert_eq(
+    hit_of({ name: "红细胞压积", value: "60", unit: "%", range: "40-50", }),
+    Some("hematocrit"),
+  )
+  assert_eq(
+    hit_of({
+      name: "红细胞压积",
+      value: "20.1",
+      unit: "%",
+      range: "40-50",
+    }),
+    None,
+  )
+  // 红细胞 ≤2.0 / ≥6.6
+  assert_eq(
+    hit_of({
+      name: "红细胞",
+      value: "2.0",
+      unit: "×10^12/L",
+      range: "4.3-5.8",
+    }),
+    Some("rbc"),
+  )
+  assert_eq(
+    hit_of({
+      name: "红细胞",
+      value: "6.6",
+      unit: "×10^12/L",
+      range: "4.3-5.8",
+    }),
+    Some("rbc"),
+  )
+  assert_eq(
+    hit_of({
+      name: "红细胞",
+      value: "2.01",
+      unit: "×10^12/L",
+      range: "4.3-5.8",
+    }),
+    None,
+  )
+  // PT ≤8 / ≥30
+  assert_eq(
+    hit_of({
+      name: "凝血酶原时间",
+      value: "8",
+      unit: "s",
+      range: "11-14",
+    }),
+    Some("pt"),
+  )
+  assert_eq(
+    hit_of({
+      name: "凝血酶原时间",
+      value: "30",
+      unit: "s",
+      range: "11-14",
+    }),
+    Some("pt"),
+  )
+  assert_eq(
+    hit_of({
+      name: "凝血酶原时间",
+      value: "8.1",
+      unit: "s",
+      range: "11-14",
+    }),
+    None,
+  )
+}
+
+///|
+test "肌红蛋白 500 μg/L（= 500 ng/mL）应命中危急值（此前 ÷1000 误判为正常）" {
+  assert_eq(
+    hit_of({ name: "肌红蛋白", value: "500", unit: "μg/L", range: "0-70", }),
+    Some("myoglobin"),
+  )
+  assert_eq(
+    hit_of({ name: "肌红蛋白", value: "600", unit: "ug/L", range: "0-70", }),
+    Some("myoglobin"),
+  )
+  assert_eq(
+    hit_of({ name: "肌红蛋白", value: "400", unit: "μg/L", range: "0-70", }),
+    None,
+  )
+}
+
+///|
+test "血红蛋白A1c（HbA1c 中文写法）不按血红蛋白规则（第一遍审查抓到）" {
+  // 之前：血红蛋白A1c 8.0 % → 需核实「单位 % 与血红蛋白不匹配」
+  let r = @labguard.assess_critical({
+    name: "血红蛋白A1c",
+    value: "8.0",
+    unit: "%",
+    range: "4.0-6.0",
+  })
+  assert_eq(r.hit, None)
+  assert_eq(r.verify, None)
+  assert_eq(
+    @labguard.rule_id_for({
+      name: "血红蛋白A1c",
+      value: "8.0",
+      unit: "%",
+      range: "",
+    }),
+    None,
+  )
+  // 对照：糖化血红蛋白仍被排除、普通血红蛋白仍命中
+  assert_eq(
+    @labguard.rule_id_for({
+      name: "糖化血红蛋白",
+      value: "8",
+      unit: "%",
+      range: "",
+    }),
+    None,
+  )
+  assert_eq(
+    @labguard.rule_id_for({
+      name: "血红蛋白",
+      value: "50",
+      unit: "g/L",
+      range: "",
+    }),
+    Some("hemoglobin"),
+  )
+}
+
+///|
+test "肌钙蛋白T 别名（cTnT/hs-cTnT）也能按「超参考上限 5 倍」判危急" {
+  assert_eq(
+    hit_of({
+      name: "肌钙蛋白T",
+      value: "0.8",
+      unit: "ng/mL",
+      range: "0-0.04",
+    }),
+    Some("troponin"),
+  )
+  assert_eq(
+    hit_of({ name: "cTnT", value: "0.5", unit: "ng/mL", range: "0-0.014", }),
+    Some("troponin"),
+  )
+  assert_eq(
+    hit_of({ name: "hs-cTnT", value: "0.2", unit: "ng/mL", range: "0-0.014", }),
+    Some("troponin"),
+  )
+  // 未超 5 倍 → 不命中
+  assert_eq(
+    hit_of({
+      name: "肌钙蛋白T",
+      value: "0.1",
+      unit: "ng/mL",
+      range: "0-0.04",
+    }),
+    None,
+  )
+  // 缺参考上限 → 需核实（不误报）
+  match
+    @labguard.assess_critical({
+      name: "肌钙蛋白T",
+      value: "0.8",
+      unit: "ng/mL",
+      range: "",
+    }) {
+    { hit: None, verify: Some(m), } => assert_true(m.contains("参考上限"))
+    _ => fail("应走 verify 分支")
+  }
+}
+
+// ===== 第九批（2026-12-29 复查）：比值指标 / 尿检写法 / 易混名 / 带连字符别名 =====
+
+///|
+test "比值指标不是危急值：乳酸/丙酮酸、白蛋白/球蛋白、总蛋白/白蛋白、谷草/谷丙、尿素/肌酐" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "999", unit: "", range: "", })
+  }
+  assert_eq(probe("乳酸/丙酮酸比值"), None)
+  assert_eq(probe("乳酸/丙酮酸"), None)
+  assert_eq(probe("白蛋白/球蛋白比值"), None)
+  assert_eq(probe("白球比"), None) // 白球比=A/G 比值，名称不含「白蛋白」本就不命中
+  assert_eq(probe("总蛋白/白蛋白比值"), None)
+  assert_eq(probe("谷草/谷丙比值"), None)
+  assert_eq(probe("AST/ALT"), None)
+  assert_eq(probe("尿素/肌酐比值"), None)
+  assert_eq(probe("尿酸/肌酐比值"), None)
+  // 对照：对应的单项仍命中
+  assert_eq(probe("乳酸"), Some("lactate"))
+  assert_eq(probe("白蛋白"), Some("albumin"))
+  assert_eq(probe("总蛋白"), Some("total_protein"))
+  assert_eq(probe("谷草转氨酶"), Some("ast"))
+  assert_eq(probe("尿素"), Some("urea"))
+  assert_eq(probe("尿酸"), Some("uric_acid"))
+}
+
+///|
+test "尿检写法不误报：24h尿酸 / 尿酸(24h尿) / 尿液尿酸 / 尿谷草转氨酶" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "1200", unit: "", range: "", })
+  }
+  assert_eq(probe("24h尿酸"), None)
+  assert_eq(probe("尿酸(24h尿)"), None)
+  assert_eq(probe("尿液尿酸"), None)
+  assert_eq(probe("尿谷草转氨酶"), None)
+  assert_eq(probe("尿谷草"), None)
+  // 对照：血尿酸 / 血 AST 仍命中
+  assert_eq(probe("尿酸"), Some("uric_acid"))
+  assert_eq(probe("谷草转氨酶"), Some("ast"))
+  assert_eq(probe("AST"), Some("ast"))
+}
+
+///|
+test "血红蛋白易混名：A2 / HbH / 胎儿 / 碳氧 / 高铁 / 硫化 / 电泳 / MCH / MCHC 不误报" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "5", unit: "%", range: "", })
+  }
+  assert_eq(probe("血红蛋白A2"), None)
+  assert_eq(probe("血红蛋白H"), None)
+  assert_eq(probe("HbH"), None)
+  assert_eq(probe("胎儿血红蛋白"), None)
+  assert_eq(probe("碳氧血红蛋白"), None)
+  assert_eq(probe("高铁血红蛋白"), None)
+  assert_eq(probe("硫化血红蛋白"), None)
+  assert_eq(probe("血红蛋白电泳"), None)
+  assert_eq(probe("红细胞平均血红蛋白量"), None)
+  assert_eq(probe("红细胞平均血红蛋白浓度"), None)
+  assert_eq(probe("平均血红蛋白浓度"), None)
+  // 对照
+  assert_eq(probe("血红蛋白"), Some("hemoglobin"))
+  assert_eq(probe("HGB"), Some("hemoglobin"))
+}
+
+///|
+test "血小板/白细胞/红细胞易混名：生成素 / 网织血小板 / 抗体 / 聚集率 / 酯酶 / 分类 / 叶酸" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "1", unit: "", range: "", })
+  }
+  assert_eq(probe("网织血小板"), None)
+  assert_eq(probe("血小板生成素"), None)
+  assert_eq(probe("血小板抗体"), None)
+  assert_eq(probe("血小板聚集率"), None)
+  assert_eq(probe("血小板功能"), None)
+  assert_eq(probe("白细胞酯酶"), None)
+  assert_eq(probe("白细胞分类"), None)
+  assert_eq(probe("红细胞生成素"), None)
+  assert_eq(probe("红细胞叶酸"), None)
+  // 对照
+  assert_eq(probe("血小板"), Some("platelet"))
+  assert_eq(probe("白细胞"), Some("wbc"))
+  assert_eq(probe("红细胞"), Some("rbc"))
+}
+
+///|
+test "别名补齐：清蛋白 / 甘油三脂 / 三酰甘油 / 氯离子 / 镁离子 / 中性粒细胞#；前清蛋白与糖化血清蛋白排除" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "1", unit: "", range: "", })
+  }
+  assert_eq(probe("清蛋白"), Some("albumin"))
+  assert_eq(probe("前清蛋白"), None)
+  assert_eq(probe("糖化血清蛋白"), None)
+  assert_eq(probe("糖化白蛋白"), None)
+  assert_eq(probe("甘油三脂"), Some("triglyceride"))
+  assert_eq(probe("三酰甘油"), Some("triglyceride"))
+  assert_eq(probe("氯离子"), Some("chloride"))
+  assert_eq(probe("镁离子"), Some("magnesium"))
+  assert_eq(probe("中性粒细胞#"), Some("anc"))
+  assert_eq(probe("粒细胞#"), Some("anc"))
+  // 血钾/血钠 早已支持「钾离子/钠离子」，此处确认不回归
+  assert_eq(probe("钾离子"), Some("potassium"))
+  assert_eq(probe("钠离子"), Some("sodium"))
+}
+
+///|
+test "肌钙蛋白带连字符别名：hs-cTnI / hs-TnI / hs-cTnT / hs-TnT 都能判危急" {
+  assert_eq(
+    hit_of({ name: "hs-cTnI", value: "0.2", unit: "ng/mL", range: "0-0.014", }),
+    Some("troponin"),
+  )
+  assert_eq(
+    hit_of({ name: "hs-TnI", value: "0.2", unit: "ng/mL", range: "0-0.014", }),
+    Some("troponin"),
+  )
+  assert_eq(
+    hit_of({ name: "hs-cTnT", value: "0.2", unit: "ng/mL", range: "0-0.014", }),
+    Some("troponin"),
+  )
+  assert_eq(
+    hit_of({ name: "hs-TnT", value: "0.2", unit: "ng/mL", range: "0-0.014", }),
+    Some("troponin"),
+  )
+  // 旧写法不回归
+  assert_eq(
+    hit_of({ name: "hs-cTnI", value: "0.05", unit: "ng/mL", range: "0-0.014", }),
+    None,
+  )
+}
+
+///|
+test "肌钙蛋白规则标签改为通用「肌钙蛋白」：TnT 命中时 label 不再写死 TnI（第一遍审查抓到）" {
+  let r = @labguard.assess_critical({
+    name: "肌钙蛋白T",
+    value: "0.8",
+    unit: "ng/mL",
+    range: "0-0.04",
+  })
+  match r.hit {
+    Some(h) => {
+      assert_eq(h.label, "肌钙蛋白")
+      assert_eq(h.rule_id, "troponin")
+    }
+    None => fail("应命中")
+  }
 }

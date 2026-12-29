@@ -290,3 +290,69 @@ test "rcv_sensitivity：cvi 列表里含负数 → None（走循环内 return）
   let vals : Array[Double] = [2.0, -3.0]
   assert_true(@labguard.rcv_sensitivity(1.0, vals, 1.96) is None)
 }
+
+///|
+test "calcium_phosphate_product：Ca 2.3 × P 1.2 = 2.76；NaN/非正 → None" {
+  match @labguard.calcium_phosphate_product(2.3, 1.2) {
+    Some(v) => assert_true(approx(v, 2.76))
+    None => fail("应返回 Some")
+  }
+  // 高钙高磷：2.8 × 2.0 = 5.6 > 4.5（转移性钙化风险）
+  match @labguard.calcium_phosphate_product(2.8, 2.0) {
+    Some(v) => assert_true(v > 4.5)
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.calcium_phosphate_product(0.0, 1.2) is None)
+  assert_true(@labguard.calcium_phosphate_product(2.3, -1.0) is None)
+  assert_true(@labguard.calcium_phosphate_product(nan, 1.2) is None)
+  assert_true(@labguard.calcium_phosphate_product(2.3, inf) is None)
+}
+
+///|
+test "hba1c：NGSP ↔ IFCC 主方程（6.5% ↔ 47.5 mmol/mol；7.0% ↔ 53.0）" {
+  match @labguard.hba1c_ngsp_to_ifcc(6.5) {
+    Some(v) => assert_true(v > 47.0 && v < 48.0)
+    None => fail("应返回 Some")
+  }
+  match @labguard.hba1c_ngsp_to_ifcc(7.0) {
+    Some(v) => assert_true(v > 52.0 && v < 54.0)
+    None => fail("应返回 Some")
+  }
+  // 往返：IFCC → NGSP 回到原值
+  match @labguard.hba1c_ifcc_to_ngsp(48.0) {
+    Some(v) => assert_true(v > 6.5 && v < 6.6)
+    None => fail("应返回 Some")
+  }
+  assert_true(@labguard.hba1c_ngsp_to_ifcc(0.0) is None)
+  assert_true(@labguard.hba1c_ngsp_to_ifcc(nan) is None)
+  assert_true(@labguard.hba1c_ifcc_to_ngsp(-1.0) is None)
+  assert_true(@labguard.hba1c_ifcc_to_ngsp(inf) is None)
+}
+
+///|
+test "urine_protein_24h：100 mg/dL × 1500 mL = 1500 mg；分层边界" {
+  match @labguard.urine_protein_24h(100.0, 1500.0) {
+    Some(v) => assert_true(approx(v, 1500.0))
+    None => fail("应返回 Some")
+  }
+  match @labguard.urine_protein_24h(100.0, 1000.0) {
+    Some(v) => assert_true(approx(v, 1000.0))
+    None => fail("应返回 Some")
+  }
+  // 边界：150 正常 / 300 明显 / 3500 肾病范围
+  assert_true(@labguard.urine_protein_grade(149.9).contains("正常"))
+  assert_true(@labguard.urine_protein_grade(150.0).contains("微量"))
+  assert_true(@labguard.urine_protein_grade(300.0).contains("明显"))
+  assert_true(@labguard.urine_protein_grade(3500.0).contains("肾病范围"))
+  // 非法输入
+  assert_true(@labguard.urine_protein_24h(-1.0, 1000.0) is None)
+  assert_true(@labguard.urine_protein_24h(100.0, 0.0) is None)
+  assert_true(@labguard.urine_protein_24h(nan, 1000.0) is None)
+}
+
+///|
+test "hba1c 负值（NGSP < 2.15）→ None（换算结果为负的分支）" {
+  assert_true(@labguard.hba1c_ngsp_to_ifcc(1.5) is None)
+  assert_true(@labguard.hba1c_ngsp_to_ifcc(2.15) is Some(_))
+  assert_true(@labguard.hba1c_ifcc_to_ngsp(0.0) is Some(_))
+}

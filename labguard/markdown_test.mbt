@@ -68,7 +68,7 @@ test "report_to_markdown 含危急值与需核实小节" {
       "- 单位「g/dL」与血钾不匹配，请核实后判定危急值",
     ),
   )
-  assert_true(md.contains("- 肌钙蛋白I 缺少可解析的参考上限"))
+  assert_true(md.contains("- 肌钙蛋白 缺少可解析的参考上限"))
 }
 
 ///|

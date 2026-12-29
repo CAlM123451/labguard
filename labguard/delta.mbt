@@ -30,8 +30,11 @@ pub(all) struct DeltaResult {
 
 ///|
 /// 计算 RCV（%）：RCV = 2^0.5 × Z × sqrt(CVa² + CVi²)。
-/// 输入：CVa（%）、CVi（%）、Z。CVa 或 CVi 为负、Z<=0 时返回 None。
+/// 输入：CVa（%）、CVi（%）、Z。CVa 或 CVi 为负、Z<=0、或任一非有限（NaN/Inf）→ None。
 pub fn rcv_percent(cva : Double, cvi : Double, z : Double) -> Double? {
+  if !cva.is_finite() || !cvi.is_finite() || !z.is_finite() {
+    return None
+  }
   if cva < 0.0 || cvi < 0.0 || z <= 0.0 {
     return None
   }
@@ -61,6 +64,9 @@ pub fn delta_check(
   cvi : Double,
   z : Double,
 ) -> DeltaResult? {
+  if !previous.is_finite() || !current.is_finite() {
+    return None
+  }
   if previous <= 0.0 || current <= 0.0 {
     return None
   }
@@ -129,6 +135,8 @@ pub fn cvi_of(analyte : String) -> Double? {
     "乳酸" | "lac" | "lactate" => Some(8.0)
     "总胆红素" | "tbil" => Some(19.3)
     "白蛋白" | "alb" | "albumin" => Some(2.6)
+    "甘油三酯" | "tg" | "triglyceride" => Some(12.0)
+    "中性粒细胞绝对值" | "中性粒细胞计数" | "anc" => Some(14.0)
     _ => None
   }
 }
@@ -146,6 +154,9 @@ pub fn bayesian_rcv_probability(
   cva : Double,
   cvi : Double,
 ) -> Double? {
+  if !change_percent.is_finite() || !cva.is_finite() || !cvi.is_finite() {
+    return None
+  }
   if cva < 0.0 || cvi < 0.0 || cva > 100.0 || cvi > 100.0 {
     return None
   }

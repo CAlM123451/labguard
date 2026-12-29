@@ -94,3 +94,37 @@ moon bench --target native -p CAlM123451/labguard/labguard   # 6 条路径
 
 > 教训：**「我写了转义」不等于「转义是对的」** —— 只有真的拿随机字节去 parse 一遍才知道。
 > 这两个 bug 只会在「输入里混进控制字符」时出现，正常 UI 测不出来；靠的是**随机字节 fuzz**。
+
+
+## G. 尿检误报 + 易混名再扫 + 边界算子（2026-12-29）
+
+用「216 个易混名字」的探针（`rule_id_for` 逐名）与边界扫描再扫一遍，抓到 **6 类真 bug**（都已修 + 回归测试）：
+
+| # | 问题 | 怎么发现 | 症状 | 修复 | 回归测试 |
+|---|---|---|---|---|---|
+| 23 | **尿葡萄糖 / 尿白细胞 / 尿尿素 / 尿乳酸 被判成危急值** | CLI 实跑 `尿葡萄糖 30 mmol/L`、`尿白细胞 50 /uL`、`尿尿素 200 mmol/L` | 尿糖 30 → 「危急值 血糖」；尿 WBC 50 → 「危急值 白细胞」；尿尿素 200 → 「危急值 尿素」；尿乳酸 → 「危急值 乳酸」 | 给 glucose / wbc / urea / lactate / alt 的 `matches` 补尿检排除（**且不能误伤「尿素」本身含「尿」**——只排 `尿尿素`/`尿液`/`24h` 写法） | `critical_test.mbt`「尿检不是危急值」 |
+| 24 | **易混名被规则误吃**：血小板压积/MPV/PDW/大血小板比率 → `platelet`；血红蛋白F/MCH → `hemoglobin`；红细胞沉降率/分布宽度 → `rbc`；红细胞镁 → `rbc`；尿酸碱度 → `uric_acid`；脑脊液葡萄糖/白细胞/总蛋白 → 对应规则；微量白蛋白 → `albumin`；尿谷丙 → `alt` | 216 名探针 + `rule_id_for` | 例：`血小板压积 0.2 %` 报「需核实：单位 % 与血小板不匹配」；`尿酸碱度` 命中 `uric_acid`；`红细胞镁` 命中 `rbc` | 逐个在 `matches` 加排除项（压积/分布/平均/比率/体积/糖化/血红蛋白f/沉降/脆性/镁/钾/尿/脑脊液/微量/尿酸碱） | `critical_test.mbt`「易混名排除」|
+| 25 | **「≤」边界写成 `<`**：红细胞压积 `≤20` / 红细胞 `≤2.0` / PT `≤8` 恰好阈值时**漏报** | 扩展 `scripts/boundary_scan.py`（16 → 24 阈值）后 `d=0` 列显示 False | 红细胞压积 20%、红细胞 2.0、PT 8 s 恰好值不命中危急值（desc 写的是 `≤`） | `val < 20.0` → `=>` 等 3 处改为 `<=`（`>=` 侧本来对） | `critical_test.mbt`「≤ 边界修正」；`BOUNDARY_SCAN.md` 更新 |
+| 26 | **肌红蛋白 `μg/L` 换算方向反了**：旧版 ÷1000 | 写 `μg/L` 规则时核对量纲（1 μg/L = 1 ng/mL） | `肌红蛋白 500 μg/L`（= 500 ng/mL，本应命中 ≥500）被算成 0.5 ng/mL → **判成正常** | `ug/l` 分支改为不换算（`converted:false`，数值不变）；旧单测断言 `0.5` 一并改正 | `units_test.mbt`「μg/L 应可换算」；`critical_test.mbt`「肌红蛋白 500 μg/L 应命中」|
+| 27 | **ANC 规则的 `key == "anc"` 被包在 `contains("中性粒细胞")` 里**（写代码时自犯，测试立即抓到） | 新规则测试 `hit_of({name:"ANC"})` 返回 None | 英文缩写 `ANC` 永远命不中 | 把 `anc`/`neut#`/`neu#` 提到与 `contains` 同级 | `critical_test.mbt`「中性粒细胞绝对值危急值」|
+
+> 教训：**「子串匹配」的坑永远补不完**——每加一条规则/别名，都要拿「易混名字表」跑一遍；
+> 「≤/≥ 开闭」也永远要逐条和 `desc` 比对（只扫不比对，`d=0` 那一列就是摆设）。
+> 另外：**别把「尿」当万能排除词**——「尿素」「尿酸」本身以「尿」开头（这次差点又踩）。
+
+## H. 比值指标 / 尿检写法 / 易混名再扫 / NaN 守卫（2026-12-29 复查）
+
+第九批复查用「比值 / 尿检 / 易混名」三组探针再打一遍 `assess_critical`，抓到 **6 类真 bug**（均已修 + 回归测试）：
+
+| # | 问题 | 怎么发现 | 症状 | 修复 | 回归测试 |
+|---|---|---|---|---|---|
+| 28 | **比值指标被当成单项危急值**：`乳酸/丙酮酸`、`白蛋白/球蛋白`、`总蛋白/白蛋白`、`谷草/谷丙`、`AST/ALT`、`尿素/肌酐`、`尿酸/肌酐` | CLI 实跑探针：`乳酸/丙酮酸比值 20` → 「危急值 乳酸」、`白蛋白/球蛋白比值 1.2` → 「危急值 白蛋白 ≤20」 | 比值不是浓度，却套用单项阈值 → 误报危急值 | 全局守卫 `is_ratio_name(key)`：名称含 `/` 一律不判（`assess_critical` / `rule_id_for` 返回未命中）；各规则另排除含「比值」的写法 | `critical_test.mbt`「比值指标不是危急值」|
+| 29 | **尿检写法漏网**：`24h尿酸`、`尿酸(24h尿)`、`尿液尿酸`、`尿谷草转氨酶` | 探针 `24h尿酸 1200` → 命中 `uric_acid` | 24h 尿尿酸 1200（尿检）被判成「血尿酸 ≥900」 | uric_acid 改成与 urea 同款的尿标本判定（`尿尿酸`/`尿液`/`24h`/`24小时`/`尿酸碱`/含尿不含尿酸）；ast 补 `尿` 排除（与 alt 对齐） | `critical_test.mbt`「尿检写法不误报」|
+| 30 | **易混名补漏**：`血红蛋白A2`/`HbH`/`胎儿血红蛋白`/`碳氧(高铁/硫化)血红蛋白`/`血红蛋白电泳`/`平均血红蛋白浓度`(MCHC) → `hemoglobin`；`网织血小板`/`血小板生成素`/`抗体`/`聚集率`/`功能` → `platelet`；`白细胞酯酶`/`白细胞分类` → `wbc`；`红细胞生成素`/`红细胞叶酸` → `rbc` | 探针（每名期望 None，实际给出「需核实」或命中） | 如 `血红蛋白A2 3%` → 「单位 % 与血红蛋白不匹配，请核实」；`血小板生成素 30 pg/mL` → 同款误报 | 逐条在 `matches` 补排除项（a2/hbh/胎儿/碳氧/高铁/硫化/电泳/平均血红蛋白/生成素/网织/抗体/聚集/功能/酯酶/分类/叶酸） | `critical_test.mbt`「血红蛋白易混名」「血小板/白细胞/红细胞易混名」|
+| 31 | **带连字符的肌钙蛋白别名未命中**：`hs-cTnI` / `hs-TnI` / `hs-TnT`；且 `肌钙蛋白T` 命中时 label 写死「肌钙蛋白I」 | 读 `name_key` 发现它只去空白 + 转小写，连字符保留（`hs-cTnI` → `hs-ctni`），而 matches 只列了 `hsctni`（无连字符） | `hs-cTnI 0.2 ng/mL` 不判危急（漏报）；TnT 输出「! 肌钙蛋白I：肌钙蛋白T …」label 张冠李戴 | matches 补 `hs-ctni`/`hs-tni`/`c-tni`/`tn-i`/`hs-tnt`/`hs-ctnt`；label 改为通用「肌钙蛋白」，verify 文案同步 | `critical_test.mbt`「肌钙蛋白带连字符别名」「规则标签改为通用」；examples 三件套同步 |
+| 32 | **NaN/Inf 贯穿 calc/delta/proximity**：`egfr_stage(NaN)` → 「G5（肾衰竭）」、`acid_base_status(NaN)` → 「酸碱度正常」、`calcium_level(NaN)` → 「在参考范围内」、`rcv_percent(NaN, …)` → `Some(NaN)`、`delta_check(NaN, …)` → `Some`、`anion_gap_with_uncertainty(…, NaN)` → `Some(值, NaN)` 等 **39 个入口** | 新增 `fuzz_boundary_test.mbt` 逐个探针 `is None`，输出 39 个 `false` | NaN 进 `if val < 3.0` 为假 → 落进 else，被当「正常/肾衰竭」；Inf 同理。与 75d2ef6「8 个新算法入口加 is_finite」是同族问题的漏网点 | calc.mbt 14 个入口、delta.mbt 3 个、proximity.mbt 2 个全部补 `is_finite` 守卫；`egfr_stage` / `acid_base_status` / `calcium_level` / `proximity_grade` 4 个返回 String 的分级函数对非有限值返回「无法判定」 | `fuzz_boundary_test.mbt`「calc 各入口」「delta / proximity」「acid_base_status / calcium_level」「egfr_stage / proximity_grade」|
+| 33 | **别名漏（漏报）与误吃**：`清蛋白`/`甘油三脂`/`三酰甘油`/`氯离子`/`镁离子`/`中性粒细胞#`/`粒细胞#` 不命中；`前清蛋白`/`糖化血清蛋白` 误命中 `albumin` | 探针：`清蛋白 15 g/L` → None（应白蛋白）；`前清蛋白 10 mg/dL` → 「需核实：单位 mg/dL 与白蛋白不匹配」 | 漏报 + 误报 | albumin 加 `清蛋白` 别名 + 排除 `前清蛋白`/`糖化`；triglyceride 加 `甘油三脂`/`三酰甘油`；chloride 加 `氯离子`；magnesium 加 `镁离子`；anc 加 `中性粒细胞#`/`粒细胞#` | `critical_test.mbt`「别名补齐」|
+
+> 教训：**「/」是比值指标的通用信号**（乳酸/丙酮酸、AST/ALT、A/G、UACR…），用一条全局守卫比逐条规则补丁更稳；
+> **NaN 比较恒为 false**，所以所有 `if x < a … else` 的写法都会把 NaN 悄悄吸进 else 分支——凡是 `-> Double?` 的入口，
+> 守卫必须写在最前面。

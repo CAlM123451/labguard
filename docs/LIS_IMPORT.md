@@ -48,7 +48,7 @@ let report = @labguard.analyze(items)
   ! 血钾：血清钾 6.8 mmol/L —— 高于 6.0 mmol/L
   ! 肌酐：血清肌酐 850 μmol/L —— 高于 707 μmol/L
   ! 血糖：血糖 27.75 mmol/L —— 高于 22.2 mmol/L
-  ! 肌钙蛋白I：肌钙蛋白I 0.6 ng/mL —— 超参考上限 15 倍
+  ! 肌钙蛋白：肌钙蛋白I 0.6 ng/mL —— 超参考上限 15 倍
 ```
 
 ## 4. 新增的 LOINC→中文名 映射（43 码）

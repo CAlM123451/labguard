@@ -4,6 +4,24 @@
 
 ## [Unreleased]
 
+### Added（2026-12-29 第八/九批）
+
+- 危急值规则 40 → **42 条**：甘油三酯 `≥11.3 mmol/L`、中性粒细胞绝对值 `ANC <0.5 ×10⁹/L`（均带 source + 别名 + 排除项 + 测试）。
+- 临床计算新增 5 个 API：钙磷乘积 `calcium_phosphate_product`、HbA1c 换算 `hba1c_ngsp_to_ifcc` / `hba1c_ifcc_to_ngsp`、24h 尿蛋白 `urine_protein_24h` / `urine_protein_grade`；CLI `calc ca_p_product` / `hba1c-ifcc` / `urine-protein`。
+- `rule_threshold` / `cvi_of_for` / `cvi_of` 收录 triglyceride、anc（CPS 临近评分支持）。
+- 边界扫描 v2（`scripts/boundary_scan.py`）：24 阈值 × 4 偏移 = 96 点，脚本自动比对 `desc` 开闭语义，不一致退出码 1（0 mismatch）。
+- 测试 396 → **420**；库包覆盖率 **2740/2740 = 100%**（三包 3203/3203）。
+
+### Fixed（2026-12-29 复查，BUGS_FOUND #23–#33）
+
+- 尿检误报：尿葡萄糖 / 尿白细胞 / 尿尿素 / 尿乳酸 / 尿 ALT 不再按血项判危急；24h尿酸 / 尿酸(24h尿) / 尿液尿酸 / 尿谷草转氨酶 补齐。
+- 比值指标（名称含 `/` 或「比值」）一律不判危急（`is_ratio_name` 全局守卫）：乳酸/丙酮酸、白蛋白/球蛋白、总蛋白/白蛋白、谷草/谷丙、AST/ALT、尿素/肌酐、尿酸/肌酐。
+- 易混名排除补漏：血红蛋白A2/HbH/胎儿/碳氧/高铁/硫化/电泳/MCHC、网织血小板/血小板生成素/抗体/聚集率/功能、白细胞酯酶/分类、红细胞生成素/叶酸；前清蛋白、糖化血清蛋白不误吃白蛋白。
+- 别名补齐：清蛋白、甘油三脂、三酰甘油、氯离子、镁离子、中性粒细胞#、粒细胞#。
+- 带连字符肌钙蛋白别名补全：`hs-cTnI` / `hs-TnI` / `hs-cTnT` / `hs-TnT`；规则 label 改为通用「肌钙蛋白」。
+- 「≤」边界写成 `<` 的 3 条（红细胞压积 ≤20、红细胞 ≤2.0、PT ≤8）修成 `<=`；肌红蛋白 `μg/L` 换算方向修正（1 μg/L = 1 ng/mL）。
+- NaN/Inf 守卫：calc / delta / proximity 共 39 个入口补 `is_finite`；`egfr_stage` / `acid_base_status` / `calcium_level` / `proximity_grade` / `sigma_qc_rule` / `urine_protein_grade` 对非有限值返回「无法判定」。
+
 ### Added（临床深度）
 
 - `calc.mbt`：CKD-EPI 2021 eGFR（含 KDIGO 分期）、Payne 校正钙、阴离子间隙（含白蛋白校正）、血浆/有效渗透压与渗透压差。

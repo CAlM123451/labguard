@@ -299,7 +299,9 @@ pub fn convert_to_standard(
       } else if u == "ng/l" {
         Some({ value: value / 1000.0, converted: true, unit: "ng/mL", })
       } else if u == "ug/l" || u == "μg/l" {
-        Some({ value: value / 1000.0, converted: true, unit: "ng/mL", })
+        // 1 μg/L = 1 ng/mL（1 μg = 1000 ng，1 L = 1000 mL）→ 数值不变，不是 ÷1000。
+        // 旧版误按 ng/L 除以 1000 → 500 μg/L 被算成 0.5 ng/mL，把危急值（≥500）判成正常。
+        Some({ value, converted: false, unit: "ng/mL", })
       } else {
         None
       }
@@ -385,6 +387,31 @@ pub fn convert_to_standard(
       } else if u == "ku/l" || u == "k u/l" {
         // kU/L → U/L ×1000（HCV 数据集等常用 kU/L：8.26 kU/L = 8260 U/L）
         Some({ value: value * 1000.0, converted: true, unit: "U/L", })
+      } else {
+        None
+      }
+    "triglyceride" =>
+      if u == "" || u == "mmol/l" {
+        Some({ value, converted: false, unit: "mmol/L", })
+      } else if u == "mg/dl" {
+        // 甘油三酯：mg/dL ÷ 88.57 = mmol/L（三油酸甘油酯 MW 885.7，1 mmol/L = 88.57 mg/dL）
+        Some({ value: value / 88.57, converted: true, unit: "mmol/L", })
+      } else {
+        None
+      }
+    "anc" =>
+      if u == "" ||
+        u == "10^9/l" ||
+        u == "x10^9/l" ||
+        u == "10*9/l" ||
+        u == "x10*9/l" ||
+        u == "10e9/l" ||
+        u == "x10e9/l" ||
+        u == "10^3/ul" ||
+        u == "x10^3/ul" {
+        Some({ value, converted: false, unit: "*10^9/L", })
+      } else if u == "/ul" || (u == "/l" && value > 1000000.0) {
+        Some({ value: value / 1000.0, converted: true, unit: "*10^9/L", })
       } else {
         None
       }

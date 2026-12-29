@@ -31,6 +31,9 @@ pub(all) struct ProximityResult {
 /// 一次测量的波动尺度 s = value × sqrt(CVa² + CVi²) / 100。
 /// 非法输入（value<=0、cva<0、cvi<0、cva=cvi=0）返回 None。
 pub fn fluctuation_scale(value : Double, cva : Double, cvi : Double) -> Double? {
+  if !value.is_finite() || !cva.is_finite() || !cvi.is_finite() {
+    return None
+  }
   if value <= 0.0 || cva < 0.0 || cvi < 0.0 {
     return None
   }
@@ -51,14 +54,17 @@ pub fn proximity_steps(
 ) -> Double? {
   match fluctuation_scale(value, cva, cvi) {
     None => None
-    Some(s) => {
-      let d = if threshold >= value {
-        threshold - value
+    Some(s) =>
+      if !threshold.is_finite() {
+        None
       } else {
-        value - threshold
+        let d = if threshold >= value {
+          threshold - value
+        } else {
+          value - threshold
+        }
+        Some(d / s)
       }
-      Some(d / s)
-    }
   }
 }
 
@@ -108,6 +114,9 @@ pub fn crossing_probability(
 /// RCV 步距分级：A（RD<1，射程内）/ B（<2）/ C（<4）/ D（≥4）。
 /// 说明文字含中文，便于报告直接显示。
 pub fn proximity_grade(steps : Double) -> String {
+  if !steps.is_finite() {
+    return "无法判定"
+  }
   if steps < 1.0 {
     "A（射程内：约一次波动即可触达阈值）"
   } else if steps < 2.0 {
@@ -268,6 +277,8 @@ pub fn rule_threshold(rule_id : String, value : Double) -> (Double, String)? {
       } else {
         Some((0.3, "low"))
       }
+    "triglyceride" => if value >= 11.3 { None } else { Some((11.3, "high")) }
+    "anc" => if value < 0.5 { None } else { Some((0.5, "low")) }
     _ => None
   }
 }
@@ -317,6 +328,9 @@ fn cvi_of_for(rule_id : String) -> Double? {
     "procalcitonin" => Some(8.0)
     "nt_probnp" => Some(8.0)
     "phosphorus" => Some(8.0)
+    // 甘油三酯 CVi ≈ 12%（EFLM 生物变异数据库近似）；ANC CVi ≈ 14%
+    "triglyceride" => Some(12.0)
+    "anc" => Some(14.0)
     _ => None
   }
 }

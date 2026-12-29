@@ -12,7 +12,7 @@ Given lab result lines `name | value | unit | reference range`, labguard:
    negative ranges (`-1.0-2.0`, `-5--1`), thousands separators (`1,200`), full-width symbols;
 2. **Judges low / normal / high** with an auditable note; open/closed bounds are strictly distinguished
    (`<5.0` vs `<=5.0` differ exactly at 5.0);
-3. **Detects critical values** — **40 rules**, each with a `source` reference
+3. **Detects critical values** — **42 rules**, each with a `source` reference
    (Chongqing consensus 2018, 2023 critical-value quick table, OHSU ionized-calcium values, ...);
    unit conversion (`mg/dL`, `mEq/L`, `kPa`, `/uL`, `×10⁹/L`, ...) with a "converted to ..." note;
    when unsure (unit mismatch / missing upper limit / non-numeric value) it says **"verify"** or
@@ -27,7 +27,7 @@ Given lab result lines `name | value | unit | reference range`, labguard:
    results significant? plus a Bayesian tail probability;
 7. **CPS — Critical Proximity Score (original composite model)** — how many "measurement
    fluctuation steps" away from a critical threshold (`RD = |T−v| / (v·√(CVa²+CVi²)/100)`) and
-   the k-visit crossing probability (reflection principle, `2·Φ̄(RD/√k)`); grade A/B/C/D;
+   the k-visit crossing probability (independent retests, `1−(1−Φ̄(RD))^k`); grade A/B/C/D;
 8. **WS/T 402 reference-interval verification** — `validate_interval` (20 subjects, ≤2 outside;
    >20, ≤10%).
 
@@ -35,13 +35,13 @@ Given lab result lines `name | value | unit | reference range`, labguard:
 
 | Item | Result |
 |---|---|
-| Tests | **225** × 4 backends (wasm / wasm-gc / js / native) |
-| Coverage | **100%** (2383/2383, `moon coverage`) |
+| Tests | **420** × 4 backends (wasm / wasm-gc / js / native) |
+| Coverage | **100%** (3203/3203, `moon coverage`) |
 | Cross-check | 1,000 random cases vs an independent Python reference: 0 diffs |
 | Monte Carlo | 10,000,000 runs on a 4090 server: false-positive rate matches theory (max 0.023 pp) |
 | Real public data | NHANES 2011-2018 (26,673 rows) + bootstrap 10,000; 148,061 results screened → 0.088% critical |
 | CI | Ubuntu full + macOS/Windows minimal; weekly literature refresh (cron) |
-| Docs | 28 files (index, architecture, clinical sources, CPS, screening, acceptance, ...) |
+| Docs | 74 markdown files (index, architecture, clinical sources, CPS, screening, acceptance, ...) |
 
 ## Quick start
 
