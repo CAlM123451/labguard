@@ -73,6 +73,32 @@
 | `docs/BUGS_FOUND.md` | 验证过程发现的真实问题（27 条 + 2026-12-29 新修 6 类 + 2026-12-30 新修 10 类 = 43 条，含回归测试） |
 | `docs/AI_USAGE.md` | AI 做了什么、人做了什么、怎么验证 |
 | `docs/ACCEPTANCE.md` | 验收自查报告（硬性项 10/10、加分项、数据） |
+| `docs/CDL_API.md` | CDL 层（临床决策阈值）—— MoonBit 产品化 |
+| `docs/CDL_VS_RI.md` | 临床决策阈值（CDL）vs 参考区间（RI）——「异常」≠「得病」 |
+| `docs/CLEAN_V2.md` | 清洗包 v2：稳健异常值检测（MAD/Tukey）+ 缺失值插补（含多重插补） |
+| `docs/COOCCURRENCE.md` | 新算法：异常共现贝叶斯（Co-occurrence Bayes） |
+| `docs/EVIDENCE.md` | EVIDENCE：15 条可复现证据（评审要的「凭什么信」） |
+| `docs/HARRELL_DAVIS.md` | Harrell-Davis 分位数估计 —— 比「直接取次序统计量」更平滑 |
+| `docs/HD_VS_ORDER.md` | Harrell-Davis vs 次序统计量 —— GPU 验证（结论：HD 不是万灵药） |
+| `docs/II.md` | 个体性指数（Index of Individuality, II）—— 群体参考区间对个体监测有用吗？ |
+| `docs/INDIRECT_REFINER.md` | 间接法参考区间（refineR 思想）——「用常规数据估参考区间」 |
+| `docs/LMS_CONTINUOUS.md` | 连续 LMS 曲线（L(t)M(t)S(t)，GAMLSS 完整形态）—— GPU |
+| `docs/LMS_METHOD.md` | 站在巨人的肩膀上：LMS 法（Cole 1992）—— 修掉「正态 BPRI 负下限」 |
+| `docs/MC_CLEAN.md` | 三线架构：通用（mc）× 清洗（clean）× 医疗（labguard） |
+| `docs/METHODS_OVERVIEW.md` | 方法学总览（15 块）—— 一页看懂 labguard 做了什么 |
+| `docs/MULTIPLE_TESTING.md` | 多重检验：查 10 项化验，「至少 1 项异常」的概率是多少？ |
+| `docs/MVREF.md` | 多变量参考区域（multivariate reference region）—— Mahalanobis + χ² |
+| `docs/POSITIONING.md` | 定位：labguard 是什么、不是什么（POSITIONING） |
+| `docs/POST_TEMPLATES.md` | 社区帖文案（v3：数字最新 + 在线 demo + PR #19） |
+| `docs/QUALITY_TOOLS.md` | 检验质量工具：六西格玛 Σ + Bland-Altman 一致性 |
+| `docs/RCV_UNCERTAINTY.md` | 不确定度感知的 RCV（uncertainty-aware RCV）—— 新算法 |
+| `docs/REF_CI.md` | 参考限的 90% 置信区间（二项秩法）—— CLSI EP28-A3c 要求报告 |
+| `docs/RELEASE_NOTES_0.11.0.md` | labguard v0.11.0 发布说明 |
+| `docs/RELEASE_NOTES_0.12.0.md` | labguard v0.12.0 发布说明 |
+| `docs/RESEARCH_BPRI_AGE.md` | 科研报告：贝叶斯个体化参考区间（BPRI）+ 年龄连续参考区间 |
+| `docs/SAMPLE_SIZE.md` | 参考区间「样本量要多少」—— GPU 实验（NHANES 26,673 人当总体） |
+| `docs/THRESHOLD_EVAL.md` | 阈值评价：Youden 指数 + 决策曲线分析（DCA） |
+| `docs/TRANSFERENCE.md` | 参考区间的「转应用验证」—— CLSI EP28-A3c 的 20 人规则 |
 
 ## 可复现命令（一行一个）
 

@@ -4,7 +4,7 @@
 
 0.11.0 之后的增量：**危急值规则 40 → 42 条**、**新增 3 个临床计算（CKD 三件套）**、
 **单位/全角/BUN 口径 10 类修复**、**边界扫描 24 → 59 个阈值（236 个边界点 0 mismatch）**、**单位扫描 31 条**。
-测试 396 → **440**，三包覆盖率仍 **100%**（3372/3372）。
+测试 396 → **450**，三包覆盖率仍 **100%**（3388/3388）。
 
 ---
 
@@ -49,8 +49,8 @@ ALT/AST/降钙素原/NT-proBNP/无机磷/总蛋白/白蛋白/尿素/尿酸/胆�
 
 | 项 | 结果 | 复现 |
 |---|---|---|
-| 测试 | **440 × 4 后端** 全绿 | `moon test --deny-warn --target all` |
-| 覆盖率 | **100%**（三包 3372/3372） | `moon coverage report -f summary -p ...` |
+| 测试 | **450 × 4 后端** 全绿 | `moon test --deny-warn --target all` |
+| 覆盖率 | **100%**（三包 3388/3388） | `moon coverage report -f summary -p ...` |
 | **边界扫描** | **59 阈值 × 4 偏移 = 236 点，0 mismatch** | `python scripts/boundary_scan.py` |
 | **单位扫描** | **31 条断言 31/31** | `python scripts/unit_scan.py` |
 | CI | check + build（`--target all`、`native --release`）+ test + 覆盖率按包 + 边界扫描 + 对拍 + fuzz + parity | `.github/workflows/stable_check.yml` |
