@@ -4,6 +4,25 @@
 
 ## [Unreleased]
 
+### Added（2026-12-30 第十批）
+
+- 临床计算新增 6 个 API：CKD-EPI 2021 胱抑素 C `ckd_epi_2021_cys`、肌酐-胱抑素 C 联合式 `ckd_epi_2021_cr_cys`、Friedewald LDL-C `ldl_friedewald`（TG≥4.5 不适用）、高血糖校正血钠 `corrected_sodium`（Katz 1973）、白蛋白尿分级 `albuminuria_category`（KDIGO A1/A2/A3）、CKD 预后风险 `kdigo_cga_risk`（KDIGO CGA 热图）。
+- CLI `calc egfr_cys` / `egfr_crcys` / `ldl` / `na-corrected` / `cga-risk`；`derive_notes` 在有胱抑素 C 时自动多派生 eGFR（联合式或 cys 式）。
+- `scripts/unit_scan.py`：单位/全角/BUN 口径扫描 31 条断言（A 全角 6 / B 红细胞单位 6 / C BUN 口径 6 / D 比值·经皮·粪便·易混名 13），结果 `docs/unit_scan.json`、文档 `docs/UNIT_SCAN.md`（EVIDENCE 第 15 条）。
+- 边界扫描 v2 扩展：24 → **59 个阈值**（42 规则中 41 条阈值型，236 点，0 mismatch）；`scripts/boundary_scan.py` 与 `scripts/unit_scan.py` 均进 CI。
+- 全角 ASCII / 上标数字统一归一化：`range.mbt` `to_halfwidth()`，`parse_number` / `normalize_range_text` / `unit_key` / `name_key` 入口统一；`unit_key` 支持上标 `⁰-⁹`、`¹²`。
+- 测试 420 → **440**（4 后端全绿）；库包覆盖率 **2909/2909 = 100%**（三包 3372/3372）；有效行 15,691。
+
+### Fixed（2026-12-30 第十批，BUGS_FOUND #34–#43）
+
+- 红细胞 `×10^6/μL` / `10^6/μL` 被 ÷1e6 → 5.0 算成 0.000005 → 误报危急值；改为不换算（仅裸 `/μL` ÷1e6）。
+- 全角写法（`６.８ ｍｍｏｌ／Ｌ`、`ｇ／Ｌ`、`％`、`ＡＬＴ`）漏判/需核实 → 入口统一全角→半角。
+- `BUN` / `尿素氮` `mg/dL` 被按尿素 ÷6 → 4.0 mg/dL 算成 0.67 mmol/L 误报；改为按尿素氮 ÷2.8。
+- 比值守卫补冒号（`乳酸：丙酮酸`、`白蛋白:球蛋白`）与「比」结尾（`白球比`，排除「百分比」）。
+- 上标 ⁶ 未映射导致 `×10⁶/μL` 不识别；`¹²`（^1^2）也补进 rbc 单位表。
+- 误报排除：经皮氧/二氧化碳分压（TcPO2/TcPCO2）、粪便/痰/有核红细胞/网织红细胞比容、血浆游离血红蛋白、G6PD、纤维蛋白原降解产物(FDP)、磷脂、大血小板数、丙酮酸。
+- 漏报补齐：通用 `肌钙蛋白`、`血气酸碱度`/`动脉血酸碱度`、`血磷`、`N末端脑钠肽前体` 等 NT-proBNP 中文全名。
+
 ### Added（2026-12-29 第八/九批）
 
 - 危急值规则 40 → **42 条**：甘油三酯 `≥11.3 mmol/L`、中性粒细胞绝对值 `ANC <0.5 ×10⁹/L`（均带 source + 别名 + 排除项 + 测试）。

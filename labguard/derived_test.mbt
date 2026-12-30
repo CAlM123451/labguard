@@ -371,3 +371,66 @@ test "派生 eGFR：只有 sex 缺（miss 为空）→ 走「缺性别」而非�
     None => fail("应有 egfr")
   }
 }
+
+///|
+test "派生 eGFR：有胱抑素 C 时输出联合式；只有胱抑素 C 时输出 cys 式；仅有肌酐时不出 cys 条目" {
+  // 肌酐 + 胱抑素 C + 年龄 + 性别 → egfr_crcys（egfr 常规式也照旧输出）
+  let items : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "80", unit: "μmol/L", range: "57-97", },
+    { name: "胱抑素C", value: "0.8", unit: "mg/L", range: "0-1.0", },
+  ]
+  let notes = with_derived(items)
+  match pick(notes, "egfr_crcys") {
+    Some(n) => {
+      assert_eq(n.missing, None)
+      assert_true(n.note.contains("G1"))
+      assert_true(n.note.contains("联合"))
+    }
+    None => fail("应有 egfr_crcys 派生结果")
+  }
+  match pick(notes, "egfr_cys") {
+    Some(_) => fail("有肌酐时不应单独输出 egfr_cys")
+    None => ()
+  }
+  // 只有胱抑素 C（无肌酐）→ egfr_cys；常规 egfr 标缺肌酐
+  let only_cys : Array[@labguard.LabItem] = [
+    { name: "胱抑素C", value: "0.8", unit: "mg/L", range: "0-1.0", },
+  ]
+  let n2 = with_derived(only_cys)
+  match pick(n2, "egfr_cys") {
+    Some(n) => {
+      assert_eq(n.missing, None)
+      assert_true(n.note.contains("G1"))
+    }
+    None => fail("应有 egfr_cys 派生结果")
+  }
+  match pick(n2, "egfr") {
+    Some(n) => assert_true(n.note.contains("缺肌酐"))
+    None => fail("应有 egfr 条目（缺肌酐）")
+  }
+  // 胱抑素 C 非法（0）→ egfr_crcys 走 None 分支（标超出范围）
+  let bad : Array[@labguard.LabItem] = [
+    { name: "肌酐", value: "80", unit: "μmol/L", range: "57-97", },
+    { name: "CysC", value: "0", unit: "mg/L", range: "0-1.0", },
+  ]
+  let n3 = with_derived(bad)
+  match pick(n3, "egfr_crcys") {
+    Some(n) => {
+      assert_true(n.note.contains("超出"))
+      assert_true(n.missing is Some(_))
+    }
+    None => fail("应有 egfr_crcys 条目")
+  }
+  // 只有胱抑素 C 且非法 → egfr_cys None 分支；缺性别 → 两个 cys 条目都不出
+  let bad2 : Array[@labguard.LabItem] = [
+    { name: "胱抑素C", value: "-1", unit: "mg/L", range: "0-1.0", },
+  ]
+  let n4 = with_derived(bad2)
+  match pick(n4, "egfr_cys") {
+    Some(n) => assert_true(n.note.contains("超出"))
+    None => fail("应有 egfr_cys 条目")
+  }
+  let no_sex = @labguard.derive_notes(only_cys, Some(40.0), None)
+  assert_true(pick(no_sex, "egfr_cys") is None)
+  assert_true(pick(no_sex, "egfr_crcys") is None)
+}

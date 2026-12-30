@@ -2,7 +2,20 @@
 
 > 在每条规则阈值的 **±1e-6 / ±1e-4 / ±1e-2 / 0（恰好）** 处取值，用 `assess_critical` 跑 →
 > 看「内侧是否不命中、外侧是否命中、恰好阈值时怎么判」。
-> 脚本 `scripts/boundary_scan.py` ｜ 结果 `docs/boundary_scan.json` ｜ 2026-12-29 扩展到 **24 个阈值**
+> 脚本 `scripts/boundary_scan.py` ｜ 结果 `docs/boundary_scan.json` ｜ 2026-12-29 扩展到 **24 个阈值**；2026-12-30 扩到 **59 个阈值**
+
+## 2026-12-30：24 → 59 个阈值（覆盖 42 条规则中 41 条阈值型；仅 troponin 不适用）
+
+上一版只扫了 24 个阈值（42 条规则里有一批阈值型规则没扫）。第十批把**所有阈值型规则**补齐
+（`troponin` 依赖参考上限 ×5，不适用，唯一没扫的规则）：
+
+- 新增 17 条规则共 35 个阈值：`lactate` 4.0、`ammonia` 100、`bilirubin` 342、`ck` 1000、`amylase` 1000、
+  `d_dimer` 10、`fibrinogen` 0.8、`aptt` 150、`pao2` 40、`paco2` 20/70、`ph` 7.20/7.60、
+  `procalcitonin` 10、`nt_probnp` 1000、`myoglobin` 500、`ckmb` 100、`uric_acid` 900、`cholinesterase` 2500、
+  `total_protein` 30/100、`albumin` 20/80、`urea` 1.1/28.6、`ionized_calcium` 0.75/1.65、
+  `bicarbonate` 10/35、`chloride` 80/120、`magnesium` 0.4/3.0、`phosphorus` 0.3/2.58。
+- 实跑：**59 个阈值 × 4 个偏移 = 236 个边界点，0 mismatch**（`docs/boundary_scan.json`）。
+  其中 `ph` 7.20 / 7.60、`paco2` 20/70、`pao2` 40 的 desc 写 `<` / `>`（开），d=0 不命中，与代码一致。
 
 ## 结果：24 个阈值（2026-12-29 扩展）
 

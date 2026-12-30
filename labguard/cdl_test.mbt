@@ -59,3 +59,23 @@ test "assess_cdl：未知项目 → None；list_cdl_rules 有 5 条" {
   assert_true(@labguard.assess_cdl("血清钠", 140.0, "mmol/L") is None)
   assert_eq(@labguard.list_cdl_rules().length(), 5)
 }
+
+///|
+test "全角归一化覆盖 analyte_key / cvi_of / cdl_key（2026-12-30 第一遍审查补）" {
+  // 参考区间查询：全角 ＡＬＴ / Ｃ反应蛋白 应能归一化
+  assert_eq(@labguard.analyte_key("ＡＬＴ"), "alt")
+  assert_eq(@labguard.analyte_key("Ｃ反应蛋白"), "crp")
+  // CVi 查询：全角 ＡＬＴ / 血钾 应能查到
+  assert_eq(@labguard.cvi_of("ＡＬＴ"), Some(15.3))
+  assert_eq(@labguard.cvi_of("血钾"), Some(4.8))
+  assert_eq(@labguard.cvi_of("ＡＬＴ"), @labguard.cvi_of("alt"))
+  // CDL 判定：全角名称/全角单位也能命中
+  match @labguard.assess_cdl("空腹血糖", 7.2, "ｍｍｏｌ／Ｌ") {
+    Some(h) => assert_eq(h.rule_id, "cdl_glucose_dm")
+    None => fail("全角单位应能判定 CDL")
+  }
+  match @labguard.assess_cdl("ＬＤＬ", 3.5, "mmol/L") {
+    Some(h) => assert_eq(h.rule_id, "cdl_ldl_high")
+    None => fail("全角名称应能判定 CDL")
+  }
+}

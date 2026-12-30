@@ -14,10 +14,10 @@
 
 | 维度 | 看这里 |
 |---|---|
-| **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 14,854 有效行 / 420 测试） |
+| **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 15,691 有效行 / 440 测试） |
 | **02 技术贡献与攻关** | `docs/DESIGN.md`（取舍：不猜/开闭边界/负数区间/单位换算）、`docs/CLINICAL.md`（公式与争议）、`docs/BUGS_FOUND.md`（修过的 27 个真实缺陷 + 2026-12-29 新增 6 条） |
 | **03 生态增量** | `docs/ECOSYSTEM_REVIEW.md`（查重：mooncakes 无同款 + 价值 3 句话）、`docs/COMPARISON.md`（vs LIS/Python 对照） |
-| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2740/2740） |
+| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2909/2909） |
 
 ## 全部文档
 
@@ -39,7 +39,8 @@
 | `docs/GPU_BATCH2.md` | **4090 大炮第二轮**：bootstrap 100 万 / 置换检验 / 敏感性网格 |
 | `docs/GPU_BATCH3.md` | **4090 大炮第三轮**：MAS 理论分布 + 多规则联合暴露率（≥2 条 8 人） |
 | `docs/GPU_BATCH4.md` | **4090 大炮第四轮**：A 联合调参 / B 边界扫描 / C 参考区间 CI / D MAS-AUC（0.337） |
-| `docs/BOUNDARY_SCAN.md` | 边界扫描：24 阈值 ±1e-6 正确 + 开闭与 desc 逐条比对（0 mismatch） |
+| `docs/BOUNDARY_SCAN.md` | 边界扫描：59 阈值（236 点）±1e-6 正确 + 开闭与 desc 逐条比对（0 mismatch） |
+| `docs/UNIT_SCAN.md` | 单位/全角/BUN 口径扫描：31 条断言 31/31（抓出 10 类误报/漏报，BUGS_FOUND #34–#43） |
 | `docs/ALGORITHMS.md` | **5 个自研算法 + 3 次 GPU 校准 一页汇总** |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
@@ -69,7 +70,7 @@
 | `docs/CPS.md` | **CPS 危急值临近评分（原创组合模型）** |
 | `docs/RELEASE_NOTES_0.9.0.md` | v0.9.0 发布说明 |
 | `docs/BENCH.md` | 性能基准（6 条路径实测） |
-| `docs/BUGS_FOUND.md` | 验证过程发现的真实问题（27 条 + 2026-12-29 新修 6 类 = 33 条，含回归测试） |
+| `docs/BUGS_FOUND.md` | 验证过程发现的真实问题（27 条 + 2026-12-29 新修 6 类 + 2026-12-30 新修 10 类 = 43 条，含回归测试） |
 | `docs/AI_USAGE.md` | AI 做了什么、人做了什么、怎么验证 |
 | `docs/ACCEPTANCE.md` | 验收自查报告（硬性项 10/10、加分项、数据） |
 
@@ -77,9 +78,11 @@
 
 ```bash
 moon check --deny-warn                                    # 零警告
-moon test --deny-warn --target all                        # 420 测试 × 4 后端
+moon test --deny-warn --target all                        # 440 测试 × 4 后端
 moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M   # 综合病例
 moon run cmd/main -- rules-src                            # 42 条规则 + 出处
+python scripts/boundary_scan.py                           # 59 阈值 × 4 偏移，0 mismatch
+python scripts/unit_scan.py                               # 全角/单位/BUN 31 条，31/31
 moon run cmd/main -- validate 血清钾 30 M <20 个值...>    # WS/T 402 验证
 python scripts/cross_check.py 1000                        # 对拍 1000 组
 moon bench --target native -p CAlM123451/labguard/labguard  # 基准

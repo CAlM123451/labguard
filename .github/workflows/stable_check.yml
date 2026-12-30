@@ -44,6 +44,9 @@ jobs:
           moon coverage analyze
           moon coverage report -f summary
 
+      - name: boundary scan (59 thresholds x 4 offsets, op check)
+        run: python3 scripts/boundary_scan.py
+
       - name: cross-check (python reference, 200 cases)
         run: python3 scripts/cross_check.py 200
 

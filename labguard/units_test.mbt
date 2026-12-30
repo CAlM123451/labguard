@@ -519,3 +519,43 @@ test "units：甘油三酯 mg/dL → mmol/L 与不识别；ANC 单位换算与�
   }
   assert_true(u_of("anc", 4.0, "mmol/L") is None)
 }
+
+///|
+test "units：10^6/μL 不换算、/μL ÷1e6；上标 ⁶ ⁴ 归一化（BUGS_FOUND #38）" {
+  // ×10^6/μL 就是 10^12/L：数值不变（旧版 ÷1e6 → 5.0 → 0.000005，误报红细胞危急值）
+  assert_eq(u_of("rbc", 5.0, "×10^6/μL"), Some((5.0, false, "10^12/L")))
+  assert_eq(u_of("rbc", 5.0, "10^6/uL"), Some((5.0, false, "10^12/L")))
+  match u_of("rbc", 5000000.0, "/μL") {
+    Some((v, c, _)) => {
+      assert_true(c)
+      assert_true(v > 4.99 && v < 5.01)
+    }
+    None => fail("/μL 应可换算")
+  }
+  // 上标 ⁶ 此前未映射（只有 ⁹ ³ ²）→ ×10⁶/μL 变成 x10⁶/ul 不识别；现在 → x10^6/ul
+  assert_eq(u_of("rbc", 5.0, "×10⁶/μL"), Some((5.0, false, "10^12/L")))
+  // ⁴ 也一样
+  assert_eq(u_of("rbc", 5.0, "×10⁴/μL"), None)
+}
+
+///|
+test "units：全角单位 ｍｍｏｌ／Ｌ、ｇ／Ｌ、％ 归一化（BUGS_FOUND #35）" {
+  assert_eq(
+    u_of("potassium", 6.8, "ｍｍｏｌ／Ｌ"),
+    Some((6.8, false, "mmol/L")),
+  )
+  assert_eq(u_of("hemoglobin", 55.0, "ｇ／Ｌ"), Some((55.0, false, "g/L")))
+  assert_eq(u_of("hematocrit", 65.0, "％"), Some((65.0, false, "%")))
+  assert_eq(
+    u_of("creatinine", 900.0, "ｕｍｏｌ／Ｌ"),
+    Some((900.0, false, "umol/L")),
+  )
+}
+
+///|
+test "units：上标 ¹ ² 归一化（×10¹²/L 能识别；mmol/L² 归一化后仍不识别）" {
+  assert_eq(u_of("rbc", 5.0, "×10¹²/L"), Some((5.0, false, "10^12/L")))
+  assert_eq(u_of("rbc", 5.0, "x10¹²/L"), Some((5.0, false, "10^12/L")))
+  // ² 不在任何合法单位组合里：归一化后仍是未知单位 → None
+  assert_true(u_of("potassium", 4.0, "mmol/L²") is None)
+}

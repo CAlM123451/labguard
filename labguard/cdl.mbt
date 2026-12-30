@@ -78,8 +78,8 @@ pub fn list_cdl_rules() -> Array[String] {
 ///|
 /// 把项目名归一化（用于 CDL 匹配）。
 fn cdl_key(name : String) -> String {
-  let t = name.trim().to_lower()
-  t.replace(old=" ", new="").to_owned()
+  let k = to_halfwidth(name.trim().to_owned()).to_lower()
+  k.replace(old=" ", new="")
 }
 
 ///|
@@ -87,7 +87,8 @@ fn cdl_key(name : String) -> String {
 /// 注意：CDL 与「参考区间判定」是两套语义——这里只给「是否达到 CDL」。
 pub fn assess_cdl(name : String, value : Double, unit : String) -> CdlHit? {
   let k = cdl_key(name)
-  let u = unit.trim().to_lower()
+  // 单位同样先全角→半角（`ｍｍｏｌ／Ｌ` → `mmol/l`）
+  let u = to_halfwidth(unit.trim().to_owned()).to_lower()
   // 血糖（mmol/L）
   if k.contains("血糖") || k == "glu" || k == "glucose" || k == "fbg" {
     if u == "mmol/l" || u == "" {

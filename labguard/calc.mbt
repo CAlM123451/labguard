@@ -67,6 +67,88 @@ pub fn ckd_epi_2021(
 }
 
 ///|
+/// CKD-EPI 2021 胱抑素 C 公式（Inker LA, et al. NEJM 2021;385:1737-49，同源三式之一）：
+/// eGFR = 133 × min(Scys/0.8, 1)^(-0.499) × max(Scys/0.8, 1)^(-1.328) × 0.996^Age × 0.932[女]
+/// 输入：胱抑素 C（mg/L）、年龄（岁）、性别。
+pub fn ckd_epi_2021_cys(
+  cys_mg_l : Double,
+  age : Double,
+  sex : Sex,
+) -> EgfrResult? {
+  if !cys_mg_l.is_finite() ||
+    !age.is_finite() ||
+    cys_mg_l <= 0.0 ||
+    age < 18.0 ||
+    age > 120.0 {
+    return None
+  }
+  let ratio = cys_mg_l / 0.8
+  let low = if ratio < 1.0 { ratio } else { 1.0 }
+  let high = if ratio > 1.0 { ratio } else { 1.0 }
+  let sex_factor = match sex {
+    Female => 0.932
+    Male => 1.0
+  }
+  let egfr = 133.0 *
+    @math.pow(low, -0.499) *
+    @math.pow(high, -1.328) *
+    @math.pow(0.996, age) *
+    sex_factor
+  Some({
+    egfr,
+    stage: egfr_stage(egfr),
+    note: "CKD-EPI 2021 胱抑素 C 公式（不含种族系数）",
+  })
+}
+
+///|
+/// CKD-EPI 2021 肌酐-胱抑素 C 联合公式（Inker LA, et al. NEJM 2021;385:1737-49）：
+/// eGFR = 135 × min(Scr/κ, 1)^α × max(Scr/κ, 1)^(-0.544)
+///        × min(Scys/0.8, 1)^(-0.323) × max(Scys/0.8, 1)^(-0.778)
+///        × 0.9961^Age × 0.963[女]
+/// κ = 0.7（女）/ 0.9（男）；α = -0.219（女）/ -0.144（男）。
+/// 输入：肌酐 μmol/L、胱抑素 C mg/L、年龄、性别。
+pub fn ckd_epi_2021_cr_cys(
+  creatinine_umol : Double,
+  cys_mg_l : Double,
+  age : Double,
+  sex : Sex,
+) -> EgfrResult? {
+  if !creatinine_umol.is_finite() ||
+    !cys_mg_l.is_finite() ||
+    !age.is_finite() ||
+    creatinine_umol <= 0.0 ||
+    cys_mg_l <= 0.0 ||
+    age < 18.0 ||
+    age > 120.0 {
+    return None
+  }
+  let scr = creatinine_umol / 88.4
+  let (kappa, alpha, sex_factor) = match sex {
+    Female => (0.7, -0.219, 0.963)
+    Male => (0.9, -0.144, 1.0)
+  }
+  let r_cr = scr / kappa
+  let cr_low = if r_cr < 1.0 { r_cr } else { 1.0 }
+  let cr_high = if r_cr > 1.0 { r_cr } else { 1.0 }
+  let r_cys = cys_mg_l / 0.8
+  let cys_low = if r_cys < 1.0 { r_cys } else { 1.0 }
+  let cys_high = if r_cys > 1.0 { r_cys } else { 1.0 }
+  let egfr = 135.0 *
+    @math.pow(cr_low, alpha) *
+    @math.pow(cr_high, -0.544) *
+    @math.pow(cys_low, -0.323) *
+    @math.pow(cys_high, -0.778) *
+    @math.pow(0.9961, age) *
+    sex_factor
+  Some({
+    egfr,
+    stage: egfr_stage(egfr),
+    note: "CKD-EPI 2021 肌酐-胱抑素 C 联合公式（不含种族系数）",
+  })
+}
+
+///|
 /// KDIGO 2012 eGFR 分期：G1 ≥90、G2 60-89、G3a 45-59、G3b 30-44、G4 15-29、G5 <15。
 pub fn egfr_stage(egfr : Double) -> String {
   if !egfr.is_finite() {
@@ -85,6 +167,72 @@ pub fn egfr_stage(egfr : Double) -> String {
   } else {
     "G5（肾衰竭）"
   }
+}
+
+///|
+/// 白蛋白尿分级（KDIGO 2012/2024，UACR mg/g）：A1 <30、A2 30~300（含 300）、A3 >300。
+/// 非法输入（非有限或 <0）→ None。
+pub fn albuminuria_category(uacr_mg_g : Double) -> String? {
+  if !uacr_mg_g.is_finite() || uacr_mg_g < 0.0 {
+    return None
+  }
+  if uacr_mg_g < 30.0 {
+    Some("A1")
+  } else if uacr_mg_g <= 300.0 {
+    Some("A2")
+  } else {
+    Some("A3")
+  }
+}
+
+///|
+/// CKD 预后风险分级（KDIGO「CGA」热图：eGFR G 分期 × 白蛋白尿 A 分级）：
+/// - G1/G2：A1 低危、A2 中危、A3 高危
+/// - G3a：A1 中危、A2 高危、A3 极高危
+/// - G3b：A1 高危、A2 高危、A3 极高危
+/// - G4/G5：全部极高危
+/// 依据：KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of CKD
+/// （Kidney Int Suppl 2013;3:1-150）及 KDIGO 2024 CKD 指南更新。
+/// 任一输入非法（非有限 / 负值 / eGFR <=0）→ None。
+pub fn kdigo_cga_risk(egfr : Double, uacr_mg_g : Double) -> String? {
+  if !egfr.is_finite() || !uacr_mg_g.is_finite() {
+    return None
+  }
+  if egfr <= 0.0 || uacr_mg_g < 0.0 {
+    return None
+  }
+  // uacr 非法分支已由上面挡掉；albuminuria_category 此时必为 Some
+  let a = albuminuria_category(uacr_mg_g).unwrap_or("A3")
+  let risk = if egfr >= 60.0 {
+    // G1 / G2
+    if a == "A1" {
+      "低危"
+    } else if a == "A2" {
+      "中危"
+    } else {
+      "高危"
+    }
+  } else if egfr >= 45.0 {
+    // G3a
+    if a == "A1" {
+      "中危"
+    } else if a == "A2" {
+      "高危"
+    } else {
+      "极高危"
+    }
+  } else if egfr >= 30.0 {
+    // G3b
+    if a == "A3" {
+      "极高危"
+    } else {
+      "高危"
+    }
+  } else {
+    // G4 / G5
+    "极高危"
+  }
+  Some(risk)
 }
 
 ///|
@@ -385,6 +533,48 @@ pub fn hba1c_ifcc_to_ngsp(ifcc_mmol_mol : Double) -> Double? {
     return None
   }
   Some(ifcc_mmol_mol / 10.929 + 2.15)
+}
+
+///|
+/// Friedewald 估算 LDL-C（mmol/L）：LDL-C = TC − HDL-C − TG / 2.2。
+/// 出处：Friedewald WT, Levy RI, Fredrickson DS. Clin Chem. 1972;18(6):499-502。
+/// 适用边界：TG < 4.5 mmol/L（TG 过高时 VLDL-C 估算失真，公式不适用）→ 返回 None；
+/// 同时要求三项输入均非负有限、TC > HDL-C（否则无法计算）。仅作估算，不替代直接测定。
+pub fn ldl_friedewald(
+  tc_mmol : Double,
+  hdl_mmol : Double,
+  tg_mmol : Double,
+) -> Double? {
+  if !tc_mmol.is_finite() || !hdl_mmol.is_finite() || !tg_mmol.is_finite() {
+    return None
+  }
+  if tc_mmol <= 0.0 || hdl_mmol < 0.0 || tg_mmol < 0.0 {
+    return None
+  }
+  if tg_mmol >= 4.5 {
+    return None
+  }
+  let ldl = tc_mmol - hdl_mmol - tg_mmol / 2.2
+  if ldl < 0.0 {
+    None
+  } else {
+    Some(ldl)
+  }
+}
+
+///|
+/// 高血糖时的校正血钠（Katz 1973，mmol/L）：Na_corr = Na + 1.6 × (Glu − 5.55) / 5.55。
+/// 出处：Katz MA. N Engl J Med. 1973;289(16):843-847（每升高 5.55 mmol/L 血糖，血钠约降 1.6 mmol/L）。
+/// 仅在高血糖（Glu > 5.55）时校正；血糖正常/偏低时返回 None（不校正，避免偏差）。
+/// 输入非法（Na ≤ 0、血糖 < 0、非有限）→ None。
+pub fn corrected_sodium(na_mmol : Double, glucose_mmol : Double) -> Double? {
+  if !na_mmol.is_finite() || !glucose_mmol.is_finite() {
+    return None
+  }
+  if na_mmol <= 0.0 || glucose_mmol < 0.0 || glucose_mmol <= 5.55 {
+    return None
+  }
+  Some(na_mmol + 1.6 * (glucose_mmol - 5.55) / 5.55)
 }
 
 ///|

@@ -116,7 +116,8 @@ pub fn delta_check(
 /// 常见项目个体内生物变异 CVi（%）的文献常见近似值（EFLM / Westgard 数据库）。
 /// - 空串 → None（未收录，调用方应提示「需填本院 CVa 与 CVi」）
 pub fn cvi_of(analyte : String) -> Double? {
-  let k = analyte.trim().to_lower().to_owned()
+  // 先全角→半角（`ＡＬＴ` → `alt`），再去空白
+  let k = to_halfwidth(analyte.trim().to_owned()).to_lower()
   let compact = k.replace(old=" ", new="")
   match compact {
     "血钾" | "钾" | "k" | "k+" | "potassium" => Some(4.8)

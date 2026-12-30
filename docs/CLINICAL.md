@@ -151,14 +151,42 @@ NGSP = IFCC / 10.929 + 2.15
 
 ### 3.10 名称守卫：比值指标与 NaN / Inf
 
-- **比值指标不判危急**：名称含 `/`（如 `乳酸/丙酮酸`、`AST/ALT`、`白蛋白/球蛋白`、`尿素/肌酐`）
-  或含「比值」（`白球比` 一类）一律不套用单项阈值 —— 比值不是浓度，宁可漏判也不误报危急。
+- **比值指标不判危急**：名称含 `/`（如 `乳酸/丙酮酸`、`AST/ALT`、`白蛋白/球蛋白`、`尿素/肌酐`）、
+  冒号（`乳酸：丙酮酸`、`白蛋白:球蛋白`）或以「比」结尾（`白球比`；但「百分比」是百分数，不按此排除）
+  一律不套用单项阈值 —— 比值不是浓度，宁可漏判也不误报危急。
   实现：`critical.mbt` `is_ratio_name(key)`（`assess_critical` 与 `rule_id_for` 公共入口守卫）。
 - **NaN / Inf 不传播**：所有 `-> Double?` 的临床计算入口（`calc.mbt` / `delta.mbt` / `proximity.mbt`）
   先做 `is_finite` 检查，非法 → `None`；返回中文分级字符串的函数（`egfr_stage`、`acid_base_status`、
   `calcium_level`、`proximity_grade`）对非有限值返回「无法判定」。原因：`NaN < a` 恒为 false，
   不守卫就会掉进 else 分支，被误判成「正常」或「G5 肾衰竭」。
 - **单位换算边界**：`μg/L` 与 `ng/mL` 数值相同（1 μg/L = 1 ng/mL），旧版对肌红蛋白误按 `ng/L` ÷1000（见 BUGS_FOUND #26）。
+- **全角 / 上标归一化**：输入文本里的全角 ASCII（`０-９`、`ｍｍｏｌ／Ｌ`、`％`）与上标数字（`×10⁶/μL`、`×10¹²/L`）
+  统一在入口层归一（`range.mbt` `to_halfwidth` + `units.mbt` `unit_key`），见 BUGS_FOUND #35/#38。
+- **BUN / 尿素氮口径**：名称为 BUN / 尿素氮且单位 `mg/dL` 时按尿素氮 ÷2.8 换算（尿素 `mg/dL` 才 ÷6），
+  旧版一律 ÷6 → `BUN 4.0 mg/dL` 被算成 0.67 mmol/L 而误报（BUGS_FOUND #36）。
+- **标本类型排除**：尿、脑脊液、粪便/大便、痰、经皮（TcPO2/TcPCO2）均不套用「血液」项目的危急值阈值；
+  `葡萄糖-6-磷酸脱氢酶`、`纤维蛋白原降解产物`、`磷脂`、`大血小板数`、`有核红细胞` 等易混名同理（BUGS_FOUND #39–#42）。
+- **肌钙蛋白 / NT-proBNP / 血气 pH 的写法补齐**：通用「肌钙蛋白」、`血气酸碱度`、`氨基末端脑钠肽前体` 等中文全名已收录（BUGS_FOUND #41/#43）。
+
+### 3.11 CKD-EPI 2021 胱抑素 C / 联合式、Friedewald LDL-C、校正血钠、KDIGO CGA
+
+```
+CKD-EPI 2021 胱抑素 C： eGFR = 133 × min(Scys/0.8,1)^(-0.499) × max(Scys/0.8,1)^(-1.328) × 0.996^Age × 0.932[女]
+CKD-EPI 2021 联合式：   eGFR = 135 × min(Scr/κ,1)^α × max(Scr/κ,1)^(-0.544)
+                                × min(Scys/0.8,1)^(-0.323) × max(Scys/0.8,1)^(-0.778)
+                                × 0.9961^Age × 0.963[女]；α = -0.219[女] / -0.144[男]
+Friedewald LDL-C：      LDL-C = TC − HDL-C − TG / 2.2       （TG < 4.5 mmol/L 才适用）
+高血糖校正血钠（Katz）： Na_corr = Na + 1.6 × (Glu − 5.55) / 5.55   （Glu > 5.55 mmol/L 才校正）
+白蛋白尿分级（KDIGO）： A1 <30、A2 30~300、A3 >300 mg/g（UACR）
+KDIGO CGA 风险：        G（eGFR）× A（UACR）热图 → 低危 / 中危 / 高危 / 极高危
+```
+
+出处：Inker LA, et al. NEJM 2021;385:1737-49（eGFR 三式，均不含种族系数）；Friedewald WT, et al. Clin Chem
+1972;18:499-502（LDL-C，TG ≥4.5 不适用）；Katz MA. N Engl J Med 1973;289:843-847（校正血钠）；
+KDIGO 2012 CKD 指南（Kidney Int Suppl 2013;3:1-150；2024 更新）CGA 热图。
+实现：`calc.mbt` `ckd_epi_2021_cys` / `ckd_epi_2021_cr_cys` / `ldl_friedewald` / `corrected_sodium` /
+`albuminuria_category` / `kdigo_cga_risk`；`derive_notes` 在有胱抑素 C 时自动多输出 eGFR（联合式或 cys 式）；
+CLI `calc egfr_cys` / `calc egfr_crcys` / `calc ldl` / `calc na-corrected` / `calc cga-risk`。
 
 ## 4. 已知边界（写明「不做什么」）
 

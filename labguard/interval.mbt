@@ -900,7 +900,8 @@ fn interval_table() -> Array[IntervalRow] {
 ///|
 /// 项目别名归一化（把中文名/常用缩写映射到 analyte 标识）。
 pub fn analyte_key(raw : String) -> String {
-  let k = raw.trim().to_lower().to_owned()
+  // 先全角→半角（`ＡＬＴ` → `alt`、`Ｃ反应蛋白` → `c反应蛋白`），再去空白
+  let k = to_halfwidth(raw.trim().to_owned()).to_lower()
   let compact = k.replace(old=" ", new="").replace(old="　", new="")
   match compact {
     "血清钾" | "血钾" | "钾" | "k" | "k+" => "potassium"

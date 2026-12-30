@@ -15,6 +15,8 @@ pub fn acid_base_status(Double) -> String
 
 pub fn albumin_corrected_anion_gap(Double, Double) -> Double?
 
+pub fn albuminuria_category(Double) -> String?
+
 pub fn analyte_key(String) -> String
 
 pub fn analyte_of_loinc(String) -> String?
@@ -53,6 +55,10 @@ pub fn chi2_95(Int32) -> Double?
 
 pub fn ckd_epi_2021(Double, Double, Sex) -> EgfrResult?
 
+pub fn ckd_epi_2021_cr_cys(Double, Double, Double, Sex) -> EgfrResult?
+
+pub fn ckd_epi_2021_cys(Double, Double, Sex) -> EgfrResult?
+
 pub fn convert_to_standard(String, Double, String) -> NormalizedUnit?
 
 pub fn cooccur_suggest(Array[String], Int32, Double) -> Array[CooccurRow]
@@ -60,6 +66,8 @@ pub fn cooccur_suggest(Array[String], Int32, Double) -> Array[CooccurRow]
 pub fn cooccur_text(Array[String], Array[CooccurRow]) -> String
 
 pub fn corrected_calcium(Double, Double) -> Double?
+
+pub fn corrected_sodium(Double, Double) -> Double?
 
 pub fn crossing_probability(Double, Double, Double, Double, Int32) -> Double?
 
@@ -128,6 +136,10 @@ pub fn item_arrow(JudgedItem) -> String
 pub fn judge_item(LabItem) -> Judgement?
 
 pub fn judge_value(Double, RangeForm) -> Level
+
+pub fn kdigo_cga_risk(Double, Double) -> String?
+
+pub fn ldl_friedewald(Double, Double, Double) -> Double?
 
 pub fn level_arrow(Level) -> String
 

@@ -32,6 +32,21 @@ fn usage() -> Unit {
     "  labguard calc urine-protein <尿蛋白mg/dL> <24h尿量mL>   24h 尿蛋白定量",
   )
   println(
+    "  labguard calc egfr_cys <胱抑素C mg/L> <年龄> <M|F>      eGFR（CKD-EPI 2021 胱抑素C）",
+  )
+  println(
+    "  labguard calc egfr_crcys <肌酐> <胱抑素C> <年龄> <M|F>   eGFR（肌酐-胱抑素C 联合）",
+  )
+  println(
+    "  labguard calc ldl <TC> <HDL-C> <TG> mmol/L           LDL-C（Friedewald 估算）",
+  )
+  println(
+    "  labguard calc na-corrected <血钠> <血糖> mmol/L       高血糖校正血钠（Katz）",
+  )
+  println(
+    "  labguard calc cga-risk <eGFR> <UACR mg/g>          KDIGO CGA 风险分级",
+  )
+  println(
     "  labguard interval <项目> <年龄> <M|F>        按中国标准（WS/T 404 / 780）查参考区间",
   )
   println("  labguard rules-src                  列出规则 + 出处")
@@ -386,6 +401,79 @@ fn run_calc(args : Array[String]) -> Unit {
     return
   }
   let op = args[2]
+  if op == "egfr_cys" {
+    if args.length() < 6 {
+      println(
+        "用法：labguard calc egfr_cys <胱抑素C mg/L> <年龄> <M|F>",
+      )
+      return
+    }
+    match
+      (
+        @labguard.parse_number(args[3]),
+        @labguard.parse_number(args[4]),
+        parse_sex(args[5]),
+      ) {
+      (Some(c), Some(a), Some(s)) =>
+        match @labguard.ckd_epi_2021_cys(c, a, s) {
+          Some(r) => {
+            println(
+              "eGFR（胱抑素C） = " +
+              @labguard.format_number(r.egfr) +
+              " mL/min/1.73m²",
+            )
+            println("分期：" + r.stage)
+            println("公式：" + r.note)
+          }
+          None =>
+            println(
+              "输入超出适用范围（胱抑素C 须 >0，年龄 18~120）",
+            )
+        }
+      _ =>
+        println(
+          "参数无效（胱抑素C/年龄须为数字，性别须 M 或 F）",
+        )
+    }
+    return
+  }
+  if op == "egfr_crcys" {
+    if args.length() < 7 {
+      println(
+        "用法：labguard calc egfr_crcys <肌酐 μmol/L> <胱抑素C mg/L> <年龄> <M|F>",
+      )
+      return
+    }
+    match
+      (
+        @labguard.parse_number(args[3]),
+        @labguard.parse_number(args[4]),
+        @labguard.parse_number(args[5]),
+        parse_sex(args[6]),
+      ) {
+      (Some(cr), Some(cy), Some(a), Some(s)) =>
+        match @labguard.ckd_epi_2021_cr_cys(cr, cy, a, s) {
+          Some(r) => {
+            println(
+              "eGFR（肌酐-胱抑素C） = " +
+              @labguard.format_number(r.egfr) +
+              " mL/min/1.73m²",
+            )
+            println("分期：" + r.stage)
+            println("公式：" + r.note)
+          }
+          None =>
+            println(
+              "输入超出适用范围（肌酐/胱抑素C 须 >0，年龄 18~120）",
+            )
+        }
+      _ =>
+        println(
+          "参数无效（肌酐/胱抑素C/年龄须为数字，性别须 M 或 F）",
+        )
+    }
+    return
+  }
   if op == "egfr" {
     if args.length() < 6 {
       println("用法：labguard calc egfr <肌酐 μmol/L> <年龄> <M|F>")
@@ -602,6 +690,85 @@ fn run_calc(args : Array[String]) -> Unit {
     }
     return
   }
+  if op == "ldl" {
+    if args.length() < 6 {
+      println(
+        "用法：labguard calc ldl <总胆固醇 mmol/L> <HDL-C mmol/L> <甘油三酯 mmol/L>",
+      )
+      return
+    }
+    match
+      (
+        @labguard.parse_number(args[3]),
+        @labguard.parse_number(args[4]),
+        @labguard.parse_number(args[5]),
+      ) {
+      (Some(tc), Some(hdl), Some(tg)) =>
+        match @labguard.ldl_friedewald(tc, hdl, tg) {
+          Some(v) =>
+            println(
+              "LDL-C（Friedewald 估算） = " +
+              @labguard.format_number(v) +
+              " mmol/L（TC − HDL-C − TG/2.2；参考 <3.4）",
+            )
+          None =>
+            println(
+              "输入不适用（TG 须 <4.5 mmol/L；TC>0、HDL/TG ≥0 且 TC > HDL-C 时结果非负）",
+            )
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
+  if op == "na-corrected" {
+    if args.length() < 5 {
+      println(
+        "用法：labguard calc na-corrected <血钠 mmol/L> <血糖 mmol/L>",
+      )
+      return
+    }
+    match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+      (Some(na), Some(glu)) =>
+        match @labguard.corrected_sodium(na, glu) {
+          Some(v) =>
+            println(
+              "校正血钠 = " +
+              @labguard.format_number(v) +
+              " mmol/L（Katz：Na + 1.6 × (血糖 − 5.55) / 5.55）",
+            )
+          None =>
+            println(
+              "输入不适用（血钠须 >0，血糖须 >5.55 mmol/L）",
+            )
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
+  if op == "cga-risk" {
+    if args.length() < 5 {
+      println("用法：labguard calc cga-risk <eGFR> <UACR mg/g>")
+      return
+    }
+    match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
+      (Some(egfr), Some(uacr)) =>
+        match @labguard.kdigo_cga_risk(egfr, uacr) {
+          Some(r) =>
+            println(
+              "KDIGO CGA 风险 = " +
+              r +
+              "（eGFR " +
+              @labguard.format_number(egfr) +
+              "；UACR " +
+              @labguard.format_number(uacr) +
+              " mg/g）",
+            )
+          None => println("输入不适用（eGFR 须 >0，UACR 须 ≥0）")
+        }
+      _ => println("参数无效")
+    }
+    return
+  }
   if op == "aa_gradient" {
     if args.length() < 6 {
       println(
@@ -652,7 +819,7 @@ fn run_calc(args : Array[String]) -> Unit {
   println(
     "未知操作：" +
     op +
-    "（支持 egfr / corrected_calcium / anion_gap / osmolarity / aa_gradient / pf_ratio / ca_p_product / hba1c-ifcc / urine-protein）",
+    "（支持 egfr / egfr_cys / egfr_crcys / corrected_calcium / anion_gap / osmolarity / ldl / na-corrected / cga-risk / aa_gradient / pf_ratio / ca_p_product / hba1c-ifcc / urine-protein）",
   )
 }
 

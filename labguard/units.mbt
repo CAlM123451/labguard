@@ -1,20 +1,28 @@
 // 单位归一化与换算：把录入值换算到危急值规则使用的标准单位。
 
 ///|
-/// 单位归一化：去空白、统一希腊字母 `μ/µ` → `u`、上标 `⁹/³/²` → `^9/^3/^2`、
-/// `×` → `x`、全角 `/` → `/`，并转小写。
+/// 单位归一化：全角 → 半角（`ｍｍｏｌ／Ｌ` → `mmol/l`、`％` → `%`）、去空白、
+/// 统一希腊字母 `μ/µ` → `u`、上标数字 `⁰-⁹` → `^0-^9`、`×` → `x`，并转小写。
 fn unit_key(raw : String) -> String {
-  let t = raw.trim().to_owned()
+  let t = to_halfwidth(raw.trim().to_owned())
   let sb = StringBuilder()
   for ch in t {
+    let code = ch.to_int()
     let mapped = match ch {
       ' ' | '\t' | '\n' | '\r' | '　' => ""
       '×' => "x"
       'μ' | 'µ' => "u"
-      '⁹' => "^9"
+      '²' => "^2"
       '³' => "^3"
-      '／' => "/"
-      _ => ch.to_string().to_lower()
+      _ =>
+        // 上标数字：¹ = U+00B9；⁰ = U+2070，⁴-⁹ = U+2074-2079
+        if code == 0xB9 {
+          "^1"
+        } else if code == 0x2070 || (code >= 0x2074 && code <= 0x2079) {
+          "^" + (code - 0x2070).to_string()
+        } else {
+          ch.to_string().to_lower()
+        }
     }
     sb.write_string(mapped)
   }
@@ -318,14 +326,23 @@ pub fn convert_to_standard(
         None
       }
     "rbc" =>
+      // 注：¹² 是两个字符（¹ + ²），归一化后是 ^1^2 而不是 ^12；旧版只认 ^12 写法，
+      // `×10¹²/L`（上标 ¹² 连写）漏网。这里把 `10^1^2/l` 一并接受。
       if u == "" ||
         u == "10^12/l" ||
         u == "x10^12/l" ||
+        u == "10^1^2/l" ||
+        u == "x10^1^2/l" ||
         u == "10*12/l" ||
         u == "10e12/l" ||
         u == "x10e12/l" {
         Some({ value, converted: false, unit: "10^12/L", })
-      } else if u == "10^6/ul" || u == "x10^6/ul" || u == "/ul" {
+      } else if u == "10^6/ul" || u == "x10^6/ul" {
+        // 10^6/μL 就是 10^12/L（5.0 ×10^6/μL = 5.0 ×10^12/L）→ 数值不变。
+        // 旧版把它和裸 `/uL` 写在同一分支 ÷1e6 → 5.0 被算成 0.000005，直接误报「红细胞危急值」。
+        Some({ value, converted: false, unit: "10^12/L", })
+      } else if u == "/ul" {
+        // 裸 /uL 是「每微升个数」（5,000,000 /μL）→ ÷1e6 得 10^12/L
         Some({ value: value / 1000000.0, converted: true, unit: "10^12/L", })
       } else if u == "million/ul" || u == "millions/cmm" || u == "million/mm3" {
         // 1 million/uL = 10^12/L（CKD 数据集用 millions/cmm）
@@ -367,6 +384,9 @@ pub fn convert_to_standard(
       if u == "" || u == "mmol/l" {
         Some({ value, converted: false, unit: "mmol/L", })
       } else if u == "mg/dl" {
+        // 尿素（urea）mg/dL ÷ 6 = mmol/L（1 mg/dL urea = 0.1665 mmol/L）。
+        // 注意：项目名是 BUN / 尿素氮 时，mg/dL 是「尿素氮」口径（÷2.8）——
+        // 由 assess_critical 在调用前把单位改写成 "BUN mg/dL"（见那里注释）。
         Some({ value: value / 6.0, converted: true, unit: "mmol/L", })
       } else if u == "bunmg/dl" {
         Some({ value: value / 2.8, converted: true, unit: "mmol/L", })

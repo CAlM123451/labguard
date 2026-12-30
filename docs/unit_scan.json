@@ -1,0 +1,285 @@
+{
+  "n": 31,
+  "n_bad": 0,
+  "rows": [
+    {
+      "group": "A",
+      "name": "血钾",
+      "value": "６.８",
+      "unit": "ｍｍｏｌ／Ｌ",
+      "expected": "hit:potassium",
+      "actual": "hit:potassium",
+      "ok": true
+    },
+    {
+      "group": "A",
+      "name": "血钾",
+      "value": "４.０",
+      "unit": "ｍｍｏｌ／Ｌ",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "A",
+      "name": "血红蛋白",
+      "value": "55",
+      "unit": "ｇ／Ｌ",
+      "expected": "hit:hemoglobin",
+      "actual": "hit:hemoglobin",
+      "ok": true
+    },
+    {
+      "group": "A",
+      "name": "红细胞压积",
+      "value": "65",
+      "unit": "％",
+      "expected": "hit:hematocrit",
+      "actual": "hit:hematocrit",
+      "ok": true
+    },
+    {
+      "group": "A",
+      "name": "ＡＬＴ",
+      "value": "1200",
+      "unit": "U/L",
+      "expected": "hit:alt",
+      "actual": "hit:alt",
+      "ok": true
+    },
+    {
+      "group": "A",
+      "name": "肌酐",
+      "value": "900",
+      "unit": "ｕｍｏｌ／Ｌ",
+      "expected": "hit:creatinine",
+      "actual": "hit:creatinine",
+      "ok": true
+    },
+    {
+      "group": "B",
+      "name": "红细胞",
+      "value": "5.0",
+      "unit": "×10^6/μL",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "B",
+      "name": "红细胞",
+      "value": "5.0",
+      "unit": "×10⁶/μL",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "B",
+      "name": "红细胞",
+      "value": "1.8",
+      "unit": "×10^6/μL",
+      "expected": "hit:rbc",
+      "actual": "hit:rbc",
+      "ok": true
+    },
+    {
+      "group": "B",
+      "name": "红细胞",
+      "value": "5000000",
+      "unit": "/μL",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "B",
+      "name": "红细胞",
+      "value": "1800000",
+      "unit": "/μL",
+      "expected": "hit:rbc",
+      "actual": "hit:rbc",
+      "ok": true
+    },
+    {
+      "group": "B",
+      "name": "红细胞",
+      "value": "5.0",
+      "unit": "×10¹²/L",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "C",
+      "name": "BUN",
+      "value": "4.0",
+      "unit": "mg/dL",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "C",
+      "name": "尿素氮",
+      "value": "4.0",
+      "unit": "mg/dL",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "C",
+      "name": "BUN",
+      "value": "90",
+      "unit": "mg/dL",
+      "expected": "hit:urea",
+      "actual": "hit:urea",
+      "ok": true
+    },
+    {
+      "group": "C",
+      "name": "尿素",
+      "value": "4.0",
+      "unit": "mg/dL",
+      "expected": "hit:urea",
+      "actual": "hit:urea",
+      "ok": true
+    },
+    {
+      "group": "C",
+      "name": "尿素",
+      "value": "40",
+      "unit": "mg/dL",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "C",
+      "name": "BUN",
+      "value": "5.0",
+      "unit": "mmol/L",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "乳酸／丙酮酸",
+      "value": "20",
+      "unit": "",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "乳酸：丙酮酸",
+      "value": "20",
+      "unit": "",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "白蛋白:球蛋白",
+      "value": "0.8",
+      "unit": "",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "白球比",
+      "value": "0.8",
+      "unit": "",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "经皮氧分压",
+      "value": "30",
+      "unit": "mmHg",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "经皮二氧化碳分压",
+      "value": "80",
+      "unit": "mmHg",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "粪便白细胞",
+      "value": "20",
+      "unit": "/uL",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "粪便隐血血红蛋白",
+      "value": "55",
+      "unit": "g/L",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "有核红细胞",
+      "value": "5",
+      "unit": "/100WBC",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "葡萄糖-6-磷酸脱氢酶",
+      "value": "1",
+      "unit": "U/L",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "纤维蛋白原降解产物",
+      "value": "20",
+      "unit": "mg/L",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "磷脂",
+      "value": "20",
+      "unit": "mmol/L",
+      "expected": "none",
+      "actual": "none",
+      "ok": true
+    },
+    {
+      "group": "D",
+      "name": "高敏肌钙蛋白",
+      "value": "1.0",
+      "unit": "ng/mL",
+      "expected": "verify",
+      "actual": "verify",
+      "ok": true
+    }
+  ]
+}

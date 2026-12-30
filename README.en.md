@@ -35,13 +35,13 @@ Given lab result lines `name | value | unit | reference range`, labguard:
 
 | Item | Result |
 |---|---|
-| Tests | **420** × 4 backends (wasm / wasm-gc / js / native) |
-| Coverage | **100%** (3203/3203, `moon coverage`) |
+| Tests | **440** × 4 backends (wasm / wasm-gc / js / native) |
+| Coverage | **100%** (3372/3372, `moon coverage`) |
 | Cross-check | 1,000 random cases vs an independent Python reference: 0 diffs |
 | Monte Carlo | 10,000,000 runs on a 4090 server: false-positive rate matches theory (max 0.023 pp) |
 | Real public data | NHANES 2011-2018 (26,673 rows) + bootstrap 10,000; 148,061 results screened → 0.088% critical |
-| CI | Ubuntu full + macOS/Windows minimal; weekly literature refresh (cron) |
-| Docs | 74 markdown files (index, architecture, clinical sources, CPS, screening, acceptance, ...) |
+| CI | Ubuntu full (incl. boundary scan 59 thresholds / unit scan) + macOS/Windows minimal; weekly literature refresh (cron) |
+| Docs | 75 markdown files (index, architecture, clinical sources, CPS, screening, acceptance, ...) |
 
 ## Quick start
 

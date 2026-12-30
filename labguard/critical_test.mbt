@@ -1786,3 +1786,175 @@ test "肌钙蛋白规则标签改为通用「肌钙蛋白」：TnT 命中时 lab
     None => fail("应命中")
   }
 }
+
+// ===== 2026-12-30（第十批）：单位/全角/比值/别名/经皮/粪便 误报与漏报修复 =====
+
+///|
+test "红细胞 ×10^6/μL 不应 ÷1e6：5.0 ×10^6/μL = 5.0 ×10^12/L（BUGS_FOUND #34）" {
+  assert_eq(
+    hit_of({ name: "红细胞", value: "5.0", unit: "×10^6/μL", range: "", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "红细胞", value: "5.0", unit: "×10^6/uL", range: "", }),
+    None,
+  )
+  // 真低值：1.8 ×10^6/μL = 1.8 ×10^12/L → 命中 ≤2.0
+  assert_eq(
+    hit_of({ name: "红细胞", value: "1.8", unit: "×10^6/μL", range: "", }),
+    Some("rbc"),
+  )
+  // 裸 /μL（每微升个数）仍 ÷1e6
+  assert_eq(
+    hit_of({ name: "红细胞", value: "5000000", unit: "/μL", range: "", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "红细胞", value: "1800000", unit: "/μL", range: "", }),
+    Some("rbc"),
+  )
+}
+
+///|
+test "全角数字/单位：血钾 ６.８ ｍｍｏｌ／Ｌ 能命中；血红蛋白 55 ｇ／Ｌ 命中（BUGS_FOUND #35）" {
+  assert_eq(
+    hit_of({
+      name: "血钾",
+      value: "６.８",
+      unit: "ｍｍｏｌ／Ｌ",
+      range: "",
+    }),
+    Some("potassium"),
+  )
+  assert_eq(
+    hit_of({ name: "血红蛋白", value: "55", unit: "ｇ／Ｌ", range: "", }),
+    Some("hemoglobin"),
+  )
+  assert_eq(
+    hit_of({ name: "红细胞压积", value: "65", unit: "％", range: "", }),
+    Some("hematocrit"),
+  )
+  // 全角名称也能命中
+  assert_eq(
+    hit_of({ name: "ＡＬＴ", value: "1200", unit: "U/L", range: "", }),
+    Some("alt"),
+  )
+  // 对照：正常值不命中
+  assert_eq(
+    hit_of({
+      name: "血钾",
+      value: "４.０",
+      unit: "ｍｍｏｌ／Ｌ",
+      range: "",
+    }),
+    None,
+  )
+}
+
+///|
+test "BUN / 尿素氮 mg/dL 按尿素氮口径 ÷2.8（BUGS_FOUND #36）" {
+  // BUN 4.0 mg/dL = 1.43 mmol/L 尿素 → 不危急（旧版按 ÷6 得 0.67 → 误报 ≤1.1）
+  assert_eq(
+    hit_of({ name: "BUN", value: "4.0", unit: "mg/dL", range: "", }),
+    None,
+  )
+  assert_eq(
+    hit_of({ name: "尿素氮", value: "4.0", unit: "mg/dL", range: "", }),
+    None,
+  )
+  // 高值：BUN 90 mg/dL = 32.1 mmol/L ≥28.6 → 命中
+  assert_eq(
+    hit_of({ name: "BUN", value: "90", unit: "mg/dL", range: "", }),
+    Some("urea"),
+  )
+  // 真尿素质：尿素 4.0 mg/dL = 0.67 mmol/L ≤1.1 → 命中（÷6 不变）
+  assert_eq(
+    hit_of({ name: "尿素", value: "4.0", unit: "mg/dL", range: "", }),
+    Some("urea"),
+  )
+  // 对照：mmol/L 不换算
+  assert_eq(
+    hit_of({ name: "BUN", value: "5.0", unit: "mmol/L", range: "", }),
+    None,
+  )
+}
+
+///|
+test "比值指标：全角斜杠 / 冒号 / 「比」结尾 一律不判危急（BUGS_FOUND #37）" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "999", unit: "", range: "", })
+  }
+  assert_eq(probe("乳酸／丙酮酸"), None)
+  assert_eq(probe("乳酸：丙酮酸"), None)
+  assert_eq(probe("白蛋白:球蛋白"), None)
+  assert_eq(probe("白球比"), None)
+  assert_eq(probe("AST：ALT"), None)
+  // 对照：单项仍命中；百分比不是「比」结尾的比值语义
+  assert_eq(probe("乳酸"), Some("lactate"))
+  assert_eq(probe("白蛋白"), Some("albumin"))
+  assert_eq(probe("中性粒细胞百分比"), None)
+}
+
+///|
+test "别名与排除：高敏肌钙蛋白 / 血气酸碱度 / 血磷 / G6PD / FDP / 经皮氧分压 / 粪便白细胞 / 有核红细胞" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "999", unit: "", range: "", })
+  }
+  // 漏报修复
+  assert_eq(probe("高敏肌钙蛋白"), Some("troponin"))
+  assert_eq(probe("心肌肌钙蛋白I"), Some("troponin"))
+  assert_eq(probe("血气酸碱度"), Some("ph"))
+  assert_eq(probe("动脉血酸碱度"), Some("ph"))
+  assert_eq(probe("血磷"), Some("phosphorus"))
+  assert_eq(probe("N末端脑钠肽前体"), Some("nt_probnp"))
+  // 误报修复
+  assert_eq(probe("葡萄糖-6-磷酸脱氢酶"), None)
+  assert_eq(probe("G6PD"), None)
+  assert_eq(probe("纤维蛋白原降解产物"), None)
+  assert_eq(probe("FDP"), None)
+  assert_eq(probe("经皮氧分压"), None)
+  assert_eq(probe("经皮二氧化碳分压"), None)
+  assert_eq(probe("粪便白细胞"), None)
+  assert_eq(probe("痰白细胞"), None)
+  assert_eq(probe("有核红细胞"), None)
+  assert_eq(probe("粪便隐血血红蛋白"), None)
+  assert_eq(probe("磷脂"), None)
+  // 对照
+  assert_eq(probe("肌钙蛋白T"), Some("troponin"))
+  assert_eq(probe("酸碱度"), Some("ph"))
+  assert_eq(probe("无机磷"), Some("phosphorus"))
+  assert_eq(probe("纤维蛋白原"), Some("fibrinogen"))
+  assert_eq(probe("氧分压"), Some("pao2"))
+  assert_eq(probe("二氧化碳分压"), Some("paco2"))
+  assert_eq(probe("白细胞"), Some("wbc"))
+  assert_eq(probe("红细胞"), Some("rbc"))
+  assert_eq(probe("血红蛋白"), Some("hemoglobin"))
+}
+
+///|
+test "别名与排除（补充）：网织红细胞比容 / 大血小板数 / 血浆游离血红蛋白 / 丙酮酸不误报" {
+  let probe = fn(name) {
+    @labguard.rule_id_for({ name, value: "999", unit: "", range: "", })
+  }
+  // 网织红细胞比容/压积、有核红细胞比容 → 不是 HCT
+  assert_eq(probe("网织红细胞比容"), None)
+  assert_eq(probe("网织红细胞压积"), None)
+  assert_eq(probe("有核红细胞比容"), None)
+  // 大血小板数 → 不是血小板计数
+  assert_eq(probe("大血小板数"), None)
+  // 血浆/血清游离血红蛋白 → 不是全血血红蛋白
+  assert_eq(probe("血浆游离血红蛋白"), None)
+  assert_eq(probe("血清游离血红蛋白"), None)
+  // 丙酮酸不误吃乳酸；乳酸/丙酮酸已由比值守卫挡
+  assert_eq(probe("丙酮酸"), None)
+  assert_eq(probe("乳酸/丙酮酸"), None)
+  // 对照：真项目仍命中
+  assert_eq(probe("红细胞压积"), Some("hematocrit"))
+  assert_eq(probe("血小板"), Some("platelet"))
+  assert_eq(probe("血红蛋白"), Some("hemoglobin"))
+  assert_eq(probe("乳酸"), Some("lactate"))
+  // 假性胆碱酯酶 / 丁酰胆碱酯酶 = 血清胆碱酯酶（CHE），不排除
+  assert_eq(probe("假性胆碱酯酶"), Some("cholinesterase"))
+  assert_eq(probe("丁酰胆碱酯酶"), Some("cholinesterase"))
+  assert_eq(probe("乙酰胆碱酯酶"), None)
+}

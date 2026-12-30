@@ -137,3 +137,40 @@ moon run cmd/main -- validate 血清钾 30 M --file examples/reference_sample_sy
 moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M
 # → 危急值 2 项（血钾 6.3、乳酸 4.6）+ eGFR 34.85 G3b 等 4 个派生
 ```
+
+---
+
+## 场景 6（附加）：CKD 三件套（2026-12-30 新增）——胱抑素 C / 联合 eGFR / 白蛋白尿分级 / CGA 风险
+
+```bash
+# ① 只有胱抑素 C（无肌酐）也能估 eGFR（CKD-EPI 2021 cys 式）
+moon run cmd/main -- calc egfr_cys 0.8 40 F
+# → eGFR（胱抑素C） = 105.59 mL/min/1.73m²；分期：G1
+
+# ② 肌酐 + 胱抑素 C 联合式（最准的一式）
+moon run cmd/main -- calc egfr_crcys 80 0.8 40 M
+# → eGFR（肌酐-胱抑素C） = 115.12 mL/min/1.73m²；分期：G1
+
+# ③ 白蛋白尿分级 + KDIGO CGA 风险（eGFR × UACR 热图）
+moon run cmd/main -- calc cga-risk 50 100
+# → KDIGO CGA 风险 = 高危（eGFR 50；UACR 100 mg/g）
+
+# ④ 在 check 里自动派生：给 --age/--sex 且输入含 胱抑素C → 报告末尾多一条 eGFR（联合式）
+printf '肌酐 | 80 | μmol/L | 57-97\n胱抑素C | 0.8 | mg/L | 0-1.0\n' > /tmp/ckd.txt
+moon run cmd/main -- check /tmp/ckd.txt --age 40 --sex M
+```
+
+**临床计算里配套的两个常用估算**：
+
+```bash
+moon run cmd/main -- calc ldl 5.2 1.1 1.7      # Friedewald LDL-C = 3.33 mmol/L（TG ≥4.5 不适用）
+moon run cmd/main -- calc na-corrected 130 27.75  # 高血糖校正血钠 = 136.4 mmol/L（Katz 1973）
+```
+
+**配套单位/全角写法**（同一份报告里 EMR 常混入全角，已自动归一）：
+
+```bash
+printf '血钾 | ６.８ | ｍｍｏｌ／Ｌ | \n红细胞 | 5.0 | ×10^6/μL | \nBUN | 4.0 | mg/dL | \n' > /tmp/fw.txt
+moon run cmd/main -- check /tmp/fw.txt
+# → 危急值 1 项（血钾 6.8）；红细胞 ×10^6/μL = 5.0×10^12/L 不误报；BUN 4.0 mg/dL = 1.43 mmol/L 不误报
+```

@@ -110,7 +110,16 @@ test "全角符号归一化：＜ ＞ ． 与全角空格" {
     @labguard.parse_range("＜＝5.0"),
     Some(@labguard.AtMost(5.0, true)),
   )
-  assert_eq(@labguard.parse_range("3．5－5．5").map(fn(r) { r }), None)
+  // 2026-12-30：全角 ASCII 统一归一化（BUGS_FOUND #34）——旧版只认 ＜ ＞ ．＝，
+  // `3．5－5．5`（全角连字符）解析失败；现在全角 ．与－ 都转半角 → 正常区间。
+  assert_eq(
+    @labguard.parse_range("3．5－5．5"),
+    Some(@labguard.Between(3.5, 5.5)),
+  )
+  assert_eq(
+    @labguard.parse_range("３．５～５．５"),
+    Some(@labguard.Between(3.5, 5.5)),
+  )
   // 全角空格被去掉
   assert_eq(
     @labguard.parse_range(" 3.5 - 5.5 "),

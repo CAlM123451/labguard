@@ -1,20 +1,33 @@
 // 参考范围解析与数值文本解析。
 
 ///|
+/// 全角 ASCII（U+FF01–U+FF5E）→ 半角：`０-９`、`Ａ-Ｚ`、`．`、`：`、`／`、`％` 等；
+/// 其他字符原样保留。用于「数值 / 单位 / 名称」的输入归一化——中文 EMR 导出的文本常混入全角字符。
+fn to_halfwidth(s : String) -> String {
+  let sb = StringBuilder()
+  for ch in s {
+    let code = ch.to_int()
+    if code >= 0xFF01 && code <= 0xFF5E {
+      sb.write_char((code - 0xFEE0).unsafe_to_char())
+    } else {
+      sb.write_char(ch)
+    }
+  }
+  sb.to_string()
+}
+
+///|
 /// 去掉所有空白，并把全角/特殊符号归一化为半角：
-/// `～ ~ — – −` → `-`，`≤` → `<=`，`≥` → `>=`，`＜` → `<`，`＞` → `>`，全角 `．` → `.`。
+/// `～ ~ — – −` → `-`，`≤` → `<=`，`≥` → `>=`；全角 ASCII（`＜`、`＞`、`＝`、`．`、`０-９`、`－`）
+/// 已由前面的 `to_halfwidth` 统一转成半角（所以这里不再逐个列出 `＜`/`＞`/`＝`/`．`）。
 fn normalize_range_text(raw : String) -> String {
-  let s = raw.trim().to_owned()
+  let s = to_halfwidth(raw.trim().to_owned())
   let sb = StringBuilder()
   for ch in s {
     let mapped = match ch {
       '～' | '~' | '—' | '–' | '−' => "-"
       '≤' => "<="
       '≥' => ">="
-      '＜' => "<"
-      '＞' => ">"
-      '＝' => "="
-      '．' => "."
       _ => ch.to_string()
     }
     for m in mapped {
@@ -29,7 +42,8 @@ fn normalize_range_text(raw : String) -> String {
 ///|
 /// 解析数值文本：允许首尾空白、正负号与千分位逗号（如 1,200）；空串、非数字、NaN、Infinity 返回 None。
 pub fn parse_number(raw : String) -> Double? {
-  let s = raw.trim().to_owned()
+  // 先做全角 → 半角（`６.８` → `6.8`、`－1.5` → `-1.5`），再 trim 与去千分位
+  let s = to_halfwidth(raw.trim().to_owned())
   if s.is_empty() {
     return None
   }

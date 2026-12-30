@@ -89,6 +89,57 @@ pub fn derive_notes(
       })
     }
   }
+  // ①b eGFR（CKD-EPI 2021 胱抑素 C / 肌酐-胱抑素 C 联合）：有胱抑素 C 时额外输出
+  // 注：find_value 是「name_key 后精确相等」，name_key 已去空白 → 别名里不能带空格
+  // （所以写 "cystatinc" 而不是 "cystatin c"）。
+  let cys = find_value(items, [
+    "胱抑素c", "胱抑素", "cysc", "cys", "cystatinc",
+  ])
+  match (cys, crea, age, sex) {
+    (Some(cy), Some(c), Some(a), Some(s)) =>
+      match ckd_epi_2021_cr_cys(c, cy, a, s) {
+        Some(r) =>
+          out.push({
+            id: "egfr_crcys",
+            label: "eGFR（CKD-EPI 2021 肌酐-胱抑素C）",
+            value: format_number(r.egfr),
+            unit: "mL/min/1.73m²",
+            note: r.stage + " · " + r.note,
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "egfr_crcys",
+            label: "eGFR（CKD-EPI 2021 肌酐-胱抑素C）",
+            value: "—",
+            unit: "mL/min/1.73m²",
+            note: "输入超出适用范围（肌酐/胱抑素C 须 >0，年龄 18~120）",
+            missing: Some("肌酐或胱抑素C超出范围"),
+          })
+      }
+    (Some(cy), _, Some(a), Some(s)) =>
+      match ckd_epi_2021_cys(cy, a, s) {
+        Some(r) =>
+          out.push({
+            id: "egfr_cys",
+            label: "eGFR（CKD-EPI 2021 胱抑素C）",
+            value: format_number(r.egfr),
+            unit: "mL/min/1.73m²",
+            note: r.stage + " · " + r.note,
+            missing: None,
+          })
+        None =>
+          out.push({
+            id: "egfr_cys",
+            label: "eGFR（CKD-EPI 2021 胱抑素C）",
+            value: "—",
+            unit: "mL/min/1.73m²",
+            note: "输入超出适用范围（胱抑素C 须 >0，年龄 18~120）",
+            missing: Some("胱抑素C或年龄超出范围"),
+          })
+      }
+    _ => ()
+  }
   // ② 校正钙（Payne）：总钙 + 白蛋白
   let ca = find_value(items, [
     "血钙", "总钙", "钙", "ca", "ca2+", "calcium",

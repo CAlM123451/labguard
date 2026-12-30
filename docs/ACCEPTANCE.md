@@ -1,11 +1,11 @@
 # 提交前自查报告（ACCEPTANCE）
 
 > 依据：官网验收标准 + 《选手指南》（mooncakes `Milky2018/osc2026-guide`）自查清单。
-> 日期：2026-12-29（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.11.0（mooncakes 已发布）
+> 日期：2026-12-30（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.11.0（mooncakes 已发布）
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 14,854 行、420 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 15,691 行、440 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -13,7 +13,7 @@
 | # | 要求 | 状态 | 证据 |
 |---|---|---|---|
 | 1 | 有效的 MoonBit 项目 | ✅ | `moon.mod` / `moon.pkg`；`moon build --target all` 通过 |
-| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` **420/420**（wasm、wasm-gc、js、native） |
+| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` **440/440**（wasm、wasm-gc、js、native） |
 | 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.11.0`（`moon search labguard` 可查） |
 | 4 | 选题与实现有足够价值 | ✅ | 临床检验参考区间判定 + 危急值识别 + 中国国标区间表 + 派生计算；非玩具、非空壳 |
 | 5 | 覆盖申报书的主要承诺 | ✅ | 申报书列的「解析/判定/危急值/单位换算/安全降级/报告/CLI/测试」均在仓库中可验证 |
@@ -27,12 +27,12 @@
 
 | 要求 | 状态 | 证据 |
 |---|---|---|
-| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 14,854 行 | 非空非注释行统计（源码 8,998 + 测试 5,856） |
+| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 15,691 行 | 非空非注释行统计（源码 9,437 + 测试 6,254） |
 | `moon check --deny-warn` / `moon fmt --check` | ✅ | CI 执行 |
 | `moon info` 接口差异 | ✅ | `pkg.generated.mbti` 已更新 |
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
 | 架构合理、注释清晰 | ✅ | 单向依赖：types ← range ← judge ← critical ← report；calc/interval/derived 独立 |
-| 持续集成覆盖 check/build/test | ✅ | `.github/workflows/stable_check.yml`（ubuntu/macos/windows，debug + release） |
+| 持续集成覆盖 check/build/test | ✅ | `.github/workflows/stable_check.yml`（ubuntu/macos/windows；含 fmt diff、moon info 基线、coverage、boundary_scan、unit_scan、fuzz、CLI↔JS 对拍） |
 | 可运行示例 | ✅ | `examples/sample.txt`、`sample_bloodgas.txt` + 期望输出三件套 |
 | 开源合规（移植/参考来源） | ✅ | 原创项目；README「来源与致谢」列明规则参考来源；无复制开源代码 |
 
@@ -45,24 +45,24 @@
 - 可继续加血气 BE/HCO₃⁻ 派生、更多国标项目；
 - `moon test --deny-warn` 已加入 CI。
 
-## 覆盖率（moon coverage 实测，2026-12-29）
+## 覆盖率（moon coverage 实测，2026-12-30）
 
 | 文件 | 覆盖 | 文件 | 覆盖 | 文件 | 覆盖 |
 |---|---|---|---|---|---|
-| `audit.mbt` | 94/94 | `bland_altman.mbt` | 44/44 | `calc.mbt` | 163/163 |
-| `cdl.mbt` | 39/39 | `cooccur.mbt` | 26/26 | `critical.mbt` | 477/477 |
-| `delta.mbt` | 66/66 | `derived.mbt` | 120/120 | `distfit.mbt` | 43/43 |
+| `audit.mbt` | 94/94 | `bland_altman.mbt` | 44/44 | `calc.mbt` | 244/244 |
+| `cdl.mbt` | 39/39 | `cooccur.mbt` | 26/26 | `critical.mbt` | 528/528 |
+| `delta.mbt` | 66/66 | `derived.mbt` | 137/137 | `distfit.mbt` | 43/43 |
 | `hd.mbt` | 44/44 | `individuality.mbt` | 26/26 | `interval.mbt` | 138/138 |
 | `judge.mbt` | 44/44 | `lis_import.mbt` | 171/171 | `lms.mbt` | 53/53 |
 | `multipletests.mbt` | 24/24 | `multiscore.mbt` | 49/49 | `mvref.mbt` | 76/76 |
 | `parse.mbt` | 35/35 | `personal.mbt` | 50/50 | `proximity.mbt` | 207/207 |
-| `range.mbt` | 158/158 | `rcv_uncert.mbt` | 14/14 | `refci.mbt` | 34/34 |
+| `range.mbt` | 165/165 | `rcv_uncert.mbt` | 14/14 | `refci.mbt` | 34/34 |
 | `report.mbt` | 225/225 | `sigma.mbt` | 31/31 | `threshold_eval.mbt` | 38/38 |
-| `transference.mbt` | 27/27 | `units.mbt` | 224/224 |  |  |
+| `transference.mbt` | 27/27 | `units.mbt` | 232/232 |  |  |
 
-**库包合计 2740/2740 = 100%**（29 个文件；`types.mbt` 0/0 为纯类型定义，不计）
+**库包合计 2909/2909 = 100%**（29 个文件；`types.mbt` 0/0 为纯类型定义，不计）
 
-三包合计：labguard 2740 + mc 134 + clean 329 = **3203/3203 = 100%**。
+三包合计：labguard 2909 + mc 134 + clean 329 = **3372/3372 = 100%**。
 
 （CLI `cmd/main/main.mbt` 与 `demo/demo.mbt` 不计入库包覆盖率；它们由端到端对拍 / JS fuzz 覆盖。）
 
@@ -93,7 +93,7 @@
 ```
 moon version --all
 moon check --deny-warn          → 0 warnings
-moon test --target all          → 292 passed / 0 failed（4 后端）
+moon test --target all          → 440 passed / 0 failed（4 后端）
 moon fmt --check                → ok
 moon publish --dry-run          → 202 Accepted
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M
