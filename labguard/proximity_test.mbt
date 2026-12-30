@@ -269,3 +269,31 @@ test "rule_threshold / check_proximity：甘油三酯与 ANC（第八批新规�
   assert_true(@labguard.check_proximity("triglyceride", 8.0, 1.0, 1) is Some(_))
   assert_true(@labguard.check_proximity("anc", 0.8, 1.0, 1) is Some(_))
 }
+
+///|
+test "rule_threshold：血常规四项（hemoglobin/platelet/rbc/hematocrit）的危急阈值" {
+  assert_eq(@labguard.rule_threshold("hemoglobin", 62.0), Some((60.0, "low")))
+  assert_eq(@labguard.rule_threshold("platelet", 35.0), Some((30.0, "low")))
+  assert_eq(@labguard.rule_threshold("rbc", 2.1), Some((2.0, "low")))
+  assert_eq(@labguard.rule_threshold("hematocrit", 21.0), Some((20.0, "low")))
+  // 已越线（≤ 阈值）→ None
+  assert_true(@labguard.rule_threshold("hemoglobin", 55.0) is None)
+  assert_true(@labguard.rule_threshold("platelet", 25.0) is None)
+  assert_true(@labguard.rule_threshold("rbc", 1.8) is None)
+  assert_true(@labguard.rule_threshold("hematocrit", 18.0) is None)
+}
+
+///|
+test "is_near_proximity：血常规四项在阈值附近 → 近（CPS 临近）" {
+  // 血红蛋白 62（阈值 60，CVi 2.7）→ 近
+  assert_true(@labguard.is_near_proximity("hemoglobin", 62.0))
+  // 血小板 35（阈值 30，CVi 9.6）→ 近
+  assert_true(@labguard.is_near_proximity("platelet", 35.0))
+  // 红细胞 2.1（阈值 2.0）→ 近
+  assert_true(@labguard.is_near_proximity("rbc", 2.1))
+  // 红细胞压积 21（阈值 20）→ 近
+  assert_true(@labguard.is_near_proximity("hematocrit", 21.0))
+  // 远离阈值 → 不近
+  assert_false(@labguard.is_near_proximity("hemoglobin", 140.0))
+  assert_false(@labguard.is_near_proximity("platelet", 220.0))
+}

@@ -56,8 +56,13 @@
   .pill b { color: var(--fg); font-weight: 600; }
 
   /* ---------- layout ---------- */
-  main { max-width: 1180px; margin: 0 auto; padding: 16px 22px 70px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; align-items: start; }
-  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+  /* 1/2/3 三个卡片平铺一行；4 单独一行（平铺）；5 值班台单独一行（平铺） */
+  main { max-width: 1180px; margin: 0 auto; padding: 16px 22px 24px; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  main > .card.wide { grid-column: 1 / -1; }
+  .flat-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 820px) { .flat-grid { grid-template-columns: 1fr; } }
 
   .card {
     background: linear-gradient(180deg, var(--panel) 0%, var(--bg2) 100%);
@@ -196,11 +201,15 @@
   .play h2 .num { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; color: #0b141a; }
   .play-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   @media (max-width: 960px) { .play-grid { grid-template-columns: 1fr; } }
+  .slider-grid { display: grid; gap: 4px 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .slider-grid { grid-template-columns: 1fr; } }
   .slider-row { margin-bottom: 14px; }
   .slider-row label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--muted); }
   .slider-row .mono { font: 600 15px ui-monospace, Consolas, monospace; color: var(--fg); }
   .slider-row input[type=range] { width: 100%; margin: 6px 0 2px; accent-color: var(--acc); height: 22px; }
-  .slider-scale { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+  .slider-scale { display: flex; justify-content: space-between; gap: 6px; font-size: 10px; color: var(--muted); flex-wrap: wrap; }
+  .slider-scale span { white-space: nowrap; }
+  .slider-scale .crit-tick { color: var(--hi); }
   .play-out { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
   .live-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.02); margin-bottom: 6px; }
   .live-item .n { font-weight: 650; min-width: 42px; }
@@ -226,18 +235,17 @@
 <div class="pills">
   <span class="pill">42 条规则 / <b>34 分析物</b></span>
   <span class="pill">70 条参考区间</span>
-  <span class="pill">测试 <b>448</b> 全绿</span>
+  <span class="pill">测试 <b>450</b> 全绿</span>
   <span class="pill">对拍 1000 组 <b>0 差异</b></span>
   <span class="pill">1000 万次蒙特卡洛偏差 <b>0.023pp</b></span>
 </div>
 
 <main>
-  <!-- LEFT -->
-  <section class="card col">
-    <div>
-      <h2><span class="num">1</span>检验结果 <span class="hint">每行：名称 | 值 | 单位 | 参考范围</span></h2>
-      <div class="divider"></div>
-      <textarea id="input" spellcheck="false">血钾 | 5.9 | mmol/L | 3.5-5.3
+  <!-- 1 / 2 / 3 三个卡片平铺一行 -->
+  <section class="card">
+    <h2><span class="num">1</span>检验结果 <span class="hint">每行：名称 | 值 | 单位 | 参考范围</span></h2>
+    <div class="divider"></div>
+    <textarea id="input" spellcheck="false">血钾 | 5.9 | mmol/L | 3.5-5.3
 血钾 | 6.8 | mmol/L | 3.5-5.5
 血钠 | 140 | mmol/L | 137-147
 血糖 | 500 | mg/dL | 70-99
@@ -245,88 +253,97 @@
 肌酐 | 850 | μmol/L | 57-111
 血钾 | 2.5 | g/dL | 3.5-5.5
 C反应蛋白 | 待复查 | mg/L | 0-10</textarea>
-      <div class="row" style="margin-top:10px">
-        <button class="primary" id="run">判定（Run）</button>
-        <button class="ghost" id="fill">填示例</button>
-        <button class="ghost" id="clear">清空</button>
-        <span class="muted small" style="margin-left:auto">改个数字试试，如 5.9 → 6.8</span>
-      </div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="run">判定（Run）</button>
+      <button class="ghost" id="fill">填示例</button>
+      <button class="ghost" id="clear">清空</button>
     </div>
+    <div class="muted small" style="margin-top:6px">改个数字试试，如 5.9 → 6.8；Ctrl/Cmd+Enter 也可判定</div>
+  </section>
 
+  <section class="card">
+    <h2><span class="num">2</span>CPS 危急值临近 <span class="hint">离阈值还有几个波动步？</span></h2>
     <div class="divider"></div>
-
-    <div>
-      <h2><span class="num">2</span>CPS 危急值临近 <span class="hint">离阈值还有几个波动步？</span></h2>
-      <div class="divider"></div>
-      <div class="row">
-        <label>值 <input type="number" id="pv" value="5.5" step="0.1"></label>
-        <label>阈值 <input type="number" id="pt" value="6.0" step="0.1"></label>
-        <label>CVi% <input type="number" id="pcvi" value="4.8" step="0.1"></label>
-        <label>CVa% <input type="number" id="pcva" value="1.0" step="0.1"></label>
-        <label>k <input type="number" id="pk" value="1" step="1"></label>
-        <button class="primary sm" id="prun">算 CPS</button>
-      </div>
-      <div id="presult" class="small muted" style="margin-top:8px">点「算 CPS」。</div>
+    <div class="row">
+      <label>值 <input type="number" id="pv" value="5.5" step="0.1"></label>
+      <label>阈值 <input type="number" id="pt" value="6.0" step="0.1"></label>
+      <label>CVi% <input type="number" id="pcvi" value="4.8" step="0.1"></label>
+      <label>CVa% <input type="number" id="pcva" value="1.0" step="0.1"></label>
+      <label>k <input type="number" id="pk" value="1" step="1"></label>
+      <button class="primary sm" id="prun">算 CPS</button>
     </div>
+    <div id="presult" class="small muted" style="margin-top:8px">点「算 CPS」。</div>
+  </section>
 
+  <section class="card">
+    <h2><span class="num">3</span>复核（audit） <span class="hint">仪器判定 vs 国标判定</span></h2>
     <div class="divider"></div>
-
-    <div>
-      <h2><span class="num">3</span>复核（audit） <span class="hint">仪器判定 vs 国标判定</span></h2>
-      <div class="divider"></div>
-      <textarea id="ainput" class="short" spellcheck="false">血清钾 | 5.4 | mmol/L | 正常
+    <textarea id="ainput" class="short" spellcheck="false">血清钾 | 5.4 | mmol/L | 正常
 血清钾 | 6.2 | mmol/L | ↑
 血清钠 | 140 | mmol/L | 正常
 未知项目 | 1 | x | ↑</textarea>
-      <div class="row" style="margin-top:10px">
-        <label>年龄 <input type="number" id="aage" value="30"></label>
-        <label>性别
-          <select id="asex"><option value="M">M</option><option value="F">F</option></select>
-        </label>
-        <button class="primary sm" id="arun">复核</button>
-        <span class="muted small" style="margin-left:auto">每行 4 列；↑/↓/正常/空</span>
-      </div>
-      <div id="aresult" class="small muted" style="margin-top:8px">点「复核」。</div>
+    <div class="row" style="margin-top:10px">
+      <label>年龄 <input type="number" id="aage" value="30"></label>
+      <label>性别
+        <select id="asex"><option value="M">M</option><option value="F">F</option></select>
+      </label>
+      <button class="primary sm" id="arun">复核</button>
     </div>
+    <div class="muted small" style="margin-top:6px">每行 4 列；↑/↓/正常/空</div>
+    <div id="aresult" class="small muted" style="margin-top:8px">点「复核」。</div>
   </section>
 
-  <!-- RIGHT -->
-  <section class="card col">
-    <div>
-      <h2><span class="num">4</span>判定结果</h2>
-      <div class="divider"></div>
-      <div id="out" class="small muted">点击「判定」。</div>
-    </div>
+  <!-- 4：判定结果（平铺整行，内部两列） -->
+  <section class="card wide">
+    <h2><span class="num">4</span>判定结果</h2>
+    <div class="divider"></div>
+    <div id="out" class="small muted">点击「判定」。</div>
   </section>
 </main>
 
-<!-- ===== 可玩区：检验科值班台 ===== -->
+<!-- ===== 可玩区：检验科值班台（血常规 6 项） ===== -->
 <section class="play">
-  <h2><span class="num" style="background:linear-gradient(135deg,#fbbf24,#fb7185)">5</span>值班台 · 拖动滑块看判定（实时）</h2>
+  <h2><span class="num" style="background:linear-gradient(135deg,#fbbf24,#fb7185)">5</span>值班台 · 血常规 6 项滑块（实时判定）</h2>
   <div class="play-grid">
     <div class="card">
-      <div class="slider-row">
-        <label>血钾 <span class="mono" id="show-k">5.4</span> mmol/L</label>
-        <input type="range" id="k-slider" min="1.5" max="8.5" step="0.1" value="5.4">
-        <div class="slider-scale"><span>1.5</span><span>3.5 参考下</span><span>5.3 参考上</span><span>6.0 危急</span><span>8.5</span></div>
+      <div class="slider-grid">
+        <div class="slider-row">
+          <label>白细胞 WBC <span class="mono" id="show-wbc">6.5</span> ×10^9/L</label>
+          <input type="range" id="wbc-slider" min="0.5" max="35" step="0.1" value="6.5">
+          <div class="slider-scale"><span>参考 4–10</span><span class="crit-tick">危急 &lt;2 / &gt;30</span></div>
+        </div>
+        <div class="slider-row">
+          <label>血红蛋白 HGB <span class="mono" id="show-hgb">140</span> g/L</label>
+          <input type="range" id="hgb-slider" min="30" max="220" step="1" value="140">
+          <div class="slider-scale"><span>参考 130–175</span><span class="crit-tick">危急 &lt;60</span></div>
+        </div>
+        <div class="slider-row">
+          <label>血小板 PLT <span class="mono" id="show-plt">220</span> ×10^9/L</label>
+          <input type="range" id="plt-slider" min="10" max="400" step="1" value="220">
+          <div class="slider-scale"><span>参考 125–350</span><span class="crit-tick">危急 &lt;30</span></div>
+        </div>
+        <div class="slider-row">
+          <label>红细胞 RBC <span class="mono" id="show-rbc">4.6</span> ×10^12/L</label>
+          <input type="range" id="rbc-slider" min="1.5" max="7" step="0.05" value="4.6">
+          <div class="slider-scale"><span>参考 4.0–5.5</span><span class="crit-tick">危急 ≤2.0</span></div>
+        </div>
+        <div class="slider-row">
+          <label>红细胞压积 HCT <span class="mono" id="show-hct">42</span> %</label>
+          <input type="range" id="hct-slider" min="15" max="65" step="0.5" value="42">
+          <div class="slider-scale"><span>参考 40–50</span><span class="crit-tick">危急 ≤20</span></div>
+        </div>
+        <div class="slider-row">
+          <label>中性粒细胞绝对值 ANC <span class="mono" id="show-anc">3.2</span> ×10^9/L</label>
+          <input type="range" id="anc-slider" min="0.1" max="8" step="0.1" value="3.2">
+          <div class="slider-scale"><span>参考 1.8–6.3</span><span class="crit-tick">危急 &lt;0.5</span></div>
+        </div>
       </div>
-      <div class="slider-row">
-        <label>血钠 <span class="mono" id="show-na">140</span> mmol/L</label>
-        <input type="range" id="na-slider" min="110" max="180" step="1" value="140">
-        <div class="slider-scale"><span>110</span><span>137</span><span>147</span><span>160 危急</span><span>180</span></div>
-      </div>
-      <div class="slider-row">
-        <label>血糖 <span class="mono" id="show-glu">5.0</span> mmol/L</label>
-        <input type="range" id="glu-slider" min="1.0" max="35.0" step="0.1" value="5.0">
-        <div class="slider-scale"><span>1</span><span>3.9</span><span>6.1</span><span>22.2 危急</span><span>35</span></div>
-      </div>
-      <div class="play-out" id="play-out"></div>
     </div>
     <div class="card">
-      <h3 style="font-size:12px;color:var(--muted);margin:0 0 8px">实时结果</h3>
+      <h3 style="font-size:12px;color:var(--muted);margin:0 0 8px">实时结果（拖动即变，不联网）</h3>
       <div id="live" class="small"></div>
       <div class="play-challenge">
-        <div class="muted small">小挑战：把三条滑块都拖到「不报危急、但 CPS 临近」——既不是危急值、又离阈值只差几步。</div>
+        <div class="muted small">小挑战：把某一项拖到「不报危急、但 CPS 临近」——既不是危急值、又离阈值只差几步（试试血红蛋白 60–63 或血小板 30–37）。</div>
         <div id="challenge" class="small"></div>
       </div>
     </div>
@@ -457,32 +474,46 @@ $('input').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.
 
 
 
-// ===== 值班台：实时滑块判定（调用同一个库函数） =====
+// ===== 值班台：血常规 6 项实时滑块（调用同一个库函数） =====
+const PLAY = [
+  { id:'wbc', name:'白细胞',      unit:'×10^9/L', range:'4-10',    show:'show-wbc', fmt:v=>v.toFixed(1) },
+  { id:'hgb', name:'血红蛋白',    unit:'g/L',     range:'130-175', show:'show-hgb', fmt:v=>v.toFixed(0) },
+  { id:'plt', name:'血小板',      unit:'×10^9/L', range:'125-350', show:'show-plt', fmt:v=>v.toFixed(0) },
+  { id:'rbc', name:'红细胞',      unit:'×10^12/L', range:'4.0-5.5', show:'show-rbc', fmt:v=>v.toFixed(2) },
+  { id:'hct', name:'红细胞压积',  unit:'%',       range:'40-50',   show:'show-hct', fmt:v=>v.toFixed(1) },
+  { id:'anc', name:'中性粒细胞绝对值', unit:'×10^9/L', range:'1.8-6.3', show:'show-anc', fmt:v=>v.toFixed(1) },
+];
 function syncPlay() {
-  const k = Number($('k-slider').value), na = Number($('na-slider').value), glu = Number($('glu-slider').value);
-  $('show-k').textContent = k.toFixed(1);
-  $('show-na').textContent = na.toFixed(0);
-  $('show-glu').textContent = glu.toFixed(1);
-  const text = `血钾 | ${k} | mmol/L | 3.5-5.3\n血钠 | ${na} | mmol/L | 137-147\n血糖 | ${glu} | mmol/L | 3.9-6.1`;
+  const vals = {};
+  for (const p of PLAY) {
+    const v = Number($(p.id + '-slider').value);
+    vals[p.id] = v;
+    $(p.show).textContent = p.fmt(v);
+  }
+  const text = PLAY.map(p => `${p.name} | ${p.fmt(vals[p.id])} | ${p.unit} | ${p.range}`).join('\n');
   const res = JSON.parse(labguard_demo(text));
-  // 实时结果
   const lvName = { high:'高↑', low:'低↓', normal:'正常', unknown:'无法判定' };
-  const live = res.items.map(it =>
-    `<div class="live-item ${res.criticals.some(c=>c.name===it.name&&c.value===it.value)?'crit':''}">
+  const critSet = new Set(res.criticals.map(c => c.name + '|' + c.value));
+  const proxSet = new Set(res.proximities.map(p => p.split(' ')[0]));
+  const live = res.items.map(it => {
+    const isCrit = critSet.has(it.name + '|' + it.value);
+    const isProx = proxSet.has(it.name);
+    return `<div class="live-item ${isCrit?'crit':isProx?'prox':''}">
        <span class="n">${esc(it.name)}</span>
        <span class="v">${esc(it.value)}</span>
        <span class="muted">${esc(it.unit)}</span>
        <span class="tag ${it.level==='high'?'high':it.level==='low'?'low':it.level==='normal'?'normal':'unknown'}">${esc(lvName[it.level]||'')}</span>
-     </div>`).join('');
+       ${isProx && !isCrit ? '<span class="tag" style="color:#c4b5fd;border:1px solid rgba(167,139,250,.4)">CPS 临近</span>' : ''}
+     </div>`;
+  }).join('');
   $('live').innerHTML = live + (res.criticals.length ? `<div class="box crit" style="margin-top:6px">! 危急值 ${res.criticals.length} 项：${res.criticals.map(c=>esc(c.label)+' · '+esc(c.name)+' '+esc(c.value)).join('；')}</div>` : '');
-  // 小挑战：三项「不报危急 且 CPS 临近」
-  const proxNames = res.proximities.map(p => p.split(' ')[0]);
-  const ok = res.criticals.length === 0 && proxNames.length === 3 && ['血钾','血钠','血糖'].every(n => proxNames.includes(n));
-  $('challenge').innerHTML = ok
-    ? '<span class="challenge-ok">✅ 达成！三项都是「临近但未破线」</span>'
-    : `<span class="challenge-todo">进度：${proxNames.length}/3 项临近，${res.criticals.length} 项危急</span>`;
+  // 小挑战：任一项「不报危急 但 CPS 临近」即达成
+  const nProx = res.proximities.length;
+  $('challenge').innerHTML = (nProx > 0 && res.criticals.length === 0)
+    ? '<span class="challenge-ok">✅ 达成！有项在「临近但未破线」（CPS 预警）</span>'
+    : `<span class="challenge-todo">进度：${nProx} 项临近，${res.criticals.length} 项危急</span>`;
 }
-['k-slider','na-slider','glu-slider'].forEach(id => $(id).addEventListener('input', syncPlay));
+PLAY.forEach(p => $(p.id + '-slider').addEventListener('input', syncPlay));
 syncPlay();
 
 

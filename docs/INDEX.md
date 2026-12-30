@@ -14,10 +14,10 @@
 
 | 维度 | 看这里 |
 |---|---|
-| **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 15,691 有效行 / 440 测试） |
+| **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 17,818 有效行 / 450 测试） |
 | **02 技术贡献与攻关** | `docs/DESIGN.md`（取舍：不猜/开闭边界/负数区间/单位换算）、`docs/CLINICAL.md`（公式与争议）、`docs/BUGS_FOUND.md`（修过的 27 个真实缺陷 + 2026-12-29 新增 6 条） |
 | **03 生态增量** | `docs/ECOSYSTEM_REVIEW.md`（查重：mooncakes 无同款 + 价值 3 句话）、`docs/COMPARISON.md`（vs LIS/Python 对照） |
-| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2909/2909） |
+| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2925/2925） |
 
 ## 全部文档
 
@@ -78,7 +78,7 @@
 
 ```bash
 moon check --deny-warn                                    # 零警告
-moon test --deny-warn --target all                        # 440 测试 × 4 后端
+moon test --deny-warn --target all                        # 450 测试 × 4 后端
 moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M   # 综合病例
 moon run cmd/main -- rules-src                            # 42 条规则 + 出处
 python scripts/boundary_scan.py                           # 59 阈值 × 4 偏移，0 mismatch

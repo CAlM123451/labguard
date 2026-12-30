@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
 [![mooncakes](https://img.shields.io/badge/mooncakes-0.12.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
-[![tests](https://img.shields.io/badge/tests-448%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(3372%2F3372)-brightgreen)](#)
+[![tests](https://img.shields.io/badge/tests-450%20%C3%97%204%20backends-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(3388%2F3388)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
@@ -17,7 +17,7 @@
 > 同一份血、两套标准、两个结论 —— 仪器按本院 3.5-5.5 判「正常」，按国标 WS/T 404 是「高」。这种「仪器 vs 国标」的对照，LIS 不会做。
 > 详见 [docs/POSITIONING.md](docs/POSITIONING.md) 与 [docs/SCENARIOS.md](docs/SCENARIOS.md)。
 
-> **实测数字（可复现，脚本在 `scripts/`）**：448 测试 × 4 后端 · 库包覆盖率 **100%**（3372/3372）· 边界扫描 59 阈值 236 点 **0 mismatch** · 单位/全角扫描 31 条 **31/31** · 对拍 1000 组 **0 差异** · **JS 接口模糊测试 33,074 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 42 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> **实测数字（可复现，脚本在 `scripts/`）**：450 测试 × 4 后端 · 库包覆盖率 **100%**（3388/3388）· 边界扫描 59 阈值 236 点 **0 mismatch** · 单位/全角扫描 31 条 **31/31** · 对拍 1000 组 **0 差异** · **JS 接口模糊测试 33,074 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 42 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
 > 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000` · `node scripts/fuzz_js_api.mjs` · `python scripts/cross_check_js.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
@@ -49,14 +49,14 @@
 | **数据接入** | HL7 v2 ORU 解析 · CSV 导出解析 · LOINC→中文名（43 码）· 单位换算（mg/dL、g/dL、kU/L、million/uL、×10^6/μL、mEq/L …） |
 | **CLI（25 子命令）** | `check` / `audit` / `diff` / `calc`（13 个公式）/ `interval` / `validate` / `rules` / `rules-src` / `import` / `prior` / `trend` / `mas` / `distfit` / `cooccur` / `lms` / `refci` / `trans` / `rcv-u` / `hd` / `cdl` / `mv` / `mtest` / `youden` / `dca` / `ii` / `sigma` / `ba` / `robust` / `impute` / `clean` / `mc` |
 | **在线试算** | 纯 JS 单页（MoonBit → JS，零网络请求）：判定 + CPS + 复核三合一，深色主题 / 4 张统计卡 / 移动端适配 → https://calm123451.github.io/labguard/demo/ |
-| **验证与证据** | 448 测试 × 4 后端 · 库包 **100%** 覆盖 · 对拍 1000 组 0 差异 · 1000 万次 MC（0.023pp）· 边界扫描 236 点 0 mismatch · 单位扫描 31/31 · **3.3 万次** JS 模糊测试 · CLI↔JS 对拍 2,456 条 · NHANES 41.9 万条真实数据 → 危急值 0.088% · 5,896 人 CPS 临近 1.81% · 27+ 条修过的 bug |
+| **验证与证据** | 450 测试 × 4 后端 · 库包 **100%** 覆盖 · 对拍 1000 组 0 差异 · 1000 万次 MC（0.023pp）· 边界扫描 236 点 0 mismatch · 单位扫描 31/31 · **3.3 万次** JS 模糊测试 · CLI↔JS 对拍 2,456 条 · NHANES 41.9 万条真实数据 → 危急值 0.088% · 5,896 人 CPS 临近 1.81% · 27+ 条修过的 bug |
 
 ## ⏱ 3 分钟看懂（先看这个）
 
 | | |
 |---|---|
 | **是什么** | 临床检验「参考区间 + 危急值」判定库（MoonBit 库 + CLI）：输入 `名称｜数值｜单位｜参考范围` → 低/正常/高 + 危急值 + 临近预警 |
-| **现在多大** | **448 测试 × 4 后端** · **三包 100% 覆盖**（3372/3372）· 42 规则 · 34 分析物 / 70 条区间 · 75 份文档 · 0.12.0 |
+| **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3388/3388）· 42 规则 · 34 分析物 / 70 条区间 · 75 份文档 · 0.12.0 |
 | **三线架构** | `labguard`（医疗）· `mc`（通用统计模拟）· `clean`（CSV 清洗/校验）—— 同一 module，三个 `moon add` 入口 |
 | **方法学 15 块** | LMS · BPRI · refineR · 样本量 · 置信区间 · 转应用 · 不确定度 RCV · HD 分位 · CDL vs RI · 多变量参考区域 · 多重检验 · Youden/DCA · 个体性指数 II · 六西格玛 Σ · Bland-Altman → [docs/METHODS_OVERVIEW.md](docs/METHODS_OVERVIEW.md) |
 | **凭什么信** | 对拍 1000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **3.3 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · **边界扫描 236 点 0 mismatch** · 43 个已修 bug（15 条证据）→ [docs/EVIDENCE.md](docs/EVIDENCE.md) |
@@ -75,11 +75,11 @@
 | `full` | ubuntu | `moon check --deny-warn` → `moon fmt` 无 diff → **`moon build --target all`** → **`moon build --target native --release`** → `moon test --deny-warn --target all` → `moon info` 接口基线 → 覆盖率（按包）→ 边界扫描 → 对拍 → JS 构建 + fuzz + CLI↔JS parity → bench → 蒙特卡洛 |
 | `minimal` | macos / windows | `moon check --deny-warn` → `moon fmt` 无 diff → **`moon test --deny-warn --target all`** → **`moon test --target all --release`** |
 
-- **测试 = 448 × 4 后端**（wasm / wasm-gc / js / native），`--release` 模式下再跑一遍（共 8 轮）；
+- **测试 = 450 × 4 后端**（wasm / wasm-gc / js / native），`--release` 模式下再跑一遍（共 8 轮）；
 - 依据：验收要求「使用持续集成工具并且覆盖**检查、构建、测试**流程」——三项分别对应 `moon check` / `moon build` / `moon test`；
 - 另有 `weekly_lit.yml`：每周一 03:00 UTC 跑 PubMed 文献刷新（只记增删）。
 
-**README 里的代码块是真的会被编译执行**：`labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 用例 —— `moon check` / `moon test` 会真实编译并运行它们（当前 448 个测试里有 8 个来自这里）。
+**README 里的代码块是真的会被编译执行**：`labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 用例 —— `moon check` / `moon test` 会真实编译并运行它们（当前 450 个测试里有 8 个来自这里）。
 
 ## 外部标准与文献（LOINC / ICD-11 / PubMed）
 
@@ -199,9 +199,9 @@ NHANES 26,673 人当总体 × 9 种 n × 2000 次抽样：**n=20 覆盖率仅 90
 |---|---|---|---|
 | **通用** | `mc/` | PCG32 随机数、6 分布采样、normal_cdf/ppf、蒙特卡洛 π/积分、bootstrap、置换检验 | 134/134 |
 | **清洗** | `clean/` | CSV 健壮解析 + 缺失/离群 + 清洗报告 + **规则校验 validate**（必填/范围/枚举/唯一/非负） | 329/329 |
-| **医疗** | `labguard/` | 42 规则 / 34 分析物 70 条区间 / 10 自研算法 / 10 项 GPU 验证 | 2909/2909 |
+| **医疗** | `labguard/` | 42 规则 / 34 分析物 70 条区间 / 10 自研算法 / 10 项 GPU 验证 | 2925/2925 |
 
-**三包全 100% 覆盖，448 测试 × 4 后端**。详见 [docs/MC_CLEAN.md](docs/MC_CLEAN.md)。
+**三包全 100% 覆盖，450 测试 × 4 后端**。详见 [docs/MC_CLEAN.md](docs/MC_CLEAN.md)。
 
 ```bash
 moon run cmd/main -- mc pi 200000          # 估计 π
@@ -392,7 +392,7 @@ C反应蛋白 | 待复查 | mg/L | 0-10
 
 ### 可运行示例（每个都是真测试，`moon test` 会跑）
 
-以下 8 个片段**同时**是 `labguard/QUICKSTART.mbt.md` 里的 `mbt check` 代码块 —— 由 `moon check` / `moon test` 真实编译并执行（不是伪代码）；当前 448 个测试里有 8 个就来自这里：
+以下 8 个片段**同时**是 `labguard/QUICKSTART.mbt.md` 里的 `mbt check` 代码块 —— 由 `moon check` / `moon test` 真实编译并执行（不是伪代码）；当前 450 个测试里有 8 个就来自这里：
 
 ```mbt check
 ///| 1) 单条判定：低 / 正常 / 高（开闭边界严格区分）
@@ -650,7 +650,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **448** 个测试，库包行覆盖率 **100%**（`moon coverage`：2909/2909），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **450** 个测试，库包行覆盖率 **100%**（`moon coverage`：2925/2925），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

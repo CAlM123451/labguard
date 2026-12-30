@@ -279,6 +279,11 @@ pub fn rule_threshold(rule_id : String, value : Double) -> (Double, String)? {
       }
     "triglyceride" => if value >= 11.3 { None } else { Some((11.3, "high")) }
     "anc" => if value < 0.5 { None } else { Some((0.5, "low")) }
+    // 血常规四项：危急值只有一侧（<60 / <30 / ≤2.0 / ≤20%），阈值型 CPS 也只在那一侧
+    "hemoglobin" => if value < 60.0 { None } else { Some((60.0, "low")) }
+    "platelet" => if value < 30.0 { None } else { Some((30.0, "low")) }
+    "rbc" => if value <= 2.0 { None } else { Some((2.0, "low")) }
+    "hematocrit" => if value <= 20.0 { None } else { Some((20.0, "low")) }
     _ => None
   }
 }
@@ -331,6 +336,11 @@ fn cvi_of_for(rule_id : String) -> Double? {
     // 甘油三酯 CVi ≈ 12%（EFLM 生物变异数据库近似）；ANC CVi ≈ 14%
     "triglyceride" => Some(12.0)
     "anc" => Some(14.0)
+    // 血常规四项（与 cvi_of 的文献值一致：Hb 2.7 / PLT 9.6 / RBC 3.5 / Hct 2.7）
+    "hemoglobin" => Some(2.7)
+    "platelet" => Some(9.6)
+    "rbc" => Some(3.5)
+    "hematocrit" => Some(2.7)
     _ => None
   }
 }

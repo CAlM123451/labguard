@@ -5,7 +5,7 @@
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（非空行 17,818 行、448 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（非空行 17,818 行、450 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -13,7 +13,7 @@
 | # | 要求 | 状态 | 证据 |
 |---|---|---|---|
 | 1 | 有效的 MoonBit 项目 | ✅ | `moon.mod` / `moon.pkg`；`moon build --target all` 通过 |
-| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` **448/448**（wasm、wasm-gc、js、native） |
+| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` **450/450**（wasm、wasm-gc、js、native） |
 | 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.12.0`（`moon search labguard` 可查） |
 | 4 | 选题与实现有足够价值 | ✅ | 临床检验参考区间判定 + 危急值识别 + 中国国标区间表 + 派生计算；非玩具、非空壳 |
 | 5 | 覆盖申报书的主要承诺 | ✅ | 申报书列的「解析/判定/危急值/单位换算/安全降级/报告/CLI/测试」均在仓库中可验证 |
@@ -33,7 +33,7 @@
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
 | 架构合理、注释清晰 | ✅ | 单向依赖：types ← range ← judge ← critical ← report；calc/interval/derived 独立 |
 | 持续集成覆盖 check/build/test | ✅ | `.github/workflows/stable_check.yml` —— **三系统（ubuntu/macos/windows）都跑 `moon test --target all` + `--release`**；ubuntu 另跑 `moon build --target all` + `native --release`、fmt diff、moon info 基线、coverage（按包）、boundary_scan、unit_scan、fuzz、CLI↔JS 对拍、bench、蒙特卡洛 |
-| 可运行示例 | ✅ | `examples/sample.txt`、`sample_bloodgas.txt` + 期望输出三件套（`--json`/`--md`/text 均与期望一致）；**另** `labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 用例会被 `moon check`/`moon test` 真编译执行（448 测试含这 8 个） |
+| 可运行示例 | ✅ | `examples/sample.txt`、`sample_bloodgas.txt` + 期望输出三件套（`--json`/`--md`/text 均与期望一致）；**另** `labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 用例会被 `moon check`/`moon test` 真编译执行（450 测试含这 8 个） |
 | 开源合规（移植/参考来源） | ✅ | 原创项目；README「来源与致谢」列明规则参考来源；无复制开源代码 |
 
 ## 提交前需处理的问题
@@ -49,7 +49,7 @@
 
 | 项 | 变化 |
 |---|---|
-| 测试 | 448 × 4 后端（新增 `labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 活示例） |
+| 测试 | 450 × 4 后端（新增 `labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 活示例） |
 | CI | **三系统都跑 test**（macos/windows 从「只 check+fmt」→ 也跑 `moon test --target all` + `--release`）；ubuntu 补 `moon build --target all` + `native --release` |
 | 版本 | `0.12.0`（mooncakes + GitHub Release） |
 | README | 新增 **Feature Matrix**（13 类能力）+ 「持续集成」说明段；`README.md` 改为指向 `README.mbt.md`（moon.mod 的 readme 同步） |
@@ -70,9 +70,9 @@
 | `report.mbt` | 225/225 | `sigma.mbt` | 31/31 | `threshold_eval.mbt` | 38/38 |
 | `transference.mbt` | 27/27 | `units.mbt` | 232/232 |  |  |
 
-**库包合计 2909/2909 = 100%**（29 个文件；`types.mbt` 0/0 为纯类型定义，不计）
+**库包合计 2925/2925 = 100%**（29 个文件；`types.mbt` 0/0 为纯类型定义，不计）
 
-三包合计：labguard 2909 + mc 134 + clean 329 = **3372/3372 = 100%**。
+三包合计：labguard 2925 + mc 134 + clean 329 = **3388/3388 = 100%**。
 
 （CLI `cmd/main/main.mbt` 与 `demo/demo.mbt` 不计入库包覆盖率；它们由端到端对拍 / JS fuzz 覆盖。）
 
@@ -103,12 +103,12 @@
 ```
 moon version --all
 moon check --deny-warn          → 0 warnings
-moon test --target all          → 448 passed / 0 failed（4 后端）
-moon test --target all --release → 448 passed / 0 failed（4 后端）
+moon test --target all          → 450 passed / 0 failed（4 后端）
+moon test --target all --release → 450 passed / 0 failed（4 后端）
 moon build --target all          → wasm / wasm-gc / js / native 产出
 moon build --target native --release → ok
 moon fmt                         → no work to do（无 diff）
-moon coverage report -f summary -p CAlM123451/labguard/labguard → 2909/2909 = 100%
+moon coverage report -f summary -p CAlM123451/labguard/labguard → 2925/2925 = 100%
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M
 python scripts/boundary_scan.py  → 59 阈值 × 4 偏移 = 236 点，0 mismatch
 python scripts/unit_scan.py      → 31/31
