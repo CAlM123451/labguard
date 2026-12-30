@@ -2,7 +2,7 @@ name = "CAlM123451/labguard"
 
 version = "0.12.0"
 
-readme = "README.md"
+readme = "README.mbt.md"
 
 repository = "https://github.com/CAlM123451/labguard"
 

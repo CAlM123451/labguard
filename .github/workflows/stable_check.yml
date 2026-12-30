@@ -110,6 +110,13 @@ jobs:
           moon fmt
           git diff --exit-code
 
+      # 跨平台也要真跑测试（对齐 abc2midi 参照：三系统都跑 test + release test）
+      - name: moon test (all targets)
+        run: moon test --deny-warn --target all
+
+      - name: moon test --release (all targets)
+        run: moon test --target all --release
+
       - name: cps validation (1e6 sim, ubuntu only)
         if: matrix.os == 'ubuntu-latest'
         run: |

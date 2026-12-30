@@ -5,7 +5,7 @@
 
 | # | 证据 | 结论（实测） | 复现命令 | 结果文件 |
 |---|---|---|---|---|
-| 1 | **测试 + 覆盖率** | **440 测试 × 4 后端全绿**；三包 **100%**（labguard 2909 / mc 134 / clean 329 = **3372/3372**；库包文件 100%） | `moon test --deny-warn --target all`；`moon coverage analyze` | `docs/ACCEPTANCE.md` |
+| 1 | **测试 + 覆盖率** | **448 测试 × 4 后端全绿**；三包 **100%**（labguard 2909 / mc 134 / clean 329 = **3372/3372**；库包文件 100%） | `moon test --deny-warn --target all`；`moon coverage analyze` | `docs/ACCEPTANCE.md` |
 | 2 | **独立参考实现对拍** | 随机 **1000 组** 输入 → level 差异 **0**、危急值差异 **0** | `python scripts/cross_check.py 1000` | `docs/CROSSCHECK.md` |
 | 3 | **1000 万次蒙特卡洛** | RCV 假阳性率 vs 理论：**最大偏差 0.023pp**（μ 判据） | `python scripts/big_monte_carlo.py 10000000` | `docs/BIG_MC.md`、`docs/big_mc_result.json` |
 | 4 | **NHANES 真实数据（26,673 行 × 17 分析物）** | 落在 WS/T 404 区间：**钾 95.08%**（bootstrap 95% CI [94.81, 95.34]）、钙 97.22%、胆红素 98.75% | `python scripts/nhanes_bootstrap17.py` | `docs/SCREENING.md`、`docs/bootstrap_gpu.json` |
@@ -30,7 +30,7 @@
 ## 一句话
 
 > **没有「外部采用」（0 star）**，但**「凭什么信」有 14 条可复现证据**：
-> **440 测试 / 100% 覆盖 / 对拍 0 差异 / 1000 万次 MC / NHANES 419k 条 / GPU 校准（含证伪自己的阈值）/
+> **448 测试 / 100% 覆盖 / 对拍 0 差异 / 1000 万次 MC / NHANES 419k 条 / GPU 校准（含证伪自己的阈值）/
 > LOINC 34/34（修 5 错码）/ PubMed 出处 / 6 份公开数据 / 3.3 万次模糊测试 / CLI↔JS 对拍 0 差异 / 236 个边界点 0 mismatch / 43 个修过的 bug**。
 >
 > 证据 14+15 是 2026-12-30 新增：**边界扫描扩到 59 阈值（236 点）+ 单位/全角/BUN 扫描（31 断言）**，同日抓出 10 类误报/漏报（#34–#43）。
