@@ -421,14 +421,23 @@ function render(res) {
 
 $('run').onclick = () => {
   try {
-    render(JSON.parse(labguard_demo($('input').value)));
+    const text = $('input').value;
+    const lines = text.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#'));
+    const res = JSON.parse(labguard_demo(text));
+    if (lines.length && res.items.length === 0) {
+      // 库对「不合法输入」返回空 items（不抛异常）→ 这里要明确提示，而不是显示一张空表
+      $('out').innerHTML = '<span class="err">没有可判定的条目：每行需要「名称 | 值 | 单位 | 参考范围」四列（用 | 分隔）。检查一下输入格式。</span>';
+      $('out').classList.remove('muted');
+      return;
+    }
+    render(res);
     toast('已判定');
   } catch (e) {
     $('out').textContent = '解析失败：' + e.message;
     $('out').classList.add('err');
   }
 };
-$('clear').onclick = () => { $('input').value = ''; $('out').textContent = '点击「判定」。'; $('out').classList.add('muted'); };
+$('clear').onclick = () => { $('input').value = ''; $('out').textContent = '点击「判定」。'; $('out').classList.remove('err'); $('out').classList.add('muted'); };
 $('fill').onclick = () => { $('input').value = SAMPLE; toast('已填示例'); };
 
 $('prun').onclick = () => {
@@ -455,6 +464,10 @@ $('arun').onclick = () => {
   try {
     const r = JSON.parse(labguard_audit($('ainput').value, $('aage').value, $('asex').value));
     if (r.error) { $('aresult').innerHTML = `<span class="err">${esc(r.error)}</span>`; return; }
+    if (r.total === 0) {
+      $('aresult').innerHTML = '<span class="err">没有可复核的条目：每行需要「名称 | 值 | 单位 | 仪器判定」四列（↑/↓/正常/空）。</span>';
+      return;
+    }
     const out = [`<div class="row small" style="margin-bottom:8px;gap:10px">
       <span class="muted">共 <b style="color:var(--fg)">${r.total}</b></span>
       <span class="muted">一致 <b style="color:var(--ok)">${r.consistent}</b></span>
