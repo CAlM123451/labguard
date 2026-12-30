@@ -1,11 +1,11 @@
 # 提交前自查报告（ACCEPTANCE）
 
 > 依据：官网验收标准 + 《选手指南》（mooncakes `Milky2018/osc2026-guide`）自查清单。
-> 日期：2026-12-30（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.11.0（mooncakes 已发布）
+> 日期：2026-12-30（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.12.0（mooncakes 已发布）
 
 ## 总体判断
 
-**建议提交。** 硬性项全部满足；「加分项」中的规模（有效代码 15,691 行、448 个测试）
+**建议提交。** 硬性项全部满足；「加分项」中的规模（非空行 17,818 行、448 个测试）
 已超过指南提到的 4,000 行参考线。
 
 ## 硬性标准逐条
@@ -13,8 +13,8 @@
 | # | 要求 | 状态 | 证据 |
 |---|---|---|---|
 | 1 | 有效的 MoonBit 项目 | ✅ | `moon.mod` / `moon.pkg`；`moon build --target all` 通过 |
-| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` **448/440**（wasm、wasm-gc、js、native） |
-| 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.11.0`（`moon search labguard` 可查） |
+| 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` **448/448**（wasm、wasm-gc、js、native） |
+| 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.12.0`（`moon search labguard` 可查） |
 | 4 | 选题与实现有足够价值 | ✅ | 临床检验参考区间判定 + 危急值识别 + 中国国标区间表 + 派生计算；非玩具、非空壳 |
 | 5 | 覆盖申报书的主要承诺 | ✅ | 申报书列的「解析/判定/危急值/单位换算/安全降级/报告/CLI/测试」均在仓库中可验证 |
 | 6 | 开源许可证明确 | ✅ | Apache-2.0（根目录 `LICENSE`） |
@@ -27,13 +27,13 @@
 
 | 要求 | 状态 | 证据 |
 |---|---|---|
-| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 15,691 行 | 非空非注释行统计（源码 9,437 + 测试 6,254） |
+| 有效 MoonBit 源码接近或超过 4,000 行 | ✅ 17,818 行 | 非空行统计（源码 10,677 + 测试 7,141） |
 | `moon check --deny-warn` / `moon fmt --check` | ✅ | CI 执行 |
 | `moon info` 接口差异 | ✅ | `pkg.generated.mbti` 已更新 |
 | 文档/示例/README/测试质量 | ✅ | README、docs/DESIGN.md、docs/CLINICAL.md、docs/ECOSYSTEM_REVIEW.md、docs/AI_USAGE.md |
 | 架构合理、注释清晰 | ✅ | 单向依赖：types ← range ← judge ← critical ← report；calc/interval/derived 独立 |
-| 持续集成覆盖 check/build/test | ✅ | `.github/workflows/stable_check.yml`（ubuntu/macos/windows；含 fmt diff、moon info 基线、coverage、boundary_scan、unit_scan、fuzz、CLI↔JS 对拍） |
-| 可运行示例 | ✅ | `examples/sample.txt`、`sample_bloodgas.txt` + 期望输出三件套 |
+| 持续集成覆盖 check/build/test | ✅ | `.github/workflows/stable_check.yml` —— **三系统（ubuntu/macos/windows）都跑 `moon test --target all` + `--release`**；ubuntu 另跑 `moon build --target all` + `native --release`、fmt diff、moon info 基线、coverage（按包）、boundary_scan、unit_scan、fuzz、CLI↔JS 对拍、bench、蒙特卡洛 |
+| 可运行示例 | ✅ | `examples/sample.txt`、`sample_bloodgas.txt` + 期望输出三件套（`--json`/`--md`/text 均与期望一致）；**另** `labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 用例会被 `moon check`/`moon test` 真编译执行（448 测试含这 8 个） |
 | 开源合规（移植/参考来源） | ✅ | 原创项目；README「来源与致谢」列明规则参考来源；无复制开源代码 |
 
 ## 提交前需处理的问题
@@ -42,8 +42,18 @@
 
 ## 建议改进（可选）
 
-- 可继续加血气 BE/HCO₃⁻ 派生、更多国标项目；
-- `moon test --deny-warn` 已加入 CI。
+- 可继续加血气 BE/HCO₃⁻ 派生、更多国标项目；（**已做**：BE/HCO₃⁻/SBE 派生已上线）
+- `moon test --deny-warn` 已加入 CI。（**已做**，且 macos/windows 也跑 test + release test）
+
+## 2026-12-30 复核更新（本轮）
+
+| 项 | 变化 |
+|---|---|
+| 测试 | 448 × 4 后端（新增 `labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 活示例） |
+| CI | **三系统都跑 test**（macos/windows 从「只 check+fmt」→ 也跑 `moon test --target all` + `--release`）；ubuntu 补 `moon build --target all` + `native --release` |
+| 版本 | `0.12.0`（mooncakes + GitHub Release） |
+| README | 新增 **Feature Matrix**（13 类能力）+ 「持续集成」说明段；`README.md` 改为指向 `README.mbt.md`（moon.mod 的 readme 同步） |
+| 规则 | 42 条（+甘油三酯 ≥11.3、中性粒细胞绝对值 <0.5×10⁹/L） |
 
 ## 覆盖率（moon coverage 实测，2026-12-30）
 
@@ -77,9 +87,9 @@
 | 项 | 结果 | 文件 |
 |---|---|---|
 | LOINC 校验（公开 API） | **34/34** 通过（修正 5 个错码） | `docs/LOINC_VERIFY.md` |
-| 规则 → PubMed 文献 | 25/30 入选（人工审核），5 条留空 | `docs/RULE_REFS.md` |
+| 规则 → PubMed 文献 | 25/30 入选（人工审核），5 条留空；**为 30 条规则时的口径**（现 42 条规则，新增 12 条尚未补文献） | `docs/RULE_REFS.md` |
 | 参考区间文献 | 12 篇（含 WS/T 402 验证 29729142） | `docs/REF_INTERVAL_LIT.md` |
-| ICD-11 临床状况码 | 24/30（人工审核通用码） | `docs/ICD11_MAP.md` |
+| ICD-11 临床状况码 | 24/30（人工审核通用码）；**为 30 条规则时的口径**（现 42 条） | `docs/ICD11_MAP.md` |
 | 每周文献刷新 | GitHub Actions 周一 03:00 UTC | `docs/lit_refresh_log.md` |
 
 ## 大规模计算（A/B/C）
@@ -94,9 +104,16 @@
 moon version --all
 moon check --deny-warn          → 0 warnings
 moon test --target all          → 448 passed / 0 failed（4 后端）
-moon fmt --check                → ok
-moon publish --dry-run          → 202 Accepted
+moon test --target all --release → 448 passed / 0 failed（4 后端）
+moon build --target all          → wasm / wasm-gc / js / native 产出
+moon build --target native --release → ok
+moon fmt                         → no work to do（无 diff）
+moon coverage report -f summary -p CAlM123451/labguard/labguard → 2909/2909 = 100%
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M
+python scripts/boundary_scan.py  → 59 阈值 × 4 偏移 = 236 点，0 mismatch
+python scripts/unit_scan.py      → 31/31
+node scripts/fuzz_js_api.mjs     → 33,074 次 0 失败
+python scripts/cross_check_js.py 1000 → 2,456 条全一致
 ```
 
 ## 需要进一步确认的问题
