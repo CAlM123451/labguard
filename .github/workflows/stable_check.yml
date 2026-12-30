@@ -30,6 +30,13 @@ jobs:
           moon fmt
           git diff --exit-code
 
+      # 验收第 5 条要求 CI 覆盖「检查 / 构建 / 测试」三件事 —— 这里是「构建」
+      - name: moon build (all targets)
+        run: moon build --target all
+
+      - name: moon build (native release)
+        run: moon build --target native --release
+
       - name: moon test (all targets)
         run: moon test --deny-warn --target all
 
@@ -43,6 +50,11 @@ jobs:
         run: |
           moon coverage analyze
           moon coverage report -f summary
+          # 按包统计（cmd/main、demo 是 CLI/浏览器入口，不纳入库覆盖率口径）
+          for pkg in labguard mc clean; do
+            echo "=== $pkg ==="
+            moon coverage report -f summary -p CAlM123451/labguard/$pkg
+          done
 
       - name: boundary scan (59 thresholds x 4 offsets, op check)
         run: python3 scripts/boundary_scan.py
