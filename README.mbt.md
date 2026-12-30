@@ -247,7 +247,7 @@ moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M
 
 ## 安装与运行
 
-前置：已安装 [MoonBit 工具链](https://www.moonbitlang.com/download) 与 git。
+前置：已安装 [MoonBit 工具链](https://www.moonbitlang.com/download) 与 git。**零外部依赖** —— `moon.mod` 没有 import 任何第三方包（只用 `moonbitlang/core/*`），`moon add` 后不会再拉别的包。
 
 ```bash
 moon version --all      # 验证工具链

@@ -2,8 +2,10 @@ import {
   "CAlM123451/labguard/labguard",
   "CAlM123451/labguard/mc",
   "CAlM123451/labguard/clean",
-  "moonbitlang/x/fs",
+  "moonbitlang/core/async/fs",
   "moonbitlang/core/env",
 }
+
+supported_targets = "native"
 
 pkgtype(kind: "executable")

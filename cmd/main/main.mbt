@@ -73,7 +73,7 @@ fn usage() -> Unit {
 }
 
 ///|
-fn run_check(
+async fn run_check(
   path : String,
   format : String,
   age : Double?,
@@ -81,7 +81,7 @@ fn run_check(
   auto_ref : Bool,
   audit : Bool,
 ) -> Int32 {
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return 1
@@ -171,7 +171,7 @@ fn run_check(
 }
 
 ///|
-fn main {
+async fn main {
   let args = @env.args()
   // args[0] 为程序名
   if args.length() < 2 {
@@ -864,7 +864,7 @@ fn run_interval(args : Array[String]) -> Unit {
 }
 
 ///|
-fn run_validate(args : Array[String]) -> Unit {
+async fn run_validate(args : Array[String]) -> Unit {
   // 两种用法：
   //   validate <项目> <年龄> <M|F> <值1> <值2> ...       （命令行给值）
   //   validate <项目> <年龄> <M|F> --file <文件.csv>      （从 CSV 读值；每行一个数，或 "值" 列）
@@ -883,7 +883,7 @@ fn run_validate(args : Array[String]) -> Unit {
         if args[i] == "--file" && i + 1 < args.length() {
           file_mode = true
           let path = args[i + 1]
-          let text = @fs.read_file_to_string(path) catch {
+          let text = @fs.read_text(path) catch {
             _ => {
               println("读取文件失败：" + path)
               return
@@ -1070,7 +1070,7 @@ fn run_proximity(args : Array[String]) -> Unit {
 }
 
 ///|
-fn run_audit(args : Array[String]) -> Unit {
+async fn run_audit(args : Array[String]) -> Unit {
   if args.length() < 5 {
     println("用法：labguard audit <文件> <年龄> <M|F>")
     println(
@@ -1079,7 +1079,7 @@ fn run_audit(args : Array[String]) -> Unit {
     return
   }
   let path = args[2]
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1128,7 +1128,7 @@ fn run_diff(args : Array[String]) -> Unit {
 
 ///|
 /// LIS 导入：读 HL7 v2 ORU 或 CSV → LabItem → 判定/危急值（可带 --age/--sex 派生）。
-fn run_import(args : Array[String]) -> Unit {
+async fn run_import(args : Array[String]) -> Unit {
   if args.length() < 3 {
     println(
       "用法：labguard import <hl7|csvexport 文件> [--age N --sex M|F]",
@@ -1136,7 +1136,7 @@ fn run_import(args : Array[String]) -> Unit {
     return
   }
   let path = args[2]
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1272,7 +1272,7 @@ fn run_trend(args : Array[String]) -> Unit {
 }
 
 ///|
-fn run_mas(args : Array[String]) -> Unit {
+async fn run_mas(args : Array[String]) -> Unit {
   if args.length() < 3 {
     println(
       "用法：labguard mas <检验结果文件>（4 列：名称|值|单位|参考范围）",
@@ -1280,7 +1280,7 @@ fn run_mas(args : Array[String]) -> Unit {
     return
   }
   let path = args[2]
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1409,13 +1409,13 @@ fn run_mc(args : Array[String]) -> Unit {
 
 ///|
 /// clean 子命令：对 CSV 做清洗报告（解析 + 缺失/离群统计）。
-fn run_clean(args : Array[String]) -> Unit {
+async fn run_clean(args : Array[String]) -> Unit {
   if args.length() < 3 {
     println("用法：labguard clean <csv 文件>")
     return
   }
   let path = args[2]
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1436,7 +1436,7 @@ fn int_of(s : String) -> Int32 {
 
 ///|
 /// validate-csv：对 CSV 做「校验」（内置示例规则；实际可按需扩展）。
-fn run_validate_csv(args : Array[String]) -> Unit {
+async fn run_validate_csv(args : Array[String]) -> Unit {
   if args.length() < 3 {
     println("用法：labguard validate-csv <csv 文件>")
     println(
@@ -1445,7 +1445,7 @@ fn run_validate_csv(args : Array[String]) -> Unit {
     return
   }
   let path = args[2]
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1478,7 +1478,7 @@ fn run_cooccur(args : Array[String]) -> Unit {
 
 ///|
 /// lms：LMS 法（Cole 1992）—— 读 CSV 一列数值 → 拟合 L/M/S → 输出 2.5%–97.5% + 对照（均值±SD）。
-fn run_lms(args : Array[String]) -> Unit {
+async fn run_lms(args : Array[String]) -> Unit {
   // 用法：labguard lms --file <csv>   （CSV 第一列为数值；跳过表头）
   let mut path = ""
   for i in 2..<args.length() {
@@ -1492,7 +1492,7 @@ fn run_lms(args : Array[String]) -> Unit {
     )
     return
   }
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1537,7 +1537,7 @@ fn run_lms(args : Array[String]) -> Unit {
 
 ///|
 /// refci：参考限的置信区间（二项秩法）—— 读 CSV 一列数值 → 输出 2.5%/97.5% 的 95% CI。
-fn run_refci(args : Array[String]) -> Unit {
+async fn run_refci(args : Array[String]) -> Unit {
   let mut path = ""
   for i in 2..<args.length() {
     if args[i] == "--file" && i + 1 < args.length() {
@@ -1550,7 +1550,7 @@ fn run_refci(args : Array[String]) -> Unit {
     )
     return
   }
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1654,7 +1654,7 @@ fn parse_or(s : String, d : Double) -> Double {
 
 ///|
 /// hd：Harrell-Davis 分位数 —— 读 CSV 一列数值 → 输出 p=2.5%/50%/97.5% 的 HD 估计（对照次序统计量）。
-fn run_hd(args : Array[String]) -> Unit {
+async fn run_hd(args : Array[String]) -> Unit {
   let mut path = ""
   for i in 2..<args.length() {
     if args[i] == "--file" && i + 1 < args.length() {
@@ -1665,7 +1665,7 @@ fn run_hd(args : Array[String]) -> Unit {
     println("用法：labguard hd --file <csv 文件>（第一列为数值）")
     return
   }
-  let text = @fs.read_file_to_string(path) catch {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return
@@ -1872,8 +1872,8 @@ fn parse_csv_nums(s : String) -> Array[Double] {
 
 ///|
 /// 读 CSV 第一列为数字数组（缺失 → NaN）。
-fn read_col_nums(path : String) -> Array[Double]? {
-  let text = @fs.read_file_to_string(path) catch {
+async fn read_col_nums(path : String) -> Array[Double]? {
+  let text = @fs.read_text(path) catch {
     _ => {
       println("读取文件失败：" + path)
       return None
@@ -1905,7 +1905,7 @@ fn read_col_nums(path : String) -> Array[Double]? {
 }
 
 ///|
-fn run_robust(args : Array[String]) -> Unit {
+async fn run_robust(args : Array[String]) -> Unit {
   let mut path = ""
   for i in 2..<args.length() {
     if args[i] == "--file" && i + 1 < args.length() {
@@ -1929,7 +1929,7 @@ fn run_robust(args : Array[String]) -> Unit {
 }
 
 ///|
-fn run_impute(args : Array[String]) -> Unit {
+async fn run_impute(args : Array[String]) -> Unit {
   let mut path = ""
   for i in 2..<args.length() {
     if args[i] == "--file" && i + 1 < args.length() {
