@@ -189,6 +189,27 @@
     button { padding: 8px 12px; }
     .stat .v { font-size: 17px; }
   }
+
+  /* ---------- 值班台（可玩区） ---------- */
+  .play { max-width: 1180px; margin: 0 auto; padding: 0 22px 24px; }
+  .play h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; font-weight: 650; }
+  .play h2 .num { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; color: #0b141a; }
+  .play-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 960px) { .play-grid { grid-template-columns: 1fr; } }
+  .slider-row { margin-bottom: 14px; }
+  .slider-row label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--muted); }
+  .slider-row .mono { font: 600 15px ui-monospace, Consolas, monospace; color: var(--fg); }
+  .slider-row input[type=range] { width: 100%; margin: 6px 0 2px; accent-color: var(--acc); height: 22px; }
+  .slider-scale { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+  .play-out { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .live-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.02); margin-bottom: 6px; }
+  .live-item .n { font-weight: 650; min-width: 42px; }
+  .live-item .v { font-variant-numeric: tabular-nums; font-weight: 650; }
+  .live-item.crit { border-color: rgba(251,113,133,.5); background: rgba(251,113,133,.09); }
+  .live-item.prox { border-color: rgba(167,139,250,.45); background: rgba(167,139,250,.08); }
+  .play-challenge { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .challenge-ok { color: var(--ok); font-weight: 650; }
+  .challenge-todo { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -205,7 +226,7 @@
 <div class="pills">
   <span class="pill">42 条规则 / <b>34 分析物</b></span>
   <span class="pill">70 条参考区间</span>
-  <span class="pill">测试 <b>420</b> 全绿</span>
+  <span class="pill">测试 <b>448</b> 全绿</span>
   <span class="pill">对拍 1000 组 <b>0 差异</b></span>
   <span class="pill">1000 万次蒙特卡洛偏差 <b>0.023pp</b></span>
 </div>
@@ -279,8 +300,41 @@ C反应蛋白 | 待复查 | mg/L | 0-10</textarea>
   </section>
 </main>
 
+<!-- ===== 可玩区：检验科值班台 ===== -->
+<section class="play">
+  <h2><span class="num" style="background:linear-gradient(135deg,#fbbf24,#fb7185)">5</span>值班台 · 拖动滑块看判定（实时）</h2>
+  <div class="play-grid">
+    <div class="card">
+      <div class="slider-row">
+        <label>血钾 <span class="mono" id="show-k">5.4</span> mmol/L</label>
+        <input type="range" id="k-slider" min="1.5" max="8.5" step="0.1" value="5.4">
+        <div class="slider-scale"><span>1.5</span><span>3.5 参考下</span><span>5.3 参考上</span><span>6.0 危急</span><span>8.5</span></div>
+      </div>
+      <div class="slider-row">
+        <label>血钠 <span class="mono" id="show-na">140</span> mmol/L</label>
+        <input type="range" id="na-slider" min="110" max="180" step="1" value="140">
+        <div class="slider-scale"><span>110</span><span>137</span><span>147</span><span>160 危急</span><span>180</span></div>
+      </div>
+      <div class="slider-row">
+        <label>血糖 <span class="mono" id="show-glu">5.0</span> mmol/L</label>
+        <input type="range" id="glu-slider" min="1.0" max="35.0" step="0.1" value="5.0">
+        <div class="slider-scale"><span>1</span><span>3.9</span><span>6.1</span><span>22.2 危急</span><span>35</span></div>
+      </div>
+      <div class="play-out" id="play-out"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:12px;color:var(--muted);margin:0 0 8px">实时结果</h3>
+      <div id="live" class="small"></div>
+      <div class="play-challenge">
+        <div class="muted small">小挑战：把三条滑块都拖到「不报危急、但 CPS 临近」——既不是危急值、又离阈值只差几步。</div>
+        <div id="challenge" class="small"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer style="max-width:1180px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:11.5px">
-  labguard v0.10.2 · 库内全部计算 · 参考区间依据 WS/T 404 / WS/T 780 · 仅用于技术演示，不构成医疗建议
+  labguard v0.12.0 · 库内全部计算 · 参考区间依据 WS/T 404 / WS/T 780 · 仅用于技术演示，不构成医疗建议
 </footer>
 
 <div id="toast"></div>
@@ -400,6 +454,37 @@ $('arun').onclick = () => {
 
 // 快捷键：Ctrl/Cmd+Enter 判定
 $('input').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') $('run').click(); });
+
+
+
+// ===== 值班台：实时滑块判定（调用同一个库函数） =====
+function syncPlay() {
+  const k = Number($('k-slider').value), na = Number($('na-slider').value), glu = Number($('glu-slider').value);
+  $('show-k').textContent = k.toFixed(1);
+  $('show-na').textContent = na.toFixed(0);
+  $('show-glu').textContent = glu.toFixed(1);
+  const text = `血钾 | ${k} | mmol/L | 3.5-5.3\n血钠 | ${na} | mmol/L | 137-147\n血糖 | ${glu} | mmol/L | 3.9-6.1`;
+  const res = JSON.parse(labguard_demo(text));
+  // 实时结果
+  const lvName = { high:'高↑', low:'低↓', normal:'正常', unknown:'无法判定' };
+  const live = res.items.map(it =>
+    `<div class="live-item ${res.criticals.some(c=>c.name===it.name&&c.value===it.value)?'crit':''}">
+       <span class="n">${esc(it.name)}</span>
+       <span class="v">${esc(it.value)}</span>
+       <span class="muted">${esc(it.unit)}</span>
+       <span class="tag ${it.level==='high'?'high':it.level==='low'?'low':it.level==='normal'?'normal':'unknown'}">${esc(lvName[it.level]||'')}</span>
+     </div>`).join('');
+  $('live').innerHTML = live + (res.criticals.length ? `<div class="box crit" style="margin-top:6px">! 危急值 ${res.criticals.length} 项：${res.criticals.map(c=>esc(c.label)+' · '+esc(c.name)+' '+esc(c.value)).join('；')}</div>` : '');
+  // 小挑战：三项「不报危急 且 CPS 临近」
+  const proxNames = res.proximities.map(p => p.split(' ')[0]);
+  const ok = res.criticals.length === 0 && proxNames.length === 3 && ['血钾','血钠','血糖'].every(n => proxNames.includes(n));
+  $('challenge').innerHTML = ok
+    ? '<span class="challenge-ok">✅ 达成！三项都是「临近但未破线」</span>'
+    : `<span class="challenge-todo">进度：${proxNames.length}/3 项临近，${res.criticals.length} 项危急</span>`;
+}
+['k-slider','na-slider','glu-slider'].forEach(id => $(id).addEventListener('input', syncPlay));
+syncPlay();
+
 
 $('run').click();
 </script>
