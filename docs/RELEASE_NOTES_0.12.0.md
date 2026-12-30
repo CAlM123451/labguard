@@ -1,6 +1,6 @@
 # labguard v0.12.0 发布说明
 
-> 2026-12-30 ｜ `moon add CAlM123451/labguard@0.12.0` ｜ 上一版：[v0.11.0](RELEASE_NOTES_0.11.0.md)
+> 2026-12-30 ｜ `moon add CAlM123451/labguard@0.12.0` ｜ 上一版：[v0.11.0](https://github.com/CAlM123451/labguard/blob/main/docs/RELEASE_NOTES_0.11.0.md)
 
 0.11.0 之后的增量：**危急值规则 40 → 42 条**、**新增 3 个临床计算（CKD 三件套）**、
 **单位/全角/BUN 口径 10 类修复**、**边界扫描 24 → 59 个阈值（236 个边界点 0 mismatch）**、**单位扫描 31 条**。
@@ -34,9 +34,9 @@ ALT/AST/降钙素原/NT-proBNP/无机磷/总蛋白/白蛋白/尿素/尿酸/胆�
 | `calcium_phosphate_product` | 钙磷乘积（CKD-MBD） |
 | CLI `calc egfr_cys` / `egfr_crcys` / `hba1c-ifcc` / `ldl` / `urine-protein` / `ca_p_product` | 对应子命令 |
 
-### 单位 / 全角 / BUN 口径：10 类修复（`docs/UNIT_SCAN.md`）
+### 单位 / 全角 / BUN 口径：10 类修复（[docs/UNIT_SCAN.md](https://github.com/CAlM123451/labguard/blob/main/docs/UNIT_SCAN.md)）
 
-本轮抓到 **10 类真 bug**（`docs/BUGS_FOUND.md` #34–#43），都是「换一种写法就暴露」的类型：
+本轮抓到 **10 类真 bug**（[docs/BUGS_FOUND.md](https://github.com/CAlM123451/labguard/blob/main/docs/BUGS_FOUND.md) #34–#43），都是「换一种写法就暴露」的类型：
 
 | 组 | 之前的问题 | 修复 |
 |---|---|---|
