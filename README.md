@@ -66,7 +66,7 @@
 
 > 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.11.0. 2026. https://github.com/CAlM123451/labguard
 
-发布说明见 [docs/RELEASE_NOTES_0.9.0.md](docs/RELEASE_NOTES_0.9.0.md)。
+发布说明见 [docs/RELEASE_NOTES_0.11.0.md](docs/RELEASE_NOTES_0.11.0.md)（上一版 [0.9.0](docs/RELEASE_NOTES_0.9.0.md)）。
 
 ## 文档导航
 
@@ -226,7 +226,7 @@ moon run cmd/main -- check examples/sample.txt --md
 moon run cmd/main -- rules
 ```
 
-作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.6.0`）：
+作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.11.0`）：
 
 ```bash
 moon add CAlM123451/labguard
