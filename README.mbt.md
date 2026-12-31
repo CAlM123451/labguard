@@ -48,7 +48,7 @@
 | **复用件（三包）** | `labguard`（医疗）· `mc`（PCG32 + 6 分布 + 蒙特卡洛 / bootstrap / 置换检验）· `clean`（RFC4180 CSV + 校验 + 稳健离群 + 插补 / 多重插补） |
 | **数据接入** | HL7 v2 ORU 解析 · CSV 导出解析 · LOINC→中文名（43 码）· 单位换算（mg/dL、g/dL、kU/L、million/uL、×10^6/μL、mEq/L …） |
 | **CLI（25 子命令）** | `check` / `audit` / `diff` / `calc`（13 个公式）/ `interval` / `validate` / `rules` / `rules-src` / `import` / `prior` / `trend` / `mas` / `distfit` / `cooccur` / `lms` / `refci` / `trans` / `rcv-u` / `hd` / `cdl` / `mv` / `mtest` / `youden` / `dca` / `ii` / `sigma` / `ba` / `robust` / `impute` / `clean` / `mc` |
-| **在线试算** | 纯 JS 单页（MoonBit → JS，零网络请求）：判定 + CPS + 复核三合一，深色主题 / 4 张统计卡 / 移动端适配 → https://calm123451.github.io/labguard/demo/ |
+| **在线试算** | 纯 JS 单页（MoonBit → JS，零网络请求）：判定 + CPS + 复核三合一，亮色主题 / 4 张统计卡 / 值班台滑块 / 移动端适配 → https://calm123451.github.io/labguard/demo/ |
 | **验证与证据** | 450 测试 × 4 后端 · 库包 **100%** 覆盖 · 对拍 1000 组 0 差异 · 1000 万次 MC（0.023pp）· 边界扫描 236 点 0 mismatch · 单位扫描 31/31 · **3.3 万次** JS 模糊测试 · CLI↔JS 对拍 2,456 条 · NHANES 41.9 万条真实数据 → 危急值 0.088% · 5,896 人 CPS 临近 1.81% · 27+ 条修过的 bug |
 
 ## ⏱ 3 分钟看懂（先看这个）

@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Changed（2026-12-31 demo 亮色主题）
+
+- 在线 demo（`demo/site/index.html`，同步 `docs/demo/`）由深色主题改为**亮色主题**：白底卡片 + 浅灰蓝背景 + 青蓝渐变强调色；红/蓝/绿/琥珀/紫五类语义色均改为浅色底 + 深色字（对比度达 WCAG AA）；表格箭头斑马纹、textarea 浅底深字、toast 仍深色以保持可读。
+
+
 > 当前版本：**0.13.0**（已发布 mooncakes + GitHub Release）。
 
 ### Added（2026-12-31 文献口径补齐到 42 条规则）
@@ -124,7 +129,7 @@
 - 新增 `docs/ARCHITECTURE.md` 与 `examples/case_demo.txt`（62 岁男综合病例）。
 - 新增 **WS/T 402-2012 参考区间验证**：`validate_interval` / `validate_interval_by_name`（20 名 ≤2 个 / >20 名 ≤10%）与 CLI `validate`。
 - 全角等号 `＝` 归一化（`＜＝5.0` 可解析）；CI 增加 `moon info` 接口基线 diff 与覆盖率 summary。
-- **在线 demo 重做 UI**（`demo/site/index.html`，同步 `docs/demo/`）：深色主题 + 渐变强调色、4 张统计卡（共/危急值/需核实/CPS 临近）、分类告警区、CPS 概率进度条、结果/复核分栏、Ctrl+Enter 判定、toast 提示；手机端单列自适应。
+- **在线 demo 重做 UI**（`demo/site/index.html`，同步 `docs/demo/`）：深色主题 + 渐变强调色、4 张统计卡（共/危急值/需核实/CPS 临近）、分类告警区、CPS 概率进度条、结果/复核分栏、Ctrl+Enter 判定、toast 提示；手机端单列自适应。（**0.13.0 起改为亮色主题**，见 Unreleased）
 - **修复 JSON 转义 2 个 bug**（`demo/demo.mbt` 的 `escape`/`hex2`）：① U+0000–U+001F 控制字符未转义 → `JSON.parse` 抛 `Bad control character`；② `\u00XX` 在 hi==lo 时只输出一位 → `Bad Unicode escape`。
 - 新增 **JS 接口模糊测试** `scripts/fuzz_js_api.mjs`：33,074 次调用（结构化 20k + 怪异输入 + 随机字节 3k + audit 5k + proximity 5k）→ **0 失败**，最慢 7.07 ms（`docs/FUZZ_JS_API.md`、`docs/fuzz_js_api.json`）。
 - 新增 **CLI ↔ JS 端到端对拍** `scripts/cross_check_js.py` + `scripts/run_demo_bridge.mjs`：1,000 行 / **2,456 条全一致**（`docs/CROSSCHECK_JS.md`、`docs/cross_check_js.json`）。
