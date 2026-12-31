@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+> 当前源码版本：**0.13.0 候选版**（尚未发布）；0.12.0 仍是 mooncakes 已发布版本。
+
+### Fixed（2026-12-31 第二轮验收差距修复）
+
+- `audit` / `check --audit` 共用 `normalize_interval_value`：先换算到国标单位再判定，保留原始条目用于展示；支持 BUN 专用口径与胆红素/无机磷/HCO₃⁻ 的 analyte→规则 ID 映射。
+- `analyte_key` 复用 `name_key`，修复多单词名称只去除第一个空格的问题；补 `Blood Urea Nitrogen` 别名及不一致元数据保护测试。
+- CLI 用法错误、参数错误、读文件错误统一退出 1；恢复批量改造中误命中的 LOINC 与共现正常输出，并用端到端测试锁定。
+- 新增 `scripts/cli_acceptance.py` 13 项断言并接入 CI；pre-commit 对齐 fmt、`check --deny-warn`、native 测试；`.gitignore` 排除 Python 缓存。
+
 ### Added（2026-12-30 第十批）
 
 - 临床计算新增 6 个 API：CKD-EPI 2021 胱抑素 C `ckd_epi_2021_cys`、肌酐-胱抑素 C 联合式 `ckd_epi_2021_cr_cys`、Friedewald LDL-C `ldl_friedewald`（TG≥4.5 不适用）、高血糖校正血钠 `corrected_sodium`（Katz 1973）、白蛋白尿分级 `albuminuria_category`（KDIGO A1/A2/A3）、CKD 预后风险 `kdigo_cga_risk`（KDIGO CGA 热图）。

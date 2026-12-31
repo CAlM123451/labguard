@@ -82,8 +82,25 @@ fn strip_thousands(s : String) -> String {
     ""
   }
   let parts = body.split(".").map(fn(x) { x.to_owned() }).collect()
+  // 清洗只能删除合法千分位逗号，绝不能截断第二个小数点后的内容。
+  if parts.length() > 2 {
+    return s
+  }
   let head = parts[0]
-  let tail = if parts.length() >= 2 { "." + parts[1] } else { "" }
+  let tail = if parts.length() == 2 {
+    let decimal = parts[1]
+    if decimal.is_empty() {
+      return s
+    }
+    for ch in decimal {
+      if ch < '0' || ch > '9' {
+        return s
+      }
+    }
+    "." + decimal
+  } else {
+    ""
+  }
   let groups = head.split(",").map(fn(x) { x.to_owned() }).collect()
   let first = groups[0]
   if first.is_empty() || first.length() > 3 {

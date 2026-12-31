@@ -19,3 +19,15 @@ To use this pre-commit hook:
    ```
 
 3. The hook will automatically run when you execute `git commit`
+
+### Checks
+
+The hook fails the commit when formatting, static checks, or native tests fail:
+
+```bash
+moon fmt --check
+moon check --deny-warn
+moon test --deny-warn --target native
+```
+
+Use the same commands manually before committing. Full multi-backend and cross-platform verification remains in GitHub Actions.

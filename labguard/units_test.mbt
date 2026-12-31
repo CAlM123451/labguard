@@ -135,6 +135,11 @@ test "units：血小板 ×10⁹/L 与 /uL" {
     }
     None => fail("/uL 应可换算")
   }
+  // 20,000,000,000 /L = 20 ×10⁹/L；裸 /L 必须 ÷1e9，而不是 ÷1e3。
+  assert_eq(
+    u_of("platelet", 20000000000.0, "/L"),
+    Some((20.0, true, "*10^9/L")),
+  )
   assert_true(u_of("platelet", 100.0, "g/L") is None)
 }
 
@@ -295,6 +300,7 @@ test "units：白细胞 ×10⁹/L 与 /uL" {
     }
     None => fail("/uL 应可换算")
   }
+  assert_eq(u_of("wbc", 1000000000.0, "/L"), Some((1.0, true, "*10^9/L")))
   assert_true(u_of("wbc", 7.0, "g/L") is None)
 }
 
@@ -517,6 +523,7 @@ test "units：甘油三酯 mg/dL → mmol/L 与不识别；ANC 单位换算与�
     }
     None => fail("/uL 应可换算")
   }
+  assert_eq(u_of("anc", 300000000.0, "/L"), Some((0.3, true, "*10^9/L")))
   assert_true(u_of("anc", 4.0, "mmol/L") is None)
 }
 

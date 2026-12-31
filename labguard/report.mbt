@@ -320,6 +320,14 @@ pub fn report_to_markdown(report : Report) -> String {
 }
 
 ///|
+/// 自动补全只允许空单位或与标准区间一致的量纲。
+/// 其它单位（如 mg/dL）先保持空范围，由调用方明确换算；避免直接和 mmol/L 区间比较。
+fn has_standard_unit(raw_unit : String, standard_unit : String) -> Bool {
+  let u = unit_key(raw_unit)
+  u.is_empty() || u == unit_key(standard_unit)
+}
+
+///|
 /// 用「中国标准参考区间」（WS/T 404 / 780）按年龄 + 性别补全参考范围。
 /// 只处理 `range` 为空的条目；已有 range 的条目保持原样（用户自填优先）。
 /// 返回补全后的条目数组与「补全了多少条」。
@@ -333,12 +341,16 @@ pub fn fill_ranges_from_standard(
     if it.range.trim().is_empty() {
       match lookup_interval(it.name, age, sex) {
         Some(r) =>
-          out.push({
-            name: it.name,
-            value: it.value,
-            unit: it.unit,
-            range: format_number(r.low) + "-" + format_number(r.high),
-          })
+          if has_standard_unit(it.unit, r.unit) {
+            out.push({
+              name: it.name,
+              value: it.value,
+              unit: it.unit,
+              range: format_number(r.low) + "-" + format_number(r.high),
+            })
+          } else {
+            out.push(it)
+          }
         None => out.push(it)
       }
     } else {

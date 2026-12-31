@@ -22,6 +22,12 @@ import subprocess
 import sys
 import tempfile
 
+# Windows 中文 console 默认 GBK，遇到 ×10⁶/μL 等上标会在打印阶段崩溃。
+# 输出编码与判定逻辑解耦：统一 UTF-8，无法显示的字符才替换，不让扫描误失败。
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + "/..")
 os.environ["PATH"] = (
     os.path.expandvars(r"%USERPROFILE%\.moon\bin") + os.pathsep + os.environ.get("PATH", "")

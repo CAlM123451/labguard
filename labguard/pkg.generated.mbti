@@ -175,6 +175,8 @@ pub fn net_benefit_all(Int32, Int32, Double) -> Double?
 
 pub fn normal_interval(Array[Double]) -> (Double, Double)?
 
+pub fn normalize_interval_value(String, IntervalRow, Double, String) -> NormalizedUnit?
+
 pub fn normalize_loinc_names(Array[LabItem]) -> Array[LabItem]
 
 pub fn order_quantile(Array[Double], Double) -> Double?

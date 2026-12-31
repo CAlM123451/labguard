@@ -17,14 +17,41 @@ pub(all) struct DerivedNote {
 }
 
 ///|
-/// 从条目里按名称找数值（返回解析后的 Double）。
-fn find_value(items : Array[LabItem], names : Array[String]) -> Double? {
+/// 从条目里按名称找数值，并换算到公式要求的标准单位。
+/// 数值无法解析或单位无法识别时返回 None，绝不把不同量纲直接代入公式。
+fn find_value(
+  items : Array[LabItem],
+  names : Array[String],
+  rule_id : String,
+) -> Double? {
   for it in items {
     let k = name_key(it.name)
     for nm in names {
       if k == nm {
         match parse_number(it.value) {
-          Some(v) => return Some(v)
+          Some(v) => {
+            // 胱抑素 C 的公式单位是 mg/L；没有独立危急值规则，仍要校验单位。
+            if rule_id == "cystatin_c" {
+              let u = unit_key(it.unit)
+              return if u == "" || u == "mg/l" { Some(v) } else { None }
+            }
+            // 与危急值路径保持同一 BUN 口径：BUN/尿素氮 mg/dL ÷2.8。
+            let unit_for_conv = if rule_id == "urea" &&
+              (
+                k == "bun" ||
+                k.contains("尿素氮") ||
+                k.contains("bloodureanitrogen")
+              ) &&
+              unit_key(it.unit) == "mg/dl" {
+              "BUN mg/dL"
+            } else {
+              it.unit
+            }
+            return match convert_to_standard(rule_id, v, unit_for_conv) {
+              Some(n) => Some(n.value)
+              None => None
+            }
+          }
           None => return None
         }
       }
@@ -43,9 +70,11 @@ pub fn derive_notes(
 ) -> Array[DerivedNote] {
   let out : Array[DerivedNote] = []
   // ① eGFR（CKD-EPI 2021）：肌酐 + 年龄 + 性别
-  let crea = find_value(items, [
-    "血肌酐", "肌酐", "crea", "cr", "scr", "creatinine",
-  ])
+  let crea = find_value(
+    items,
+    ["血肌酐", "肌酐", "crea", "cr", "scr", "creatinine"],
+    "creatinine",
+  )
   match (crea, age, sex) {
     (Some(c), Some(a), Some(s)) =>
       match ckd_epi_2021(c, a, s) {
@@ -92,9 +121,11 @@ pub fn derive_notes(
   // ①b eGFR（CKD-EPI 2021 胱抑素 C / 肌酐-胱抑素 C 联合）：有胱抑素 C 时额外输出
   // 注：find_value 是「name_key 后精确相等」，name_key 已去空白 → 别名里不能带空格
   // （所以写 "cystatinc" 而不是 "cystatin c"）。
-  let cys = find_value(items, [
-    "胱抑素c", "胱抑素", "cysc", "cys", "cystatinc",
-  ])
+  let cys = find_value(
+    items,
+    ["胱抑素c", "胱抑素", "cysc", "cys", "cystatinc"],
+    "cystatin_c",
+  )
   match (cys, crea, age, sex) {
     (Some(cy), Some(c), Some(a), Some(s)) =>
       match ckd_epi_2021_cr_cys(c, cy, a, s) {
@@ -141,10 +172,12 @@ pub fn derive_notes(
     _ => ()
   }
   // ② 校正钙（Payne）：总钙 + 白蛋白
-  let ca = find_value(items, [
-    "血钙", "总钙", "钙", "ca", "ca2+", "calcium",
-  ])
-  let alb = find_value(items, ["白蛋白", "alb", "albumin"])
+  let ca = find_value(
+    items,
+    ["血钙", "总钙", "钙", "ca", "ca2+", "calcium"],
+    "calcium",
+  )
+  let alb = find_value(items, ["白蛋白", "alb", "albumin"], "albumin")
   match (ca, alb) {
     (Some(c), Some(a)) =>
       match corrected_calcium(c, a) {
@@ -179,11 +212,17 @@ pub fn derive_notes(
       })
   }
   // ③ 阴离子间隙：Na + Cl + HCO3
-  let na = find_value(items, ["血钠", "钠", "na", "na+", "sodium"])
-  let cl = find_value(items, ["血氯", "氯", "cl", "cl-", "chloride"])
-  let hco3 = find_value(items, [
-    "hco3", "hco3-", "碳酸氢根", "碳酸氢盐", "二氧化碳结合力",
-  ])
+  let na = find_value(items, ["血钠", "钠", "na", "na+", "sodium"], "sodium")
+  let cl = find_value(
+    items,
+    ["血氯", "氯", "cl", "cl-", "chloride"],
+    "chloride",
+  )
+  let hco3 = find_value(
+    items,
+    ["hco3", "hco3-", "碳酸氢根", "碳酸氢盐", "二氧化碳结合力"],
+    "bicarbonate",
+  )
   match (na, cl, hco3) {
     (Some(n), Some(c), Some(h)) =>
       match anion_gap(n, c, h) {
@@ -209,8 +248,12 @@ pub fn derive_notes(
     _ => ()
   }
   // ④ 血浆渗透压：Na + 血糖 + 尿素
-  let glu = find_value(items, ["血糖", "葡萄糖", "glu", "bg", "glucose"])
-  let urea = find_value(items, ["尿素", "urea", "bun", "尿素氮"])
+  let glu = find_value(
+    items,
+    ["血糖", "葡萄糖", "glu", "bg", "glucose"],
+    "glucose",
+  )
+  let urea = find_value(items, ["尿素", "urea", "bun", "尿素氮"], "urea")
   match (na, glu, urea) {
     (Some(n), Some(g), Some(u)) =>
       match plasma_osmolarity(n, g, u) {
@@ -236,11 +279,17 @@ pub fn derive_notes(
     _ => ()
   }
   // ⑤ 血气派生：pH + PaCO2 → 推算 HCO3⁻；pH + HCO3⁻ → SBE
-  let ph = find_value(items, ["ph", "ph值", "酸碱度"])
-  let paco2 = find_value(items, ["paco2", "pco2", "二氧化碳分压"])
-  let hco3_in = find_value(items, [
-    "hco3", "hco3-", "碳酸氢根", "碳酸氢盐",
-  ])
+  let ph = find_value(items, ["ph", "ph值", "酸碱度"], "ph")
+  let paco2 = find_value(
+    items,
+    ["paco2", "pco2", "二氧化碳分压"],
+    "paco2",
+  )
+  let hco3_in = find_value(
+    items,
+    ["hco3", "hco3-", "碳酸氢根", "碳酸氢盐"],
+    "bicarbonate",
+  )
   match (ph, paco2) {
     (Some(p), Some(c)) =>
       match hco3_from_ph_paco2(p, c) {

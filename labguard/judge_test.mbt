@@ -84,6 +84,13 @@ test "judge_item 无法解析时返回 None" {
     range: "见报告",
   }
   assert_eq(@labguard.judge_item(bad_range), None)
+  let bad_decimal : @labguard.LabItem = {
+    name: "血钾",
+    value: "1,234.5.6",
+    unit: "mmol/L",
+    range: "3.5-5.5",
+  }
+  assert_eq(@labguard.judge_item(bad_decimal), None)
 }
 
 ///|

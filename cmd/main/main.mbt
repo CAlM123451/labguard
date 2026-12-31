@@ -83,7 +83,7 @@ async fn run_check(
 ) -> Int32 {
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return 1
     }
   }
@@ -96,14 +96,30 @@ async fn run_check(
         let out : Array[@labguard.LabItem] = []
         for it in @labguard.parse_audit_items(text) {
           let (name, value, unit, _ins) = it
-          let range = match @labguard.lookup_interval(name, a, sx) {
-            Some(row) =>
-              @labguard.format_number(row.low) +
-              "-" +
-              @labguard.format_number(row.high)
-            None => ""
+          let evaluated = match
+            (
+              @labguard.parse_number(value),
+              @labguard.lookup_interval(name, a, sx),
+            ) {
+            (Some(v), Some(row)) =>
+              match @labguard.normalize_interval_value(name, row, v, unit) {
+                Some(norm) => Some((norm, row))
+                None => None
+              }
+            _ => None
           }
-          out.push({ name, value, unit, range, })
+          match evaluated {
+            Some((norm, row)) =>
+              out.push({
+                name,
+                value: @labguard.format_number(norm.value),
+                unit: norm.unit,
+                range: @labguard.format_number(row.low) +
+                "-" +
+                @labguard.format_number(row.high),
+              })
+            None => out.push({ name, value, unit, range: "", })
+          }
         }
         out
       }
@@ -184,7 +200,7 @@ async fn main {
     return
   }
   if cmd == "--version" || cmd == "-V" {
-    println("labguard 0.12.0")
+    println("labguard 0.13.0")
     return
   }
   if cmd == "rules" {
@@ -331,45 +347,84 @@ async fn main {
   }
   if cmd == "check" {
     if args.length() < 3 {
-      println(
-        "缺少输入文件路径。用法：labguard check <file> [--json|--md]",
+      cli_error(
+        "缺少输入文件路径。用法：labguard check <file> [--json|--md|--slip]",
       )
+      @env.exit(1)
       return
     }
     let path = args[2]
-    let format = if args.length() >= 4 &&
-      (args[3] == "--json" || args[3] == "--md" || args[3] == "--slip") {
-      if args[3] == "--json" {
-        "json"
-      } else if args[3] == "--md" {
-        "md"
-      } else {
-        "slip"
-      }
-    } else {
-      "text"
-    }
-    // 解析 --age <岁>、--sex <M|F>、--ref、--audit（任意顺序，可缺省）
+    // 所有选项均可任意排列；格式、年龄和性别在一次遍历中解析并严格校验。
+    let mut format = "text"
     let mut age : Double? = None
     let mut sex : @labguard.Sex? = None
     let mut auto_ref = false
     let mut audit = false
-    for i in 3..<args.length() {
-      if args[i] == "--age" && i + 1 < args.length() {
-        age = @labguard.parse_number(args[i + 1])
-      } else if args[i] == "--sex" && i + 1 < args.length() {
-        sex = parse_sex(args[i + 1])
-      } else if args[i] == "--ref" {
+    let mut parse_error = ""
+    let mut i = 3
+    while i < args.length() {
+      let arg = args[i]
+      if arg == "--age" {
+        if i + 1 >= args.length() {
+          parse_error = "--age 缺少参数"
+        } else {
+          match @labguard.parse_number(args[i + 1]) {
+            Some(v) =>
+              if v >= 0.0 {
+                age = Some(v)
+              } else {
+                parse_error = "--age 必须是非负数字"
+              }
+            None => parse_error = "--age 参数无效：" + args[i + 1]
+          }
+        }
+        i = i + 2
+      } else if arg == "--sex" {
+        if i + 1 >= args.length() {
+          parse_error = "--sex 缺少参数"
+        } else {
+          match parse_sex(args[i + 1]) {
+            Some(s) => sex = Some(s)
+            None =>
+              parse_error = "--sex 参数无效（须 M 或 F）：" +
+                args[i + 1]
+          }
+        }
+        i = i + 2
+      } else if arg == "--ref" {
         auto_ref = true
-      } else if args[i] == "--audit" {
+        i = i + 1
+      } else if arg == "--audit" {
         audit = true
-      } else if args[i] == "--json" {
-        ()
-      } else if args[i] == "--md" {
-        ()
-      } else if args[i] == "--slip" {
-        ()
+        i = i + 1
+      } else if arg == "--json" || arg == "--md" || arg == "--slip" {
+        if format != "text" {
+          parse_error = "--json / --md / --slip 只能选择一个"
+        } else if arg == "--json" {
+          format = "json"
+        } else if arg == "--md" {
+          format = "md"
+        } else {
+          format = "slip"
+        }
+        i = i + 1
+      } else {
+        parse_error = "未知选项：" + arg
+        i = i + 1
       }
+      if !parse_error.is_empty() {
+        break
+      }
+    }
+    if !parse_error.is_empty() {
+      println(parse_error)
+      @env.exit(1)
+      return
+    }
+    if (auto_ref || audit) && (age is None || sex is None) {
+      println("--ref / --audit 需要同时给 --age 与 --sex")
+      @env.exit(1)
+      return
     }
     let code = run_check(path, format, age, sex, auto_ref, audit)
     if code != 0 {
@@ -379,6 +434,13 @@ async fn main {
   }
   println("未知命令：" + cmd)
   usage()
+  @env.exit(1)
+}
+
+///|
+/// 命令行参数/读取错误：打印原因并以 1 退出，避免自动化调用方误判成功。
+fn cli_error(message : String) -> Unit {
+  println(message)
   @env.exit(1)
 }
 
@@ -397,13 +459,13 @@ fn parse_sex(s : String) -> @labguard.Sex? {
 ///|
 fn run_calc(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println("用法：labguard calc <操作> ...（见 --help）")
+    cli_error("用法：labguard calc <操作> ...（见 --help）")
     return
   }
   let op = args[2]
   if op == "egfr_cys" {
     if args.length() < 6 {
-      println(
+      cli_error(
         "用法：labguard calc egfr_cys <胱抑素C mg/L> <年龄> <M|F>",
       )
       return
@@ -431,7 +493,7 @@ fn run_calc(args : Array[String]) -> Unit {
             )
         }
       _ =>
-        println(
+        cli_error(
           "参数无效（胱抑素C/年龄须为数字，性别须 M 或 F）",
         )
     }
@@ -439,7 +501,7 @@ fn run_calc(args : Array[String]) -> Unit {
   }
   if op == "egfr_crcys" {
     if args.length() < 7 {
-      println(
+      cli_error(
         "用法：labguard calc egfr_crcys <肌酐 μmol/L> <胱抑素C mg/L> <年龄> <M|F>",
       )
       return
@@ -468,7 +530,7 @@ fn run_calc(args : Array[String]) -> Unit {
             )
         }
       _ =>
-        println(
+        cli_error(
           "参数无效（肌酐/胱抑素C/年龄须为数字，性别须 M 或 F）",
         )
     }
@@ -476,7 +538,7 @@ fn run_calc(args : Array[String]) -> Unit {
   }
   if op == "egfr" {
     if args.length() < 6 {
-      println("用法：labguard calc egfr <肌酐 μmol/L> <年龄> <M|F>")
+      cli_error("用法：labguard calc egfr <肌酐 μmol/L> <年龄> <M|F>")
       return
     }
     match
@@ -500,7 +562,7 @@ fn run_calc(args : Array[String]) -> Unit {
             )
         }
       _ =>
-        println(
+        cli_error(
           "参数无效（肌酐/年龄须为数字，性别须 M 或 F）",
         )
     }
@@ -508,7 +570,7 @@ fn run_calc(args : Array[String]) -> Unit {
   }
   if op == "corrected_calcium" {
     if args.length() < 5 {
-      println(
+      cli_error(
         "用法：labguard calc corrected_calcium <总钙 mmol/L> <白蛋白 g/L>",
       )
       return
@@ -524,13 +586,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "anion_gap" {
     if args.length() < 6 {
-      println("用法：labguard calc anion_gap <Na> <Cl> <HCO3>")
+      cli_error("用法：labguard calc anion_gap <Na> <Cl> <HCO3>")
       return
     }
     match
@@ -549,13 +611,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "osmolarity" {
     if args.length() < 6 {
-      println(
+      cli_error(
         "用法：labguard calc osmolarity <Na> <血糖 mmol/L> <尿素 mmol/L>",
       )
       return
@@ -576,13 +638,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "hco3" {
     if args.length() < 5 {
-      println("用法：labguard calc hco3 <pH> <PaCO2 mmHg>")
+      cli_error("用法：labguard calc hco3 <pH> <PaCO2 mmHg>")
       return
     }
     match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
@@ -596,13 +658,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围（pH 6.5~8.0，PaCO2 0~200）")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "sbe" {
     if args.length() < 5 {
-      println("用法：labguard calc sbe <pH> <HCO3 mmol/L>")
+      cli_error("用法：labguard calc sbe <pH> <HCO3 mmol/L>")
       return
     }
     match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
@@ -616,13 +678,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "ca_p_product" {
     if args.length() < 5 {
-      println(
+      cli_error(
         "用法：labguard calc ca_p_product <总钙 mmol/L> <无机磷 mmol/L>",
       )
       return
@@ -638,13 +700,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围（总钙/无机磷须 >0）")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "hba1c-ifcc" {
     if args.length() < 4 {
-      println("用法：labguard calc hba1c-ifcc <HbA1c %>")
+      cli_error("用法：labguard calc hba1c-ifcc <HbA1c %>")
       return
     }
     match @labguard.parse_number(args[3]) {
@@ -661,13 +723,13 @@ fn run_calc(args : Array[String]) -> Unit {
           None =>
             println("输入超出范围（HbA1c 须 >0 且换算后非负）")
         }
-      None => println("参数无效")
+      None => cli_error("参数无效")
     }
     return
   }
   if op == "urine-protein" {
     if args.length() < 5 {
-      println(
+      cli_error(
         "用法：labguard calc urine-protein <尿蛋白 mg/dL> <24h 尿量 mL>",
       )
       return
@@ -686,13 +748,13 @@ fn run_calc(args : Array[String]) -> Unit {
           None =>
             println("输入超出范围（浓度须 ≥0、尿量须 >0）")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "ldl" {
     if args.length() < 6 {
-      println(
+      cli_error(
         "用法：labguard calc ldl <总胆固醇 mmol/L> <HDL-C mmol/L> <甘油三酯 mmol/L>",
       )
       return
@@ -716,13 +778,13 @@ fn run_calc(args : Array[String]) -> Unit {
               "输入不适用（TG 须 <4.5 mmol/L；TC>0、HDL/TG ≥0 且 TC > HDL-C 时结果非负）",
             )
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "na-corrected" {
     if args.length() < 5 {
-      println(
+      cli_error(
         "用法：labguard calc na-corrected <血钠 mmol/L> <血糖 mmol/L>",
       )
       return
@@ -741,13 +803,13 @@ fn run_calc(args : Array[String]) -> Unit {
               "输入不适用（血钠须 >0，血糖须 >5.55 mmol/L）",
             )
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "cga-risk" {
     if args.length() < 5 {
-      println("用法：labguard calc cga-risk <eGFR> <UACR mg/g>")
+      cli_error("用法：labguard calc cga-risk <eGFR> <UACR mg/g>")
       return
     }
     match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
@@ -765,13 +827,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入不适用（eGFR 须 >0，UACR 须 ≥0）")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "aa_gradient" {
     if args.length() < 6 {
-      println(
+      cli_error(
         "用法：labguard calc aa_gradient <PaO2 mmHg> <PaCO2 mmHg> <FiO2 0~1>",
       )
       return
@@ -792,13 +854,13 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围（FiO2 须在 0~1）")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
   if op == "pf_ratio" {
     if args.length() < 5 {
-      println("用法：labguard calc pf_ratio <PaO2 mmHg> <FiO2 0~1>")
+      cli_error("用法：labguard calc pf_ratio <PaO2 mmHg> <FiO2 0~1>")
       return
     }
     match (@labguard.parse_number(args[3]), @labguard.parse_number(args[4])) {
@@ -812,7 +874,7 @@ fn run_calc(args : Array[String]) -> Unit {
             )
           None => println("输入超出范围")
         }
-      _ => println("参数无效")
+      _ => cli_error("参数无效")
     }
     return
   }
@@ -826,7 +888,7 @@ fn run_calc(args : Array[String]) -> Unit {
 ///|
 fn run_interval(args : Array[String]) -> Unit {
   if args.length() < 5 {
-    println("用法：labguard interval <项目> <年龄（岁）> <M|F>")
+    cli_error("用法：labguard interval <项目> <年龄（岁）> <M|F>")
     return
   }
   let analyte = args[2]
@@ -859,7 +921,7 @@ fn run_interval(args : Array[String]) -> Unit {
             "该人群无覆盖（项目未收录，或年龄/性别不在标准范围）",
           )
       }
-    _ => println("参数无效（年龄须为数字，性别须 M 或 F）")
+    _ => cli_error("参数无效（年龄须为数字，性别须 M 或 F）")
   }
 }
 
@@ -869,7 +931,7 @@ async fn run_validate(args : Array[String]) -> Unit {
   //   validate <项目> <年龄> <M|F> <值1> <值2> ...       （命令行给值）
   //   validate <项目> <年龄> <M|F> --file <文件.csv>      （从 CSV 读值；每行一个数，或 "值" 列）
   if args.length() < 5 {
-    println(
+    cli_error(
       "用法：labguard validate <项目> <年龄> <M|F> <值1> <值2> ...  或  ... --file samples.csv",
     )
     return
@@ -933,14 +995,14 @@ async fn run_validate(args : Array[String]) -> Unit {
           )
       }
     }
-    _ => println("参数无效（年龄须为数字，性别须 M 或 F）")
+    _ => cli_error("参数无效（年龄须为数字，性别须 M 或 F）")
   }
 }
 
 ///|
 fn run_delta(args : Array[String]) -> Unit {
   if args.length() < 5 {
-    println(
+    cli_error(
       "用法：labguard delta <项目> <上次值> <本次值> [--cva N] [--z N]",
     )
     println(
@@ -1018,14 +1080,14 @@ fn run_delta(args : Array[String]) -> Unit {
           )
       }
     }
-    _ => println("参数无效（上次值/本次值须为数字）")
+    _ => cli_error("参数无效（上次值/本次值须为数字）")
   }
 }
 
 ///|
 fn run_proximity(args : Array[String]) -> Unit {
   if args.length() < 4 {
-    println(
+    cli_error(
       "用法：labguard proximity <值> <阈值> [--cvi N] [--cva N] [--k N]",
     )
     println("       cvi 默认 4.8（血钾）；cva 默认 1.0；k 默认 1")
@@ -1065,14 +1127,14 @@ fn run_proximity(args : Array[String]) -> Unit {
           )
       }
     }
-    _ => println("参数无效")
+    _ => cli_error("参数无效")
   }
 }
 
 ///|
 async fn run_audit(args : Array[String]) -> Unit {
   if args.length() < 5 {
-    println("用法：labguard audit <文件> <年龄> <M|F>")
+    cli_error("用法：labguard audit <文件> <年龄> <M|F>")
     println(
       "      文件每行：名称 | 数值 | 单位 | 仪器判定（↑/↓/高/低/正常/空）",
     )
@@ -1081,7 +1143,7 @@ async fn run_audit(args : Array[String]) -> Unit {
   let path = args[2]
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1090,14 +1152,14 @@ async fn run_audit(args : Array[String]) -> Unit {
       let r = @labguard.audit_items(text, age, sex)
       println(@labguard.audit_to_text(r))
     }
-    _ => println("参数无效（年龄须为数字，性别须 M 或 F）")
+    _ => cli_error("参数无效（年龄须为数字，性别须 M 或 F）")
   }
 }
 
 ///|
 fn run_diff(args : Array[String]) -> Unit {
   if args.length() < 7 {
-    println(
+    cli_error(
       "用法：labguard diff <项目> <年龄> <M|F> <本院低> <本院高> <值1> <值2> ...",
     )
     return
@@ -1122,7 +1184,7 @@ fn run_diff(args : Array[String]) -> Unit {
         None => println("该项目/人群未收录，或样本为空")
       }
     }
-    _ => println("参数无效")
+    _ => cli_error("参数无效")
   }
 }
 
@@ -1130,7 +1192,7 @@ fn run_diff(args : Array[String]) -> Unit {
 /// LIS 导入：读 HL7 v2 ORU 或 CSV → LabItem → 判定/危急值（可带 --age/--sex 派生）。
 async fn run_import(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println(
+    cli_error(
       "用法：labguard import <hl7|csvexport 文件> [--age N --sex M|F]",
     )
     return
@@ -1138,7 +1200,7 @@ async fn run_import(args : Array[String]) -> Unit {
   let path = args[2]
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1165,7 +1227,7 @@ async fn run_import(args : Array[String]) -> Unit {
 ///|
 fn run_pri(args : Array[String]) -> Unit {
   if args.length() < 5 {
-    println(
+    cli_error(
       "用法：labguard pri <当前值> <历史值1> <历史值2> ... [--cvi N --cva N]",
     )
     return
@@ -1230,7 +1292,7 @@ fn run_pri(args : Array[String]) -> Unit {
 ///|
 fn run_trend(args : Array[String]) -> Unit {
   if args.length() < 4 {
-    println(
+    cli_error(
       "用法：labguard trend <值1> <值2> <值3> ... [--cvi N --cva N]",
     )
     return
@@ -1274,7 +1336,7 @@ fn run_trend(args : Array[String]) -> Unit {
 ///|
 async fn run_mas(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println(
+    cli_error(
       "用法：labguard mas <检验结果文件>（4 列：名称|值|单位|参考范围）",
     )
     return
@@ -1282,7 +1344,7 @@ async fn run_mas(args : Array[String]) -> Unit {
   let path = args[2]
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1300,7 +1362,7 @@ async fn run_mas(args : Array[String]) -> Unit {
 ///|
 fn run_distfit(args : Array[String]) -> Unit {
   if args.length() < 4 {
-    println("用法：labguard distfit <值1> <值2> ...（≥8 个）")
+    cli_error("用法：labguard distfit <值1> <值2> ...（≥8 个）")
     return
   }
   let xs : Array[Double] = []
@@ -1320,7 +1382,7 @@ fn run_distfit(args : Array[String]) -> Unit {
 /// mc 子命令：概率/统计模拟（pi 估计、积分、bootstrap、置换检验）。
 fn run_mc(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println("用法：labguard mc <pi|int|boot|perm> <参数...>")
+    cli_error("用法：labguard mc <pi|int|boot|perm> <参数...>")
     println("  mc pi <n>                    估计 π（n 次采样）")
     println(
       "  mc int <n>                   蒙特卡洛积分 ∫0^1 x² dx（理论 1/3）",
@@ -1394,7 +1456,7 @@ fn run_mc(args : Array[String]) -> Unit {
           _ => println("分位数失败")
         }
       }
-      None => println("参数无效")
+      None => cli_error("参数无效")
     }
     return
   }
@@ -1411,13 +1473,13 @@ fn run_mc(args : Array[String]) -> Unit {
 /// clean 子命令：对 CSV 做清洗报告（解析 + 缺失/离群统计）。
 async fn run_clean(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println("用法：labguard clean <csv 文件>")
+    cli_error("用法：labguard clean <csv 文件>")
     return
   }
   let path = args[2]
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1438,7 +1500,7 @@ fn int_of(s : String) -> Int32 {
 /// validate-csv：对 CSV 做「校验」（内置示例规则；实际可按需扩展）。
 async fn run_validate_csv(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println("用法：labguard validate-csv <csv 文件>")
+    cli_error("用法：labguard validate-csv <csv 文件>")
     println(
       "      示例规则：首列 Required + 数值列 NonNegative（演示）",
     )
@@ -1447,7 +1509,7 @@ async fn run_validate_csv(args : Array[String]) -> Unit {
   let path = args[2]
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1463,7 +1525,7 @@ async fn run_validate_csv(args : Array[String]) -> Unit {
 /// cooccur：异常共现贝叶斯 —— 给定「已知异常」→ 建议关注（按 lift 降序）。
 fn run_cooccur(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println(
+    cli_error(
       "用法：labguard cooccur <异常1> <异常2> ...（如 ALT 血清钠）",
     )
     return
@@ -1487,14 +1549,14 @@ async fn run_lms(args : Array[String]) -> Unit {
     }
   }
   if path.is_empty() {
-    println(
+    cli_error(
       "用法：labguard lms --file <csv 文件>（第一列为数值，跳过表头）",
     )
     return
   }
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1545,14 +1607,14 @@ async fn run_refci(args : Array[String]) -> Unit {
     }
   }
   if path.is_empty() {
-    println(
+    cli_error(
       "用法：labguard refci --file <csv 文件>（第一列为数值）",
     )
     return
   }
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1587,7 +1649,7 @@ async fn run_refci(args : Array[String]) -> Unit {
 /// trans：参考区间转应用验证（CLSI EP28-A3c 的 20 人规则）。
 fn run_trans(args : Array[String]) -> Unit {
   if args.length() < 4 {
-    println("用法：labguard trans <超出人数 e> <样本数 n>")
+    cli_error("用法：labguard trans <超出人数 e> <样本数 n>")
     println(
       "      如：labguard trans 2 20 → 接受（CLSI EP28-A3c：e≤2）",
     )
@@ -1605,7 +1667,7 @@ fn run_trans(args : Array[String]) -> Unit {
         " → " +
         @labguard.trans_text(v),
       )
-    None => println("参数无效（需 0 ≤ e ≤ n 且 n > 0）")
+    None => cli_error("参数无效（需 0 ≤ e ≤ n 且 n > 0）")
   }
 }
 
@@ -1613,7 +1675,7 @@ fn run_trans(args : Array[String]) -> Unit {
 /// rcv-u：不确定度感知的 RCV —— 经典 RCV + 测量不确定度 u（U_rel/k）。
 fn run_rcv_u(args : Array[String]) -> Unit {
   if args.length() < 5 {
-    println("用法：labguard rcv-u <CVi%> <CVa%> <U_rel%> [k=2]")
+    cli_error("用法：labguard rcv-u <CVi%> <CVa%> <U_rel%> [k=2]")
     return
   }
   let cvi = parse_or(args[2], -1.0)
@@ -1621,7 +1683,7 @@ fn run_rcv_u(args : Array[String]) -> Unit {
   let u_rel = parse_or(args[4], -1.0)
   let k = if args.length() >= 6 { parse_or(args[5], 2.0) } else { 2.0 }
   match @labguard.standard_uncertainty(u_rel, k) {
-    None => println("参数无效")
+    None => cli_error("参数无效")
     Some(u) =>
       match
         (
@@ -1638,7 +1700,7 @@ fn run_rcv_u(args : Array[String]) -> Unit {
             @labguard.format_number(rc) +
             "%）",
           )
-        _ => println("参数无效")
+        _ => cli_error("参数无效")
       }
   }
 }
@@ -1662,12 +1724,14 @@ async fn run_hd(args : Array[String]) -> Unit {
     }
   }
   if path.is_empty() {
-    println("用法：labguard hd --file <csv 文件>（第一列为数值）")
+    cli_error(
+      "用法：labguard hd --file <csv 文件>（第一列为数值）",
+    )
     return
   }
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return
     }
   }
@@ -1714,7 +1778,7 @@ fn run_cdl(args : Array[String]) -> Unit {
     return
   }
   if args.length() < 5 {
-    println(
+    cli_error(
       "用法：labguard cdl <名称> <数值> <单位>（或 labguard cdl --list）",
     )
     println("      例：labguard cdl 血糖 7.2 mmol/L")
@@ -1737,7 +1801,7 @@ fn run_cdl(args : Array[String]) -> Unit {
 /// mv：多变量参考区域（2 变量）—— Mahalanobis D² vs χ²(2) 95%。
 fn run_mv(args : Array[String]) -> Unit {
   if args.length() < 9 {
-    println("用法：labguard mv <x1> <x2> <m1> <m2> <v1> <v2> <cov>")
+    cli_error("用法：labguard mv <x1> <x2> <m1> <m2> <v1> <v2> <cov>")
     println(
       "      例：labguard mv 6 150 4 140 1 1 0.5 → D²=112 → 超出",
     )
@@ -1753,7 +1817,7 @@ fn run_mv(args : Array[String]) -> Unit {
   match @labguard.mv_ref_2(x1, x2, m1, m2, v1, v2, cov) {
     Some(r) => println(r.note)
     None =>
-      println("协方差矩阵奇异（v1·v2 ≤ cov²）或参数无效")
+      cli_error("协方差矩阵奇异（v1·v2 ≤ cov²）或参数无效")
   }
 }
 
@@ -1761,7 +1825,7 @@ fn run_mv(args : Array[String]) -> Unit {
 /// mtest：多重检验 —— k 项化验「至少 1 项异常」的概率 + Bonferroni 阈值。
 fn run_mtest(args : Array[String]) -> Unit {
   if args.length() < 3 {
-    println("用法：labguard mtest <k项> [α=0.05]")
+    cli_error("用法：labguard mtest <k项> [α=0.05]")
     return
   }
   let k = int_of(args[2])
@@ -1787,7 +1851,7 @@ fn run_mtest(args : Array[String]) -> Unit {
         None => ()
       }
     }
-    None => println("参数无效")
+    None => cli_error("参数无效")
   }
 }
 
@@ -1806,7 +1870,7 @@ fn run_threshold_eval(cmd : String, args : Array[String]) -> Unit {
   }
   if cmd == "youden" {
     if args.length() < 3 {
-      println(
+      cli_error(
         "用法：labguard youden <阈值1,阈值2,...> --cases 7.5,8,9 --controls 4,5,6",
       )
       return
@@ -1829,13 +1893,13 @@ fn run_threshold_eval(cmd : String, args : Array[String]) -> Unit {
             )
           None => println("无结果")
         }
-      None => println("参数无效（需 cases/controls/阈值 均非空）")
+      None => cli_error("参数无效（需 cases/controls/阈值 均非空）")
     }
     return
   }
   // dca
   if args.length() < 4 {
-    println(
+    cli_error(
       "用法：labguard dca <阈值> <pt> --cases 7.5,8,9 --controls 4,5,6",
     )
     return
@@ -1853,7 +1917,7 @@ fn run_threshold_eval(cmd : String, args : Array[String]) -> Unit {
         @labguard.format_number(pt) +
         "）",
       )
-    None => println("参数无效")
+    None => cli_error("参数无效")
   }
 }
 
@@ -1875,7 +1939,7 @@ fn parse_csv_nums(s : String) -> Array[Double] {
 async fn read_col_nums(path : String) -> Array[Double]? {
   let text = @fs.read_text(path) catch {
     _ => {
-      println("读取文件失败：" + path)
+      cli_error("读取文件失败：" + path)
       return None
     }
   }
@@ -1913,7 +1977,7 @@ async fn run_robust(args : Array[String]) -> Unit {
     }
   }
   if path.is_empty() {
-    println(
+    cli_error(
       "用法：labguard robust --file <csv 文件>（第一列为数值）",
     )
     return
@@ -1937,7 +2001,7 @@ async fn run_impute(args : Array[String]) -> Unit {
     }
   }
   if path.is_empty() {
-    println(
+    cli_error(
       "用法：labguard impute --file <csv 文件>（第一列为数值；非数字/空 → 缺失）",
     )
     return
@@ -1970,7 +2034,7 @@ async fn run_impute(args : Array[String]) -> Unit {
 /// ii：个体性指数 —— 给定 CVi% 与 CVtot% → II = CVi/CVg + 判读。
 fn run_ii(args : Array[String]) -> Unit {
   if args.length() < 4 {
-    println(
+    cli_error(
       "用法：labguard ii <CVi%> <CVtot%>（如 labguard ii 4.8 12.7）",
     )
     return
@@ -1979,14 +2043,14 @@ fn run_ii(args : Array[String]) -> Unit {
   let cvtot = parse_or(args[3], -1.0)
   match @labguard.index_of_individuality(cvi, cvtot) {
     Some(r) => println(r.note)
-    None => println("参数无效（需 CVi>0、CVtot>CVi）")
+    None => cli_error("参数无效（需 CVi>0、CVtot>CVi）")
   }
 }
 
 ///|
 fn run_sigma(args : Array[String]) -> Unit {
   if args.length() < 5 {
-    println(
+    cli_error(
       "用法：labguard sigma <TEa%> <bias%> <CV%>（如 labguard sigma 7.5 2.0 1.5）",
     )
     return
@@ -1999,14 +2063,14 @@ fn run_sigma(args : Array[String]) -> Unit {
       println(r.note)
       println("  推荐质控规则：" + @labguard.sigma_qc_rule(r.sigma))
     }
-    None => println("参数无效（TEa>0、CV>0）")
+    None => cli_error("参数无效（TEa>0、CV>0）")
   }
 }
 
 ///|
 fn run_ba(args : Array[String]) -> Unit {
   if args.length() < 4 {
-    println("用法：labguard ba <A:1,2,3> <B:1.1,2.1,2.9>")
+    cli_error("用法：labguard ba <A:1,2,3> <B:1.1,2.1,2.9>")
     return
   }
   let a = parse_csv_nums_ba(args[2])
@@ -2019,7 +2083,7 @@ fn run_ba(args : Array[String]) -> Unit {
         None => ()
       }
     }
-    None => println("参数无效（需两组等长且 n≥2）")
+    None => cli_error("参数无效（需两组等长且 n≥2）")
   }
 }
 

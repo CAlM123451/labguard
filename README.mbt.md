@@ -3,7 +3,7 @@
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
 [![mooncakes](https://img.shields.io/badge/mooncakes-0.12.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
 [![tests](https://img.shields.io/badge/tests-450%20%C3%97%204%20backends-brightgreen)](#)
-[![coverage](https://img.shields.io/badge/coverage-100%25%20(3388%2F3388)-brightgreen)](#)
+[![coverage](https://img.shields.io/badge/coverage-100%25%20(3460%2F3460)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **医学检验参考值与危急值判定库（MoonBit 库 + CLI）**
@@ -17,7 +17,7 @@
 > 同一份血、两套标准、两个结论 —— 仪器按本院 3.5-5.5 判「正常」，按国标 WS/T 404 是「高」。这种「仪器 vs 国标」的对照，LIS 不会做。
 > 详见 [docs/POSITIONING.md](docs/POSITIONING.md) 与 [docs/SCENARIOS.md](docs/SCENARIOS.md)。
 
-> **实测数字（可复现，脚本在 `scripts/`）**：450 测试 × 4 后端 · 库包覆盖率 **100%**（3388/3388）· 边界扫描 59 阈值 236 点 **0 mismatch** · 单位/全角扫描 31 条 **31/31** · 对拍 1000 组 **0 差异** · **JS 接口模糊测试 33,074 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 42 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> **实测数字（可复现，脚本在 `scripts/`）**：450 测试 × 4 后端 · 库包覆盖率 **100%**（3460/3460）· 边界扫描 59 阈值 236 点 **0 mismatch** · 单位/全角扫描 31 条 **31/31** · 对拍 1000 组 **0 差异** · **JS 接口模糊测试 33,040 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 42 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
 > 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000` · `node scripts/fuzz_js_api.mjs` · `python scripts/cross_check_js.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
@@ -56,7 +56,7 @@
 | | |
 |---|---|
 | **是什么** | 临床检验「参考区间 + 危急值」判定库（MoonBit 库 + CLI）：输入 `名称｜数值｜单位｜参考范围` → 低/正常/高 + 危急值 + 临近预警 |
-| **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3388/3388）· 42 规则 · 34 分析物 / 70 条区间 · 75 份文档 · 0.12.0 |
+| **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3460/3460）· 42 规则 · 34 分析物 / 70 条区间 · 75 份文档 · 0.13.0 候选 |
 | **三线架构** | `labguard`（医疗）· `mc`（通用统计模拟）· `clean`（CSV 清洗/校验）—— 同一 module，三个 `moon add` 入口 |
 | **方法学 15 块** | LMS · BPRI · refineR · 样本量 · 置信区间 · 转应用 · 不确定度 RCV · HD 分位 · CDL vs RI · 多变量参考区域 · 多重检验 · Youden/DCA · 个体性指数 II · 六西格玛 Σ · Bland-Altman → [docs/METHODS_OVERVIEW.md](docs/METHODS_OVERVIEW.md) |
 | **凭什么信** | 对拍 1000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **3.3 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · **边界扫描 236 点 0 mismatch** · 43 个已修 bug（15 条证据）→ [docs/EVIDENCE.md](docs/EVIDENCE.md) |
@@ -72,7 +72,7 @@
 
 | Job | 系统 | 跑什么 |
 |---|---|---|
-| `full` | ubuntu | `moon check --deny-warn` → `moon fmt` 无 diff → **`moon build --target all`** → **`moon build --target native --release`** → `moon test --deny-warn --target all` → `moon info` 接口基线 → 覆盖率（按包）→ 边界扫描 → 对拍 → JS 构建 + fuzz + CLI↔JS parity → bench → 蒙特卡洛 |
+| `full` | ubuntu | `moon check --deny-warn` → `moon fmt` 无 diff → **`moon build --target all`** → **`moon build --target native --release`** → `moon test --deny-warn --target all` → `moon info` 接口基线 → 覆盖率（按包）→ 边界扫描 → 单位/全角/BUN 扫描 → **CLI 验收（13 项）** → 对拍 → JS 构建 + fuzz + CLI↔JS parity → bench → RCV/CPS/PRI 模拟验证 |
 | `minimal` | macos / windows | `moon check --deny-warn` → `moon fmt` 无 diff → **`moon test --deny-warn --target all`** → **`moon test --target all --release`** |
 
 - **测试 = 450 × 4 后端**（wasm / wasm-gc / js / native），`--release` 模式下再跑一遍（共 8 轮）；
@@ -99,7 +99,7 @@
 
 > 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.12.0. 2026. https://github.com/CAlM123451/labguard
 
-发布说明见 [docs/RELEASE_NOTES_0.12.0.md](docs/RELEASE_NOTES_0.12.0.md)（上一版 [0.9.0](docs/RELEASE_NOTES_0.9.0.md)）。
+发布说明：当前源码为 **0.13.0 候选版**（尚未发布，见 [0.13.0 候选说明](docs/RELEASE_NOTES_0.13.0.md)）；mooncakes 已发布版为 [0.12.0](docs/RELEASE_NOTES_0.12.0.md)。
 
 ## 文档导航
 
@@ -155,7 +155,7 @@ NHANES 当总体 × n=20..200 × 2000 次：**HD 小样本 SD 略小、但覆盖
 
 ## 参考限的 90% 置信区间（二项秩法，CLSI EP28-A3c）
 
-`labguard refci --file`：n=120、p=0.025 的 95% CI = **秩区间 [1,7]**（覆盖 96.8%）；n=20 时**不存在**；n=400 → [6,18]。详见 [docs/REF_CI.md](docs/REF_CI.md)。
+`labguard refci --file`：n=120、p=0.025 的 95% CI = **秩区间 [1,10]**（真实覆盖 95.12%）；n=20 时**不存在**；n=400 → [5,18]。详见 [docs/REF_CI.md](docs/REF_CI.md)。
 
 ## 参考区间「样本量要多少」— GPU 实验（Wellek 2014 / CLSI n≥120）
 
@@ -199,7 +199,7 @@ NHANES 26,673 人当总体 × 9 种 n × 2000 次抽样：**n=20 覆盖率仅 90
 |---|---|---|---|
 | **通用** | `mc/` | PCG32 随机数、6 分布采样、normal_cdf/ppf、蒙特卡洛 π/积分、bootstrap、置换检验 | 134/134 |
 | **清洗** | `clean/` | CSV 健壮解析 + 缺失/离群 + 清洗报告 + **规则校验 validate**（必填/范围/枚举/唯一/非负） | 329/329 |
-| **医疗** | `labguard/` | 42 规则 / 34 分析物 70 条区间 / 10 自研算法 / 10 项 GPU 验证 | 2925/2925 |
+| **医疗** | `labguard/` | 42 规则 / 34 分析物 70 条区间 / 10 自研算法 / 10 项 GPU 验证 | 2997/2997 |
 
 **三包全 100% 覆盖，450 测试 × 4 后端**。详见 [docs/MC_CLEAN.md](docs/MC_CLEAN.md)。
 
@@ -243,7 +243,7 @@ moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M
   ...
 ```
 
-> 不需要手填参考范围：`--ref` 会按年龄/性别从 **WS/T 404 / 780** 表补全（`血清钾 → 3.5-5.3`）。
+> 不需要手填参考范围：`--ref` 会按年龄/性别从 **WS/T 404 / 780** 表补全（`血清钾 → 3.5-5.3`）。为避免跨量纲误判，仅空单位或与标准区间同单位的条目会自动补全；其它单位保持「无法判定」，请先明确换算。
 
 ## 安装与运行
 
@@ -259,11 +259,13 @@ moon run cmd/main -- check examples/sample.txt --md
 moon run cmd/main -- rules
 ```
 
-作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.12.0`）：
+作为库引用（mooncakes 已发布版为 `CAlM123451/labguard@0.12.0`）：
 
 ```bash
 moon add CAlM123451/labguard
 ```
+
+> 当前仓库源码版本为 **0.13.0 候选版**，尚未发布；执行 `moon add` 仍获取已发布的 0.12.0，待后续正式发布后才会提供 0.13.0。
 
 ## CLI 用法
 
@@ -297,12 +299,12 @@ labguard interval <项目> <年龄> <M|F>                               按国�
 labguard validate <项目> <年龄> <M|F> <值1> <值2> ...             按 WS/T 402 验证参考区间（≥20 个样本）
 labguard validate <项目> <年龄> <M|F> --file samples.csv        从 CSV 读样本值
 labguard delta <项目> <上次值> <本次值> [--cva N] [--z N]         RCV / Δ差异检查
-labguard --version                  显示版本（0.12.0）
+labguard --version                  显示版本（0.13.0）
 labguard --help                     显示帮助
 ```
 
 `--age/--sex` 给定时，`check` 会在报告末尾**自动派生** eGFR / 校正钙 / AG / 渗透压（缺项标「未计算：缺 X」）；
-`--ref` 会用中国标准区间给 `参考范围` 为空的条目**自动补全**（已有 range 的条目保持原样）。
+`--ref` 会用中国标准区间给 `参考范围` 为空的条目**自动补全**（已有 range 的条目保持原样）。仅空单位或与标准区间同单位的条目参与补全；其它单位不会直接与标准区间比较，避免跨量纲误判。
 
 **输入格式**：每行一条检验结果，`|`、Tab 或逗号分隔，四列 `名称 | 数值 | 单位 | 参考范围`。
 以 `#` 开头的行与空行会被忽略；只有两列时单位、参考范围留空。
@@ -385,6 +387,7 @@ C反应蛋白 | 待复查 | mg/L | 0-10
 | `judge_item(item) -> Judgement?` | 单条判定，附依据文本；值或范围无法解析时 `None` |
 | `assess_critical(item) -> CriticalAssessment` | 危急值评估：`hit`（命中） / `verify`（需核实） |
 | `convert_to_standard(rule_id, value, unit) -> NormalizedUnit?` | 单位换算到规则标准单位 |
+| `normalize_interval_value(name, row, value, unit) -> NormalizedUnit?` | 按国标区间与 BUN 口径换算，异量纲返回 `None` |
 | `analyze(items) -> Report` | 批量判定 + 汇总计数 + 危急值清单 |
 | `report_to_text(report)` / `report_to_json(report)` / `report_to_markdown(report)` | 文本 / JSON / Markdown 报告 |
 | `parse_items(text) -> Array[LabItem]` | 解析 `名称 \| 数值 \| 单位 \| 范围` 文本 |
@@ -650,7 +653,7 @@ moon bench --target native -p CAlM123451/labguard/labguard
 moon test --target all
 ```
 
-当前 **450** 个测试，库包行覆盖率 **100%**（`moon coverage`：2925/2925），四个后端（wasm / wasm-gc / js / native）全部通过：
+当前 **450** 个测试，库包行覆盖率 **100%**（`moon coverage`：2997/2997），四个后端（wasm / wasm-gc / js / native）全部通过：
 
 - 参考范围解析（基本区间、波浪号/破折号/空格、上下限写法、负数区间、非法输入、规范化回显、数字格式化）
 - 判定（区间边界、开闭边界、无法解析）

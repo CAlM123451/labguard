@@ -37,7 +37,9 @@ fn binom_logpmf(n : Int32, k : Int32, p : Double) -> Double {
 
 ///|
 /// 给定排序样本、百分位 p、置信水平 alpha（如 0.05 → 95% CI），
-/// 找到「秩区间 [r_low, r_high]」使 P(Bin(n,p) ∈ [r_low−1, r_high−1]) 首次 ≥ 1−α。
+/// 找到「秩区间 [r_low, r_high]」使真实分位点的覆盖概率首次 ≥ 1−α。
+/// 若 K~Bin(n,p) 是不超过真实分位点的样本数，覆盖事件是
+/// `r_low <= K <= r_high-1`（不是从 r_low−1 开始）。
 /// 返回 RefCi?（n 太小/参数非法 → None）。
 pub fn ref_limit_ci(
   sorted : Array[Double],
@@ -45,30 +47,34 @@ pub fn ref_limit_ci(
   alpha : Double,
 ) -> RefCi? {
   let n = sorted.length()
-  if n < 10 || p <= 0.0 || p >= 1.0 || alpha <= 0.0 || alpha >= 1.0 {
+  if n < 10 ||
+    !p.is_finite() ||
+    !alpha.is_finite() ||
+    p <= 0.0 ||
+    p >= 1.0 ||
+    alpha <= 0.0 ||
+    alpha >= 1.0 {
     return None
   }
   let target = 1.0 - alpha
-  // 用正态近似给初值：r ≈ n·p ± z·√(n·p·(1−p))；但这里直接扫描秩区间（n 小，O(n) 可行）
-  // 对每个 r_low（1..n），累加 Bin(n,p) 从 r_low−1 起的概率，直到 ≥ target → 得 r_high
+  // K~Bin(n,p) 表示不超过真实分位点的样本数；[X_(rl), X_(ru)] 覆盖它
+  // 当且仅当 rl <= K <= ru-1。ru 最大为 n，因此 K 最多累加到 n-1。
   let mut best_l = 1
   let mut best_u = n
   let mut best_prob = 0.0
-  // 中心：k0 ≈ floor(n·p)
   let k0 = (n.to_double() * p).to_int()
   for rl in 1..<=k0 {
-    // 累加 prob from rl−1 to k∞ 再对称扩展
     let mut acc = 0.0
-    let mut hi = rl - 1
-    while hi <= n && acc < target {
+    let mut hi = rl
+    while hi < n && acc < target {
       acc = acc + @math.exp(binom_logpmf(n, hi, p))
       hi = hi + 1
     }
     if acc >= target {
-      let cand_u = hi - 1 // 上界（k 的最大值）
-      // 区间宽度：cand_u − (rl−1)；取最窄的
-      let width = cand_u - (rl - 1)
-      let best_width = best_u - (best_l - 1)
+      // 最后累加的 K 是 hi-1，所以次序统计量上秩 ru=(hi-1)+1=hi。
+      let cand_u = hi
+      let width = cand_u - rl
+      let best_width = best_u - best_l
       if width <= best_width {
         best_l = rl
         best_u = cand_u
@@ -80,10 +86,8 @@ pub fn ref_limit_ci(
   if best_prob < target {
     return None
   }
-  // 映射到 1-based 次序统计量（k = r−1 → r = k+1）
   let r_low = best_l
-  // 秩区间上界不能超过 n（p 接近 1 时 best_u 可能 = n → r_high = n+1 → 钳到 n）
-  let r_high = if best_u + 1 > n { n } else { best_u + 1 }
+  let r_high = best_u
   let low_idx = r_low - 1
   let high_idx = r_high - 1
   Some({

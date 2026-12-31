@@ -900,14 +900,18 @@ fn interval_table() -> Array[IntervalRow] {
 ///|
 /// 项目别名归一化（把中文名/常用缩写映射到 analyte 标识）。
 pub fn analyte_key(raw : String) -> String {
-  // 先全角→半角（`ＡＬＴ` → `alt`、`Ｃ反应蛋白` → `c反应蛋白`），再去空白
-  let k = to_halfwidth(raw.trim().to_owned()).to_lower()
-  let compact = k.replace(old=" ", new="").replace(old="　", new="")
+  // 与危急值路径共用同一名称归一化：全角→半角、去除全部空白、转小写。
+  let compact = name_key(raw)
   match compact {
     "血清钾" | "血钾" | "钾" | "k" | "k+" => "potassium"
     "血清钠" | "血钠" | "钠" | "na" | "na+" => "sodium"
     "血清氯" | "血氯" | "氯" | "cl" | "cl-" => "chloride"
-    "血清尿素" | "尿素" | "尿素氮" | "bun" | "urea" => "urea"
+    "血清尿素"
+    | "尿素"
+    | "尿素氮"
+    | "bun"
+    | "urea"
+    | "bloodureanitrogen" => "urea"
     "血清肌酐" | "肌酐" | "crea" | "cr" | "scr" => "creatinine"
     "血清总钙" | "血钙" | "总钙" | "钙" | "ca" | "ca2+" => "calcium"
     "无机磷" | "血清无机磷" | "磷" | "ip" | "p" => "phosphate"

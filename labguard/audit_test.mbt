@@ -30,15 +30,50 @@ test "audit：仪器判「高」但国标判正常 → 不一致（例：血钾 
 }
 
 ///|
-test "audit：一致 + 未覆盖 混合" {
-  let text = "血清钾 | 6.0 | mmol/L | 高\n血清钠 | 140 | mmol/L | 正常\n未知项目 | 1 | x | ↑\n"
+test "audit：一致 + 等价单位换算 + 异量纲/未知项目未覆盖" {
+  let text = "血清钾 | 6.0 | mmol/L | 高\n血清钠 | 140 | mmol/L | 正常\n未知项目 | 1 | x | ↑\n血糖 | 100 | mg/dL | 正常\n血糖 | 100 | g/dL | 正常\n尿素氮 | 14 | mg/dL | 正常\nBlood Urea Nitrogen | 14 | mg/dL | 正常\n总胆红素 | 1 | mg/dL | 正常\n无机磷 | 3.097 | mg/dL | 正常\nHCO3 | 24 | mEq/L | 正常\n"
   let r = @labguard.audit_items(text, 30.0, @labguard.Male)
-  assert_eq(r.total, 3)
-  assert_eq(r.consistent, 2)
+  assert_eq(r.total, 10)
+  assert_eq(r.consistent, 8)
   assert_eq(r.inconsistent, 0)
-  assert_eq(r.uncovered, 1)
+  assert_eq(r.uncovered, 2)
   assert_eq(r.rows[2].verdict, "未覆盖")
   assert_true(r.rows[2].ours is None)
+  // 100 mg/dL ÷18.018 ≈ 5.55 mmol/L，按国标应正常，而不是误判高。
+  assert_eq(r.rows[3].verdict, "一致")
+  assert_eq(r.rows[3].ours, Some(@labguard.NormalN))
+  assert_true(r.rows[3].note.contains("结果换算为"))
+  // g/dL 不是本库支持的血糖单位，安全走未覆盖，不直接比较数值。
+  assert_eq(r.rows[4].verdict, "未覆盖")
+  assert_true(r.rows[4].ours is None)
+  // 尿素氮 14 mg/dL ÷2.8 = 尿素 5 mmol/L，覆盖 BUN 专用换算路径。
+  assert_eq(r.rows[5].verdict, "一致")
+  assert_eq(r.rows[5].ours, Some(@labguard.NormalN))
+  assert_eq(r.rows[6].verdict, "一致")
+  assert_eq(r.rows[6].ours, Some(@labguard.NormalN))
+  // analyte ID 与单位规则 ID 不同名时也要正确换算。
+  assert_eq(r.rows[7].verdict, "一致")
+  assert_eq(r.rows[8].verdict, "一致")
+  assert_eq(r.rows[9].verdict, "一致")
+  // 即使区间表元数据与换算结果量纲不一致，也必须拒绝判定。
+  let inconsistent_row : @labguard.IntervalRow = {
+    analyte: "glucose",
+    label: "测试项目",
+    unit: "mg/dL",
+    low: 70.0,
+    high: 99.0,
+    age_min: 18.0,
+    age_max: 130.0,
+    sex: "any",
+    source: "测试",
+    loinc: "-",
+  }
+  assert_true(
+    @labguard.normalize_interval_value(
+      "血糖", inconsistent_row, 5.5, "mmol/L",
+    )
+    is None,
+  )
 }
 
 ///|

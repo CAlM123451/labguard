@@ -6,3 +6,5 @@ target
 .moonagent/
 *.coverage
 data/
+__pycache__/
+*.py[cod]

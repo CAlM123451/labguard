@@ -48,6 +48,10 @@ def main():
         print("moon bench 运行失败:", e)
         return 2
     text = out.stdout + "\n" + out.stderr
+    if out.returncode != 0:
+        print(f"moon bench 运行失败（退出码 {out.returncode}）；原始输出末尾：")
+        print(text[-800:])
+        return 2
     # 行形如: judge_value x1000       43.25 µs ± 922.32 ns    41.65 µs …
     pat = re.compile(r"^\s*(.+?)\s{2,}([\d.]+)\s*(ns|µs|us|ms|s)\s*±", re.M)
     rows = pat.findall(text)
@@ -56,17 +60,26 @@ def main():
         print(text[-800:])
         return 2
     bad = 0
+    seen = set()
     print(f"{'基准':<28}{'mean':>12}{'阈值':>10}  判定")
     for name, num, unit in rows:
         name = name.strip()
         if name not in THRESHOLDS_MS:
             continue
+        if name in seen:
+            print(f"基准重复出现：{name}")
+            return 2
+        seen.add(name)
         ms = to_ms(num, unit)
         thr = THRESHOLDS_MS[name]
         ok = ms <= thr
         if not ok:
             bad += 1
         print(f"{name:<28}{ms:>9.3f} ms{thr:>8.1f} ms  {'OK' if ok else 'FAIL（量级回退）'}")
+    missing = sorted(set(THRESHOLDS_MS) - seen)
+    if missing:
+        print("\n缺少基准结果（可能改名、删除或未执行）：" + "、".join(missing))
+        return 2
     if bad:
         print(f"\n{bad} 项超过阈值 → 可能有性能回退")
         return 1

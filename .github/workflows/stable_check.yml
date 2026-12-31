@@ -4,7 +4,9 @@ on:
   push:
     branches:
       - main
-  # 仅 main 的 push 触发（无 PR 流程）；需要手动跑时用 workflow_dispatch
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -59,6 +61,12 @@ jobs:
       - name: boundary scan (59 thresholds x 4 offsets, op check)
         run: python3 scripts/boundary_scan.py
 
+      - name: unit/full-width/BUN scan
+        run: python3 scripts/unit_scan.py
+
+      - name: CLI acceptance (exit codes + audit units + option order)
+        run: python3 scripts/cli_acceptance.py
+
       - name: cross-check (python reference, 200 cases)
         run: python3 scripts/cross_check.py 200
 
@@ -84,7 +92,13 @@ jobs:
           python3 -m pip install --quiet numpy
           python3 scripts/rCV_monte_carlo.py
 
-  # ===== 最小跨平台检查（mac / windows）：只跑 check + fmt，确认能编译、格式一致 =====
+      - name: cps validation (1e6 sim)
+        run: python3 scripts/cps_validate.py 1000000
+
+      - name: pri coverage validation (1e6 sim)
+        run: python3 scripts/pri_validate.py 1000000
+
+  # ===== 跨平台检查（mac / windows）：check + fmt + debug/release 全后端测试 =====
   minimal:
     name: minimal (${{ matrix.os }})
     strategy:
@@ -116,15 +130,3 @@ jobs:
 
       - name: moon test --release (all targets)
         run: moon test --target all --release
-
-      - name: cps validation (1e6 sim, ubuntu only)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          python3 -m pip install --quiet numpy
-          python3 scripts/cps_validate.py 1000000
-
-      - name: pri coverage validation (1e6 sim, ubuntu only)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          python3 -m pip install --quiet numpy
-          python3 scripts/pri_validate.py 1000000

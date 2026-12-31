@@ -14,6 +14,10 @@ import math
 import sys
 import numpy as np
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 10_000_000
 rng = np.random.default_rng(20261226)
 

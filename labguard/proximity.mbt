@@ -38,10 +38,17 @@ pub fn fluctuation_scale(value : Double, cva : Double, cvi : Double) -> Double? 
     return None
   }
   let v = @math.pow(cva * cva + cvi * cvi, 0.5)
-  if v <= 0.0 {
+  if !v.is_finite() || v <= 0.0 {
     return None
   }
-  Some(value * v / 100.0)
+  // 先除以 100，避免 value*v 在最终结果仍可表示时提前溢出。
+  let scale = value * (v / 100.0)
+  // 有限输入的乘法仍可能溢出；不能让 Infinity 进入报告或 JSON。
+  if scale.is_finite() && scale > 0.0 {
+    Some(scale)
+  } else {
+    None
+  }
 }
 
 ///|
@@ -63,7 +70,12 @@ pub fn proximity_steps(
         } else {
           value - threshold
         }
-        Some(d / s)
+        let rd = d / s
+        if d.is_finite() && rd.is_finite() && rd >= 0.0 {
+          Some(rd)
+        } else {
+          None
+        }
       }
   }
 }
@@ -104,7 +116,7 @@ pub fn crossing_probability(
         //   旧版误用「连续监测反射原理 2·Φ̄(RD/√k)」→ 偏高一倍：5.5→6.0 k=1 给 6.37%，
         //   实际 3.18%）。
         let p1 = upper_tail(rd)
-        // p1 = Φ̄(RD) ∈ (0, 0.5]（RD>0）；p = 1−(1−p1)^k ∈ (0,1) —— 无需钳位
+        // proximity_steps 已保证 RD 有限且 >=0；k>0 时结果必在 [0,1]。
         Some(1.0 - @math.pow(1.0 - p1, k.to_double()))
       }
   }

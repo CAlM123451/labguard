@@ -117,8 +117,11 @@ pub fn convert_to_standard(
         u == "10^3/ul" ||
         u == "x10^3/ul" {
         Some({ value, converted: false, unit: "*10^9/L", })
-      } else if u == "/ul" || (u == "/l" && value > 1000000.0) {
+      } else if u == "/ul" {
         Some({ value: value / 1000.0, converted: true, unit: "*10^9/L", })
+      } else if u == "/l" {
+        // 裸 /L 是个数每升：1 ×10⁹/L = 10⁹/L，不能按 /µL 的比例换算。
+        Some({ value: value / 1000000000.0, converted: true, unit: "*10^9/L", })
       } else {
         None
       }
@@ -232,8 +235,11 @@ pub fn convert_to_standard(
         u == "10^3/ul" ||
         u == "x10^3/ul" {
         Some({ value, converted: false, unit: "*10^9/L", })
-      } else if u == "/ul" || (u == "/l" && value > 1000000.0) {
+      } else if u == "/ul" {
         Some({ value: value / 1000.0, converted: true, unit: "*10^9/L", })
+      } else if u == "/l" {
+        // 裸 /L 是个数每升：1 ×10⁹/L = 10⁹/L，不能按 /µL 的比例换算。
+        Some({ value: value / 1000000000.0, converted: true, unit: "*10^9/L", })
       } else {
         None
       }
@@ -430,8 +436,11 @@ pub fn convert_to_standard(
         u == "10^3/ul" ||
         u == "x10^3/ul" {
         Some({ value, converted: false, unit: "*10^9/L", })
-      } else if u == "/ul" || (u == "/l" && value > 1000000.0) {
+      } else if u == "/ul" {
         Some({ value: value / 1000.0, converted: true, unit: "*10^9/L", })
+      } else if u == "/l" {
+        // 裸 /L 是个数每升：1 ×10⁹/L = 10⁹/L，不能按 /µL 的比例换算。
+        Some({ value: value / 1000000000.0, converted: true, unit: "*10^9/L", })
       } else {
         None
       }

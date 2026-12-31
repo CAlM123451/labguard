@@ -1,3 +1,6 @@
 #!/bin/sh
 
-moon check
+set -e
+moon fmt --check
+moon check --deny-warn
+moon test --deny-warn --target native

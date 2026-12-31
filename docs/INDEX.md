@@ -17,7 +17,7 @@
 | **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 17,818 有效行 / 450 测试） |
 | **02 技术贡献与攻关** | `docs/DESIGN.md`（取舍：不猜/开闭边界/负数区间/单位换算）、`docs/CLINICAL.md`（公式与争议）、`docs/BUGS_FOUND.md`（修过的 27 个真实缺陷 + 2026-12-29 新增 6 条） |
 | **03 生态增量** | `docs/ECOSYSTEM_REVIEW.md`（查重：mooncakes 无同款 + 价值 3 句话）、`docs/COMPARISON.md`（vs LIS/Python 对照） |
-| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2925/2925） |
+| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2997/2997） |
 
 ## 全部文档
 
@@ -56,7 +56,7 @@
 | `docs/COMPARISON.md` | 与 LIS 硬编码 / Python 手写的对比 |
 | `docs/CROSSCHECK.md` | 独立 Python 参考实现对拍 |
 | `docs/CROSSCHECK_JS.md` | **CLI ↔ 浏览器端 JS 模块端到端对拍**（1,000 行 / 2,456 条全一致） |
-| `docs/FUZZ_JS_API.md` | **JS 接口模糊测试 33,074 次**（抓到 2 个 JSON 转义 bug） |
+| `docs/FUZZ_JS_API.md` | **JS 接口模糊测试 33,040 次**（抓到 2 个 JSON 转义 bug） |
 | `docs/CPS_REAL_WORLD.md` | 真实人群的 CPS 暴露率（NHANES 5,896 人：危急值 0.47% / 临近 1.81%） |
 | `docs/MONTE_CARLO.md` | RCV 假阳性率的蒙特卡洛验证（20 万次） |
 | `docs/BIG_MC.md` | 1000 万次蒙特卡洛（4090 服务器） |
@@ -95,6 +95,7 @@
 | `docs/REF_CI.md` | 参考限的 90% 置信区间（二项秩法）—— CLSI EP28-A3c 要求报告 |
 | `docs/RELEASE_NOTES_0.11.0.md` | labguard v0.11.0 发布说明 |
 | `docs/RELEASE_NOTES_0.12.0.md` | labguard v0.12.0 发布说明 |
+| `docs/RELEASE_NOTES_0.13.0.md` | labguard **v0.13.0 候选版**说明（尚未发布；含 12-31 两轮正确性修复） |
 | `docs/RESEARCH_BPRI_AGE.md` | 科研报告：贝叶斯个体化参考区间（BPRI）+ 年龄连续参考区间 |
 | `docs/SAMPLE_SIZE.md` | 参考区间「样本量要多少」—— GPU 实验（NHANES 26,673 人当总体） |
 | `docs/THRESHOLD_EVAL.md` | 阈值评价：Youden 指数 + 决策曲线分析（DCA） |
@@ -109,6 +110,7 @@ moon run cmd/main -- check examples/case_demo.txt --ref --age 62 --sex M   # 综
 moon run cmd/main -- rules-src                            # 42 条规则 + 出处
 python scripts/boundary_scan.py                           # 59 阈值 × 4 偏移，0 mismatch
 python scripts/unit_scan.py                               # 全角/单位/BUN 31 条，31/31
+python scripts/cli_acceptance.py                          # CLI 退出码 / audit 单位 / 选项顺序 13 项
 moon run cmd/main -- validate 血清钾 30 M <20 个值...>    # WS/T 402 验证
 python scripts/cross_check.py 1000                        # 对拍 1000 组
 moon bench --target native -p CAlM123451/labguard/labguard  # 基准

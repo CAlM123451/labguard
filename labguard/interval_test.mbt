@@ -283,6 +283,7 @@ test "analyte_key：尿素/尿素氮/BUN 全部别名" {
   assert_eq(@labguard.analyte_key("尿素氮"), "urea")
   assert_eq(@labguard.analyte_key("BUN"), "urea")
   assert_eq(@labguard.analyte_key("urea"), "urea")
+  assert_eq(@labguard.analyte_key("Blood Urea Nitrogen"), "urea")
 }
 
 ///|

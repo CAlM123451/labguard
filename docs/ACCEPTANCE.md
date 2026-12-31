@@ -70,9 +70,9 @@
 | `report.mbt` | 225/225 | `sigma.mbt` | 31/31 | `threshold_eval.mbt` | 38/38 |
 | `transference.mbt` | 27/27 | `units.mbt` | 232/232 |  |  |
 
-**库包合计 2925/2925 = 100%**（29 个文件；`types.mbt` 0/0 为纯类型定义，不计）
+**库包合计 2997/2997 = 100%**（29 个文件；`types.mbt` 0/0 为纯类型定义，不计）
 
-三包合计：labguard 2925 + mc 134 + clean 329 = **3388/3388 = 100%**。
+三包合计：labguard 2997 + mc 134 + clean 329 = **3460/3460 = 100%**。
 
 （CLI `cmd/main/main.mbt` 与 `demo/demo.mbt` 不计入库包覆盖率；它们由端到端对拍 / JS fuzz 覆盖。）
 
@@ -108,11 +108,11 @@ moon test --target all --release → 450 passed / 0 failed（4 后端）
 moon build --target all          → wasm / wasm-gc / js / native 产出
 moon build --target native --release → ok
 moon fmt                         → no work to do（无 diff）
-moon coverage report -f summary -p CAlM123451/labguard/labguard → 2925/2925 = 100%
+moon coverage report -f summary -p CAlM123451/labguard/labguard → 2997/2997 = 100%
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M
 python scripts/boundary_scan.py  → 59 阈值 × 4 偏移 = 236 点，0 mismatch
 python scripts/unit_scan.py      → 31/31
-node scripts/fuzz_js_api.mjs     → 33,074 次 0 失败
+node scripts/fuzz_js_api.mjs     → 33,040 次 0 失败
 python scripts/cross_check_js.py 1000 → 2,456 条全一致
 ```
 
@@ -121,3 +121,32 @@ python scripts/cross_check_js.py 1000 → 2,456 条全一致
 - 赛事对「有效 MoonBit 源码行数」的具体口径（是否计入测试/注释）未在公开规则中精确说明，
   本报告按「非空非注释行」统计；
 - 月赛的季度评选为事后统一评定，无需额外报名（以官方通知为准）。
+
+## 2026-12-31 正确性复查（本轮）
+
+针对「100% 行覆盖但语义仍有盲区」做了一轮独立审查，修复血细胞 `/L` 量纲、派生计算单位、
+参考限秩事件、Jarque–Bera 中心矩、千分位截断、CPS 溢出、CLI 选项顺序及验证脚本假阳性问题。
+详细变更见 `CHANGELOG.md` 的 Unreleased 段。
+
+| 复核项 | 实测结果 |
+|---|---|
+| 静态检查 / 格式 / 接口 | `moon check --deny-warn` 通过；`moon fmt` 无 diff；`moon info` 后 `.mbti` 无 diff |
+| 构建 | `moon build --target all`、native release 均成功 |
+| 测试 | debug 与 release 均为 **450/450 × 4 后端** |
+| 覆盖率 | labguard **2997/2997**、mc **134/134**、clean **329/329**，合计 **3460/3460 = 100%** |
+| 扫描与对拍 | 边界 **236 点 0 mismatch**；单位 **31/31**；Python 对拍 **200 组 0 差异**；CLI↔JS **300 行 / 715 条一致** |
+| JS fuzz | **33,040 次 0 失败**；另以 `1e308/-1e308` 验证 CPS 返回可解析的错误 JSON，不输出 Infinity |
+| 性能 | 6 条 bench 均在阈值内；命令失败、缺项、重复、超阈值四种分支已用桩验证退出码 |
+| 模拟 | RCV 假阳性率符合理论；CPS 独立模型平均误差 **0.0002**；PRI 四组覆盖率 **94.98%–95.01%** |
+| CLI 端到端 | 缺路径 / 未知选项 / 文件不存在均退出 **1**；`--json` 前置或后置输出完全一致，危急值退出 **2** |
+
+## 2026-12-31 第二轮：验收差距修复
+
+第二轮重点处理可复现的剩余风险，而非增加功能数量：
+
+- `audit` 与 `check --audit` 统一先按国标单位换算再判定；支持血糖、BUN、胆红素、无机磷、HCO₃⁻ 的等价单位，异量纲明确未覆盖。
+- `analyte_key` 复用统一 `name_key`，修复多单词英文名称仅删除第一个空格的问题；补 `Blood Urea Nitrogen` 与 analyte/规则 ID 映射。
+- 用法错误、参数错误、读文件错误统一退出 **1**，并保留 LOINC/共现等正常输出路径。
+- 新增 `scripts/cli_acceptance.py`（13 项端到端断言）并接入 Ubuntu CI；pre-commit 增加 fmt、`check --deny-warn` 与 native 测试；忽略 Python 缓存。
+
+复跑结果：**450/450 × 4 后端**；三包覆盖 **3460/3460 = 100%**；CLI 验收 **13/13**。

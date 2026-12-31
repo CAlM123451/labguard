@@ -101,20 +101,24 @@ test "report_to_text 无危急值时输出「危急值 0 项」" {
 }
 
 ///|
-test "fill_ranges_from_standard：空 range 用国标补全，已有 range 不动" {
+test "fill_ranges_from_standard：空 range 补全；异量纲不直接比较" {
   let items : Array[@labguard.LabItem] = [
     { name: "血清钾", value: "5.9", unit: "mmol/L", range: "", },
     { name: "血清钠", value: "140", unit: "mmol/L", range: "130-150", },
     { name: "不存在项目", value: "1", unit: "x", range: "", },
+    { name: "血糖", value: "100", unit: "mg/dL", range: "", },
   ]
   let filled = @labguard.fill_ranges_from_standard(items, 30.0, @labguard.Male)
-  assert_eq(filled.length(), 3)
+  assert_eq(filled.length(), 4)
   // 血清钾补成 3.5-5.3（WS/T 404.3）
   assert_eq(filled[0].range, "3.5-5.3")
   // 已填 range 的保持原样
   assert_eq(filled[1].range, "130-150")
   // 表里没有的保持空
   assert_eq(filled[2].range, "")
+  // 100 mg/dL 不能直接和 mmol/L 的 3.9-6.1 比较；保持无法判定而非误判高。
+  assert_eq(filled[3].range, "")
+  assert_true(@labguard.judge_item(filled[3]) is None)
 }
 
 ///|

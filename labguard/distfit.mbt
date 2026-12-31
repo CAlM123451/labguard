@@ -53,17 +53,24 @@ fn mean_sd(xs : Array[Double]) -> (Double, Double) {
 }
 
 ///|
-/// 偏度（g1）与超额峰度（g2）。
-fn skew_kurt(xs : Array[Double], m : Double, sd : Double) -> (Double, Double) {
+/// 偏度（g1）与超额峰度（g2），严格按中心矩 m2/m3/m4 计算。
+/// 样本 SD（n−1）仅用于结果展示，不能混入 JB 的标准化矩。
+fn skew_kurt(xs : Array[Double], m : Double) -> (Double, Double) {
   let n = xs.length().to_double()
+  let mut s2 = 0.0
   let mut s3 = 0.0
   let mut s4 = 0.0
   for x in xs {
-    let z = (x - m) / sd
-    s3 = s3 + z * z * z
-    s4 = s4 + z * z * z * z
+    let d = x - m
+    let d2 = d * d
+    s2 = s2 + d2
+    s3 = s3 + d2 * d
+    s4 = s4 + d2 * d2
   }
-  (s3 / n, s4 / n - 3.0)
+  let m2 = s2 / n
+  let m3 = s3 / n
+  let m4 = s4 / n
+  (m3 / @math.pow(m2, 1.5), m4 / (m2 * m2) - 3.0)
 }
 
 ///|
@@ -87,11 +94,14 @@ pub fn distribution_fit(xs : Array[Double]) -> DistFitResult? {
     }
   }
   let (m, sd) = mean_sd(xs)
-  if sd <= 0.0 {
+  if !m.is_finite() || !sd.is_finite() || sd <= 0.0 {
     return None
   }
-  let (g1, g2) = skew_kurt(xs, m, sd)
+  let (g1, g2) = skew_kurt(xs, m)
   let jb = jarque_bera(g1, g2, n)
+  if !g1.is_finite() || !g2.is_finite() || !jb.is_finite() {
+    return None
+  }
   let normal_ok = jb < 5.99
   // 对数正态：全部 >0 才可
   let mut all_pos = true
@@ -105,9 +115,9 @@ pub fn distribution_fit(xs : Array[Double]) -> DistFitResult? {
     for x in xs {
       logs.push(@math.ln(x))
     }
-    let (lm, lsd) = mean_sd(logs)
+    let (lm, _) = mean_sd(logs)
     // x>0 且原样本 sd>0（前面已判）→ log 后 sd 必 >0（单调函数；全相等的话原 sd=0 已返回 None）
-    let (lg1, lg2) = skew_kurt(logs, lm, lsd)
+    let (lg1, lg2) = skew_kurt(logs, lm)
     jarque_bera(lg1, lg2, n)
   } else {
     -1.0

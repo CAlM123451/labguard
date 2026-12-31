@@ -97,6 +97,10 @@ test "parse_number 支持千分位逗号" {
   assert_eq(@labguard.parse_number("1,5"), None)
   assert_eq(@labguard.parse_number("1,23"), None)
   assert_eq(@labguard.parse_number("1,23,456"), None)
+  // 多点、空小数和尾随垃圾必须整体拒绝，不能清洗成合法前缀。
+  assert_eq(@labguard.parse_number("1,234.5.6"), None)
+  assert_eq(@labguard.parse_number("1,234."), None)
+  assert_eq(@labguard.parse_number("1,234.5x"), None)
 }
 
 ///|

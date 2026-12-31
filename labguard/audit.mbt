@@ -83,6 +83,45 @@ pub fn parse_audit_items(
 }
 
 ///|
+/// 将结果值换算到指定国标区间的单位；原始条目仍由调用方保留用于展示。
+/// 空单位按标准单位处理；无法识别或换算后仍非同量纲时返回 None。
+pub fn normalize_interval_value(
+  name : String,
+  row : IntervalRow,
+  value : Double,
+  raw_unit : String,
+) -> NormalizedUnit? {
+  let raw = unit_key(raw_unit)
+  let standard = unit_key(row.unit)
+  if raw.is_empty() || raw == standard {
+    return Some({ value, converted: false, unit: row.unit, })
+  }
+  let key = name_key(name)
+  // 国标 analyte 与危急值规则在三个项目上的历史 ID 不同，显式映射到单位规则。
+  let rule_id = match row.analyte {
+    "total_bilirubin" => "bilirubin"
+    "phosphate" => "phosphorus"
+    "hco3" => "bicarbonate"
+    other => other
+  }
+  let unit_for_conv = if rule_id == "urea" &&
+    (
+      key == "bun" ||
+      key.contains("尿素氮") ||
+      key.contains("bloodureanitrogen")
+    ) &&
+    raw == "mg/dl" {
+    "BUN mg/dL"
+  } else {
+    raw_unit
+  }
+  match convert_to_standard(rule_id, value, unit_for_conv) {
+    Some(n) => if unit_key(n.unit) == standard { Some(n) } else { None }
+    None => None
+  }
+}
+
+///|
 /// 复核：把每条「仪器判定」与「国标区间判定」对照。
 /// 区间来自 lookup_interval（WS/T 404/780，按年龄 × 性别）；国标未覆盖的项目 → 未覆盖。
 pub fn audit_items(text : String, age : Double, sex : Sex) -> AuditReport {
@@ -92,9 +131,18 @@ pub fn audit_items(text : String, age : Double, sex : Sex) -> AuditReport {
   let mut uncovered = 0
   for it in parse_audit_items(text) {
     let (name, value, unit, ins) = it
-    match (parse_number(value), lookup_interval(name, age, sex)) {
-      (Some(v), Some(row)) => {
-        let ours = judge_value(v, interval_to_range(row))
+    let evaluated = match
+      (parse_number(value), lookup_interval(name, age, sex)) {
+      (Some(v), Some(row)) =>
+        match normalize_interval_value(name, row, v, unit) {
+          Some(norm) =>
+            Some((judge_value(norm.value, interval_to_range(row)), row, norm))
+          None => None
+        }
+      _ => None
+    }
+    match evaluated {
+      Some((ours, row, norm)) => {
         let verdict = match ins {
           IHigh =>
             match ours {
@@ -120,10 +168,16 @@ pub fn audit_items(text : String, age : Double, sex : Sex) -> AuditReport {
         } else if verdict == "不一致" {
           inconsistent = inconsistent + 1
         }
+        let conversion = if norm.converted {
+          "；结果换算为 " + format_number(norm.value) + " " + norm.unit
+        } else {
+          ""
+        }
         let note = "仪器 " +
           flag_text(ins) +
           " vs 国标 " +
           level_text(ours) +
+          conversion +
           "（" +
           format_number(row.low) +
           "-" +
@@ -143,7 +197,7 @@ pub fn audit_items(text : String, age : Double, sex : Sex) -> AuditReport {
           note,
         })
       }
-      _ => {
+      None => {
         uncovered = uncovered + 1
         rows.push({
           name,
@@ -152,7 +206,7 @@ pub fn audit_items(text : String, age : Double, sex : Sex) -> AuditReport {
           instrument: ins,
           ours: None,
           verdict: "未覆盖",
-          note: "国标区间表未收录该项目/人群（或数值无法解析）",
+          note: "项目/人群未收录、数值无法解析或单位无法换算",
         })
       }
     }

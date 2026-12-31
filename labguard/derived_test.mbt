@@ -22,7 +22,7 @@ fn with_derived(
 }
 
 ///|
-test "派生 eGFR：有肌酐+年龄+性别时算出" {
+test "派生 eGFR：有肌酐+年龄+性别时算出，并按单位换算" {
   let items : Array[@labguard.LabItem] = [
     { name: "肌酐", value: "80", unit: "μmol/L", range: "57-97", },
   ]
@@ -34,6 +34,26 @@ test "派生 eGFR：有肌酐+年龄+性别时算出" {
       assert_true(n.note.contains("G1") || n.note.contains("G2"))
     }
     None => fail("应有 egfr 派生结果")
+  }
+  // 1 mg/dL = 88.4 μmol/L，应与直接输入 88.4 μmol/L 的公式结果一致。
+  let mg = with_derived([
+    { name: "肌酐", value: "1", unit: "mg/dL", range: "", },
+  ])
+  match (pick(mg, "egfr"), @labguard.ckd_epi_2021(88.4, 40.0, @labguard.Male)) {
+    (Some(n), Some(expected)) =>
+      assert_eq(n.value, @labguard.format_number(expected.egfr))
+    _ => fail("mg/dL 肌酐应换算后派生")
+  }
+  // 不识别单位不能悄悄当作 μmol/L。
+  let bad = with_derived([
+    { name: "肌酐", value: "1", unit: "mg/L", range: "", },
+  ])
+  match pick(bad, "egfr") {
+    Some(n) => {
+      assert_eq(n.value, "—")
+      assert_true(n.missing is Some(_))
+    }
+    None => fail("非法单位应走缺项路径")
   }
 }
 
@@ -54,7 +74,7 @@ test "派生 eGFR：缺年龄/性别时标注缺项不硬算" {
 }
 
 ///|
-test "派生校正钙：总钙 + 白蛋白" {
+test "派生校正钙：总钙 + 白蛋白（支持等价单位）" {
   let items : Array[@labguard.LabItem] = [
     { name: "总钙", value: "2.20", unit: "mmol/L", range: "2.11-2.52", },
     { name: "白蛋白", value: "30", unit: "g/L", range: "40-55", },
@@ -66,6 +86,18 @@ test "派生校正钙：总钙 + 白蛋白" {
       assert_eq(n.missing, None)
     }
     None => fail("应有 corrected_calcium")
+  }
+  let equivalent = @labguard.derive_notes(
+    [
+      { name: "总钙", value: "8.8", unit: "mg/dL", range: "", },
+      { name: "白蛋白", value: "3", unit: "g/dL", range: "", },
+    ],
+    None,
+    None,
+  )
+  match pick(equivalent, "corrected_calcium") {
+    Some(n) => assert_eq(n.value, "2.4")
+    None => fail("mg/dL 与 g/dL 应换算后派生")
   }
 }
 
@@ -87,7 +119,7 @@ test "派生阴离子间隙：Na + Cl + HCO3" {
 }
 
 ///|
-test "派生渗透压：Na + 血糖 + 尿素" {
+test "派生渗透压：Na + 血糖 + 尿素（统一公式单位与 BUN 口径）" {
   let items : Array[@labguard.LabItem] = [
     { name: "血钠", value: "140", unit: "mmol/L", range: "137-147", },
     { name: "血糖", value: "5.5", unit: "mmol/L", range: "3.9-6.1", },
@@ -100,6 +132,34 @@ test "派生渗透压：Na + 血糖 + 尿素" {
       assert_eq(n.missing, None)
     }
     None => fail("应有 osmolarity")
+  }
+  // 99.099 mg/dL 血糖 = 5.5 mmol/L；30 mg/dL 尿素 = 5 mmol/L。
+  let mg = @labguard.derive_notes(
+    [
+      { name: "血钠", value: "140", unit: "mmol/L", range: "", },
+      { name: "血糖", value: "99.099", unit: "mg/dL", range: "", },
+      { name: "尿素", value: "30", unit: "mg/dL", range: "", },
+    ],
+    None,
+    None,
+  )
+  match pick(mg, "osmolarity") {
+    Some(n) => assert_eq(n.value, "290.5")
+    None => fail("等价 mg/dL 输入应得到相同渗透压")
+  }
+  // BUN 14 mg/dL 同样对应尿素 5 mmol/L，不能按尿素 mg/dL ÷6。
+  let bun = @labguard.derive_notes(
+    [
+      { name: "血钠", value: "140", unit: "mmol/L", range: "", },
+      { name: "血糖", value: "5.5", unit: "mmol/L", range: "", },
+      { name: "BUN", value: "14", unit: "mg/dL", range: "", },
+    ],
+    None,
+    None,
+  )
+  match pick(bun, "osmolarity") {
+    Some(n) => assert_eq(n.value, "290.5")
+    None => fail("BUN 应按尿素氮口径换算")
   }
 }
 
@@ -433,4 +493,10 @@ test "派生 eGFR：有胱抑素 C 时输出联合式；只有胱抑素 C 时输
   let no_sex = @labguard.derive_notes(only_cys, Some(40.0), None)
   assert_true(pick(no_sex, "egfr_cys") is None)
   assert_true(pick(no_sex, "egfr_crcys") is None)
+  // 胱抑素 C 单位不是 mg/L 时不派生，避免把其它量纲直接代入。
+  let bad_unit = with_derived([
+    { name: "胱抑素C", value: "0.8", unit: "g/L", range: "", },
+  ])
+  assert_true(pick(bad_unit, "egfr_cys") is None)
+  assert_true(pick(bad_unit, "egfr_crcys") is None)
 }

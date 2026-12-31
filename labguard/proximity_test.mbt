@@ -10,14 +10,22 @@ test "fluctuation_scale：s = v·√(CVa²+CVi²)/100" {
   assert_true(@labguard.fluctuation_scale(0.0, 1.0, 4.8) is None)
   assert_true(@labguard.fluctuation_scale(5.5, -1.0, 4.8) is None)
   assert_true(@labguard.fluctuation_scale(5.5, 0.0, 0.0) is None)
+  // 有限输入的中间运算也可能溢出，必须返回 None 而不是传播 Infinity。
+  assert_true(@labguard.fluctuation_scale(1.0e308, 1.0e308, 1.0e308) is None)
+  assert_true(@labguard.fluctuation_scale(1.0e308, 200.0, 0.0) is None)
+  assert_true(@labguard.proximity_steps(1.0e308, -1.0e308, 4.8, 1.0) is None)
+  assert_true(
+    @labguard.proximity_assess(1.0e308, -1.0e308, 1.0, 4.8, 1) is None,
+  )
 }
 
 ///|
-test "proximity_steps：血钾 5.5 → 阈值 6.0，RD ≈ 1.854" {
+test "proximity_steps：血钾 5.5 → 阈值 6.0，RD ≈ 1.854；极值溢出 → None" {
   match @labguard.proximity_steps(5.5, 6.0, 1.0, 4.8) {
     Some(rd) => assert_true(rd > 1.84 && rd < 1.87)
     None => fail("应返回 Some")
   }
+  assert_true(@labguard.proximity_steps(1.0e308, -1.0e308, 4.8, 1.0) is None)
 }
 
 ///|
