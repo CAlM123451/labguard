@@ -261,13 +261,13 @@
 肌钙蛋白I | 0.6 | ng/mL | &lt;0.04
 肌酐 | 850 | μmol/L | 57-111
 血钾 | 2.5 | g/dL | 3.5-5.5
-C反应蛋白 | 待复查 | mg/L | 0-10</textarea>
+C反应蛋白 | 42 | mg/L | 0-6</textarea>
     <div class="row" style="margin-top:10px">
       <button class="primary" id="run">判定（Run）</button>
       <button class="ghost" id="fill">填示例</button>
       <button class="ghost" id="clear">清空</button>
     </div>
-    <div class="muted small" style="margin-top:6px">改个数字试试，如 5.9 → 6.8；Ctrl/Cmd+Enter 也可判定</div>
+    <div class="muted small" style="margin-top:6px">改个数字试试，如 5.9 → 6.8；Ctrl/Cmd+Enter 也可判定。<br>把某行的值改成文字（如「待复查」）会显示「无法判定」并写明原因 —— 没有数值就不猜，不是没收录。</div>
   </section>
 
   <section class="card">
@@ -376,7 +376,7 @@ const SAMPLE = `血钾 | 5.9 | mmol/L | 3.5-5.3
 肌钙蛋白I | 0.6 | ng/mL | <0.04
 肌酐 | 850 | μmol/L | 57-111
 血钾 | 2.5 | g/dL | 3.5-5.5
-C反应蛋白 | 待复查 | mg/L | 0-10`;
+C反应蛋白 | 42 | mg/L | 0-6`;
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 

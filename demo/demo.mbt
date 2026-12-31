@@ -24,6 +24,25 @@ pub fn labguard_demo(text : String) -> String {
         }
       None => "unknown"
     }
+    // 无法判定时给出原因（依据列不再空白）：是「值不是数字」还是「参考范围解析不了」
+    let note = match j.judgement {
+      Some(x) => x.note
+      None =>
+        match @labguard.parse_number(j.item.value) {
+          None =>
+            "「" +
+            j.item.value +
+            "」不是数字 → 无法判定（不猜）"
+          Some(_) =>
+            match @labguard.parse_range(j.item.range) {
+              None =>
+                "参考范围「" +
+                j.item.range +
+                "」无法解析 → 无法判定"
+              Some(_) => "无法判定"
+            }
+        }
+    }
     sb.write_string(
       "{\"name\":\"" +
       escape(j.item.name) +
@@ -36,12 +55,7 @@ pub fn labguard_demo(text : String) -> String {
       "\",\"arrow\":\"" +
       @labguard.item_arrow(j) +
       "\",\"note\":\"" +
-      escape(
-        match j.judgement {
-          Some(x) => x.note
-          None => ""
-        },
-      ) +
+      escape(note) +
       "\"}",
     )
   }

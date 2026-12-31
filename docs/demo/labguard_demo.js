@@ -1047,14 +1047,14 @@ var _M0FP310CAlM1234518labguard8labguard13split__fieldsN6recordS2540 = new _M0TP
 var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2544 = new _M0TPC16string10StringView("﻿", 0, 1);
 var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2545 = new _M0TPC16string10StringView("\n", 0, 1);
 var _M0FP310CAlM1234518labguard8labguard12parse__itemsN6recordS2546 = new _M0TPC16string10StringView("#", 0, 1);
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2735 = new _M0TPC16string10StringView("M", 0, 1);
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2736 = new _M0TPC16string10StringView("MALE", 0, 4);
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2737 = new _M0TPC16string10StringView("男", 0, 1);
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2738 = 0;
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2739 = new _M0TPC16string10StringView("F", 0, 1);
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2740 = new _M0TPC16string10StringView("FEMALE", 0, 6);
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2741 = new _M0TPC16string10StringView("女", 0, 1);
-var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2742 = 1;
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2738 = new _M0TPC16string10StringView("M", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2739 = new _M0TPC16string10StringView("MALE", 0, 4);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2740 = new _M0TPC16string10StringView("男", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2741 = 0;
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2742 = new _M0TPC16string10StringView("F", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2743 = new _M0TPC16string10StringView("FEMALE", 0, 6);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2744 = new _M0TPC16string10StringView("女", 0, 1);
+var _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2745 = 1;
 var _M0FP310CAlM1234518labguard8labguard26normalize__interval__valueN6recordS2589 = new _M0TPC16string10StringView("尿素氮", 0, 3);
 var _M0FP310CAlM1234518labguard8labguard26normalize__interval__valueN6recordS2590 = new _M0TPC16string10StringView("bloodureanitrogen", 0, 17);
 var _M0FP310CAlM1234518labguard8labguard16instrument__flagN6recordS2564 = new _M0TPC16string10StringView("↑", 0, 1);
@@ -7148,20 +7148,22 @@ function _M0FP310CAlM1234518labguard4demo14labguard__demo(text) {
           }
         }
       }
-      const _tmp$2 = _M0FP310CAlM1234518labguard4demo6escape(j.item.name);
-      const _tmp$3 = _M0FP310CAlM1234518labguard4demo6escape(j.item.value);
-      const _tmp$4 = _M0FP310CAlM1234518labguard4demo6escape(j.item.unit);
-      const _tmp$5 = _M0FP310CAlM1234518labguard8labguard11item__arrow(j);
       const _bind$5 = j.judgement;
-      let _tmp$6;
+      let note;
       if (_bind$5 === undefined) {
-        _tmp$6 = "";
+        const _bind$6 = _M0FP310CAlM1234518labguard8labguard13parse__number(j.item.value);
+        if (_bind$6.$tag === 0) {
+          note = `「${j.item.value}」不是数字 → 无法判定（不猜）`;
+        } else {
+          const _bind$7 = _M0FP310CAlM1234518labguard8labguard12parse__range(j.item.range);
+          note = _bind$7 === undefined ? `参考范围「${j.item.range}」无法解析 → 无法判定` : "无法判定";
+        }
       } else {
         const _Some = _bind$5;
         const _x = _Some;
-        _tmp$6 = _x.note;
+        note = _x.note;
       }
-      const _p$3 = `{\"name\":\"${_tmp$2}\",\"value\":\"${_tmp$3}\",\"unit\":\"${_tmp$4}\",\"level\":\"${level}\",\"arrow\":\"${_tmp$5}\",\"note\":\"${_M0FP310CAlM1234518labguard4demo6escape(_tmp$6)}\"}`;
+      const _p$3 = `{\"name\":\"${_M0FP310CAlM1234518labguard4demo6escape(j.item.name)}\",\"value\":\"${_M0FP310CAlM1234518labguard4demo6escape(j.item.value)}\",\"unit\":\"${_M0FP310CAlM1234518labguard4demo6escape(j.item.unit)}\",\"level\":\"${level}\",\"arrow\":\"${_M0FP310CAlM1234518labguard8labguard11item__arrow(j)}\",\"note\":\"${_M0FP310CAlM1234518labguard4demo6escape(note)}\"}`;
       sb.val = `${sb.val}${_p$3}`;
       _tmp = i + 1 | 0;
       continue;
@@ -7292,7 +7294,7 @@ function _M0FP310CAlM1234518labguard4demo19labguard__proximity(value, threshold,
 }
 function _M0FP310CAlM1234518labguard4demo16parse__demo__sex(s) {
   const t = _M0MPC16string10StringView9to__upper(_M0MPC16string6String4trim(s, undefined));
-  return _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2735) || (_M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2736) || _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2737)) ? _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2738 : _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2739) || (_M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2740) || _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2741)) ? _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2742 : undefined;
+  return _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2738) || (_M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2739) || _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2740)) ? _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2741 : _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2742) || (_M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2743) || _M0IPC16string10StringViewPB2Eq5equal(t, _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6recordS2744)) ? _M0FP310CAlM1234518labguard4demo16parse__demo__sexN6constrS2745 : undefined;
 }
 function _M0FP310CAlM1234518labguard4demo15labguard__audit(text, age, sex) {
   const _bind = _M0FP310CAlM1234518labguard8labguard13parse__number(age);
