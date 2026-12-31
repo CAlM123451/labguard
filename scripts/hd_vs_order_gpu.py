@@ -12,7 +12,8 @@ GPU：cupy 做 (B, n) 索引 + sort；HD 权重用 scipy 的 beta 分布算（CP
 import json
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 from scipy import stats
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
@@ -65,5 +66,5 @@ for col, label, fac in SPEC:
     print(f"{'n':>5}{'HD_loSD':>9}{'序_loSD':>9}{'HD_hiSD':>9}{'序_hiSD':>9}{'HD覆盖':>8}{'序覆盖':>8}")
     for r in rows:
         print(f"{r['n']:>5}{r['hd_lo_sd']:>9.2f}{r['ord_lo_sd']:>9.2f}{r['hd_hi_sd']:>9.2f}{r['ord_hi_sd']:>9.2f}{r['hd_cov']:>8.2f}{r['ord_cov']:>8.2f}")
-json.dump(out, open("docs/hd_vs_order_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/hd_vs_order_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("\nwritten docs/hd_vs_order_gpu.json")

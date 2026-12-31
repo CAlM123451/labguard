@@ -12,7 +12,8 @@ GPU：cupy 对每个年龄点 × L 网格（101 个）一次算（窗口加权�
 import json, math
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -83,5 +84,5 @@ for col, label, fac, ws_lo, ws_hi in SPEC:
     print(f"\n== {label} ==")
     for i in (4, 19, 49, 69):
         print(f"  age {int(AGES[i]):>2}: L={Ls[i]} M={Ms[i]} S={Ss[i]} → {los[i]} – {his[i]}")
-json.dump(out, open("docs/lms_continuous_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/lms_continuous_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/lms_continuous_gpu.json")

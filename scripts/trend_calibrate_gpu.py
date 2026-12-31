@@ -13,7 +13,8 @@
 import json
 import sys
 import numpy as np
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 200_000_000
 BATCH = 2_000_000
@@ -71,5 +72,5 @@ for name, shift in [("steady(无趋势)", 0.0), ("drift+0.5%/次", 0.5), ("drift
 
 out = {"N": N, "n_points": n_pts, "CVi": CVi, "CVa": CVa, "Z": Z, "results": res,
        "note": "GPU(cupy on 4090)校准；阈值 60 的假阳性率见 steady 的 pct_ge_60"}
-json.dump(out, open("docs/trend_calibrate_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/trend_calibrate_gpu.json", 2), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/trend_calibrate_gpu.json")

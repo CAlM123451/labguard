@@ -11,7 +11,8 @@
 import json
 import math
 import numpy as np
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 N = 1_000_000
 Z = 1.96
@@ -41,6 +42,6 @@ for cvi, cva in pts:
     print(f"{cvi:>6.1f}{cva:>6.2f}{theo:>7.2f}%{fp:>7.2f}%{diffpp:>8.3f}")
     cp.get_default_memory_pool().free_all_blocks()
 out["max_diff_pp"] = round(maxdiff, 3)
-json.dump(out, open("docs/sensitivity_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/sensitivity_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(f"max |FP−理论| = {maxdiff:.3f}pp → {'公式在 16 个网格点均成立' if maxdiff < 0.5 else '有偏差'}")
 print("written docs/sensitivity_gpu.json")

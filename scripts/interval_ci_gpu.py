@@ -8,9 +8,11 @@ GPU：cupy，17 分析物 × 100 万次 bootstrap。
 输出：docs/interval_ci_gpu.json
 """
 import json
+import os
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -24,7 +26,7 @@ SPEC = [
     ("LBXSTB", "总胆红素", 17.1, 0.0, 26.0), ("LBXSUA", "尿酸", 59.48, 150.0, 420.0),
     ("LBXSBU", "尿素", 1.0 / 2.8, 3.1, 8.0),
 ]
-B = 1_000_000
+B = int(os.environ.get("LABGUARD_B", "1000000"))
 frames = [pd.read_sas(f"data/BIOPRO_{s}.xpt") for s in CYCLES.values()]
 df = pd.concat(frames, ignore_index=True)
 out = {"B": B, "source": "NHANES 2011-2018", "analytes": []}
@@ -53,5 +55,5 @@ for col, label, fac, lo, hi in SPEC:
                             "lo_ci": lo_ci, "hi_ci": hi_ci,
                             "ws_lo_in_ci": bool(inside_lo), "ws_hi_in_ci": bool(inside_hi)})
     print(f"{label:<10}{n:>7}{str(lo)+'-'+str(hi):>14}{str(lo_ci):>26}{str(hi_ci):>24}  lo:{'✓' if inside_lo else '✗'} hi:{'✓' if inside_hi else '✗'}")
-json.dump(out, open("docs/interval_ci_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/interval_ci_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/interval_ci_gpu.json")

@@ -13,7 +13,8 @@
 import json
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -61,5 +62,5 @@ for col, label, fac, ws_lo, ws_hi in SPEC:
     for i in (1, 5, 10, 20, 30, 50, 70):
         idx = i - 1
         print(f"  age {i:>2}: lo={lows[idx]} mid={mids[idx]} hi={highs[idx]} n≈{ns[idx]}")
-json.dump(out, open("docs/age_interval_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/age_interval_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/age_interval_gpu.json")

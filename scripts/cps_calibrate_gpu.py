@@ -12,7 +12,8 @@
 import json
 import math
 import sys
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 10_000_000
 BATCH = 2_000_000
@@ -61,5 +62,5 @@ for g, rd_lo, rd_hi in [("A", 0.0, 1.0), ("B", 1.0, 2.0), ("C", 2.0, 4.0), ("D",
 
 out = {"N": N, "cva": 1.0, "cvi": 4.8, "rows": res, "grade_semantics": cal,
        "note": "GPU(cupy, 4090) 模拟；sim 与公式 1-(1-Φ̄(RD))^k 对照；档位概率由公式给出"}
-json.dump(out, open("docs/cps_calibrate_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/cps_calibrate_gpu.json", 2), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/cps_calibrate_gpu.json")

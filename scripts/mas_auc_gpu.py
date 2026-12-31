@@ -13,6 +13,7 @@ import json
 import warnings
 import numpy as np
 import pandas as pd
+from _gpu_compat import out_path
 from sklearn.metrics import roc_auc_score
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
@@ -65,5 +66,5 @@ out = {"source": "UCI CKD (400)", "n": int(len(df)),
        "auc_logreg_cv_mean": round(float(auc_lr.mean()), 3),
        "auc_logreg_cv_std": round(float(auc_lr.std()), 3),
        "note": "MAS 用本数据均值±2SD 近似参考区间（非 labguard 的 WS/T 区间）；仅比较判别力"}
-json.dump(out, open("docs/mas_auc_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/mas_auc_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/mas_auc_gpu.json")

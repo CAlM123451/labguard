@@ -14,7 +14,8 @@ LMS 用 Box-Cox 变换修正偏态 → 下界为正。
 import json, math
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -83,5 +84,5 @@ for col, label, fac, ws_lo, ws_hi in SPEC:
             print(f"{label:<6}{name+sxname:<9}{len(g):>6}{L:>7.3f}{M:>9.2f}{S:>7.3f}{lo95:>9.2f}{hi95:>9.2f}")
             cp.get_default_memory_pool().free_all_blocks()
     out["analytes"].append({"label": label, "ws": [ws_lo, ws_hi], "strata": strata})
-json.dump(out, open("docs/lms_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/lms_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/lms_gpu.json")

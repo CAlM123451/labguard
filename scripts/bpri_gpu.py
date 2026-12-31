@@ -21,7 +21,8 @@ GPU：cupy 做分层统计 + 分层 bootstrap。
 import json
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 # 6 个分析物（有区间）
@@ -88,5 +89,5 @@ for col, label, fac, ws_lo, ws_hi in SPEC:
     print(f"\n== {label} (WS/T {ws_lo}-{ws_hi}) ==")
     for st in strata:
         print(f"  {st['age_group']:<10}{st['sex']}  n={st['n']:<5} mean={st['mean']:<7} sd={st['sd']:<6} BPRI={st['bp_lo']}-{st['bp_hi']}  CI={st['ci_lo']}~{st['ci_hi']}")
-json.dump(out, open("docs/bpri_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/bpri_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/bpri_gpu.json")

@@ -10,7 +10,8 @@ MAS（labguard 定义）：每项越界 z → w=min(z,1)（危急命中×1.5）�
 import json
 import sys
 import numpy as np
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 import os
 _IN = "docs/_nhanes_mas_input.npz" if os.path.exists("docs/_nhanes_mas_input.npz") else "_nhanes_mas_input.npz"
@@ -47,5 +48,5 @@ out = {"n": int(n), "analytes": int(k),
        "pct_by_threshold": {str(t): round(float(100*(mas_np>=t).mean()), 2) for t in (5,10,20,30,50,70,90)},
        "median_by_n_abnormal": {str(c): round(float(np.median(mas_np[nab_np==c])), 1) for c in (1,2,3) if (nab_np==c).any()},
        "note": "GPU(cupy, 4090)；NHANES 2011-2018 17 分析物 × 26,673 人；区间=WS/T 404(按男 20-59 近似)"}
-json.dump(out, open("docs/mas_calibrate_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/mas_calibrate_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/mas_calibrate_gpu.json")

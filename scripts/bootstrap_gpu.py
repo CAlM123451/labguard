@@ -7,9 +7,11 @@ CI 的蒙特卡洛误差再降 ~22 倍（√(1e6/2000)）。
 输出：docs/bootstrap_gpu.json
 """
 import json
+import os
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -23,7 +25,7 @@ SPEC = [
     ("LBXSTB", "总胆红素", 17.1, 0.0, 26.0), ("LBXSUA", "尿酸", 59.48, 150.0, 420.0),
     ("LBXSBU", "尿素", 1.0 / 2.8, 3.1, 8.0),
 ]
-B = 1_000_000
+B = int(os.environ.get("LABGUARD_B", "1000000"))
 frames = [pd.read_sas(f"data/BIOPRO_{s}.xpt") for s in CYCLES.values()]
 df = pd.concat(frames, ignore_index=True)
 
@@ -53,5 +55,5 @@ for col, label, fac, lo, hi in SPEC:
                             "ci95": ci, "ci_half_width": hw})
     print(f"{label:<10}{n:>7}{inside:>8.2f}%   [{ci[0]:.2f}, {ci[1]:.2f}]   ±{hw:.2f}pp")
     cp.get_default_memory_pool().free_all_blocks()
-json.dump(out, open("docs/bootstrap_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/bootstrap_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/bootstrap_gpu.json")

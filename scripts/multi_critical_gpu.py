@@ -12,7 +12,8 @@ GPU：cupy 向量化，26,673 × 14 规则 → 命中矩阵 → 每人的命中�
 import json
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 # (col, fac, lo, hi) —— 与 labguard critical.mbt 当前阈值一致
@@ -72,5 +73,5 @@ out = {"source": "NHANES 2011-2018", "n": int(n), "rules": len(RULES),
        "ge1_pct": round(float(100 * (nh >= 1).mean()), 4),
        "cooccurrence_top": pairs[:10],
        "note": "NHANES 普通人群（不是 ICU）；规则阈值=labbguard 当前值；cot 窗口为同一行数据（同一人同一时点）"}
-json.dump(out, open("docs/multi_critical_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/multi_critical_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/multi_critical_gpu.json")

@@ -14,7 +14,8 @@ GPU：cupy 并行 B 次抽样（(B, n) 的索引）。
 import json
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -60,5 +61,5 @@ for col, label, fac in SPEC:
     print(f"{'n':>5}{'lo均值':>9}{'lo SD':>7}{'hi均值':>9}{'hi SD':>7}{'lo偏差':>8}{'hi偏差':>8}{'覆盖%':>8}")
     for r in rows:
         print(f"{r['n']:>5}{r['lo_mean']:>9.2f}{r['lo_sd']:>7.2f}{r['hi_mean']:>9.2f}{r['hi_sd']:>7.2f}{r['lo_bias']:>8.2f}{r['hi_bias']:>8.2f}{r['coverage_mean']:>8.2f}")
-json.dump(out, open("docs/sample_size_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/sample_size_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("\nwritten docs/sample_size_gpu.json")

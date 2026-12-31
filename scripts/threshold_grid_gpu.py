@@ -10,7 +10,8 @@ GPU：cupy 向量化（26,673 人 × 阈值网格 → 一次算）。
 """
 import json
 import numpy as np
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 # 规则：(id, 显示名, NHANES 列, 换算, 当前低阈, 当前高阈, 低网格, 高网格, 方向说明)
 RULES = [
@@ -59,5 +60,5 @@ for rid, label, col, fac, lo, hi, lo_grid, hi_grid in RULES:
     hs = " ".join(f"{x['t']}:{x['rate_pct']}%" for x in hi_res) or "-"
     print(f"{label:<12}{n:>7}{str(lo)+'/'+str(hi):>16}{cur_hit*100:>8.2f}%{ls:>40}{hs:>40}")
     cp.get_default_memory_pool().free_all_blocks()
-json.dump(out, open("docs/threshold_grid_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/threshold_grid_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/threshold_grid_gpu.json")

@@ -10,7 +10,8 @@ GPU：cupy，每次置换 26,673 × 17 的 int8 矩阵 → 用 A^T·A 一次算�
 import json
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -68,5 +69,5 @@ for pr in pairs[:12]:
     print(f"{pr['a']:<10}{pr['b']:<10}{pr['p_b_given_a']:>9}{pr['lift']:>7}{pr['p_value']:>8}")
 n_sig = sum(1 for p in pairs if p["p_value"] <= 0.001)  # p 下限 = 1/(B+1)
 print(f"\n{len(pairs)} 对强关联（lift≥2）→ 置换检验显著（p≤0.001，即 0/{B} 次更极端）的 {n_sig} 对")
-json.dump({"n": int(n), "B": B, "pairs": pairs}, open("docs/cooccur_permutation_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump({"n": int(n), "B": B, "pairs": pairs}, open(out_path("docs/cooccur_permutation_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/cooccur_permutation_gpu.json")

@@ -13,6 +13,7 @@
 import json, math
 import numpy as np
 import pandas as pd
+from _gpu_compat import out_path
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -95,5 +96,5 @@ for col, label, fac, ws_lo, ws_hi in SPEC:
         "indirect_mixed": [round(ind[3], 2), round(ind[4], 2)] if ind else None,
         "L_indirect": round(ind[0], 3) if ind else None})
     print(f"{label:<6}{str(out['analytes'][-1]['direct_healthy']):>24}{str(out['analytes'][-1]['indirect_mixed']):>26}{str(out['analytes'][-1]['direct_mixed']):>22}")
-json.dump(out, open("docs/indirect_refiner_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/indirect_refiner_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/indirect_refiner_gpu.json")

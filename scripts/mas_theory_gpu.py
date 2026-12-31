@@ -13,7 +13,8 @@ GPU 模拟：假设每项越界 z 的「w」在 [0,1] 均匀（模型），模�
 import json
 import math
 import numpy as np
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 # ---- 精确组合：MAS_MAX(k, c) ----
 def mas_max(k, c):
@@ -52,5 +53,5 @@ out = {"N": N, "theory": {"formula": "MAS_MAX(k,c)=100*(1-e^{-(k+0.5c)})", "tabl
        "inference": "MAS>=70 需要 ≥2 个异常项（或 1 个危急项，max 77.7）",
        "sim_w_uniform": {str(k): v for k, v in res.items()}, "nhanes_empirical": emp,
        "note": "GPU(cupy) 模拟 200 万；w~U(0,1) 是简化模型（真实 w=min(z,1) 非均匀）"}
-json.dump(out, open("docs/mas_theory_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/mas_theory_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/mas_theory_gpu.json")

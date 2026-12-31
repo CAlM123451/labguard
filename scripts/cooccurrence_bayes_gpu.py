@@ -10,7 +10,8 @@ GPU 做法：把 26,673 × 17 的 bool 异常矩阵 A 转 int8 → 协方差矩�
 import json
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -48,5 +49,5 @@ for i in range(len(names)):
         pairs.append({"a": names[i], "b": names[j], "conf": round(float(conf), 2), "lift": round(float(lift), 2)})
 pairs.sort(key=lambda x: -x["lift"])
 print("Top 5:", pairs[:5])
-json.dump({"n": int(n), "pairs_top": pairs[:30]}, open("docs/cooccurrence_bayes_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump({"n": int(n), "pairs_top": pairs[:30]}, open(out_path("docs/cooccurrence_bayes_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/cooccurrence_bayes_gpu.json")

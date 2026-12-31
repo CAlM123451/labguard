@@ -8,9 +8,11 @@
 输出：docs/permutation_gpu.json
 """
 import json
+import os
 import numpy as np
 import pandas as pd
-import cupy as cp
+from _gpu_compat import cp, BACKEND, out_path
+print("backend:", BACKEND)
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
 SPEC = [
@@ -21,7 +23,7 @@ SPEC = [
     ("LBXSTP", "总蛋白", 10.0), ("LBXSAL", "白蛋白", 10.0), ("LBXSTB", "总胆红素", 17.1),
     ("LBXSUA", "尿酸", 59.48), ("LBXSBU", "尿素", 1.0 / 2.8),
 ]
-B = 1_000_000
+B = int(os.environ.get("LABGUARD_B", "1000000"))
 frames = []
 for y, s in CYCLES.items():
     b = pd.read_sas(f"data/BIOPRO_{s}.xpt")
@@ -58,5 +60,5 @@ for col, label, fac in SPEC:
     out["analytes"].append({"label": label, "n_male": int(n1), "n_female": int(len(v2)),
                             "diff_mean": round(float(obs), 3), "p_value": round(p, 5)})
     print(f"{label:<10}{n1:>7}{len(v2):>7}{obs:>10.2f}{p:>10.4f}")
-json.dump(out, open("docs/permutation_gpu.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(out, open(out_path("docs/permutation_gpu.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("written docs/permutation_gpu.json")

@@ -47,3 +47,42 @@
 
 > **4090 在 labguard 的正确定位 = 「离线校准器」**（跑模拟、枚举、重采样），**不是**线上运行时。
 > 已经用它做了 3 次「阈值校准」；最有价值的下一步是 **① 规则阈值网格搜索**（用真实人群验证「共识阈值」的命中率）。
+
+---
+
+## 六、如何复现（含无 GPU 的 numpy 回退）
+
+> 环境：Python 3.10+。**没有显卡 / 没有 CUDA 也能跑**——20 个 `scripts/*_gpu.py` 已改为
+> 优先用 `cupy`（4090），没有 `cupy` 就自动回退到 `numpy`（代码见 `scripts/_gpu_compat.py`）。
+> 脚本开头会打印 `backend: cupy` 或 `backend: numpy`。
+
+```bash
+# 1) 装依赖（有 GPU 想跑快就加 cupy-cuda12x；没有也能跑）
+pip install numpy pandas scipy scikit-learn
+pip install cupy-cuda12x          # 可选；本机 4090 需要 CUDA_PATH=/usr
+
+# 2) 下载 NHANES 公开数据（CDC/NCHS，公共领域；data/ 已 gitignore）
+python3 scripts/download_nhanes.py
+
+# 3) 跑任意一个（默认输出到 docs/，复现时建议用 LABGUARD_OUT 指到临时文件，别覆盖已发布证据）
+LABGUARD_OUT=/tmp/threshold_grid.json python3 scripts/threshold_grid_gpu.py
+```
+
+三个开关（都在 `scripts/_gpu_compat.py`）：
+
+| 环境变量 | 作用 |
+|---|---|
+| `LABGUARD_FORCE_NUMPY=1` | 强制走 numpy 回退（用来做「cupy vs numpy」对比） |
+| `LABGUARD_OUT=/tmp/x.json` | 输出路径（**不设就会写 `docs/`，会覆盖已发布证据**） |
+| `LABGUARD_B=20000` | 重抽样/置换的 B（`bootstrap_gpu` / `permutation_gpu` / `interval_ci_gpu`，默认 100 万；CPU 上跑不动的先设小） |
+
+**验证过的一致性**（2026-12-31，4090 上对比）：
+
+| 脚本 | 类型 | GPU vs numpy 回退 |
+|---|---|---|
+| `threshold_grid_gpu` | 确定性计数 | **完全一致**（14 规则，最大命中率差 0.0000pp） |
+| `cps_calibrate_gpu` | 含随机数（200k 次） | 8 行模拟值最大差 **0.0017**（采样误差量级），结论一致 |
+| `age_interval_gpu` / `bootstrap_gpu` / `bpri_gpu` / `cooccur_permutation_gpu` / `cooccurrence_bayes_gpu` / `hd_vs_order_gpu` / `indirect_refiner_gpu` / `interval_ci_gpu` / `lms_continuous_gpu` / `lms_gpu` / `mas_auc_gpu` / `mas_theory_gpu` / `multi_critical_gpu` / `permutation_gpu` / `sample_size_gpu` / `sensitivity_gpu` / `trend_calibrate_gpu` | 全部 | 均能跑通（`backend: numpy`），**含随机数的脚本不逐位相同、只保证结论一致** |
+
+> 诚实边界：`numpy.random` 与 `cupy.random` 的随机流不同，所以带随机数的脚本
+> **不能保证逐位相同**；只有纯计数/排序的脚本是严格相等的。
