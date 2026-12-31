@@ -11,8 +11,13 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 MOON = shutil.which("moon") or os.path.expandvars(r"%USERPROFILE%\.moon\bin\moon.exe")
-EXE_NAME = "main.exe" if os.name == "nt" else "main"
-EXE = ROOT / "_build" / "native" / "debug" / "build" / "cmd" / "main" / EXE_NAME
+# MoonBit native 产物在 Linux 上也叫 main.exe（CI 日志：_build/native/debug/build/cmd/main/main.exe）
+_CANDIDATES = ["main.exe", "main"]
+EXE = ROOT / "_build" / "native" / "debug" / "build" / "cmd" / "main" / _CANDIDATES[0]
+if not EXE.exists():
+    _alt = ROOT / "_build" / "native" / "debug" / "build" / "cmd" / "main" / _CANDIDATES[1]
+    if _alt.exists():
+        EXE = _alt
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
