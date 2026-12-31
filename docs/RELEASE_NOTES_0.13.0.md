@@ -1,8 +1,8 @@
-# labguard 0.13.0 候选发布说明
+# labguard v0.13.0 发布说明
 
-> 状态：**源码候选版，尚未发布到 mooncakes，未创建 GitHub Release**。0.12.0 仍是当前已发布版本。
+> 2026-12-31 ｜ `moon add CAlM123451/labguard@0.13.0` ｜ 上一版：[v0.12.0](https://github.com/CAlM123451/labguard/blob/main/docs/RELEASE_NOTES_0.12.0.md)
 
-## 本候选版的核心变化
+## 核心变化
 
 ### 医疗与单位正确性
 
@@ -32,10 +32,8 @@
 - CLI 验收 **13/13**；边界扫描 **236 点 0 mismatch**；单位扫描 **31/31**。
 - Python 对拍 **200 组 0 差异**；CLI↔JS **300 行 / 715 条一致**；JS 模糊调用 **33,040 次 0 失败**。
 - RCV、CPS、PRI 模拟通过；6 条性能基准均在阈值内。
-- `moon publish --dry-run` 的源码与解压包检查通过；版本号提升用于避免注册表 0.12.0 重复版本冲突。
+- `moon publish` 通过（解压包 `moon check` 也通过），已发布到 mooncakes `0.13.0`。
 
-## 发布前仍需人工执行
+## 发布状态
 
-1. 提交并推送源码，确认 GitHub Actions 全绿。
-2. 确认公开仓库、CI 和候选说明与最终代码一致。
-3. 经明确发布后，再更新 mooncakes 徽章、引用版本和已发布说明。
+已发布：mooncakes `0.13.0` + GitHub Release `v0.13.0`；CI 三系统 success；README 徽章/引用版本/说明已同步。

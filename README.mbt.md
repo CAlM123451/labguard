@@ -1,7 +1,7 @@
 # labguard
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
-[![mooncakes](https://img.shields.io/badge/mooncakes-0.12.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
+[![mooncakes](https://img.shields.io/badge/mooncakes-0.13.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
 [![tests](https://img.shields.io/badge/tests-450%20%C3%97%204%20backends-brightgreen)](#)
 [![coverage](https://img.shields.io/badge/coverage-100%25%20(3460%2F3460)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -56,7 +56,7 @@
 | | |
 |---|---|
 | **是什么** | 临床检验「参考区间 + 危急值」判定库（MoonBit 库 + CLI）：输入 `名称｜数值｜单位｜参考范围` → 低/正常/高 + 危急值 + 临近预警 |
-| **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3460/3460）· 42 规则 · 34 分析物 / 70 条区间 · 75 份文档 · 0.13.0 候选 |
+| **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3460/3460）· 42 规则 · 34 分析物 / 70 条区间 · 75 份文档 · 0.13.0 |
 | **三线架构** | `labguard`（医疗）· `mc`（通用统计模拟）· `clean`（CSV 清洗/校验）—— 同一 module，三个 `moon add` 入口 |
 | **方法学 15 块** | LMS · BPRI · refineR · 样本量 · 置信区间 · 转应用 · 不确定度 RCV · HD 分位 · CDL vs RI · 多变量参考区域 · 多重检验 · Youden/DCA · 个体性指数 II · 六西格玛 Σ · Bland-Altman → [docs/METHODS_OVERVIEW.md](docs/METHODS_OVERVIEW.md) |
 | **凭什么信** | 对拍 1000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **3.3 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · **边界扫描 236 点 0 mismatch** · 43 个已修 bug（15 条证据）→ [docs/EVIDENCE.md](docs/EVIDENCE.md) |
@@ -97,9 +97,9 @@
 
 如果 labguard 对你的教学/研究有帮助，请引用（`CITATION.cff`）：
 
-> 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.12.0. 2026. https://github.com/CAlM123451/labguard
+> 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.13.0. 2026. https://github.com/CAlM123451/labguard
 
-发布说明：当前源码为 **0.13.0 候选版**（尚未发布，见 [0.13.0 候选说明](docs/RELEASE_NOTES_0.13.0.md)）；mooncakes 已发布版为 [0.12.0](docs/RELEASE_NOTES_0.12.0.md)。
+发布说明见 [docs/RELEASE_NOTES_0.13.0.md](docs/RELEASE_NOTES_0.13.0.md)（上一版 [0.12.0](docs/RELEASE_NOTES_0.12.0.md)）。
 
 ## 文档导航
 
@@ -259,13 +259,12 @@ moon run cmd/main -- check examples/sample.txt --md
 moon run cmd/main -- rules
 ```
 
-作为库引用（mooncakes 已发布版为 `CAlM123451/labguard@0.12.0`）：
+作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.13.0`）：
 
 ```bash
 moon add CAlM123451/labguard
 ```
 
-> 当前仓库源码版本为 **0.13.0 候选版**，尚未发布；执行 `moon add` 仍获取已发布的 0.12.0，待后续正式发布后才会提供 0.13.0。
 
 ## CLI 用法
 
