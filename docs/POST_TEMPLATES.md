@@ -7,7 +7,7 @@
 
 ## 版 A：MoonBit 论坛（General / 中文专区）— 首选
 
-**标题**：`labguard：MoonBit 写的临床检验判定库（40 规则 / 390 测试 / 100% 覆盖 / 在线 demo）`
+**标题**：`labguard：MoonBit 写的临床检验判定库（42 规则 / 450 测试 / 100% 覆盖 / 在线 demo）`
 
 **正文**：
 
@@ -31,7 +31,7 @@ LMS（Cole 1992）· BPRI · refineR 间接法 · 样本量 · 置信区间（�
 **能做什么**
 
 - 参考范围 6 种写法（`3.5-5.5` / `~` / `<` / `<=` / `≥` / 负数区间 / 千分位 / 全角）；
-- 40 条规则（K/Na/Cl/Ca/葡萄糖/肌钙蛋白/INR/Hb/PLT/肌酐/pH/PaCO2/PaO2/乳酸/血氨/胆红素/CK/淀粉酶/D-二聚体/纤维蛋白原/WBC/APTT/离子钙/HCO3/血镁/ALT/AST/PCT/NT-proBNP/无机磷/总蛋白/白蛋白/尿素/尿酸/胆碱酯酶/肌红蛋白/CK-MB/红细胞压积/红细胞/凝血酶原时间）；
+- 42 条规则（K/Na/Cl/Ca/葡萄糖/肌钙蛋白/INR/Hb/PLT/肌酐/pH/PaCO2/PaO2/乳酸/血氨/胆红素/CK/淀粉酶/D-二聚体/纤维蛋白原/WBC/APTT/离子钙/HCO3/血镁/ALT/AST/PCT/NT-proBNP/无机磷/总蛋白/白蛋白/尿素/尿酸/胆碱酯酶/肌红蛋白/CK-MB/红细胞压积/红细胞/凝血酶原时间）；
 - 单位换算（mg/dL、mEq/L、kPa、×10⁹/L、/uL…），换算过程写在原因里；
 - **不猜**：单位不匹配 / 缺参考上限 / 非数字 → 「需核实」/「无法判定」；
 - 临床计算：eGFR（CKD-EPI 2021）、校正钙、阴离子间隙、渗透压、A-a、HCO3⁻、SBE；
@@ -47,7 +47,7 @@ moon add CAlM123451/labguard
 
 **链接**
 - 仓库：https://github.com/CAlM123451/labguard
-- mooncakes：https://mooncakes.io/docs/CAlM123451/labguard （0.10.1）
+- mooncakes：https://mooncakes.io/docs/CAlM123451/labguard （0.13.0）
 - 正在 awesome-moonbit 提收录 PR：https://github.com/moonbitlang/awesome-moonbit/pull/19
 - 文档：docs/EVIDENCE.md（10 条可复现证据）
 
@@ -67,10 +67,10 @@ moon add CAlM123451/labguard
 - 「仪器判正常、国标判高」的对照（audit）；
 - 用 4090 跑了 1000 万次蒙特卡洛校准；
 - 真实 NHANES 26,673 人做筛查 —— 危急值命中 0.088%；
-- 40 条规则每条都有出处；不猜——单位不对就「需核实」。
+- 42 条规则每条都有出处；不猜——单位不对就「需核实」。
 
 在线试：https://calm123451.github.io/labguard/demo/
-（仓库在 GitHub，mooncakes 0.10.1）
+（仓库在 GitHub，mooncakes 0.13.0）
 
 想问：你们平时看化验单，「异常」箭头会不会觉得太多了？😅
 

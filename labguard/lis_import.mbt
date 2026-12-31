@@ -126,7 +126,7 @@ pub fn parse_csv_export(text : String) -> Array[LabItem] {
 }
 
 ///|
-/// LOINC 码 → 常用中文名（供「只给了编码」的 LIS 数据用；40 条规则 + 34 分析物覆盖的常用项）。
+/// LOINC 码 → 常用中文名（供「只给了编码」的 LIS 数据用；42 条规则 + 34 分析物覆盖的常用项）。
 /// 未收录 → None。也接受纯「中文名」原样（返回 None，由 analyte_key 走别的路）。
 pub fn loinc_to_name(code : String) -> String? {
   match code.trim() {

@@ -17,7 +17,7 @@
 | `types.mbt` | 不可变数据模型：`RangeForm` / `Level` / `LabItem` / `Judgement` / `CriticalHit` / `CriticalAssessment` | 无 |
 | `range.mbt` | 文本归一化（全角/符号）、数值解析（含千分位）、参考范围解析、数字格式化 | `moonbitlang/core/string`（`parse_double`） |
 | `judge.mbt` | 纯函数判定：`(Double, RangeForm) -> Level`；单条判定带依据 | `types`、`range` |
-| `units.mbt` | 单位键归一化与「规则 → 标准单位」换算表（25 条规则） | 无 |
+| `units.mbt` | 单位键归一化与「规则 → 标准单位」换算表（42 条规则） | 无 |
 | `critical.mbt` | **25 条**规则表（名称匹配 + 阈值 + `source` 出处）、`assess_critical`、规则/出处清单 | `types`、`range`、`units` |
 | `calc.mbt` | 临床计算：CKD-EPI 2021 eGFR（KDIGO 分期）、Payne 校正钙、阴离子间隙、渗透压、A-a 梯度、PaO₂/FiO₂、HCO₃⁻ 推算、SBE | `moonbitlang/core/math`（`pow`） |
 | `interval.mbt` | 中国参考区间表（WS/T 404 全系列 + WS/T 780-2021，**34 分析物 / 70 条**），按年龄 × 性别查询 | 无 |
