@@ -1,7 +1,7 @@
 # 提交前自查报告（ACCEPTANCE）
 
 > 依据：官网验收标准 + 《选手指南》（mooncakes `Milky2018/osc2026-guide`）自查清单。
-> 日期：2026-12-31（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.14.1（mooncakes 已发布）
+> 日期：2026-12-31（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.14.2（mooncakes 已发布）
 
 ## 总体判断
 
@@ -21,7 +21,7 @@
 | 5 | **CI 覆盖检查 + 构建 + 测试** | ✅ | `.github/workflows/stable_check.yml`：`moon check --deny-warn` → fmt diff → `moon build --target all` → `native --release` → `moon test --deny-warn --target all`；macOS/Windows 也跑 test + release test |
 | 6 | **至少一个可运行示例** | ✅ | `moon run cmd/main -- check examples/sample.txt`（期望输出三件套 `expected_text/markdown/json`）；另有 `case_demo.txt`、`sample_bloodgas.txt`、`sample_lis_export.csv`、`sample_lis_hl7.hl7`；在线 demo https://calm123451.github.io/labguard/demo/ |
 | 7 | **完整测试** | ✅ | **450 测试 × 4 后端**（wasm / wasm-gc / js / native）全绿；三包覆盖率 **3460/3460 = 100%**（`moon coverage analyze`） |
-| 8 | **已发布 mooncakes** | ✅ | `CAlM123451/labguard@0.14.1`（`moon search labguard` 可查）；GitHub Release `v0.14.1`（Latest） |
+| 8 | **已发布 mooncakes** | ✅ | `CAlM123451/labguard@0.14.2`（`moon search labguard` 可查）；GitHub Release `v0.14.2`（Latest） |
 | 9 | **OSI 许可证** | ✅ | Apache-2.0（`LICENSE` + `moon.mod` 的 `license = "Apache-2.0"`） |
 
 **自检命令（一条条跑）**：
@@ -41,7 +41,7 @@ python scripts/cli_acceptance.py         # CLI 13 项端到端
 |---|---|---|---|
 | 1 | 有效的 MoonBit 项目 | ✅ | `moon.mod` / `moon.pkg`；`moon build --target all` 通过 |
 | 2 | `moon check` / `moon test` 通过 | ✅ | `moon check --deny-warn` 零警告；`moon test --target all` **450/450**（wasm、wasm-gc、js、native） |
-| 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.14.1`（`moon search labguard` 可查） |
+| 3 | 已发布到 mooncakes.io | ✅ | `CAlM123451/labguard@0.14.2`（`moon search labguard` 可查） |
 | 4 | 选题与实现有足够价值 | ✅ | 临床检验参考区间判定 + 危急值识别 + 中国国标区间表 + 派生计算；非玩具、非空壳 |
 | 5 | 覆盖申报书的主要承诺 | ✅ | 申报书列的「解析/判定/危急值/单位换算/安全降级/报告/CLI/测试」均在仓库中可验证 |
 | 6 | 开源许可证明确 | ✅ | Apache-2.0（根目录 `LICENSE`） |
@@ -78,7 +78,7 @@ python scripts/cli_acceptance.py         # CLI 13 项端到端
 |---|---|
 | 测试 | 450 × 4 后端（新增 `labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 活示例） |
 | CI | **三系统都跑 test**（macos/windows 从「只 check+fmt」→ 也跑 `moon test --target all` + `--release`）；ubuntu 补 `moon build --target all` + `native --release` |
-| 版本 | `0.14.1`（mooncakes + GitHub Release） |
+| 版本 | `0.14.2`（mooncakes + GitHub Release） |
 | README | 新增 **Feature Matrix**（13 类能力）+ 「持续集成」说明段；`README.md` 改为指向 `README.mbt.md`（moon.mod 的 readme 同步） |
 | 规则 | 42 条（+甘油三酯 ≥11.3、中性粒细胞绝对值 <0.5×10⁹/L） |
 

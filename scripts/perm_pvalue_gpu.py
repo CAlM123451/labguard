@@ -30,6 +30,7 @@ from _gpu_compat import cp, BACKEND, out_path  # noqa: E402
 print("backend:", BACKEND)
 
 B = int(os.environ.get("LABGUARD_B", "1000000"))
+SEED = 20261231  # 固定种子 → 结果可复现
 CHUNK = 5000  # 每次并行 5000 个置换（GPU 内存友好）
 
 CYCLES = {"2011": "G", "2013": "H", "2015": "I", "2017": "J"}
@@ -66,7 +67,7 @@ def load():
     return df
 
 
-def perm_test(v, is_male, rng):
+def perm_test(v, is_male, seed):
     """两样本置换检验（双侧）：返回 (n_m, n_f, mean_m, mean_f, delta, p_value)。
 
     置换做法：对每个置换，随机选 n_m 个「男」下标（无放回）→ 重算均值差。
@@ -85,6 +86,8 @@ def perm_test(v, is_male, rng):
 
     V = cp.asarray(v)
     tot = float(V.sum().get())
+    # 固定随机种子：cupy 与 numpy 回退都支持 cp.random.seed → 结果可复现
+    cp.random.seed(seed)
     cnt = 0
     done = 0
     while done < B:
@@ -104,12 +107,11 @@ def perm_test(v, is_male, rng):
 
 def main():
     df = load()
-    rng = np.random.default_rng(20261231)
-    out = {"B": B, "method": "two-sample permutation test (two-sided), 性别标签置换",
+    out = {"B": B, "seed": SEED, "method": "two-sample permutation test (two-sided), 性别标签置换",
            "source": "NHANES 2011-2018 (DEMO + BIOPRO)", "n_rows": int(len(df)),
            "analytes": []}
     t0 = time.time()
-    for col, label, fac in ANALYTES:
+    for idx, (col, label, fac) in enumerate(ANALYTES):
         if col not in df.columns:
             print(f"{label}: 无列 {col}，跳过")
             continue
@@ -119,12 +121,13 @@ def main():
             continue
         v = sub[col].values * fac
         is_male = (sub["RIAGENDR"].values == 1)
-        res = perm_test(v, is_male, rng)
+        res = perm_test(v, is_male, SEED + idx)   # 每个分析物独立种子
         if res is None:
             print(f"{label}: 组内样本不足，跳过")
             continue
         res["label"] = label
         res["col"] = col
+        res["seed"] = SEED + idx
         out["analytes"].append(res)
         print(f"{label:<8} n_m={res['n_m']:5d} n_f={res['n_f']:5d} "
               f"Δ={res['delta']:+9.3f} p={res['p_value']:.2e}")

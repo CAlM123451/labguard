@@ -1,6 +1,6 @@
 name = "CAlM123451/labguard"
 
-version = "0.14.1"
+version = "0.14.2"
 
 readme = "README.mbt.md"
 

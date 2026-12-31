@@ -21,7 +21,7 @@
 | 14 | **阈值开闭自动比对（边界扫描 v2）** | **59 个阈值 × 4 个偏移 = 236 个边界点**（覆盖 42 规则中 41 条阈值型；仅 troponin 依赖参考上限不适用）：外侧（±1e-6/1e-4/1e-2）**命中**；恰好阈值按 `desc` 的 `≤/≥` 或 `</>` 判定 **0 mismatch**（脚本不一致即退出 1；已进 CI） | `python scripts/boundary_scan.py` | `docs/BOUNDARY_SCAN.md`、`docs/boundary_scan.json` |
 | 15 | **单位/全角/BUN 口径扫描（UNIT_SCAN）** | **31 条断言 31/31 通过**：全角输入 6、红细胞 `×10^6/μL` 6、BUN/尿素氮 `mg/dL` 口径 6、比值/经皮/粪便/易混名 13；抓出 **10 类真 bug**（BUGS_FOUND #34–#43：红细胞单位误 ÷1e6、全角漏判、BUN ÷6 误报、比值冒号/「比」、上标 ⁶、经皮氧、粪便白细胞、G6PD/FDP/磷脂…） | `python scripts/unit_scan.py` | `docs/UNIT_SCAN.md`、`docs/unit_scan.json` |
 
-| 16 | **置换检验 p 值（性别差异）** | NHANES 17 分析物 × 性别置换 **B=100,000**（GPU 74.6s）：**17/17 全部 p < 1e-5**；差异最大的 CK +99.6 / 尿酸 +70.1 / 肌酐 +20.0 与临床已知性别差异一致；同时说明「显著≠有意义」（n≈25k 时 0.016 的钙差也显著）→ 支持参考区间按性别分列 | `python scripts/perm_pvalue_gpu.py`（或 `LABGUARD_B=20000` CPU 回退） | `docs/perm_pvalue.json`、`docs/SCREENING.md` |
+| 16 | **置换检验 p 值（性别差异）** | NHANES 17 分析物 × 性别置换 **B=100,000**（GPU 74.6s）：**17/17 全部 p < 1e-5**；差异最大的 CK +99.6 / 尿酸 +70.1 / 肌酐 +20.0 与临床已知性别差异一致；同时说明「显著≠有意义」（n≈25k 时 0.016 的钙差也显著）→ 支持参考区间按性别分列 | `python scripts/perm_pvalue_gpu.py`（无 GPU 自动回退 numpy，`LABGUARD_B=20000` 先验证；种子固定可复现） | `docs/perm_pvalue.json`、`docs/SCREENING.md` |
 
 ## 额外（不是「声称」而是「修过的 bug」）
 

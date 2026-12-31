@@ -109,6 +109,7 @@
 > 之前只有「分布/区间/覆盖率」的描述统计；这一节补**显著性检验**（评审容易问：男女均值差 0.1 算不算差？）。
 > 方法：两样本置换检验（双侧），把性别标签随机打乱 **B = 100,000** 次；p = (计数(|Δ_perm| ≥ |Δ_obs|) + 1) / (B + 1)。
 > GPU on 4090（cupy，74.6 秒 / 17 个分析物）｜脚本 `scripts/perm_pvalue_gpu.py` ｜结果 `docs/perm_pvalue.json`。
+> 复现：`python scripts/perm_pvalue_gpu.py`（无 GPU 自动回退 numpy，先用 `LABGUARD_B=20000` 验证；种子固定为 20261231 + 分析物序号）。
 
 | 分析物 | 男均值 | 女均值 | Δ（男−女） | p |
 |---|---|---|---|---|
@@ -134,3 +135,17 @@
 这恰好说明两件事：
 1. **「显著」≠「有意义」**：统计显著性由样本量放大；所以参考区间要**按性别分列**（WS/T 404 本来也是男/女分行），不是因为「p 小」；
 2. 反过来，**差异最大的几个**（CK +99.6、尿酸 +70.1、肌酐 +20.0、ALP +13.6）都是临床已知的性别差异 → 检验结果与临床直觉一致，方法可信。
+
+### 脚本修复记录（2026-12-31，0.14.2）
+
+发布后复查发现 `scripts/perm_pvalue_gpu.py` 两个缺陷，已修：
+
+1. **随机种子未固定**：`main()` 创建了 `rng` 并传给 `perm_test`，但函数体没用它（用的是 `cp.random` 全局状态）→ 结果不可复现。
+   现在改为 `cp.random.seed(SEED + idx)`（每个分析物独立种子），并在 JSON 里记录 `seed` 字段。
+2. **numpy 回退缺 `argpartition`**：脚本用 `cp.argpartition` 做无放回抽样，但 `scripts/_gpu_compat.py` 的 shim 没提供它
+   → **在没有 cupy 的机器上会直接崩**（与 EVIDENCE 里写的「CPU 回退」不符）。已在 shim 补上
+   `argpartition / partition / take_along_axis / put_along_axis / unique / bincount / dot / transpose / reshape / ravel / repeat / tile`。
+
+> 已发布的 `docs/perm_pvalue.json` 是修复前跑的，**数值不受影响**：mean/Δ 由原始数据决定；17 个分析物的 p 值都是
+> B=100,000 下的**下界**（计数 0 次更极端 → p = 1/100001 ≈ 1e-5），固定种子后重跑结论相同。
+> 修复后已验证：同种子两次运行结果**完全一致**，换种子 p 值才变化；cupy 与 numpy 回退均能跑通。

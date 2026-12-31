@@ -47,7 +47,7 @@ moon add CAlM123451/labguard
 
 **链接**
 - 仓库：https://github.com/CAlM123451/labguard
-- mooncakes：https://mooncakes.io/docs/CAlM123451/labguard （0.14.1）
+- mooncakes：https://mooncakes.io/docs/CAlM123451/labguard （0.14.2）
 - 正在 awesome-moonbit 提收录 PR：https://github.com/moonbitlang/awesome-moonbit/pull/19
 - 文档：docs/EVIDENCE.md（10 条可复现证据）
 
@@ -70,7 +70,7 @@ moon add CAlM123451/labguard
 - 42 条规则每条都有出处；不猜——单位不对就「需核实」。
 
 在线试：https://calm123451.github.io/labguard/demo/
-（仓库在 GitHub，mooncakes 0.14.1）
+（仓库在 GitHub，mooncakes 0.14.2）
 
 想问：你们平时看化验单，「异常」箭头会不会觉得太多了？😅
 

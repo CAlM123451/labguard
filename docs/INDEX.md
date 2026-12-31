@@ -95,6 +95,7 @@
 | `docs/REF_CI.md` | 参考限的 90% 置信区间（二项秩法）—— CLSI EP28-A3c 要求报告 |
 | `docs/RELEASE_NOTES_0.11.0.md` | labguard v0.11.0 发布说明 |
 | `docs/RELEASE_NOTES_0.12.0.md` | labguard v0.12.0 发布说明 |
+| `docs/RELEASE_NOTES_0.14.2.md` | labguard **v0.14.2 发布说明**（脚本缺陷修复：置换检验种子 + numpy 回退补 argpartition） |
 | `docs/RELEASE_NOTES_0.14.1.md` | labguard **v0.14.1 发布说明**（0.14.0 发布后的文档口径修正；库 API 无变化） |
 | `docs/RELEASE_NOTES_0.14.0.md` | labguard **v0.14.0 发布说明**（文档/脚本/验证扩量；库 API 无变化） |
 | `docs/RELEASE_NOTES_0.13.0.md` | labguard **v0.13.0 发布说明**（含 12-31 两轮正确性修复） |

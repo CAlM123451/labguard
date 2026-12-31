@@ -2,6 +2,15 @@
 
 所有值得记录的变更都会写在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.14.2] - 2026-12-31
+
+> **脚本缺陷修复**——0.14.1 发布后做「发布 / 代码 / demo」复查时发现，库 API 零变化。
+
+- `scripts/perm_pvalue_gpu.py` **随机种子未固定**：`main()` 创建的 `rng` 传给 `perm_test` 后没被使用（实际用 `cp.random` 全局状态）→ 每次运行 p 值可能不同。改为 `cp.random.seed(SEED + idx)`（每个分析物独立种子），JSON 记录 `seed` 字段。验证：同种子两次运行**完全一致**，换种子 p 值才变化。
+- `scripts/_gpu_compat.py` **缺 `argpartition`**：`perm_pvalue_gpu.py` 用它做无放回抽样，但 shim 没提供 → **无 cupy 的机器直接崩**（与 EVIDENCE 第 16 条写的「CPU 回退」不符）。补上 `argpartition / partition / take_along_axis / put_along_axis / unique / bincount / dot / transpose / reshape / ravel / repeat / tile`。验证：numpy 回退下 17 个分析物跑通。
+- 已发布的 `docs/perm_pvalue.json` **数值不受影响**（mean/Δ 由数据决定；p 值是 B=100,000 下的下界 1/100001）。本次未重跑覆盖（4090 显存被占 + SSH 5 分钟超时），已在发布说明里如实说明。
+- 复查无问题项：git tag 指向、Release 链接（5/5 为 200）、兼容层行为 **21/21**、demo 页面 **0 异常 / 0 404**、450×4 后端、CLI 13/13、对拍 10000 组 0 差异。
+
 ## [0.14.1] - 2026-12-31
 
 > **纯文档口径修正**——0.14.0 发布（21:47）之后发现 4 个文档文件里的数字/版本归属过期，本次补齐。

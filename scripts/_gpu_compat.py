@@ -243,6 +243,10 @@ class _NpRandom:
     def permutation(self, *a, **k):
         return _wrap(self._gen.permutation(*a, **k))
 
+    def seed(self, s=None):
+        """对齐 `cp.random.seed(s)`：重新建一个 Generator（numpy 的 Generator 不能就地 reseed）。"""
+        self._gen = np.random.default_rng(s)
+
     def __getattr__(self, name):
         return getattr(self._gen, name)
 
@@ -258,6 +262,9 @@ class _NumpyShim:
             "maximum", "minimum", "median", "mean", "sum", "sort", "argsort", "percentile",
             "argmax", "argmin", "std", "var", "prod",
             "clip", "cumsum", "isnan", "isfinite",
+            # perm_pvalue_gpu.py 用到的无放回抽样（cupy 有，numpy 也有同名函数）
+            "argpartition", "partition", "take_along_axis", "put_along_axis",
+            "unique", "bincount", "dot", "transpose", "reshape", "ravel", "repeat", "tile",
         ):
             fn = getattr(np, name, None)
             if fn is not None:
