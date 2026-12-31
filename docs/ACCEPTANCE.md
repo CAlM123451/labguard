@@ -1,7 +1,7 @@
 # 提交前自查报告（ACCEPTANCE）
 
 > 依据：官网验收标准 + 《选手指南》（mooncakes `Milky2018/osc2026-guide`）自查清单。
-> 日期：2026-12-30（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.13.0（mooncakes 已发布）
+> 日期：2026-12-31（复核） ｜ 仓库：`CAlM123451/labguard` @ v0.13.0（mooncakes 已发布）
 
 ## 总体判断
 
@@ -45,7 +45,7 @@
 - 可继续加血气 BE/HCO₃⁻ 派生、更多国标项目；（**已做**：BE/HCO₃⁻/SBE 派生已上线）
 - `moon test --deny-warn` 已加入 CI。（**已做**，且 macos/windows 也跑 test + release test）
 
-## 2026-12-30 复核更新（本轮）
+## 2026-12-30 复核更新（历史记录）
 
 | 项 | 变化 |
 |---|---|
