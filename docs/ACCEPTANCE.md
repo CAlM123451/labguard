@@ -8,6 +8,33 @@
 **建议提交。** 硬性项全部满足；「加分项」中的规模（非空行 17,818 行、450 个测试）
 已超过指南提到的 4,000 行参考线。
 
+## 官方 9 条验收标准 → 证据对照表
+
+> 依据：12 月月赛官方群通知的验收指南 9 条。逐条给出「怎么看 / 怎么跑」，方便评审直接打勾。
+
+| # | 官方要求 | 状态 | 怎么看 / 怎么复现 |
+|---|---|---|---|
+| 1 | **以 MoonBit 为主**，且 moonc ≥ 1.0.0-rc3 | ✅ | 全部源码为 `.mbt`（`labguard/` `cmd/main/` `mc/` `clean/` `demo/`）；`moon.mod` **零外部 import**；本机 `moonc v1.0.0-rc3`（`moon version --all` 可查） |
+| 2 | **仓库公开** | ✅ | https://github.com/CAlM123451/labguard （`private: false`）；许可证 Apache-2.0（根目录 `LICENSE`） |
+| 3 | **结构清晰** | ✅ | 五个包单向依赖：`types ← range ← judge ← critical ← report`，`calc`/`interval`/`derived` 独立；导航见 `docs/INDEX.md`、架构见 `docs/ARCHITECTURE.md` |
+| 4 | **README 含目标 / 安装 / 用法 / 示例，且可复现** | ✅ | `README.mbt.md`（完整文档，mooncakes 首页同款）+ `README.md`（GitHub 首页）+ `README.en.md`；安装 `moon add CAlM123451/labguard`；`labguard/QUICKSTART.mbt.md` 的 8 个 `mbt check` 用例**会被 `moon check`/`moon test` 真编译执行** |
+| 5 | **CI 覆盖检查 + 构建 + 测试** | ✅ | `.github/workflows/stable_check.yml`：`moon check --deny-warn` → fmt diff → `moon build --target all` → `native --release` → `moon test --deny-warn --target all`；macOS/Windows 也跑 test + release test |
+| 6 | **至少一个可运行示例** | ✅ | `moon run cmd/main -- check examples/sample.txt`（期望输出三件套 `expected_text/markdown/json`）；另有 `case_demo.txt`、`sample_bloodgas.txt`、`sample_lis_export.csv`、`sample_lis_hl7.hl7`；在线 demo https://calm123451.github.io/labguard/demo/ |
+| 7 | **完整测试** | ✅ | **450 测试 × 4 后端**（wasm / wasm-gc / js / native）全绿；三包覆盖率 **3460/3460 = 100%**（`moon coverage analyze`） |
+| 8 | **已发布 mooncakes** | ✅ | `CAlM123451/labguard@0.13.0`（`moon search labguard` 可查）；GitHub Release `v0.13.0`（Latest） |
+| 9 | **OSI 许可证** | ✅ | Apache-2.0（`LICENSE` + `moon.mod` 的 `license = "Apache-2.0"`） |
+
+**自检命令（一条条跑）**：
+
+```bash
+moon version --all                       # moonc ≥ 1.0.0-rc3
+moon check --deny-warn                   # 零警告
+moon test --deny-warn --target all       # 450 × 4 后端
+moon coverage analyze                    # 3460/3460
+moon run cmd/main -- check examples/sample.txt   # 可运行示例
+python scripts/cli_acceptance.py         # CLI 13 项端到端
+```
+
 ## 硬性标准逐条
 
 | # | 要求 | 状态 | 证据 |

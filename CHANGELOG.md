@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+> 当前版本：**0.13.0**（已发布 mooncakes + GitHub Release）。以下为 0.13.0 之后、尚未发版的改动。
+
+### Added（2026-12-31 GPU/CPU 扩量，EVIDENCE 16 条）
+
+- **GPU 脚本可复现**：新增 `scripts/_gpu_compat.py`，20 个 `scripts/*_gpu.py` 改为「有 cupy 用 GPU、没有自动回退 numpy」；脚本开头打印 `backend: cupy|numpy`。实测 `threshold_grid_gpu` 的 GPU 与 numpy 结果**逐位相同（差 0）**，`cps_calibrate_gpu`（含随机数）最大差 0.0017（采样误差量级）。新增 `LABGUARD_OUT`（输出路径，防覆盖已发布证据）、`LABGUARD_B`（重抽样规模）、`LABGUARD_FORCE_NUMPY`（强制 CPU 路径）。说明见 `docs/GPU_USES.md` 第六节。
+- **阈值网格 14 → 22 条规则**（`scripts/threshold_grid_full.py` + `docs/threshold_grid_full.json`）：接上 NHANES **CBC 血常规**文件（`download_nhanes.py` 同步补下载），覆盖 BIOPRO+CBC 两文件；比较符严格照 `labguard/critical.mbt` 的 `check`（`<`/`<=`/`>`/`>=`），因此 `总蛋白`/`白蛋白` 与旧表有 1 人量级差异。20 条无公开列的规则如实列出，不硬凑。旧表 `docs/threshold_grid_gpu.json` 保持不动。
+- **置换检验 p 值**（`scripts/perm_pvalue_gpu.py` + `docs/perm_pvalue.json`）：NHANES 17 分析物 × 性别两样本置换检验，B=100,000（4090 上 74.6s），**17/17 全部 p < 1e-5**；文档如实写明「显著≠有意义」（n≈25k 时 0.016 mmol/L 的钙差也显著），同时指出差异最大的 CK/尿酸/肌酐与临床已知性别差异一致。EVIDENCE 新增第 16 条。
+- `docs/ACCEPTANCE.md` 追加「2026-12-31 第三轮」小节；`docs/INDEX.md` 复现命令补两个新脚本。
+
+### Changed（2026-12-31 验证规模扩量）
+
+- 独立参考实现对拍 **1000 → 10000 组**（level 差异 0、危急值差异 0）。
+- JS 接口模糊测试 **33,040 → 155,040 次**（结构化 100k + 怪异 40 + 随机字节 15k + audit 20k + proximity 20k），**0 失败**，最慢 8.16 ms；`docs/fuzz_js_api.json` 同步。
+- 同步更新引用这些数字的文档：README / README.en / EVIDENCE / ACCEPTANCE / INDEX / FUZZ_JS_API / CROSSCHECK / BUGS_FOUND / COMPARISON / POST_TEMPLATES / SCENARIOS / demo 药丸；历史 RELEASE_NOTES 保持原样。
+
 ### Fixed（2026-12-31 demo 示例不再出现"无法判定"误解）
 
 - demo 示例里的 `C反应蛋白 | 待复查 | mg/L | 0-10` 是**故意演示「不猜」**（「待复查」不是数字）的条目，容易被误解成「CRP 没收录 / 判不了」；现改为数值示例 `C反应蛋白 | 42 | mg/L | 0-6`（WS/T 404.9-2026 上限 6.0），CRP 照常判「高 ↑」。
@@ -14,8 +29,6 @@
 
 - 在线 demo（`demo/site/index.html`，同步 `docs/demo/`）由深色主题改为**亮色主题**：白底卡片 + 浅灰蓝背景 + 青蓝渐变强调色；红/蓝/绿/琥珀/紫五类语义色均改为浅色底 + 深色字（对比度达 WCAG AA）；表格箭头斑马纹、textarea 浅底深字、toast 仍深色以保持可读。
 
-
-> 当前版本：**0.13.0**（已发布 mooncakes + GitHub Release）。
 
 ### Added（2026-12-31 文献口径补齐到 42 条规则）
 
