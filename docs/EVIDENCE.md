@@ -11,7 +11,7 @@
 | 4 | **NHANES 真实数据（26,673 行 × 17 分析物）** | 落在 WS/T 404 区间：**钾 95.08%**（bootstrap 95% CI [94.81, 95.34]）、钙 97.22%、胆红素 98.75% | `python scripts/nhanes_bootstrap17.py` | `docs/SCREENING.md`、`docs/bootstrap_gpu.json` |
 | 5 | **真实人群筛查** | NHANES **148,061** 条 → 危急值 **131 条（0.088%）**、需核实 0；扩展 **419,378** 条 → 384 条（0.092%） | `python scripts/false_positive_screen.py` | `docs/SCREENING.md` |
 | 6 | **GPU 校准（4090）** | TrendScore 阈值 ≥60 **假阳性 31.88%**（被证伪 → 改 ≥95）；CPS 公式与模拟吻合 **<0.02pp**；MAS P95 **75.5** | `python scripts/trend_calibrate_gpu.py 20000000` 等 | `docs/TREND_CALIBRATION.md`、`CPS_CALIBRATION.md`、`MAS_CALIBRATION.md` |
-| 7 | **阈值网格（14 规则 × NHANES）** | 阈值调一档 → 命中率差 **10~100 倍**（血钾 3.0→0.16% vs 3.5→4.71%） | `python scripts/threshold_grid_gpu.py` | `docs/THRESHOLD_GRID.md` |
+| 7 | **阈值网格（22 规则 × NHANES，BIOPRO+CBC）** | 阈值调一档 → 命中率差 **10~100 倍**（血钾 3.0→0.16% vs 3.5→4.71%；甘油三酯 5.6→1.55% vs 11.3→0.14%）；22/42 条有公开列，20 条如实留空 | `python scripts/threshold_grid_full.py`（初版 14 条见 `threshold_grid_gpu.py`） | `docs/THRESHOLD_GRID.md`、`docs/threshold_grid_full.json` |
 | 8 | **LOINC 校验（公开 API）** | **34/34** 通过；**抓出并修正 5 个错码**（如 β2MG 1959-6→83078-6、BE 1960-4→19235-1） | `python scripts/loinc_verify.py` | `docs/LOINC_VERIFY.md` |
 | 9 | **文献出处（NCBI E-utilities）** | **42/42** 规则 → 42 篇 PubMed（人工审核；25+5+12 三批补齐）；参考区间 12 篇；RCV 原始文献 **PMID 6848276** | `python scripts/rule_refs_lookup.py`；`python scripts/ref_interval_lit.py` | `docs/RULE_REFS.md`、`REF_INTERVAL_LIT.md` |
 | 10 | **跨标准 / 多数据源** | LOINC 34/34、ICD-11 **33/42**、6 份公开数据 **43 万条**（NHANES/HCV/CKD/BUPA/ILPD/Hepatitis） | `python scripts/hcv_screen.py` 等 | `docs/DATA_POLICY.md`、`HCV_SCREEN.md` 等 |

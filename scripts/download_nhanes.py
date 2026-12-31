@@ -6,7 +6,7 @@
 列出文件：python scripts/download_nhanes.py --list
 
 数据源：https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/{年}/DataFiles/{文件}
-每个周期需要：BIOPRO_{G/H/I/J}.xpt + DEMO_{G/H/I/J}.xpt
+每个周期需要：BIOPRO_{G/H/I/J}.xpt + DEMO_{G/H/I/J}.xpt + CBC_{G/H/I/J}.xpt（血常规）
 """
 import os
 import sys
@@ -21,6 +21,7 @@ def files():
     for y, s in CYCLES.items():
         yield y, f"BIOPRO_{s}.xpt"
         yield y, f"DEMO_{s}.xpt"
+        yield y, f"CBC_{s}.xpt"
 
 
 def main():

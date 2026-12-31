@@ -1,0 +1,811 @@
+{
+  "source": "NHANES 2011-2018 (BIOPRO + CBC)",
+  "n_rows": 26673,
+  "rules": [
+    {
+      "id": "potassium",
+      "label": "血清钾",
+      "n": 24681,
+      "lo": 3.0,
+      "hi": 6.0,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.1702,
+      "lo_grid": [
+        {
+          "t": 2.5,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 2.8,
+          "rate_pct": 0.0243
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.1621
+        },
+        {
+          "t": 3.5,
+          "rate_pct": 4.7121
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 5.5,
+          "rate_pct": 0.0891
+        },
+        {
+          "t": 6.0,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 6.5,
+          "rate_pct": 0.0081
+        }
+      ]
+    },
+    {
+      "id": "sodium",
+      "label": "血清钠",
+      "n": 24688,
+      "lo": 120.0,
+      "hi": 160.0,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.0122,
+      "lo_grid": [
+        {
+          "t": 115,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 120,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 125,
+          "rate_pct": 0.0284
+        },
+        {
+          "t": 130,
+          "rate_pct": 0.1661
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 150,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 155,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 160,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 165,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "chloride",
+      "label": "血清氯",
+      "n": 24688,
+      "lo": 80.0,
+      "hi": 120.0,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.0041,
+      "lo_grid": [
+        {
+          "t": 75,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 80,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 85,
+          "rate_pct": 0.0162
+        },
+        {
+          "t": 90,
+          "rate_pct": 0.1418
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 110,
+          "rate_pct": 1.0855
+        },
+        {
+          "t": 115,
+          "rate_pct": 0.0324
+        },
+        {
+          "t": 120,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 125,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "creatinine",
+      "label": "肌酐",
+      "n": 24687,
+      "lo": null,
+      "hi": 707.0,
+      "lo_op": "<=",
+      "hi_op": ">",
+      "current_hit_pct": 0.0608,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 450,
+          "rate_pct": 0.2066
+        },
+        {
+          "t": 530,
+          "rate_pct": 0.1377
+        },
+        {
+          "t": 650,
+          "rate_pct": 0.0729
+        },
+        {
+          "t": 707,
+          "rate_pct": 0.0608
+        },
+        {
+          "t": 900,
+          "rate_pct": 0.0365
+        }
+      ]
+    },
+    {
+      "id": "calcium",
+      "label": "总钙",
+      "n": 24643,
+      "lo": 1.5,
+      "hi": 3.5,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.0041,
+      "lo_grid": [
+        {
+          "t": 1.5,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 1.75,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 2.0,
+          "rate_pct": 0.0893
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 2.75,
+          "rate_pct": 0.0528
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 3.5,
+          "rate_pct": 0.0041
+        }
+      ]
+    },
+    {
+      "id": "phosphorus",
+      "label": "无机磷",
+      "n": 24685,
+      "lo": 0.3,
+      "hi": 2.58,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.0203,
+      "lo_grid": [
+        {
+          "t": 0.2,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 0.3,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 0.4,
+          "rate_pct": 0.0041
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 2.0,
+          "rate_pct": 0.162
+        },
+        {
+          "t": 2.58,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.0122
+        }
+      ]
+    },
+    {
+      "id": "glucose",
+      "label": "血糖",
+      "n": 24687,
+      "lo": 2.8,
+      "hi": 22.2,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.2836,
+      "lo_grid": [
+        {
+          "t": 1.1,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 1.7,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 2.2,
+          "rate_pct": 0.0122
+        },
+        {
+          "t": 2.8,
+          "rate_pct": 0.077
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.1458
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 16.7,
+          "rate_pct": 0.7737
+        },
+        {
+          "t": 22.2,
+          "rate_pct": 0.2066
+        },
+        {
+          "t": 27.8,
+          "rate_pct": 0.0486
+        },
+        {
+          "t": 33.3,
+          "rate_pct": 0.0162
+        }
+      ]
+    },
+    {
+      "id": "ck",
+      "label": "肌酸激酶",
+      "n": 24657,
+      "lo": null,
+      "hi": 1000.0,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.7462,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 500,
+          "rate_pct": 3.3175
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.7462
+        },
+        {
+          "t": 2000,
+          "rate_pct": 0.2231
+        }
+      ]
+    },
+    {
+      "id": "alt",
+      "label": "谷丙转氨酶",
+      "n": 24681,
+      "lo": null,
+      "hi": 1000.0,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.0041,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 100,
+          "rate_pct": 0.8428
+        },
+        {
+          "t": 200,
+          "rate_pct": 0.0851
+        },
+        {
+          "t": 500,
+          "rate_pct": 0.0081
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 2000,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ast",
+      "label": "谷草转氨酶",
+      "n": 24658,
+      "lo": null,
+      "hi": 1000.0,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.0,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 100,
+          "rate_pct": 0.5475
+        },
+        {
+          "t": 200,
+          "rate_pct": 0.0892
+        },
+        {
+          "t": 500,
+          "rate_pct": 0.0122
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 2000,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "total_protein",
+      "label": "总蛋白",
+      "n": 24665,
+      "lo": 30.0,
+      "hi": 100.0,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.0122,
+      "lo_grid": [
+        {
+          "t": 25,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 30,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 40,
+          "rate_pct": 0.0
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 90,
+          "rate_pct": 0.0973
+        },
+        {
+          "t": 100,
+          "rate_pct": 0.0122
+        },
+        {
+          "t": 110,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "albumin",
+      "label": "白蛋白",
+      "n": 24690,
+      "lo": 20.0,
+      "hi": 80.0,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.0041,
+      "lo_grid": [
+        {
+          "t": 15,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 20,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 25,
+          "rate_pct": 0.0324
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 70,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 80,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 90,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "bilirubin",
+      "label": "总胆红素",
+      "n": 24675,
+      "lo": null,
+      "hi": 342.0,
+      "lo_op": "<=",
+      "hi_op": ">",
+      "current_hit_pct": 0.0,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 171,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 256,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 342,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 513,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "uric_acid",
+      "label": "尿酸",
+      "n": 24680,
+      "lo": null,
+      "hi": 900.0,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.0041,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 600,
+          "rate_pct": 0.3525
+        },
+        {
+          "t": 750,
+          "rate_pct": 0.0243
+        },
+        {
+          "t": 900,
+          "rate_pct": 0.0041
+        },
+        {
+          "t": 1000,
+          "rate_pct": 0.0041
+        }
+      ]
+    },
+    {
+      "id": "urea",
+      "label": "尿素",
+      "n": 24684,
+      "lo": 1.1,
+      "hi": 28.6,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.235,
+      "lo_grid": [
+        {
+          "t": 0.8,
+          "rate_pct": 0.0324
+        },
+        {
+          "t": 1.1,
+          "rate_pct": 0.2147
+        },
+        {
+          "t": 1.5,
+          "rate_pct": 0.6847
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 20,
+          "rate_pct": 0.1458
+        },
+        {
+          "t": 28.6,
+          "rate_pct": 0.0203
+        },
+        {
+          "t": 35,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "triglyceride",
+      "label": "甘油三酯",
+      "n": 24673,
+      "lo": null,
+      "hi": 11.3,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.1419,
+      "lo_grid": [],
+      "hi_grid": [
+        {
+          "t": 5.6,
+          "rate_pct": 1.5483
+        },
+        {
+          "t": 11.3,
+          "rate_pct": 0.1419
+        },
+        {
+          "t": 22.6,
+          "rate_pct": 0.0324
+        }
+      ]
+    },
+    {
+      "id": "wbc",
+      "label": "白细胞",
+      "n": 25175,
+      "lo": 2.0,
+      "hi": 30.0,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.0636,
+      "lo_grid": [
+        {
+          "t": 1.5,
+          "rate_pct": 0.004
+        },
+        {
+          "t": 2.0,
+          "rate_pct": 0.0159
+        },
+        {
+          "t": 3.0,
+          "rate_pct": 0.2701
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 20,
+          "rate_pct": 0.0794
+        },
+        {
+          "t": 30,
+          "rate_pct": 0.0477
+        },
+        {
+          "t": 50,
+          "rate_pct": 0.0199
+        }
+      ]
+    },
+    {
+      "id": "hemoglobin",
+      "label": "血红蛋白",
+      "n": 25175,
+      "lo": 60.0,
+      "hi": null,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.0,
+      "lo_grid": [
+        {
+          "t": 45,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 50,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 60,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 70,
+          "rate_pct": 0.0556
+        },
+        {
+          "t": 80,
+          "rate_pct": 0.1589
+        }
+      ],
+      "hi_grid": []
+    },
+    {
+      "id": "platelet",
+      "label": "血小板",
+      "n": 25174,
+      "lo": 30.0,
+      "hi": null,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.0199,
+      "lo_grid": [
+        {
+          "t": 10,
+          "rate_pct": 0.004
+        },
+        {
+          "t": 20,
+          "rate_pct": 0.0119
+        },
+        {
+          "t": 30,
+          "rate_pct": 0.0199
+        },
+        {
+          "t": 50,
+          "rate_pct": 0.0477
+        }
+      ],
+      "hi_grid": []
+    },
+    {
+      "id": "rbc",
+      "label": "红细胞",
+      "n": 25175,
+      "lo": 2.0,
+      "hi": 6.6,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.143,
+      "lo_grid": [
+        {
+          "t": 1.5,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 2.0,
+          "rate_pct": 0.004
+        },
+        {
+          "t": 2.5,
+          "rate_pct": 0.0079
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 6.0,
+          "rate_pct": 0.7666
+        },
+        {
+          "t": 6.6,
+          "rate_pct": 0.139
+        },
+        {
+          "t": 7.0,
+          "rate_pct": 0.0318
+        }
+      ]
+    },
+    {
+      "id": "hematocrit",
+      "label": "红细胞压积",
+      "n": 25175,
+      "lo": 20.0,
+      "hi": 60.0,
+      "lo_op": "<=",
+      "hi_op": ">=",
+      "current_hit_pct": 0.004,
+      "lo_grid": [
+        {
+          "t": 15,
+          "rate_pct": 0.0
+        },
+        {
+          "t": 20,
+          "rate_pct": 0.004
+        },
+        {
+          "t": 25,
+          "rate_pct": 0.1311
+        }
+      ],
+      "hi_grid": [
+        {
+          "t": 55,
+          "rate_pct": 0.0794
+        },
+        {
+          "t": 60,
+          "rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "anc",
+      "label": "中性粒细胞绝对值",
+      "n": 25145,
+      "lo": 0.5,
+      "hi": null,
+      "lo_op": "<",
+      "hi_op": ">",
+      "current_hit_pct": 0.0358,
+      "lo_grid": [
+        {
+          "t": 0.2,
+          "rate_pct": 0.008
+        },
+        {
+          "t": 0.5,
+          "rate_pct": 0.0358
+        },
+        {
+          "t": 1.0,
+          "rate_pct": 0.2307
+        },
+        {
+          "t": 1.5,
+          "rate_pct": 1.6504
+        }
+      ],
+      "hi_grid": []
+    }
+  ],
+  "no_data": [
+    "troponin",
+    "inr",
+    "ph",
+    "paco2",
+    "pao2",
+    "lactate",
+    "ammonia",
+    "amylase",
+    "d_dimer",
+    "fibrinogen",
+    "aptt",
+    "ionized_calcium",
+    "bicarbonate",
+    "magnesium",
+    "procalcitonin",
+    "nt_probnp",
+    "cholinesterase",
+    "myoglobin",
+    "ckmb",
+    "pt"
+  ],
+  "note": "命中率 = 该规则阈值在 NHANES 人群中的比例；比较符照 labguard/critical.mbt 的 check 写。anc 由 LBXWBCSI × LBXNEPCT / 100 推算（NHANES 无 ANC 直接测量）。NHANES 是美国人群、与中国 WS/T 404 参考人群不同（方法/人群不同，并不直接矛盾），读数仅作「阈值一档之差会差多少倍」的敏感性参考。"
+}
