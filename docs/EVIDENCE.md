@@ -1,4 +1,4 @@
-# EVIDENCE：15 条可复现证据（评审要的「凭什么信」）
+# EVIDENCE：16 条可复现证据（评审要的「凭什么信」）
 
 > 一页纸：**每条都给出「结论 + 怎么复现 + 结果文件」**。评审可逐条跑命令核验。
 > 复现前提：`moon test` / `moon coverage`（MoonBit 工具链）、`python scripts/*.py`（Python3 + numpy/pandas/sklearn）、`node scripts/*.mjs`（Node ≥ 20）。
@@ -21,6 +21,8 @@
 | 14 | **阈值开闭自动比对（边界扫描 v2）** | **59 个阈值 × 4 个偏移 = 236 个边界点**（覆盖 42 规则中 41 条阈值型；仅 troponin 依赖参考上限不适用）：外侧（±1e-6/1e-4/1e-2）**命中**；恰好阈值按 `desc` 的 `≤/≥` 或 `</>` 判定 **0 mismatch**（脚本不一致即退出 1；已进 CI） | `python scripts/boundary_scan.py` | `docs/BOUNDARY_SCAN.md`、`docs/boundary_scan.json` |
 | 15 | **单位/全角/BUN 口径扫描（UNIT_SCAN）** | **31 条断言 31/31 通过**：全角输入 6、红细胞 `×10^6/μL` 6、BUN/尿素氮 `mg/dL` 口径 6、比值/经皮/粪便/易混名 13；抓出 **10 类真 bug**（BUGS_FOUND #34–#43：红细胞单位误 ÷1e6、全角漏判、BUN ÷6 误报、比值冒号/「比」、上标 ⁶、经皮氧、粪便白细胞、G6PD/FDP/磷脂…） | `python scripts/unit_scan.py` | `docs/UNIT_SCAN.md`、`docs/unit_scan.json` |
 
+| 16 | **置换检验 p 值（性别差异）** | NHANES 17 分析物 × 性别置换 **B=100,000**（GPU 74.6s）：**17/17 全部 p < 1e-5**；差异最大的 CK +99.6 / 尿酸 +70.1 / 肌酐 +20.0 与临床已知性别差异一致；同时说明「显著≠有意义」（n≈25k 时 0.016 的钙差也显著）→ 支持参考区间按性别分列 | `python scripts/perm_pvalue_gpu.py`（或 `LABGUARD_B=20000` CPU 回退） | `docs/perm_pvalue.json`、`docs/SCREENING.md` |
+
 ## 额外（不是「声称」而是「修过的 bug」）
 
 - **BUGS_FOUND 27 条（+ 2026-12-29 新修 6 类 + 2026-12-30 新修 10 类，共 43 条）**：CPS 公式（反射原理→独立模型）、TrendScore 阈值证伪、LDH 被乳酸规则误吃、
@@ -29,7 +31,7 @@
 
 ## 一句话
 
-> **没有「外部采用」（0 star）**，但**「凭什么信」有 15 条可复现证据**：
+> **没有「外部采用」（0 star）**，但**「凭什么信」有 16 条可复现证据**：
 > **450 测试 / 100% 覆盖 / 对拍 0 差异 / 1000 万次 MC / NHANES 419k 条 / GPU 校准（含证伪自己的阈值）/
 > LOINC 34/34（修 5 错码）/ PubMed 出处 / 6 份公开数据 / 3.3 万次模糊测试 / CLI↔JS 对拍 0 差异 / 236 个边界点 0 mismatch / 43 个修过的 bug**。
 >

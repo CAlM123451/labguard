@@ -77,7 +77,7 @@
 | `docs/CDL_VS_RI.md` | 临床决策阈值（CDL）vs 参考区间（RI）——「异常」≠「得病」 |
 | `docs/CLEAN_V2.md` | 清洗包 v2：稳健异常值检测（MAD/Tukey）+ 缺失值插补（含多重插补） |
 | `docs/COOCCURRENCE.md` | 新算法：异常共现贝叶斯（Co-occurrence Bayes） |
-| `docs/EVIDENCE.md` | EVIDENCE：15 条可复现证据（评审要的「凭什么信」） |
+| `docs/EVIDENCE.md` | EVIDENCE：16 条可复现证据（评审要的「凭什么信」） |
 | `docs/HARRELL_DAVIS.md` | Harrell-Davis 分位数估计 —— 比「直接取次序统计量」更平滑 |
 | `docs/HD_VS_ORDER.md` | Harrell-Davis vs 次序统计量 —— GPU 验证（结论：HD 不是万灵药） |
 | `docs/II.md` | 个体性指数（Index of Individuality, II）—— 群体参考区间对个体监测有用吗？ |
