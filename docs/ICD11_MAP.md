@@ -53,4 +53,4 @@
 - ICD-11 是**疾病分类**，不是「危急值阈值表」—— 这里只给危急值对应的**临床状况**一个标准码；
 - 自动检索匹配度有限（需英式拼写 `hyperkalaemia`/`anaemia`/`hypertriglyceridaemia`；部分词无通用 stem 码）→ 表中如实标 `-`；
 - 阈值仍以 `rules-src` 的 `source` 为准；**本映射不参与任何判定逻辑**。
-- 0.13.0 新增的 12 条里，`albumin`（低白蛋白血症）与 `cholinesterase`（有机磷中毒）在 WHO 临床表 API 中查不到通用 stem 码，如实留空；`urea` 只查到 `MF53 Extrarenal uraemia`（肾外性尿毒症，太窄）→ 留空。
+- 0.14.0 新增的 12 条里，`albumin`（低白蛋白血症）与 `cholinesterase`（有机磷中毒）在 WHO 临床表 API 中查不到通用 stem 码，如实留空；`urea` 只查到 `MF53 Extrarenal uraemia`（肾外性尿毒症，太窄）→ 留空。

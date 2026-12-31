@@ -116,7 +116,7 @@ python scripts/cli_acceptance.py         # CLI 13 项端到端
 | LOINC 校验（公开 API） | **34/34** 通过（修正 5 个错码） | `docs/LOINC_VERIFY.md` |
 | 规则 → PubMed 文献 | **42/42** 条规则全部有文献（人工审核：25 + 5 + 12 条补齐；原留空的 5 条已重新检索入选） | `docs/RULE_REFS.md` |
 | 参考区间文献 | 12 篇（含 WS/T 402 验证 29729142） | `docs/REF_INTERVAL_LIT.md` |
-| ICD-11 临床状况码 | **33/42** 条有通用 stem 码，9 条如实留空（0.13.0 新增 12 条中 9 条补到码） | `docs/ICD11_MAP.md` |
+| ICD-11 临床状况码 | **33/42** 条有通用 stem 码，9 条如实留空（0.14.0 新增 12 条中 9 条补到码） | `docs/ICD11_MAP.md` |
 | 每周文献刷新 | GitHub Actions 周一 03:00 UTC | `docs/lit_refresh_log.md` |
 
 ## 大规模计算（A/B/C）
