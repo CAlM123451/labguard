@@ -23,7 +23,7 @@ if not KEY:
         KEY = ""
 UA = {"User-Agent": "labguard weekly lit refresh"}
 
-# 与 rule_refs_lookup.py 相同的 30 条规则主题（精简：只重查 RULE_REFS 中已入选项的稳定性）
+# 与 rule_refs_lookup.py 相同的规则主题（精简：只重查 RULE_REFS 中已入选项的稳定性）
 RULE_QUERIES = {
     "potassium": "hyperkalemia critical value threshold",
     "aptt": "activated partial thromboplastin time critical value heparin",

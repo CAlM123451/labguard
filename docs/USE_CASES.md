@@ -43,7 +43,7 @@ moon run cmd/main -- check examples/sample.txt
 **谁用**：检验科 / 医务科 做「危急值规则本地化评审」。**做什么**：看规则出处、按本院人群查国标区间。
 
 ```bash
-# ① 30 条规则 + 每条出处（评审时逐条核对）
+# ① 42 条规则 + 每条出处（评审时逐条核对）
 moon run cmd/main -- rules-src
 
 # ② 按年龄/性别查 WS/T 404/780 参考区间

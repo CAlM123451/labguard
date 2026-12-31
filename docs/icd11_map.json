@@ -542,5 +542,167 @@
       "code": null,
       "title": "（未找到合适通用码，留空）"
     }
+  },
+  "total_protein": {
+    "query": "protein deficiency",
+    "note": "总蛋白降低/蛋白缺乏（TP ≤30 对应）",
+    "candidates": [
+      {
+        "code": "5B71",
+        "title": "Protein deficiency",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5B71",
+      "title": "Protein deficiency"
+    }
+  },
+  "albumin": {
+    "query": "hypoalbuminaemia",
+    "note": "低白蛋白血症（ALB ≤20 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "urea": {
+    "query": "uraemia",
+    "note": "尿毒症/氮质血症（ urea ≥28.6 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "uric_acid": {
+    "query": "tumour lysis syndrome",
+    "note": "肿瘤溶解综合征（尿酸 ≥900 对应）",
+    "candidates": [
+      {
+        "code": "5D01",
+        "title": "Tumour lysis syndrome",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5D01",
+      "title": "Tumour lysis syndrome"
+    }
+  },
+  "cholinesterase": {
+    "query": "organophosphate poisoning",
+    "note": "有机磷中毒（胆碱酯酶 ≤2500 对应）",
+    "candidates": [],
+    "review": {
+      "code": null,
+      "title": "（未找到合适通用码，留空）"
+    }
+  },
+  "triglyceride": {
+    "query": "hypertriglyceridaemia",
+    "note": "高甘油三酯血症（TG ≥11.3 对应）",
+    "candidates": [
+      {
+        "code": "5C80.1",
+        "title": "Hypertriglyceridaemia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5C80.1",
+      "title": "Hypertriglyceridaemia"
+    }
+  },
+  "anc": {
+    "query": "disorders of neutrophil number",
+    "note": "中性粒细胞减少（ANC <0.5 对应）",
+    "candidates": [
+      {
+        "code": "4B00",
+        "title": "Disorders of neutrophil number",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "4B00",
+      "title": "Disorders of neutrophil number"
+    }
+  },
+  "myoglobin": {
+    "query": "rhabdomyolysis",
+    "note": "横纹肌溶解（肌红蛋白升高）",
+    "candidates": [
+      {
+        "code": "8C84",
+        "title": "Secondary rhabdomyolysis",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "8C84",
+      "title": "Secondary rhabdomyolysis"
+    }
+  },
+  "ckmb": {
+    "query": "acute myocardial infarction",
+    "note": "急性心肌梗死（CK-MB 升高）",
+    "candidates": [
+      {
+        "code": "BA41",
+        "title": "Acute myocardial infarction",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "BA41",
+      "title": "Acute myocardial infarction"
+    }
+  },
+  "hematocrit": {
+    "query": "anaemia",
+    "note": "贫血（HCT <20% 对应）",
+    "candidates": [
+      {
+        "code": "3A00",
+        "title": "Iron deficiency anaemia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "3A00",
+      "title": "Iron deficiency anaemia"
+    }
+  },
+  "rbc": {
+    "query": "anaemia",
+    "note": "贫血（RBC ≤2.0 对应）",
+    "candidates": [
+      {
+        "code": "3A00",
+        "title": "Iron deficiency anaemia",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "3A00",
+      "title": "Iron deficiency anaemia"
+    }
+  },
+  "pt": {
+    "query": "vitamin K deficiency",
+    "note": "凝血因子缺乏/维生素K缺乏（PT 延长）",
+    "candidates": [
+      {
+        "code": "5B59",
+        "title": "Vitamin K deficiency",
+        "type": "stem"
+      }
+    ],
+    "review": {
+      "code": "5B59",
+      "title": "Vitamin K deficiency"
+    }
   }
 }

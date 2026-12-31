@@ -174,7 +174,7 @@ pub fn proximity_assess(
 ///|
 /// 按「规则 id + 当前值」找最近的危急值阈值方向与阈值，供 CPS 使用。
 /// 返回 `(阈值, 方向)`：方向 "high" 表示往高处越线， "low" 表示往低处越线；已在阈值外/无法判定 → None。
-/// 覆盖 30 条规则中的「单阈值 / 双阈值」两类；troponin（依赖参考上限 ×5）不适用 → None。
+/// 覆盖当前 42 条规则中的「单阈值 / 双阈值」两类；troponin（依赖参考上限 ×5）不适用 → None。
 pub fn rule_threshold(rule_id : String, value : Double) -> (Double, String)? {
   match rule_id {
     "potassium" =>

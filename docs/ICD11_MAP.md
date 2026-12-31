@@ -2,7 +2,7 @@
 
 > 来源：WHO ICD-11 临床表 API（clinicaltables.nlm.nih.gov，免费、无需 key）；`scripts/icd11_map.py`。
 > **用途**：给「危急值可能对应的临床状况」一个标准编码（教学/报告附注），**不是诊断**。
-> 自动检索 top 候选**已人工审核**：**24/30** 条有通用 stem 码，**6 条留空**（不硬凑）。
+> 自动检索 top 候选**已人工审核**：**33/42** 条有通用 stem 码，**9 条留空**（不硬凑）。
 
 | 规则 | 对应临床状况（说明） | ICD-11 码 | 标题 |
 |---|---|---|---|
@@ -36,8 +36,21 @@
 | procalcitonin | 脓毒症（PCT≥10 对应） | `1G40` | Sepsis without septic shock |
 | nt_probnp | 心力衰竭（NT-proBNP≥1000 对应） | `BD10` | Congestive heart failure |
 | phosphorus | 低磷血症（无机磷≤0.3 对应） | `-` | （未找到合适通用码，留空） |
+| total_protein | 总蛋白降低/蛋白缺乏（TP ≤30 对应） | `5B71` | Protein deficiency |
+| albumin | 低白蛋白血症（ALB ≤20 对应） | `-` | （未找到合适通用码，留空） |
+| urea | 尿毒症/氮质血症（ urea ≥28.6 对应） | `-` | （未找到合适通用码，留空） |
+| uric_acid | 肿瘤溶解综合征（尿酸 ≥900 对应） | `5D01` | Tumour lysis syndrome |
+| cholinesterase | 有机磷中毒（胆碱酯酶 ≤2500 对应） | `-` | （未找到合适通用码，留空） |
+| triglyceride | 高甘油三酯血症（TG ≥11.3 对应） | `5C80.1` | Hypertriglyceridaemia |
+| anc | 中性粒细胞减少（ANC <0.5 对应） | `4B00` | Disorders of neutrophil number |
+| myoglobin | 横纹肌溶解（肌红蛋白升高） | `8C84` | Secondary rhabdomyolysis |
+| ckmb | 急性心肌梗死（CK-MB 升高） | `BA41` | Acute myocardial infarction |
+| hematocrit | 贫血（HCT <20% 对应） | `3A00` | Iron deficiency anaemia |
+| rbc | 贫血（RBC ≤2.0 对应） | `3A00` | Iron deficiency anaemia |
+| pt | 凝血因子缺乏/维生素K缺乏（PT 延长） | `5B59` | Vitamin K deficiency |
 
 ## 说明
-- ICD-11 是**疾病分类**，不是「危急值阈值表」——这里只给危急值对应的**临床状况**一个标准码；
-- 自动检索匹配度有限（需英式拼写 `hyperkalaemia`、`anaemia`；部分词无通用 stem 码）→ 表中如实标 `-`；
+- ICD-11 是**疾病分类**，不是「危急值阈值表」—— 这里只给危急值对应的**临床状况**一个标准码；
+- 自动检索匹配度有限（需英式拼写 `hyperkalaemia`/`anaemia`/`hypertriglyceridaemia`；部分词无通用 stem 码）→ 表中如实标 `-`；
 - 阈值仍以 `rules-src` 的 `source` 为准；**本映射不参与任何判定逻辑**。
+- 0.13.0 新增的 12 条里，`albumin`（低白蛋白血症）与 `cholinesterase`（有机磷中毒）在 WHO 临床表 API 中查不到通用 stem 码，如实留空；`urea` 只查到 `MF53 Extrarenal uraemia`（肾外性尿毒症，太窄）→ 留空。

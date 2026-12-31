@@ -1,5 +1,5 @@
 {
-  "note": "PubMed search via NCBI E-utilities (esearch+esummary, api_key from ~/.labguard_ncbi_key). 人工审核：仅保留标题与该规则临床相关者；None = 自动检索无合适文献（不硬凑）。检索结果只作线索，不是每个阈值的原始出处的证明。",
+  "note": "PubMed search via NCBI E-utilities (esearch+esummary, api_key from ~/.labguard_ncbi_key). 人工审核：仅保留标题与该规则临床相关者；None = 自动检索无合适文献（不硬凑）。检索结果只作线索，不是每个阈值的原始出处的证明。0.13.0 起 42 条规则全部有文献（第七批 5 条 + 第八批 12 条补齐；原留空的 sodium/glucose/ph/fibrinogen/bicarbonate 已重新检索并人工审核入选）。",
   "items": {
     "potassium": {
       "query": "hyperkalemia critical value threshold",
@@ -14,14 +14,28 @@
       ]
     },
     "sodium": {
-      "query": "hyponatremia critical value threshold",
-      "selected_pmid": null,
-      "title": null
+      "query": "severe hyponatremia management review",
+      "selected_pmid": "35852524",
+      "pmid": "35852524",
+      "title": "Diagnosis and Management of Hyponatremia: A Review",
+      "journal": "JAMA",
+      "pubdate": "2022 Jul 19",
+      "authors": [
+        "Burrello J",
+        "Filippo P"
+      ]
     },
     "glucose": {
-      "query": "hyperglycemia critical value threshold",
-      "selected_pmid": null,
-      "title": null
+      "query": "Diabetic emergencies ketoacidosis hyperglycaemic hyperosmolar state hypoglycaemia",
+      "selected_pmid": "26893262",
+      "pmid": "26893262",
+      "title": "Diabetic emergencies - ketoacidosis, hyperglycaemic hyperosmolar state and hypoglycaemia",
+      "journal": "Nature reviews. Endocrinology",
+      "pubdate": "2016 Apr",
+      "authors": [
+        "Umpierrez G",
+        "Korytkowski M"
+      ]
     },
     "troponin": {
       "query": "cardiac troponin critical value myocardial infarction",
@@ -84,9 +98,16 @@
       ]
     },
     "ph": {
-      "query": "arterial blood gas pH critical value acidosis alkalosis",
-      "selected_pmid": null,
-      "title": null
+      "query": "arterial blood gas algorithm systematic approach acid-base disorders",
+      "selected_pmid": "31826801",
+      "pmid": "31826801",
+      "title": "The arterial blood gas algorithm: Proposal of a systematic approach to analysis of acid-base disorders",
+      "journal": "Revista espanola de anestesiologia y reanimacion",
+      "pubdate": "2020 Jan",
+      "authors": [
+        "Lobato S D",
+        "Dias A S"
+      ]
     },
     "paco2": {
       "query": "PaCO2 critical value hypercapnia respiratory failure",
@@ -197,9 +218,16 @@
       ]
     },
     "fibrinogen": {
-      "query": "fibrinogen bleeding threshold critical value",
-      "selected_pmid": null,
-      "title": null
+      "query": "ISTH SSC disseminated intravascular coagulation diagnosis management global practice",
+      "selected_pmid": "41655787",
+      "pmid": "41655787",
+      "title": "Global practice and challenges in the diagnosis and management of disseminated intravascular coagulation",
+      "journal": "Journal of thrombosis and haemostasis : JTH",
+      "pubdate": "2026 May",
+      "authors": [
+        "Iba T",
+        "Levy J H"
+      ]
     },
     "wbc": {
       "query": "white blood cell count critical value leukopenia leukocytosis",
@@ -238,9 +266,16 @@
       ]
     },
     "bicarbonate": {
-      "query": "bicarbonate critical value metabolic acidosis alkalosis",
-      "selected_pmid": null,
-      "title": null
+      "query": "etiology and management of acute metabolic acidosis update",
+      "selected_pmid": "32663831",
+      "pmid": "32663831",
+      "title": "Etiology and Management of Acute Metabolic Acidosis: An Update",
+      "journal": "Kidney & blood pressure research",
+      "pubdate": "2020",
+      "authors": [
+        "Chen W",
+        "Abramowitz M K"
+      ]
     },
     "chloride": {
       "query": "chloride critical value hyperchloremia hypochloremia",
@@ -319,6 +354,150 @@
       "authors": [
         "Suzuki S",
         "Egi M"
+      ]
+    },
+    "total_protein": {
+      "query": "hypoproteinemia malnutrition survival hemodialysis",
+      "selected_pmid": "30852693",
+      "pmid": "30852693",
+      "title": "Hypoproteinemia as a factor in assessing malnutrition and predicting survival on hemodialysis",
+      "journal": "Journal of artificial organs",
+      "pubdate": "2019 Sep",
+      "authors": [
+        "Hara Y",
+        "Tanaka H"
+      ]
+    },
+    "albumin": {
+      "query": "hypoalbuminemia pathogenesis and clinical significance",
+      "selected_pmid": "30288759",
+      "pmid": "30288759",
+      "title": "Hypoalbuminemia: Pathogenesis and Clinical Significance",
+      "journal": "JPEN. Journal of parenteral and enteral nutrition",
+      "pubdate": "2019 Feb",
+      "authors": [
+        "Gatta A",
+        "Verardo A"
+      ]
+    },
+    "urea": {
+      "query": "blood urea nitrogen biomarker initiate dialysis",
+      "selected_pmid": "17699303",
+      "pmid": "17699303",
+      "title": "Can we rely on blood urea nitrogen as a biomarker to determine when to initiate dialysis?",
+      "journal": "Clinical journal of the American Society of Nephrology : CJASN",
+      "pubdate": "2006 Sep",
+      "authors": [
+        "Patel S S",
+        "Kimmel P L"
+      ]
+    },
+    "uric_acid": {
+      "query": "tumor lysis syndrome review",
+      "selected_pmid": "35190110",
+      "pmid": "35190110",
+      "title": "Tumor Lysis Syndrome",
+      "journal": "Advances in chronic kidney disease",
+      "pubdate": "2021 Sep",
+      "authors": [
+        "Howard S C",
+        "Jones D P"
+      ]
+    },
+    "cholinesterase": {
+      "query": "management of acute organophosphorus pesticide poisoning",
+      "selected_pmid": "17706760",
+      "pmid": "17706760",
+      "title": "Management of acute organophosphorus pesticide poisoning",
+      "journal": "Lancet",
+      "pubdate": "2008 Feb 16",
+      "authors": [
+        "Eddleston M",
+        "Buckley N A"
+      ]
+    },
+    "triglyceride": {
+      "query": "hypertriglyceridemia and acute pancreatitis",
+      "selected_pmid": "32571534",
+      "pmid": "32571534",
+      "title": "Hypertriglyceridemia and acute pancreatitis",
+      "journal": "Pancreatology",
+      "pubdate": "2020 Jul",
+      "authors": [
+        "Yang A L",
+        "McNabb-Baltar J"
+      ]
+    },
+    "anc": {
+      "query": "diagnosis and management of neutropenia in adults expert guidance",
+      "selected_pmid": "42366919",
+      "pmid": "42366919",
+      "title": "Diagnosis and management of neutropenia in adults: Expert guidance",
+      "journal": "British journal of haematology",
+      "pubdate": "2026 Aug",
+      "authors": [
+        "Gibson C",
+        "Lyman G H"
+      ]
+    },
+    "myoglobin": {
+      "query": "rhabdomyolysis acute kidney injury critical review",
+      "selected_pmid": "25043142",
+      "pmid": "25043142",
+      "title": "Acute kidney injury due to rhabdomyolysis and renal replacement therapy: a critical review",
+      "journal": "Critical care (London, England)",
+      "pubdate": "2014 May 28",
+      "authors": [
+        "Petejova N",
+        "Martinek A"
+      ]
+    },
+    "ckmb": {
+      "query": "CK-MB pseudo-elevation without myocardial infarction",
+      "selected_pmid": "39506575",
+      "pmid": "39506575",
+      "title": "A Case of Pseudo-Elevation of CK-MB without Myocardial Infarction",
+      "journal": "Clinical laboratory",
+      "pubdate": "2024 Nov 1",
+      "authors": [
+        "Li G",
+        "Lu T"
+      ]
+    },
+    "hematocrit": {
+      "query": "transfusion thresholds red blood cell transfusion Cochrane",
+      "selected_pmid": "34932836",
+      "pmid": "34932836",
+      "title": "Transfusion thresholds for guiding red blood cell transfusion",
+      "journal": "The Cochrane database of systematic reviews",
+      "pubdate": "2021 Dec 21",
+      "authors": [
+        "Carson JL",
+        "Stanworth SJ"
+      ]
+    },
+    "rbc": {
+      "query": "ICSH schistocytes identification diagnostic value quantitation",
+      "selected_pmid": "34431220",
+      "pmid": "34431220",
+      "title": "2021 update of the 2012 ICSH Recommendations for identification, diagnostic value, and quantitation of schistocytes",
+      "journal": "International journal of laboratory hematology",
+      "pubdate": "2021 Dec",
+      "authors": [
+        "Zini G",
+        "d'Onofrio G"
+      ]
+    },
+    "pt": {
+      "query": "prothrombin time",
+      "selected_pmid": "31334989",
+      "pmid": "31334989",
+      "title": "Prothrombin Time",
+      "journal": "StatPearls",
+      "pubdate": "2026 Jan",
+      "authors": [
+        "Zubair M",
+        "Yang R"
       ]
     }
   }

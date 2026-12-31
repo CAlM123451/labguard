@@ -6,6 +6,12 @@
 
 > 当前版本：**0.13.0**（已发布 mooncakes + GitHub Release）。
 
+### Added（2026-12-31 文献口径补齐到 42 条规则）
+
+- **规则 → PubMed 文献**：`docs/RULE_REFS.md` 补齐到 **42/42**（新增第八批 12 条：sodium/glucose/ph/bicarbonate/fibrinogen/total_protein/albumin/urea/uric_acid/cholinesterase/triglyceride/anc；原先留空的 5 条用更精确检索词重查并人工审核入选，其中 `albumin` 弃用自动命中的兽医期刊、改选 JPEN 人类医学综述）。
+- **危急值 → ICD-11**：`docs/ICD11_MAP.md` 补齐新增 12 条，**33/42** 有通用 stem 码，9 条如实留空（含查无通用码的白蛋白/胆碱酯酶/尿素）。
+- `docs/rule_refs_pubmed.json`（42 条）、`docs/icd11_map.json`（42 条）、`scripts/rule_refs_lookup.py` 与 `scripts/icd11_map.py` 同步；`README.mbt.md` / `EVIDENCE` / `ACCEPTANCE` / `INDEX` / `SCENARIOS` / `USE_CASES` 等旧口径（25/30、24/30、35 条、30 条）→ 42 条。
+
 ### Fixed（2026-12-31 第二轮验收差距修复）
 
 - `audit` / `check --audit` 共用 `normalize_interval_value`：先换算到国标单位再判定，保留原始条目用于展示；支持 BUN 专用口径与胆红素/无机磷/HCO₃⁻ 的 analyte→规则 ID 映射。

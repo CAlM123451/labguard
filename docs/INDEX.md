@@ -44,8 +44,8 @@
 | `docs/ALGORITHMS.md` | **5 个自研算法 + 3 次 GPU 校准 一页汇总** |
 | `docs/REF_SOURCES.md` | 规则/公式的 PubMed 文献出处 |
 | `docs/SCREENING.md` | A 敏感性 / B bootstrap / C 真实人群筛查 |
-| `docs/RULE_REFS.md` | 30 条规则 → PubMed 文献（人工审核 25/30） |
-| `docs/ICD11_MAP.md` | 危急值 → ICD-11 临床状况码（24/30） |
+| `docs/RULE_REFS.md` | 42 条规则 → PubMed 文献（人工审核 42/42） |
+| `docs/ICD11_MAP.md` | 危急值 → ICD-11 临床状况码（33/42） |
 | `docs/LOINC_VERIFY.md` | 34 个 LOINC 码的官方全名校验（34/34，修正 5 个错码） |
 | `docs/REF_INTERVAL_LIT.md` | 参考区间建立/验证的原始文献（12 篇） |
 | `docs/lit_refresh_log.md` | 每周 PubMed 文献刷新日志 |

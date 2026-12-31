@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""A. 给 30 条危急值规则逐条查 PubMed 文献（NCBI E-utilities，用 ~/.labguard_ncbi_key）。
+"""A. 给危急值规则逐条查 PubMed 文献（0.13.0 起 42 条）（NCBI E-utilities，用 ~/.labguard_ncbi_key）。
 
 输出：docs/rule_refs_pubmed.json + docs/REF_SOURCES.md 追加「规则 → PMID」对照表。
 
@@ -28,7 +28,7 @@ def load_key():
 KEY = load_key()
 UA = {"User-Agent": "labguard research (PubMed E-utilities)"}
 
-# 30 条规则 → 英文检索词（含阈值/keywords，尽量只命中「该规则的临床共识/原始研究」）
+# 42 条规则 → 英文检索词（含阈值/keywords，尽量只命中「该规则的临床共识/原始研究」）
 RULES = {
     "potassium": "hyperkalemia critical value threshold",
     "sodium": "hyponatremia critical value threshold",
@@ -60,6 +60,14 @@ RULES = {
     "procalcitonin": "procalcitonin sepsis diagnosis threshold",
     "nt_probnp": "NT-proBNP critical value heart failure threshold",
     "phosphorus": "phosphate critical value hypophosphatemia hyperphosphatemia",
+    # 第八批（0.13.0 补齐，42 条规则全量覆盖）
+    "total_protein": "hypoproteinemia malnutrition total protein",
+    "albumin": "hypoalbuminemia pathogenesis clinical significance",
+    "urea": "blood urea nitrogen uremia dialysis threshold",
+    "uric_acid": "hyperuricemia tumor lysis syndrome",
+    "cholinesterase": "organophosphate poisoning cholinesterase",
+    "triglyceride": "hypertriglyceridemia acute pancreatitis",
+    "anc": "neutropenia absolute neutrophil count",
 }
 
 

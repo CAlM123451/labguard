@@ -48,6 +48,19 @@ RULES = {
     "procalcitonin": ("sepsis", "脓毒症（PCT≥10 对应）"),
     "nt_probnp": ("heart failure", "心力衰竭（NT-proBNP≥1000 对应）"),
     "phosphorus": ("hypophosphataemia", "低磷血症（无机磷≤0.3 对应）"),
+    # 0.13.0 新增 12 条（42 条规则全量覆盖；查不到合适通用码的如实留空）
+    "total_protein": ("protein deficiency", "总蛋白降低（TP≤30 对应）"),
+    "albumin": ("hypoalbuminaemia", "低白蛋白血症（ALB≤20 对应）"),
+    "urea": ("uraemia", "尿毒症/氮质血症（尿素≥28.6 对应）"),
+    "uric_acid": ("tumour lysis syndrome", "肿瘤溶解综合征（尿酸≥900 对应）"),
+    "cholinesterase": ("organophosphate poisoning", "有机磷中毒（胆碱酯酶≤2500 对应）"),
+    "triglyceride": ("hypertriglyceridaemia", "高甘油三酯血症（TG≥11.3 对应）"),
+    "anc": ("disorders of neutrophil number", "中性粒细胞减少（ANC<0.5 对应）"),
+    "myoglobin": ("rhabdomyolysis", "横纹肌溶解（肌红蛋白升高）"),
+    "ckmb": ("acute myocardial infarction", "急性心肌梗死（CK-MB 升高）"),
+    "hematocrit": ("anaemia", "贫血（HCT<20% 对应）"),
+    "rbc": ("anaemia", "贫血（RBC≤2.0 对应）"),
+    "pt": ("vitamin K deficiency", "凝血因子缺乏（PT 延长）"),
 }
 
 

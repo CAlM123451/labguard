@@ -84,8 +84,8 @@
 ## 外部标准与文献（LOINC / ICD-11 / PubMed）
 
 - **LOINC**：34 分析物全部带码（`labguard loinc`）；
-- **ICD-11**（WHO 临床表 API，免费无需 key）：24/35 条规则有「危急值对应临床状况」的通用码（`docs/ICD11_MAP.md`；8 条留空不硬凑）；
-- **PubMed**（NCBI E-utilities）：`scripts/rule_refs_lookup.py` 35 条规则各查文献，人工审核后 25 条入选（`docs/RULE_REFS.md`），5 条留空；
+- **ICD-11**（WHO 临床表 API，免费无需 key）：33/42 条规则有「危急值对应临床状况」的通用码（`docs/ICD11_MAP.md`；9 条如实留空不硬凑）；
+- **PubMed**（NCBI E-utilities）：`scripts/rule_refs_lookup.py` 42 条规则各查文献，人工审核后 **42/42 全部入选**（`docs/RULE_REFS.md`：25+5+12 三批）；
 - **参考区间原始文献**（`scripts/ref_interval_lit.py` → `docs/REF_INTERVAL_LIT.md`）：C28-A3 建立/验证/间接法、CALIPER 儿童、妊娠、老年、生物学变异等 12 篇；
 - **每周文献刷新**（`scripts/weekly_lit_refresh.py` + GitHub Actions 每周一 03:00 UTC）：只记「相对上次的增删」，日志 `docs/lit_refresh_log.md`。
 
