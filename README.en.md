@@ -37,7 +37,7 @@ Given lab result lines `name | value | unit | reference range`, labguard:
 |---|---|
 | Tests | **450** × 4 backends (wasm / wasm-gc / js / native) |
 | Coverage | **100%** (3460/3460, `moon coverage`: labguard 2997 + mc 134 + clean 329) |
-| Cross-check | 1,000 random cases vs an independent Python reference: 0 diffs |
+| Cross-check | 10,000 random cases vs an independent Python reference: 0 diffs |
 | Monte Carlo | 10,000,000 runs on a 4090 server: false-positive rate matches theory (max 0.023 pp) |
 | Real public data | NHANES 2011-2018 (26,673 rows) + bootstrap 10,000; 148,061 results screened → 0.088% critical |
 | CI | Ubuntu full (incl. boundary scan 59 thresholds / unit scan) + macOS/Windows minimal; weekly literature refresh (cron) |

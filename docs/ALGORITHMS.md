@@ -75,6 +75,6 @@ z = 越界相对量； w = min(z,1)（危急值 ×1.5）； MAS = 100·(1 − e^
 - 5 个算法都是**启发式/统计辅助**，**不是临床评分**，需人工复核；不替代诊断；
 - **趋势阈值**被 GPU 校准证伪（≥60 → 改 ≥95）；
 - **大样本 JB 过度敏感**（NHANES 17 分析物全判 nonparametric → 应看偏度/峰度）；
-- 每个算法的期望值都用 **Python 独立复算**，292 测试锁住；覆盖率 100%。
+- 每个算法的期望值都用 **Python 独立复算**，450 测试锁住；覆盖率 100%。
 
 > 相关文档：`CPS.md` `PRI_TREND.md` `DISTFIT.md` `TREND_CALIBRATION.md` `CPS_CALIBRATION.md` `MAS_CALIBRATION.md`

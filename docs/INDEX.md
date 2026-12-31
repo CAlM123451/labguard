@@ -112,7 +112,9 @@ python scripts/boundary_scan.py                           # 59 阈值 × 4 偏�
 python scripts/unit_scan.py                               # 全角/单位/BUN 31 条，31/31
 python scripts/cli_acceptance.py                          # CLI 退出码 / audit 单位 / 选项顺序 13 项
 moon run cmd/main -- validate 血清钾 30 M <20 个值...>    # WS/T 402 验证
-python scripts/cross_check.py 1000                        # 对拍 10000 组
+python scripts/cross_check.py 10000                       # 对拍 10000 组
+python scripts/threshold_grid_full.py                     # 22 条规则阈值网格（NHANES，需先下载数据）
+python scripts/perm_pvalue_gpu.py                         # 置换检验 p 值（需先下载数据；无 GPU 自动回退 numpy）
 moon bench --target native -p CAlM123451/labguard/labguard  # 基准
 moon coverage analyze && moon coverage report -f summary -p CAlM123451/labguard/labguard
 ```

@@ -150,3 +150,11 @@ python scripts/cross_check_js.py 1000 → 2,456 条全一致
 - 新增 `scripts/cli_acceptance.py`（13 项端到端断言）并接入 Ubuntu CI；pre-commit 增加 fmt、`check --deny-warn` 与 native 测试；忽略 Python 缓存。
 
 复跑结果：**450/450 × 4 后端**；三包覆盖 **3460/3460 = 100%**；CLI 验收 **13/13**。
+
+## 2026-12-31 第三轮：GPU/CPU 扩量（EVIDENCE 补到 16 条）
+
+- **GPU 脚本可复现**：20 个 `scripts/*_gpu.py` 加 `scripts/_gpu_compat.py` —— 有 cupy 用 GPU，没有自动回退 numpy；`LABGUARD_OUT` 防覆盖已发布证据（`docs/GPU_USES.md` 第六节）。
+- **阈值网格 14 → 22 条规则**（NHANES BIOPRO + CBC 两文件）：`docs/THRESHOLD_GRID.md`、新增 `docs/threshold_grid_full.json`；`threshold_grid_gpu.json` 为历史结果保持不动。
+- **置换检验 p 值**：NHANES 17 分析物 × 性别置换 **B=100,000**（GPU 74.6s）→ `docs/perm_pvalue.json`、`docs/SCREENING.md`；EVIDENCE 新增第 16 条。
+- **规模扩量**：对拍 1000 → **10000 组**（0 差异）；JS fuzz 33,040 → **155,040 次**（0 失败，最慢 8.16 ms）。
+- 文档数仍 **77**（未新增 .md；新增的是 2 个脚本 + 2 个 json）。
