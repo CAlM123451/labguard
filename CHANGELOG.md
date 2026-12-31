@@ -2,6 +2,15 @@
 
 所有值得记录的变更都会写在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.14.1] - 2026-12-31
+
+> **纯文档口径修正**——0.14.0 发布（21:47）之后发现 4 个文档文件里的数字/版本归属过期，本次补齐。
+> **库 API 零变化**；与 0.14.0 的代码完全相同，只是文档更准确。
+
+- `CITATION.cff`：abstract 里的「40 条危急值规则 / 三包 323 测试」→ **42 条 / 450 测试**（覆盖率 3460/3460、对拍 10000 组）。
+- `docs/RULE_REFS.md`、`docs/ICD11_MAP.md`、`docs/ACCEPTANCE.md`：文献与 ICD-11 的补齐发生在 0.13.0 **之后**，原写「0.13.0 新增」→「**0.14.0 起新增**」。
+- 版本号引用同步到 0.14.1（`moon.mod` / `CITATION.cff` / CLI `--version` / README 徽章 / demo 页脚 / ACCEPTANCE / POST_TEMPLATES）；文档数 78 → **79**。
+
 ## [0.14.0] - 2026-12-31
 
 > **发版性质：库 API 零变化**（`labguard` 包只改了 `proximity.mbt` 的一行注释）。

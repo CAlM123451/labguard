@@ -200,7 +200,7 @@ async fn main {
     return
   }
   if cmd == "--version" || cmd == "-V" {
-    println("labguard 0.14.0")
+    println("labguard 0.14.1")
     return
   }
   if cmd == "rules" {

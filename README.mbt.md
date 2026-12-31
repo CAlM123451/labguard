@@ -1,7 +1,7 @@
 # labguard
 
 [![CI](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml/badge.svg)](https://github.com/CAlM123451/labguard/actions/workflows/stable_check.yml)
-[![mooncakes](https://img.shields.io/badge/mooncakes-0.14.0-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
+[![mooncakes](https://img.shields.io/badge/mooncakes-0.14.1-blue)](https://mooncakes.io/docs/CAlM123451/labguard)
 [![tests](https://img.shields.io/badge/tests-450%20%C3%97%204%20backends-brightgreen)](#)
 [![coverage](https://img.shields.io/badge/coverage-100%25%20(3460%2F3460)-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -56,7 +56,7 @@
 | | |
 |---|---|
 | **是什么** | 临床检验「参考区间 + 危急值」判定库（MoonBit 库 + CLI）：输入 `名称｜数值｜单位｜参考范围` → 低/正常/高 + 危急值 + 临近预警 |
-| **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3460/3460）· 42 规则 · 34 分析物 / 70 条区间 · 78 份文档 · 0.14.0 |
+| **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3460/3460）· 42 规则 · 34 分析物 / 70 条区间 · 79 份文档 · 0.14.1 |
 | **三线架构** | `labguard`（医疗）· `mc`（通用统计模拟）· `clean`（CSV 清洗/校验）—— 同一 module，三个 `moon add` 入口 |
 | **方法学 15 块** | LMS · BPRI · refineR · 样本量 · 置信区间 · 转应用 · 不确定度 RCV · HD 分位 · CDL vs RI · 多变量参考区域 · 多重检验 · Youden/DCA · 个体性指数 II · 六西格玛 Σ · Bland-Altman → [docs/METHODS_OVERVIEW.md](docs/METHODS_OVERVIEW.md) |
 | **凭什么信** | 对拍 10000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **15.5 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · **边界扫描 236 点 0 mismatch** · 43 个已修 bug（16 条证据）→ [docs/EVIDENCE.md](docs/EVIDENCE.md) |
@@ -97,9 +97,9 @@
 
 如果 labguard 对你的教学/研究有帮助，请引用（`CITATION.cff`）：
 
-> 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.14.0. 2026. https://github.com/CAlM123451/labguard
+> 刘富贵. **labguard: 医学检验参考值与危急值判定库（MoonBit 库 + CLI）** v0.14.1. 2026. https://github.com/CAlM123451/labguard
 
-发布说明见 [docs/RELEASE_NOTES_0.14.0.md](docs/RELEASE_NOTES_0.14.0.md)（上一版 [0.13.0](docs/RELEASE_NOTES_0.13.0.md)）。
+发布说明见 [docs/RELEASE_NOTES_0.14.1.md](docs/RELEASE_NOTES_0.14.1.md)（上一版 [0.14.0](docs/RELEASE_NOTES_0.14.0.md)）。
 
 ## 文档导航
 
@@ -259,7 +259,7 @@ moon run cmd/main -- check examples/sample.txt --md
 moon run cmd/main -- rules
 ```
 
-作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.14.0`）：
+作为库引用（已发布到 mooncakes.io：`CAlM123451/labguard@0.14.1`）：
 
 ```bash
 moon add CAlM123451/labguard
@@ -298,7 +298,7 @@ labguard interval <项目> <年龄> <M|F>                               按国�
 labguard validate <项目> <年龄> <M|F> <值1> <值2> ...             按 WS/T 402 验证参考区间（≥20 个样本）
 labguard validate <项目> <年龄> <M|F> --file samples.csv        从 CSV 读样本值
 labguard delta <项目> <上次值> <本次值> [--cva N] [--z N]         RCV / Δ差异检查
-labguard --version                  显示版本（0.14.0）
+labguard --version                  显示版本（0.14.1）
 labguard --help                     显示帮助
 ```
 
