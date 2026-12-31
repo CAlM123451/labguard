@@ -17,7 +17,7 @@
 | **01 工程深度与实现强度** | README（功能范围）、`docs/CLINICAL.md`（阈值/公式出处）、`docs/ACCEPTANCE.md`（规模 17,818 有效行 / 450 测试） |
 | **02 技术贡献与攻关** | `docs/DESIGN.md`（取舍：不猜/开闭边界/负数区间/单位换算）、`docs/CLINICAL.md`（公式与争议）、`docs/BUGS_FOUND.md`（修过的 27 个真实缺陷 + 2026-12-29 新增 6 条） |
 | **03 生态增量** | `docs/ECOSYSTEM_REVIEW.md`（查重：mooncakes 无同款 + 价值 3 句话）、`docs/COMPARISON.md`（vs LIS/Python 对照） |
-| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 1000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2997/2997） |
+| **04 开发与验证能力** | `docs/CROSSCHECK.md`（对拍 10000 组 0 差异）、`docs/BENCH.md`（bench）、`docs/AI_USAGE.md`（AI 可解释）、ACCEPTANCE 覆盖率 100%（2997/2997） |
 
 ## 全部文档
 
@@ -56,7 +56,7 @@
 | `docs/COMPARISON.md` | 与 LIS 硬编码 / Python 手写的对比 |
 | `docs/CROSSCHECK.md` | 独立 Python 参考实现对拍 |
 | `docs/CROSSCHECK_JS.md` | **CLI ↔ 浏览器端 JS 模块端到端对拍**（1,000 行 / 2,456 条全一致） |
-| `docs/FUZZ_JS_API.md` | **JS 接口模糊测试 33,040 次**（抓到 2 个 JSON 转义 bug） |
+| `docs/FUZZ_JS_API.md` | **JS 接口模糊测试 155,040 次**（抓到 2 个 JSON 转义 bug） |
 | `docs/CPS_REAL_WORLD.md` | 真实人群的 CPS 暴露率（NHANES 5,896 人：危急值 0.47% / 临近 1.81%） |
 | `docs/MONTE_CARLO.md` | RCV 假阳性率的蒙特卡洛验证（20 万次） |
 | `docs/BIG_MC.md` | 1000 万次蒙特卡洛（4090 服务器） |
@@ -112,7 +112,7 @@ python scripts/boundary_scan.py                           # 59 阈值 × 4 偏�
 python scripts/unit_scan.py                               # 全角/单位/BUN 31 条，31/31
 python scripts/cli_acceptance.py                          # CLI 退出码 / audit 单位 / 选项顺序 13 项
 moon run cmd/main -- validate 血清钾 30 M <20 个值...>    # WS/T 402 验证
-python scripts/cross_check.py 1000                        # 对拍 1000 组
+python scripts/cross_check.py 1000                        # 对拍 10000 组
 moon bench --target native -p CAlM123451/labguard/labguard  # 基准
 moon coverage analyze && moon coverage report -f summary -p CAlM123451/labguard/labguard
 ```

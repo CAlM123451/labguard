@@ -36,7 +36,7 @@
 
 ```bash
 moon test --deny-warn --target all        # 154/154，4 后端
-python scripts/cross_check.py 1000        # 1000 组，0 差异
+python scripts/cross_check.py 10000       # 10000 组，0 差异
 moon coverage analyze && moon coverage report -f summary -p CAlM123451/labguard/labguard
 # → Total: 977/1016 = 96.2%
 moon bench --target native -p CAlM123451/labguard/labguard   # 6 条路径

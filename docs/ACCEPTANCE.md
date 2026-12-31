@@ -112,7 +112,7 @@ moon coverage report -f summary -p CAlM123451/labguard/labguard → 2997/2997 = 
 moon run cmd/main -- check examples/sample.txt --age 40 --sex M
 python scripts/boundary_scan.py  → 59 阈值 × 4 偏移 = 236 点，0 mismatch
 python scripts/unit_scan.py      → 31/31
-node scripts/fuzz_js_api.mjs     → 33,040 次 0 失败
+node scripts/fuzz_js_api.mjs     → 155,040 次 0 失败
 python scripts/cross_check_js.py 1000 → 2,456 条全一致
 ```
 
@@ -135,7 +135,7 @@ python scripts/cross_check_js.py 1000 → 2,456 条全一致
 | 测试 | debug 与 release 均为 **450/450 × 4 后端** |
 | 覆盖率 | labguard **2997/2997**、mc **134/134**、clean **329/329**，合计 **3460/3460 = 100%** |
 | 扫描与对拍 | 边界 **236 点 0 mismatch**；单位 **31/31**；Python 对拍 **200 组 0 差异**；CLI↔JS **300 行 / 715 条一致** |
-| JS fuzz | **33,040 次 0 失败**；另以 `1e308/-1e308` 验证 CPS 返回可解析的错误 JSON，不输出 Infinity |
+| JS fuzz | **155,040 次 0 失败**；另以 `1e308/-1e308` 验证 CPS 返回可解析的错误 JSON，不输出 Infinity |
 | 性能 | 6 条 bench 均在阈值内；命令失败、缺项、重复、超阈值四种分支已用桩验证退出码 |
 | 模拟 | RCV 假阳性率符合理论；CPS 独立模型平均误差 **0.0002**；PRI 四组覆盖率 **94.98%–95.01%** |
 | CLI 端到端 | 缺路径 / 未知选项 / 文件不存在均退出 **1**；`--json` 前置或后置输出完全一致，危急值退出 **2** |

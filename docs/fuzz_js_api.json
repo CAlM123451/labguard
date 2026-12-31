@@ -1,28 +1,28 @@
 {
  "demo": {
-  "n": 23040,
+  "n": 115040,
   "fail": 0,
-  "maxMs": 7.74,
-  "totalMs": 2103
+  "maxMs": 8.16,
+  "totalMs": 9705
  },
  "audit": {
-  "n": 5000,
+  "n": 20000,
   "fail": 0
  },
  "prox": {
-  "n": 5000,
+  "n": 20000,
   "fail": 0
  },
  "worst": "",
  "levels": {
-  "high": 17599,
-  "low": 10919,
-  "normal": 7125,
-  "unknown": 30182
+  "high": 87791,
+  "low": 54646,
+  "normal": 35615,
+  "unknown": 150888
  },
  "counts": {
-  "crit": 4518,
-  "verify": 24374,
-  "prox": 183
+  "crit": 22547,
+  "verify": 121869,
+  "prox": 822
  }
 }

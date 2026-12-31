@@ -101,7 +101,7 @@ function attempt(fn, check, bucket) {
 
 const t0 = performance.now();
 // ① 2 万组结构化随机输入
-for (let i = 0; i < 20000; i++) {
+for (let i = 0; i < 100000; i++) {
   const lines = [];
   const k = Math.floor(rnd() * 8);
   for (let j = 0; j < k; j++) lines.push([pick(NAMES), pick(VAL), pick(UNITS), pick(RNGS)].join(' | '));
@@ -111,20 +111,20 @@ for (let i = 0; i < 20000; i++) {
 // ② 怪异输入
 for (const w of WEIRD) { attempt(() => labguard_demo(w), checkDemo, 'demo'); attempt(() => labguard_demo(w + '\n' + w), checkDemo, 'demo'); }
 // ③ 随机字节（含控制字符）—— 曾抓到 escape() 的 bug
-for (let i = 0; i < 3000; i++) {
+for (let i = 0; i < 15000; i++) {
   let s = '';
   const k = Math.floor(rnd() * 60);
   for (let j = 0; j < k; j++) s += String.fromCharCode(Math.floor(rnd() * 200));
   attempt(() => labguard_demo(s), checkDemo, 'demo');
 }
 // ④ audit / proximity 端口模糊
-for (let i = 0; i < 5000; i++) {
+for (let i = 0; i < 20000; i++) {
   const lines = [];
   const k = Math.floor(rnd() * 6);
   for (let j = 0; j < k; j++) lines.push([pick(NAMES), pick(VAL), pick(UNITS), pick(FLAGS)].join(' | '));
   attempt(() => labguard_audit(lines.join('\n'), pick(AGES), pick(SEX)), checkAudit, 'audit');
 }
-for (let i = 0; i < 5000; i++) {
+for (let i = 0; i < 20000; i++) {
   attempt(() => labguard_proximity(
     (rnd() * 40 - 5).toFixed(2), (rnd() * 40).toFixed(2),
     (rnd() * 30).toFixed(1), (rnd() * 10).toFixed(1), String(Math.floor(rnd() * 6))),

@@ -17,8 +17,8 @@
 > 同一份血、两套标准、两个结论 —— 仪器按本院 3.5-5.5 判「正常」，按国标 WS/T 404 是「高」。这种「仪器 vs 国标」的对照，LIS 不会做。
 > 详见 [docs/POSITIONING.md](docs/POSITIONING.md) 与 [docs/SCENARIOS.md](docs/SCENARIOS.md)。
 
-> **实测数字（可复现，脚本在 `scripts/`）**：450 测试 × 4 后端 · 库包覆盖率 **100%**（3460/3460）· 边界扫描 59 阈值 236 点 **0 mismatch** · 单位/全角扫描 31 条 **31/31** · 对拍 1000 组 **0 差异** · **JS 接口模糊测试 33,040 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 42 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
-> 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 1000` · `node scripts/fuzz_js_api.mjs` · `python scripts/cross_check_js.py 1000`
+> **实测数字（可复现，脚本在 `scripts/`）**：450 测试 × 4 后端 · 库包覆盖率 **100%**（3460/3460）· 边界扫描 59 阈值 236 点 **0 mismatch** · 单位/全角扫描 31 条 **31/31** · 对拍 10000 组 **0 差异** · **JS 接口模糊测试 155,040 次 0 失败** · **CLI↔JS 对拍 2,456 条全一致** · 1000 万次蒙特卡洛偏差 **0.023pp** · 148,061 条真实检验筛查 → 危急值 **0.088%** · NHANES 5,896 人 CPS 临近 **1.81%** · 42 条规则 / 34 分析物 / 70 条区间 · CI 三系统 success · **在线 demo：`demo/site/index.html`**
+> 复现：`moon test --deny-warn --target all` · `moon coverage analyze` · `python scripts/cross_check.py 10000` · `node scripts/fuzz_js_api.mjs` · `python scripts/cross_check_js.py 1000`
 
 输入一组检验结果（名称 / 数值 / 单位 / 参考范围），`labguard` 做三件事：
 
@@ -49,7 +49,7 @@
 | **数据接入** | HL7 v2 ORU 解析 · CSV 导出解析 · LOINC→中文名（43 码）· 单位换算（mg/dL、g/dL、kU/L、million/uL、×10^6/μL、mEq/L …） |
 | **CLI（25 子命令）** | `check` / `audit` / `diff` / `calc`（13 个公式）/ `interval` / `validate` / `rules` / `rules-src` / `import` / `prior` / `trend` / `mas` / `distfit` / `cooccur` / `lms` / `refci` / `trans` / `rcv-u` / `hd` / `cdl` / `mv` / `mtest` / `youden` / `dca` / `ii` / `sigma` / `ba` / `robust` / `impute` / `clean` / `mc` |
 | **在线试算** | 纯 JS 单页（MoonBit → JS，零网络请求）：判定 + CPS + 复核三合一，亮色主题 / 4 张统计卡 / 值班台滑块 / 移动端适配 → https://calm123451.github.io/labguard/demo/ |
-| **验证与证据** | 450 测试 × 4 后端 · 库包 **100%** 覆盖 · 对拍 1000 组 0 差异 · 1000 万次 MC（0.023pp）· 边界扫描 236 点 0 mismatch · 单位扫描 31/31 · **3.3 万次** JS 模糊测试 · CLI↔JS 对拍 2,456 条 · NHANES 41.9 万条真实数据 → 危急值 0.088% · 5,896 人 CPS 临近 1.81% · 27+ 条修过的 bug |
+| **验证与证据** | 450 测试 × 4 后端 · 库包 **100%** 覆盖 · 对拍 10000 组 0 差异 · 1000 万次 MC（0.023pp）· 边界扫描 236 点 0 mismatch · 单位扫描 31/31 · **15.5 万次** JS 模糊测试 · CLI↔JS 对拍 2,456 条 · NHANES 41.9 万条真实数据 → 危急值 0.088% · 5,896 人 CPS 临近 1.81% · 27+ 条修过的 bug |
 
 ## ⏱ 3 分钟看懂（先看这个）
 
@@ -59,7 +59,7 @@
 | **现在多大** | **450 测试 × 4 后端** · **三包 100% 覆盖**（3460/3460）· 42 规则 · 34 分析物 / 70 条区间 · 77 份文档 · 0.13.0 |
 | **三线架构** | `labguard`（医疗）· `mc`（通用统计模拟）· `clean`（CSV 清洗/校验）—— 同一 module，三个 `moon add` 入口 |
 | **方法学 15 块** | LMS · BPRI · refineR · 样本量 · 置信区间 · 转应用 · 不确定度 RCV · HD 分位 · CDL vs RI · 多变量参考区域 · 多重检验 · Youden/DCA · 个体性指数 II · 六西格玛 Σ · Bland-Altman → [docs/METHODS_OVERVIEW.md](docs/METHODS_OVERVIEW.md) |
-| **凭什么信** | 对拍 1000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **3.3 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · **边界扫描 236 点 0 mismatch** · 43 个已修 bug（16 条证据）→ [docs/EVIDENCE.md](docs/EVIDENCE.md) |
+| **凭什么信** | 对拍 10000 组 0 差异 · 1000 万次 MC 偏差 0.023pp · NHANES 26,673 人 · 6 份公开数据 43 万条 · **15.5 万次模糊测试 0 失败** · **CLI↔JS 对拍 0 差异** · **边界扫描 236 点 0 mismatch** · 43 个已修 bug（16 条证据）→ [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | **在线试** | https://calm123451.github.io/labguard/demo/ |
 
 ![labguard 在线 demo](docs/images/demo.png)
@@ -632,7 +632,7 @@ python scripts/rCV_monte_carlo.py
 
 ## 对拍验证（CROSSCHECK）
 
-独立 Python 参考实现 vs CLI 逐条比对，随机 1000 组 0 差异（level 0 / 危急值 0），见 [docs/CROSSCHECK.md](docs/CROSSCHECK.md)。
+独立 Python 参考实现 vs CLI 逐条比对，随机 10000 组 0 差异（level 0 / 危急值 0），见 [docs/CROSSCHECK.md](docs/CROSSCHECK.md)。
 
 ```bash
 python scripts/cross_check.py 1000
