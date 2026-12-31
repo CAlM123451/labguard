@@ -12,7 +12,7 @@
 | **怎么用** | 库：`moon add CAlM123451/labguard`　CLI：`moon run cmd/main -- check examples/sample.txt` |
 | **在线试** | https://calm123451.github.io/labguard/demo/ （纯浏览器本地计算，零网络请求） |
 | **凭什么信** | **450 测试 × 4 后端** · 三包覆盖率 **100%**（3460/3460）· 独立实现对拍 **10000 组 0 差异** · JS 模糊测试 **155,040 次 0 失败** · 边界扫描 236 点 0 mismatch · **16 条可复现证据**（[docs/EVIDENCE.md](docs/EVIDENCE.md)） |
-| **工程** | **零外部依赖**（`moon.mod` 无 import）· Apache-2.0 · CI 三系统（ubuntu / macOS / windows）· mooncakes `0.13.0` |
+| **工程** | **零外部依赖**（`moon.mod` 无 import）· Apache-2.0 · CI 三系统（ubuntu / macOS / windows）· mooncakes `0.14.0` |
 
 > 验收自查与官方 9 条标准逐条对照：[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)
 

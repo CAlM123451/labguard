@@ -95,7 +95,8 @@
 | `docs/REF_CI.md` | 参考限的 90% 置信区间（二项秩法）—— CLSI EP28-A3c 要求报告 |
 | `docs/RELEASE_NOTES_0.11.0.md` | labguard v0.11.0 发布说明 |
 | `docs/RELEASE_NOTES_0.12.0.md` | labguard v0.12.0 发布说明 |
-| `docs/RELEASE_NOTES_0.13.0.md` | labguard **v0.13.0 候选版**说明（尚未发布；含 12-31 两轮正确性修复） |
+| `docs/RELEASE_NOTES_0.14.0.md` | labguard **v0.14.0 发布说明**（文档/脚本/验证扩量；库 API 无变化） |
+| `docs/RELEASE_NOTES_0.13.0.md` | labguard **v0.13.0 发布说明**（含 12-31 两轮正确性修复） |
 | `docs/RESEARCH_BPRI_AGE.md` | 科研报告：贝叶斯个体化参考区间（BPRI）+ 年龄连续参考区间 |
 | `docs/SAMPLE_SIZE.md` | 参考区间「样本量要多少」—— GPU 实验（NHANES 26,673 人当总体） |
 | `docs/THRESHOLD_EVAL.md` | 阈值评价：Youden 指数 + 决策曲线分析（DCA） |

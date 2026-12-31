@@ -41,7 +41,7 @@ Given lab result lines `name | value | unit | reference range`, labguard:
 | Monte Carlo | 10,000,000 runs on a 4090 server: false-positive rate matches theory (max 0.023 pp) |
 | Real public data | NHANES 2011-2018 (26,673 rows) + bootstrap 10,000; 148,061 results screened → 0.088% critical |
 | CI | Ubuntu full (incl. boundary scan 59 thresholds / unit scan) + macOS/Windows minimal; weekly literature refresh (cron) |
-| Docs | 77 markdown files (index, architecture, clinical sources, CPS, screening, acceptance, ...) |
+| Docs | 78 markdown files (index, architecture, clinical sources, CPS, screening, acceptance, ...) |
 
 ## Quick start
 
@@ -90,7 +90,7 @@ labguard/
 ├── cmd/main/        # CLI
 ├── examples/        # sample inputs + expected outputs
 ├── scripts/         # verification & data scripts (cross-check, Monte Carlo, NHANES, ...)
-├── docs/            # 77 documents (Chinese)
+├── docs/            # 78 documents (Chinese)
 └── .github/workflows/  # CI + weekly literature refresh
 ```
 

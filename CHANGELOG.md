@@ -2,9 +2,24 @@
 
 所有值得记录的变更都会写在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [0.14.0] - 2026-12-31
 
-> 当前版本：**0.13.0**（已发布 mooncakes + GitHub Release）。以下为 0.13.0 之后、尚未发版的改动。
+> **发版性质：库 API 零变化**（`labguard` 包只改了 `proximity.mbt` 的一行注释）。
+> 全部改动集中在文档、脚本、验证证据与在线 demo；`moon add CAlM123451/labguard@0.14.0` 与 0.13.0 用法完全一致。
+
+**本次发版要点**（明细见下方各日期小节）：
+
+- GPU 脚本加 numpy 回退（无显卡也能复现）→ `scripts/_gpu_compat.py`
+- 阈值网格 14 → 22 条规则（接 NHANES CBC）→ `docs/threshold_grid_full.json`
+- 置换检验 p 值（B=100,000）→ `docs/perm_pvalue.json`，EVIDENCE 第 16 条
+- 对拍 1000 → 10000 组；JS fuzz 33,040 → 155,040 次（0 失败）
+- 在线 demo 改亮色主题；「无法判定」行写明原因
+- 规则 → PubMed 文献补齐到 42/42；ICD-11 33/42
+- `docs/ACCEPTANCE.md` 新增「官方 9 条验收标准 → 证据对照表」
+
+## [历史条目] 0.2.0 – 0.13.0 及本次发版明细
+
+> 本文件在 0.1.0 之后没有按版本拆段，历史条目按日期累积在此；其中 **2026-12-31 的各小节属于本次 0.14.0 发版**。
 
 ### Added（2026-12-31 GPU/CPU 扩量，EVIDENCE 16 条）
 
@@ -148,7 +163,7 @@
 - 新增 `docs/ARCHITECTURE.md` 与 `examples/case_demo.txt`（62 岁男综合病例）。
 - 新增 **WS/T 402-2012 参考区间验证**：`validate_interval` / `validate_interval_by_name`（20 名 ≤2 个 / >20 名 ≤10%）与 CLI `validate`。
 - 全角等号 `＝` 归一化（`＜＝5.0` 可解析）；CI 增加 `moon info` 接口基线 diff 与覆盖率 summary。
-- **在线 demo 重做 UI**（`demo/site/index.html`，同步 `docs/demo/`）：深色主题 + 渐变强调色、4 张统计卡（共/危急值/需核实/CPS 临近）、分类告警区、CPS 概率进度条、结果/复核分栏、Ctrl+Enter 判定、toast 提示；手机端单列自适应。（**0.13.0 起改为亮色主题**，见 Unreleased）
+- **在线 demo 重做 UI**（`demo/site/index.html`，同步 `docs/demo/`）：深色主题 + 渐变强调色、4 张统计卡（共/危急值/需核实/CPS 临近）、分类告警区、CPS 概率进度条、结果/复核分栏、Ctrl+Enter 判定、toast 提示；手机端单列自适应。（**0.14.0 起改为亮色主题**，见上）
 - **修复 JSON 转义 2 个 bug**（`demo/demo.mbt` 的 `escape`/`hex2`）：① U+0000–U+001F 控制字符未转义 → `JSON.parse` 抛 `Bad control character`；② `\u00XX` 在 hi==lo 时只输出一位 → `Bad Unicode escape`。
 - 新增 **JS 接口模糊测试** `scripts/fuzz_js_api.mjs`：33,074 次调用（结构化 20k + 怪异输入 + 随机字节 3k + audit 5k + proximity 5k）→ **0 失败**，最慢 7.07 ms（`docs/FUZZ_JS_API.md`、`docs/fuzz_js_api.json`）。
 - 新增 **CLI ↔ JS 端到端对拍** `scripts/cross_check_js.py` + `scripts/run_demo_bridge.mjs`：1,000 行 / **2,456 条全一致**（`docs/CROSSCHECK_JS.md`、`docs/cross_check_js.json`）。
